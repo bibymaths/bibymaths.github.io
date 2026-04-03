@@ -113,3 +113,86 @@ img[src*="img.shields.io"] {
   background: rgba(0, 0, 0, 0.03);
   border-color: var(--primary);
 }
+
+#particles-js {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body {
+  position: relative;
+}
+
+.main,
+.first-entry,
+.home-info,
+.post-entry,
+.post-content,
+.profile,
+.footer,
+.header {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: make content surfaces slightly translucent */
+.main,
+.post-entry,
+.first-entry,
+.home-info,
+.profile {
+  backdrop-filter: blur(1px);
+}
+
+.portfolio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin: 2rem 0 3rem;
+}
+
+.portfolio-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  /*box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);*/
+}
+
+.portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.portfolio-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.portfolio-links a:hover {
+  transform: translateY(-2px);
+  background: var(--tertiary);
+}
+
+.portfolio-links img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.dark .portfolio-links a,
+body.dark .portfolio-links a {
+  background: var(--entry);
+}

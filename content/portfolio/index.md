@@ -3,7 +3,7 @@ title: ""
 date: 2025-09-12
 ---
 
-# Abhinav Mishra
+{{< portfolio-photo >}}
 
 You can view my complete CV as PDF [here](https://bibymaths.github.io/files/AbhinavMishra_CV.pdf).
 

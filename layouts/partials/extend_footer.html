@@ -1,0 +1,97 @@
+<div id="particles-js" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js@master/particles.min.js"></script>
+<script>
+(function () {
+  function currentTheme() {
+    const theme = document.body.getAttribute("class") || "";
+    const isDark =
+      document.documentElement.getAttribute("data-theme") === "dark" ||
+      document.body.classList.contains("dark") ||
+      theme.includes("dark");
+    return isDark ? "dark" : "light";
+  }
+
+function particleConfig(mode) {
+  const dark = mode === "dark";
+
+  const nodeColor = dark ? "#f8fafc" : "#0f172a";
+  const edgeColor = dark ? "#cbd5e1" : "#334155";
+
+  return {
+    particles: {
+      number: {
+        value: 45,
+        density: { enable: true, value_area: 900 }
+      },
+      color: { value: nodeColor },
+      shape: { type: "circle" },
+      opacity: {
+        value: dark ? 0.75 : 0.65,
+        random: true
+      },
+      size: {
+        value: dark ? 2.8 : 2.6,
+        random: true
+      },
+      line_linked: {
+        enable: true,
+        distance: 140,
+        color: edgeColor,
+        opacity: dark ? 0.5 : 0.4,
+        width: 1.2
+      },
+      move: {
+        enable: true,
+        speed: 1.2,
+        direction: "none",
+        random: false,
+        straight: false,
+        out_mode: "out",
+        bounce: false
+      }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "grab" },
+        onclick: { enable: false },
+        resize: true
+      },
+      modes: {
+        grab: {
+          distance: 150,
+          line_linked: { opacity: dark ? 0.75 : 0.65 }
+        }
+      }
+    },
+    retina_detect: true
+  };
+}
+
+  function loadParticles() {
+    const mode = currentTheme();
+    const el = document.getElementById("particles-js");
+    if (!el || typeof particlesJS === "undefined") return;
+
+    el.innerHTML = "";
+    if (window.pJSDom && window.pJSDom.length) {
+      window.pJSDom.forEach(p => p.pJS.fn.vendors.destroypJS());
+      window.pJSDom = [];
+    }
+    particlesJS("particles-js", particleConfig(mode));
+  }
+
+  document.addEventListener("DOMContentLoaded", loadParticles);
+
+  const observer = new MutationObserver(loadParticles);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme", "class"]
+  });
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+})();
+</script>

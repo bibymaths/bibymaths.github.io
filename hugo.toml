@@ -1,9 +1,9 @@
-baseURL = "https://bibymaths.github.io"
-uglyURLs = false
+baseURL = "https://bibymaths.github.io/"
 languageCode = "en-us"
-title = ""
+title = "Abhinav Mishra"
 theme = "PaperMod"
-copyright = "2025 © Abhinav Mishra"
+copyright = "2026 © Abhinav Mishra"
+uglyURLs = false
 
 [markup]
   [markup.goldmark]
@@ -12,9 +12,11 @@ copyright = "2025 © Abhinav Mishra"
 
 [params]
   env = "production"
-  title = ""
+  title = "Abhinav Mishra"
   description = "Bioinformatician who loves mathematics"
-  keywords = ["Bioinformatics", "Mathematics", "Abhinav Mishra"]
+  keywords = ["Bioinformatics", "Mathematics", "Abhinav Mishra", "Computational Biology", "Open Science"]
+  author = "Abhinav Mishra"
+
   defaultTheme = "auto"
   ShowBreadCrumbs = true
   ShowReadingTime = false
@@ -27,20 +29,24 @@ copyright = "2025 © Abhinav Mishra"
 
 [params.profileMode]
   enabled = true
+  title = ""
   subtitle = "<p style='font-size:1.35rem; font-weight:700; line-height:1.4; margin:0;'>Computational Biologist • Data & Software • Open Science</p>"
-  imageUrl = "photo.png"
+  imageUrl = ""
   imageTitle = ""
   imageWidth = 250
   imageHeight = 250
-  buttons = [
-    { name = "Impressum", url = "/impressum/" }
-  ]
+
+[params.label]
+  text = " "
+
+[params.footer]
+  text = "[Impressum](/impressum/)"
 
 [params.assets]
   customCSS = ["css/extended/custom.css"]
   favicon = "/files/favicon.ico"
-  favicon16 = "/files/logo_16x16.png"
-  favicon32 = "/files/logo_32x32.png"
+  favicon16x16 = "/files/logo_16x16.png"
+  favicon32x32 = "/files/logo_32x32.png"
   apple_touch_icon = "/files/logo_128x128.png"
   safari_pinned_tab = "/files/logo.svg"
 
@@ -59,10 +65,6 @@ copyright = "2025 © Abhinav Mishra"
 [[params.socialIcons]]
   name = "email"
   url = "mailto:mishraabhinav36@gmail.com"
-
-[[params.author]]
-  name = "Abhinav Mishra"
-  email = "mishraabhinav36@gmail.com"
 
 [menu]
 
@@ -91,17 +93,7 @@ copyright = "2025 © Abhinav Mishra"
     url = "/posters/"
     weight = 6
 
-#  [[menu.main]]
-#    name = "Posts"
-#    url = "/posts/"
-#    weight = 6
-
   [[menu.main]]
     name = "Photography"
     url = "/gallery/"
     weight = 7
-
-#  [[menu.main]]
-#    name = "BioBaes"
-#    url = "/biobaes/"
-#    weight = 8
