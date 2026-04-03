@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.146.0
+
     steps:
       - name: Install Hugo CLI
         run: |
@@ -53,22 +54,23 @@ jobs:
           HUGO_ENV: production
           TZ: America/Los_Angeles
         run: |
-          # Build main PaperMod site
+          # Main site
           hugo \
             --gc \
             --minify \
             --cleanDestinationDir \
             --buildFuture \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --destination public
 
-          # Build Signal sub-site into public/signal
+          # Signal sub-site
           hugo \
-            --config config/signal/hugo.toml \
-            --contentDir content-signal \
-            --destination public/signal \
+            --source signal \
+            --gc \
             --minify \
             --buildFuture \
-            --baseURL "${{ steps.pages.outputs.base_url }}/signal/"
+            --baseURL "${{ steps.pages.outputs.base_url }}/signal/" \
+            --destination ../public/signal
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -81,6 +83,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
