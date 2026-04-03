@@ -196,3 +196,75 @@ body {
 body.dark .portfolio-links a {
   background: var(--entry);
 }
+
+#menu .menu-signal,
+nav .menu-signal,
+.header .menu-signal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.35rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1.1;
+  padding: 0.2rem 0.8rem;
+  text-decoration: none !important;
+  color: var(--primary);
+  font-weight: 700;
+  isolation: isolate;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid transparent;
+  animation: signal-pop 2.4s ease-in-out infinite;
+}
+
+/* static gradient border background */
+#menu .menu-signal::before,
+nav .menu-signal::before,
+.header .menu-signal::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 6px;
+  background: rgba(125, 211, 252, 0.35);
+  z-index: -2;
+}
+
+/* inner fill */
+#menu .menu-signal::after,
+nav .menu-signal::after,
+.header .menu-signal::after {
+  content: "";
+  position: absolute;
+  inset: 2px;               /* flush with button edges */
+  border-radius: 6px;
+  background: var(--theme);
+  z-index: -1;
+}
+
+/* hover */
+#menu .menu-signal:hover,
+nav .menu-signal:hover,
+.header .menu-signal:hover {
+  transform: translateY(-1px) scale(1.03);
+  color: #eaf6ff;
+  box-shadow: 0 0 20px rgba(125, 211, 252, 0.18);
+}
+
+/* pop animation */
+@keyframes signal-pop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(0.2);   /* small, safe pop */
+  }
+  20% {
+    transform: scale(1);
+  }
+}
+
+.menu-signal {
+  transform-origin: center;
+  animation: signal-pop 2.4s ease-in-out infinite;
+}

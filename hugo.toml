@@ -97,3 +97,10 @@ uglyURLs = false
     name = "Photography"
     url = "/gallery/"
     weight = 7
+
+  [[menu.main]]
+    name = "Signal"
+    url = "/signal/"
+    weight = 8
+    [menu.main.params]
+      class = "menu-signal"
