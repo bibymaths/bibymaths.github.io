@@ -5,7 +5,7 @@ date: 2025-09-12
 
 {{< portfolio-photo >}}
 
-You can view my complete CV as PDF [here](https://bibymaths.github.io/files/AbhinavMishra_CV.pdf).
+You can view my latest CV as PDF [here](https://bibymaths.github.io/files/Abhinav_Mishra_CV_03_04_2026.pdf).
 
 ---
 
