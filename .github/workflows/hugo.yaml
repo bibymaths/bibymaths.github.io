@@ -53,12 +53,22 @@ jobs:
           HUGO_ENV: production
           TZ: America/Los_Angeles
         run: |
+          # Build main PaperMod site
           hugo \
             --gc \
             --minify \
             --cleanDestinationDir \
             --buildFuture \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+          # Build Signal sub-site into public/signal
+          hugo \
+            --config config/signal/hugo.toml \
+            --contentDir content-signal \
+            --destination public/signal \
+            --minify \
+            --buildFuture \
+            --baseURL "${{ steps.pages.outputs.base_url }}/signal/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
