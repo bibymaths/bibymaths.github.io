@@ -1,17 +1,19 @@
 [[main]]
-  name = "Signal"
+  name = "Platform"
   pageRef = "/"
-  weight = 10
+  weight = 1
 
 [[main]]
-  name = "Fragments"
-  pageRef = "fragments"
-  weight = 20
+  name = "PyNetworKIN"
+  url = "https://github.com/bibymaths/pynetworkin"
+  weight = 2
+  [main.params]
+    target = "_blank"
 
 [[main]]
-  name = "Log"
-  pageRef = "log"
-  weight = 30
+  name = "About"
+  pageRef = "/about"
+  weight = 3
 
 [[footer]]
   name = "Main site"
