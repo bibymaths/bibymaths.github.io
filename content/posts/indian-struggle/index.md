@@ -8,7 +8,8 @@ draft: false
 The bittersweet feeling of 15th August 1947 is imbibed in my bone and flesh, reinforced throughout attending army
 school, validated after meeting people who truly believe the world has moved on and it’s a new age.
 
-When the British empire was aware that losing its biggest colony is inevitable, the end of the British mandate on another part
+When the British empire was aware that losing its biggest colony is inevitable, the end of the British mandate on
+another part
 of the world was near.
 
 We had 75 years to build our country from the ruins of Persian-Turkic invasions, British Colonialism, Portuguese,
@@ -17,8 +18,10 @@ German, French, and Spanish intervention for territorial, religious, and economi
 We built our nation by our own hands, sweat and blood unlike many in the west which had taken help with the backs of
 migrant workers for centuries.
 
-Two years prior to India’s independence from the British empire, along with the end of 20th century rhetoric, a lot of gears
-set in motion as a result from the historical habit of Europe: North Atlantic security concerns, creation of United Nations,
+Two years prior to India’s independence from the British empire, along with the end of 20th century rhetoric, a lot of
+gears
+set in motion as a result from the historical habit of Europe: North Atlantic security concerns, creation of United
+Nations,
 and a British promise to the Zionists. When Ahad Isan lost support of Russian oligarchy, Ben Gurion’s implementable
 version of Zionism became dominant. Zionist movement gained traction and trajectory over a period of 300 years. At one
 point, Nazism and Zionism cooperated for mutual consequential interests. In the process of making Judeo-Christian Europe

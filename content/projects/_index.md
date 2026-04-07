@@ -119,12 +119,12 @@ Accelerated sequence alignment using SIMD and MPI for scalable, distributed anal
 
 ---
 
-### PyNetPhorest
+### pynetphorest
 
 Modern Python re-implementation of NetPhorest for kinase?substrate scoring and phosphorylation crosstalk analysis.
 
-[PyPI](https://pypi.org/project/pynetphorest/)�|[GitHub](https://github.com/bibymaths/pynetphorest)
-�|�<a href="https://doi.org/10.5281/zenodo.17784008"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17784008.svg" height="20" /></a>
+[PyPI](https://pypi.org/project/pynetphorest/)&nbsp;|&nbsp;[GitHub](https://github.com/bibymaths/pynetphorest)
+&nbsp;|&nbsp;<a href="https://doi.org/10.5281/zenodo.17784008"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17784008.svg" height="20" /></a>
 
 ---
 

@@ -53,10 +53,10 @@ See [Projects](https://bibymaths.github.io/projects/) for details.
 ## Publications
 
 - **Mishra, A.** & König, M. *Physiologically Based Pharmacokinetic (PBPK) Model of Tirzepatide.* Zenodo,
-  2025. [DOI](https://doi.org/10.5281/zenodo.14984688)
+    2025. [DOI](https://doi.org/10.5281/zenodo.14984688)
 - Asati, N., **Mishra, A.**, Shukla, A., Singh, T. *Gene Expression Studies to Identify Significant Genes in AR, MTOR,
   MAPK Pathways and their Overlapping Regulatory Role in Prostate Cancer.* J. Integrative Bioinformatics, 16(3),
-  2019. [DOI](https://doi.org/10.1515/jib-2018-0080)
+    2019. [DOI](https://doi.org/10.1515/jib-2018-0080)
 
 ---
 

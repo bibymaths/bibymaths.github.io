@@ -18,7 +18,7 @@ email: [mishraabhinav36@gmail.com](mailto:mishraabhinav36@gmail.com)
 **Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV**
 
 Abhinav Mishra  
-Soldiner Straße 75  
+Soldiner Straße 75
 
 13359 Berlin  
 Germany
