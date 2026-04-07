@@ -1,6 +1,6 @@
-colorScheme = "noir"              # darker, more mysterious palette
+colorScheme = "terminal"          # dark, high-contrast, scientific
 defaultAppearance = "dark"        # start in dark mode
-autoSwitchAppearance = true
+autoSwitchAppearance = false
 
 enableA11y = true                 # keep accessibility on
 enableSearch = false              # no search, keeps it lean
@@ -29,14 +29,15 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showScrollToTop = false
 
 [homepage]
-  layout = "custom"
+  layout = "background"
+  homepageImage = "img/hero-bg.jpg"
   showRecent = false
   showRecentItems = 5
   showMoreLink = false
   showMoreLinkDest = "/posts/"
   cardView = false
   cardViewScreenWidth = false
-  layoutBackgroundBlur = false
+  layoutBackgroundBlur = true
   disableHeroImageFilter = false
 
 [article]
