@@ -1,0 +1,16 @@
+<span class="badge-wrap">
+  <a href="https://doi.org/{{ .Get "doi" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://zenodo.org/badge/DOI/{{ .Get "doi" }}.svg"
+         alt="DOI {{ .Get "doi" }}" height="20" loading="lazy" />
+  </a>
+  {{ if .Get "record" }}
+  <a href="https://zenodo.org/records/{{ .Get "record" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https://zenodo.org/api/records/{{ .Get "record" }}&query=$.stats.downloads&label=downloads&color=brightgreen&logo=zenodo"
+         alt="Zenodo downloads" height="20" loading="lazy" />
+  </a>
+  <a href="https://zenodo.org/records/{{ .Get "record" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https://zenodo.org/api/records/{{ .Get "record" }}&query=$.stats.views&label=views&color=blue&logo=zenodo"
+         alt="Zenodo views" height="20" loading="lazy" />
+  </a>
+  {{ end }}
+</span>

@@ -12,6 +12,4 @@ manipulation, alignment, motif search, and classic problems (e.g., Fibonacci, To
 
 Not a standalone research project, but an early codebase that reflects foundational scripting and problem-solving.
 
-[GitHub](https://github.com/bibymaths/perl_snippets)
-
-
+{{< github url="https://github.com/bibymaths/perl_snippets" >}}
