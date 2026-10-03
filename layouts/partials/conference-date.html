@@ -1,0 +1,12 @@
+{{- $start := time.AsTime .start_date -}}
+{{- $end := $start -}}
+{{- with .end_date }}{{ $end = time.AsTime . }}{{ end -}}
+{{- if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") -}}
+  {{ $start.Format "2 January 2006" }}
+{{- else if and (eq $start.Month $end.Month) (eq $start.Year $end.Year) -}}
+  {{ $start.Format "2" }}–{{ $end.Format "2 January 2006" }}
+{{- else if eq $start.Year $end.Year -}}
+  {{ $start.Format "2 January" }}–{{ $end.Format "2 January 2006" }}
+{{- else -}}
+  {{ $start.Format "2 January 2006" }}–{{ $end.Format "2 January 2006" }}
+{{- end -}}

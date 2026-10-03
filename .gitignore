@@ -1,3 +1,22 @@
-public/
-resources/
+# Hugo and deployment output
+/public/
+/resources/
 .hugo_build.lock
+
+# Generated Pagefind output (when generated outside public/)
+/pagefind/
+/static/pagefind/
+
+# Generated social cards, image derivatives, and visual QA artifacts
+/static/images/social/
+/static/images/thumbnails/
+/screenshots/
+/tmp/
+
+# Language/tool caches
+__pycache__/
+*.py[cod]
+
+# Local editor metadata
+.idea/
+.vscode/

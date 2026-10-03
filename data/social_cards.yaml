@@ -1,0 +1,40 @@
+- slug: site
+  eyebrow: Computational Systems Biology
+  title: Abhinav Mishra
+  subtitle: Mechanistic models · multi-omics · scientific software
+- slug: phoskintime
+  eyebrow: Research dossier
+  title: PhosKinTime
+  subtitle: Mechanistic modelling of phosphorylation dynamics
+- slug: tirzepatide-pbpk
+  eyebrow: Research dossier
+  title: Tirzepatide PBPK Model
+  subtitle: Reproducible pharmacokinetic modelling in SBML
+- slug: mishra-2019-prostate
+  eyebrow: Peer-reviewed publication
+  title: Gene-expression studies in prostate cancer
+  subtitle: AR · mTOR · MAPK pathway analysis
+- slug: mishra-2025-masters-thesis
+  eyebrow: Master’s thesis
+  title: Optimization of signalling networks
+  subtitle: Time-resolved phosphorylation dynamics
+- slug: mishra-koenig-2025-tirzepatide
+  eyebrow: Model / Zenodo output
+  title: Tirzepatide PBPK Model
+  subtitle: Abhinav Mishra · Matthias König
+- slug: conferences
+  eyebrow: Scientific meetings
+  title: Conferences
+  subtitle: Planned and past scientific meetings
+- slug: blog
+  eyebrow: Research notes
+  title: Blog
+  subtitle: Computational biology · modelling · research culture
+- slug: talks
+  eyebrow: Talks and presentations
+  title: Scientific presentations
+  subtitle: Research, thesis and project presentations
+- slug: posters
+  eyebrow: Conference outputs
+  title: Posters and reports
+  subtitle: Scientific communication by Abhinav Mishra

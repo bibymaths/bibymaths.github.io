@@ -1,0 +1,2 @@
+{{- $output := .Get "output" -}}{{- $posts := where site.RegularPages "Section" "blog" -}}{{- $related := slice -}}{{- range $posts }}{{ if in (.Params.related_publications | default (slice)) $output }}{{ $related = $related | append . }}{{ end }}{{ end -}}
+{{- if $related }}<section class="related-entities"><h2>Related commentary</h2><ul>{{ range $related }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></section>{{ end -}}

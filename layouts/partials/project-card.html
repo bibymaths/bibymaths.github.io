@@ -1,0 +1,18 @@
+{{- $project := . -}}
+<article class="research-card" id="{{ $project.slug }}" data-research-tags="{{ delimit ($project.research_tags | default (slice)) `|` }}">
+  <header class="research-card__header">
+    <h3>{{ $project.title }}</h3>
+    {{ with $project.status }}<span class="project-status">{{ . }}</span>{{ end }}
+  </header>
+  <p>{{ $project.summary }}</p>
+  {{ with $project.methods }}<p class="project-methods"><span>Methods</span> {{ . }}</p>{{ end }}
+  <nav class="resource-links" aria-label="Resources for {{ $project.title }}">
+    {{ if and (eq $project.repo_visibility "public") $project.repo }}<a href="{{ $project.repo }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.docs }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Documentation<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.pypi }}<a href="https://pypi.org/project/{{ . }}/" target="_blank" rel="noopener noreferrer">PyPI<span class="sr-only"> package for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">DOI<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.publication }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Publication<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.report }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Report<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+    {{ with $project.detail_url }}<a href="{{ . }}">Research dossier<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
+  </nav>
+</article>

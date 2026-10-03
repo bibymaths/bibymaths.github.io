@@ -1,0 +1,12 @@
+max_retries = 3
+max_concurrency = 8
+timeout = 20
+accept = [200, 204, 206, 429]
+exclude_mail = true
+exclude = [
+  "^https://www.linkedin.com/",
+  "^https://www.researchgate.net/",
+  "^https://x.com/",
+  "^https://img.shields.io/",
+  "^https://zenodo.org/badge/"
+]

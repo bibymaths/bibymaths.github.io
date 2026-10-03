@@ -1,0 +1,9 @@
+{{- $groups := slice "Peer-reviewed publication" "Thesis" "Research software" "Model / Zenodo output" "Conference output" -}}
+<div class="output-catalog">
+{{ range $type := $groups }}{{ $entries := where site.Data.outputs "type" $type }}{{ if $entries }}
+<section class="output-section" aria-labelledby="{{ $type | anchorize }}"><header class="theme-heading"><h2 id="{{ $type | anchorize }}">{{ if eq $type "Peer-reviewed publication" }}Peer-reviewed publications{{ else if eq $type "Thesis" }}Theses{{ else if eq $type "Research software" }}Research software{{ else if eq $type "Model / Zenodo output" }}Models / datasets / Zenodo outputs{{ else }}Conference outputs{{ end }}</h2></header><div class="output-list">{{ range sort $entries "year" "desc" }}{{ partial "output-card.html" . }}{{ end }}</div></section>
+{{ end }}{{ end }}
+</div>
+<script>
+(function () { document.querySelectorAll("[data-copy-citation]").forEach(function (button) { button.addEventListener("click", function () { const text = button.parentElement.querySelector("code").textContent; if (!navigator.clipboard) return; navigator.clipboard.writeText(text).then(function () { button.textContent = "Copied"; window.setTimeout(function () { button.textContent = "Copy BibTeX"; }, 1600); }); }); }); })();
+</script>

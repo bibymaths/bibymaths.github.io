@@ -1,0 +1,79 @@
+- id: mishra-2019-prostate
+  type: Peer-reviewed publication
+  schema_type: ScholarlyArticle
+  title: Gene Expression Studies to Identify Significant Genes in AR, MTOR, MAPK Pathways and their Overlapping Regulatory Role in Prostate Cancer
+  authors:
+  - N. Asati
+  - Abhinav Mishra
+  - A. Shukla
+  - T. Singh
+  year: 2019
+  journal: Journal of Integrative Bioinformatics
+  volume: '16'
+  issue: '3'
+  doi: 10.1515/jib-2018-0080
+  project: bachelor-thesis
+  canonical: "/publications/mishra-2019-prostate/"
+  citation: Asati, N., Mishra, A., Shukla, A. & Singh, T. (2019). Gene Expression Studies to Identify Significant Genes in AR, MTOR, MAPK Pathways and their Overlapping Regulatory Role in Prostate Cancer. Journal of Integrative Bioinformatics, 16(3).
+  bibtex: |-
+    @article{asati2019prostate,
+      author = {Asati, N. and Mishra, Abhinav and Shukla, A. and Singh, T.},
+      title = {Gene Expression Studies to Identify Significant Genes in AR, MTOR, MAPK Pathways and their Overlapping Regulatory Role in Prostate Cancer},
+      journal = {Journal of Integrative Bioinformatics},
+      year = {2019},
+      volume = {16},
+      number = {3},
+      doi = {10.1515/jib-2018-0080}
+    }
+- id: mishra-2025-masters-thesis
+  type: Thesis
+  schema_type: CreativeWork
+  title: Mathematical Optimization of Signalling Networks in Triple Negative Breast Cancer Cell Lines
+  authors:
+  - Abhinav Mishra
+  year: 2025
+  doi: 10.5281/zenodo.17290716
+  project: phoskintime
+  canonical: "/publications/mishra-2025-masters-thesis/"
+  citation: Mishra, A. (2025). Mathematical Optimization of Signalling Networks in Triple Negative Breast Cancer Cell Lines. Master’s thesis.
+  bibtex: |-
+    @mastersthesis{mishra2025signalling,
+      author = {Mishra, Abhinav},
+      title = {Mathematical Optimization of Signalling Networks in Triple Negative Breast Cancer Cell Lines},
+      school = {Freie Universität Berlin},
+      year = {2025},
+      doi = {10.5281/zenodo.17290716}
+    }
+- id: mishra-koenig-2025-tirzepatide
+  type: Model / Zenodo output
+  schema_type: CreativeWork
+  title: Physiologically Based Pharmacokinetic (PBPK) Model of Tirzepatide
+  authors:
+  - Abhinav Mishra
+  - Matthias König
+  year: 2025
+  doi: 10.5281/zenodo.14984688
+  code: https://github.com/bibymaths/tirzepatide-model
+  project: tirzepatide-pbpk
+  canonical: "/publications/mishra-koenig-2025-tirzepatide/"
+  citation: Mishra, A. & König, M. (2025). Physiologically Based Pharmacokinetic (PBPK) Model of Tirzepatide. Zenodo.
+  bibtex: |-
+    @misc{mishra2025tirzepatide,
+      author = {Mishra, Abhinav and König, Matthias},
+      title = {Physiologically Based Pharmacokinetic (PBPK) Model of Tirzepatide},
+      year = {2025},
+      publisher = {Zenodo},
+      doi = {10.5281/zenodo.14984688}
+    }
+- id: phoskintime-software
+  type: Research software
+  schema_type: SoftwareSourceCode
+  title: PhosKinTime
+  authors:
+  - Abhinav Mishra
+  year: 2025
+  doi: 10.5281/zenodo.15351017
+  code: https://github.com/bibymaths/phoskintime
+  docs: https://bibymaths.github.io/phoskintime/
+  project: phoskintime
+  pypi: https://pypi.org/project/phoskintime/

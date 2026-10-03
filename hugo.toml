@@ -13,9 +13,10 @@ uglyURLs = false
 [params]
   env = "production"
   title = "Abhinav Mishra"
-  description = "Bioinformatician who loves mathematics"
-  keywords = ["Bioinformatics", "Mathematics", "Abhinav Mishra", "Computational Biology", "Open Science"]
+  description = "Abhinav Mishra is a computational systems biologist working on mathematical modelling, signalling networks, multi-omics, optimization and reproducible scientific software."
+  keywords = ["Computational Systems Biology", "Mathematical Modelling", "Signalling Networks", "Multi-omics", "Scientific Software", "Abhinav Mishra"]
   author = "Abhinav Mishra"
+  images = ["/images/social/site.png"]
 
   defaultTheme = "auto"
   ShowBreadCrumbs = true
@@ -29,8 +30,8 @@ uglyURLs = false
 
 [params.profileMode]
   enabled = true
-  title = ""
-  subtitle = "<p style='font-size:1.35rem; font-weight:700; line-height:1.4; margin:0;'>Computational Biologist • Data & Software • Open Science</p>"
+  title = "Abhinav Mishra"
+  subtitle = "Computational systems biologist developing mechanistic models and scientific software for signalling dynamics, multi-omics and drug response."
   imageUrl = ""
   imageTitle = ""
   imageWidth = 250
@@ -69,38 +70,46 @@ uglyURLs = false
 [menu]
 
   [[menu.main]]
-    name = "About"
-    url = "/about/"
+    name = "Research"
+    url = "/projects/"
+    weight = 1
+
+  [[menu.main]]
+    name = "Software"
+    url = "/software/"
     weight = 2
 
   [[menu.main]]
-    name = "Portfolio"
-    url = "/portfolio/"
+    name = "Publications"
+    url = "/publications/"
     weight = 3
 
   [[menu.main]]
-    name = "Projects"
-    url = "/projects/"
+    name = "Conferences"
+    url = "/conferences/"
     weight = 4
 
   [[menu.main]]
-    name = "Presentations"
-    url = "/presentations/"
+    name = "Blog"
+    url = "/blog/"
     weight = 5
 
   [[menu.main]]
-    name = "Posters"
-    url = "/posters/"
+    name = "Talks"
+    url = "/presentations/"
     weight = 6
 
   [[menu.main]]
-    name = "Photography"
-    url = "/gallery/"
+    name = "About"
+    url = "/about/"
     weight = 7
 
-#  [[menu.main]]
-#    name = "Signal"
-#    url = "/signal/"
-#    weight = 8
-#    [menu.main.params]
-#      class = "menu-signal"
+  [[menu.main]]
+    name = "CV"
+    url = "/portfolio/"
+    weight = 8
+
+  [[menu.main]]
+    name = "Search"
+    url = "/search/"
+    weight = 9

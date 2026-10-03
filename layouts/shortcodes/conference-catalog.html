@@ -1,0 +1,24 @@
+{{- $events := site.Data.conferences.conferences | default (slice) -}}
+{{- $upcoming := sort (where $events "section" "upcoming") "start_date" "asc" -}}
+{{- $submitted := sort (where $events "section" "submitted") "start_date" "asc" -}}
+{{- $attended := sort (where $events "section" "attended") "start_date" "desc" -}}
+<div class="conference-catalog">
+  <section class="conference-section" aria-labelledby="upcoming-conferences">
+    <header class="theme-heading"><p class="eyebrow">Next meetings</p><h2 id="upcoming-conferences">Upcoming / Planned</h2></header>
+    {{ if $upcoming }}<div class="conference-timeline">{{ range $upcoming }}{{ partial "conference-card.html" . }}{{ end }}</div>{{ else }}
+      <p class="empty-state">No planned conference attendance has been approved for public display yet.</p>
+    {{ end }}
+  </section>
+  {{ if $submitted }}
+  <section class="conference-section" aria-labelledby="submitted-conferences">
+    <header class="theme-heading"><p class="eyebrow">In review</p><h2 id="submitted-conferences">Submitted / Awaiting Decision</h2></header>
+    <div class="conference-timeline">{{ range $submitted }}{{ partial "conference-card.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+  <section class="conference-section" aria-labelledby="attended-conferences">
+    <header class="theme-heading"><p class="eyebrow">Archive</p><h2 id="attended-conferences">Attended</h2></header>
+    {{ if $attended }}<div class="conference-timeline">{{ range $attended }}{{ partial "conference-card.html" . }}{{ end }}</div>{{ else }}
+      <p class="empty-state">Past attendance will appear here after public conference details are confirmed.</p>
+    {{ end }}
+  </section>
+</div>

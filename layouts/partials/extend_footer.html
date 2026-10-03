@@ -1,97 +1,69 @@
 <div id="particles-js" aria-hidden="true"></div>
-
-<script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js@master/particles.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 <script>
 (function () {
+  "use strict";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reloadTimer;
+
   function currentTheme() {
-    const theme = document.body.getAttribute("class") || "";
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark" ||
-      document.body.classList.contains("dark") ||
-      theme.includes("dark");
-    return isDark ? "dark" : "light";
+    const rootTheme = document.documentElement.getAttribute("data-theme");
+    return rootTheme === "dark" || document.body.classList.contains("dark") ? "dark" : "light";
   }
 
-function particleConfig(mode) {
-  const dark = mode === "dark";
+  function particleConfig(mode) {
+    const dark = mode === "dark";
+    const compact = window.matchMedia("(max-width: 640px)").matches;
+    return {
+      particles: {
+        number: { value: compact ? 22 : 45, density: { enable: true, value_area: compact ? 1100 : 900 } },
+        color: { value: dark ? "#f8fafc" : "#0f172a" },
+        shape: { type: "circle" },
+        opacity: { value: dark ? 0.7 : 0.58, random: true },
+        size: { value: compact ? 2.2 : (dark ? 2.8 : 2.6), random: true },
+        line_linked: { enable: true, distance: compact ? 110 : 140, color: dark ? "#cbd5e1" : "#334155", opacity: dark ? 0.42 : 0.32, width: 1.1 },
+        move: { enable: true, speed: compact ? 0.75 : 1.1, direction: "none", random: false, straight: false, out_mode: "out", bounce: false }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: !compact, mode: "grab" }, onclick: { enable: false }, resize: true },
+        modes: { grab: { distance: 150, line_linked: { opacity: dark ? 0.7 : 0.6 } } }
+      },
+      retina_detect: true
+    };
+  }
 
-  const nodeColor = dark ? "#f8fafc" : "#0f172a";
-  const edgeColor = dark ? "#cbd5e1" : "#334155";
-
-  return {
-    particles: {
-      number: {
-        value: 45,
-        density: { enable: true, value_area: 900 }
-      },
-      color: { value: nodeColor },
-      shape: { type: "circle" },
-      opacity: {
-        value: dark ? 0.75 : 0.65,
-        random: true
-      },
-      size: {
-        value: dark ? 2.8 : 2.6,
-        random: true
-      },
-      line_linked: {
-        enable: true,
-        distance: 140,
-        color: edgeColor,
-        opacity: dark ? 0.5 : 0.4,
-        width: 1.2
-      },
-      move: {
-        enable: true,
-        speed: 1.2,
-        direction: "none",
-        random: false,
-        straight: false,
-        out_mode: "out",
-        bounce: false
-      }
-    },
-    interactivity: {
-      detect_on: "canvas",
-      events: {
-        onhover: { enable: true, mode: "grab" },
-        onclick: { enable: false },
-        resize: true
-      },
-      modes: {
-        grab: {
-          distance: 150,
-          line_linked: { opacity: dark ? 0.75 : 0.65 }
-        }
-      }
-    },
-    retina_detect: true
-  };
-}
-
-  function loadParticles() {
-    const mode = currentTheme();
-    const el = document.getElementById("particles-js");
-    if (!el || typeof particlesJS === "undefined") return;
-
-    el.innerHTML = "";
+  function destroyParticles() {
     if (window.pJSDom && window.pJSDom.length) {
-      window.pJSDom.forEach(p => p.pJS.fn.vendors.destroypJS());
+      window.pJSDom.forEach(function (instance) {
+        if (instance && instance.pJS && instance.pJS.fn && instance.pJS.fn.vendors) instance.pJS.fn.vendors.destroypJS();
+      });
       window.pJSDom = [];
     }
-    particlesJS("particles-js", particleConfig(mode));
+    const element = document.getElementById("particles-js");
+    if (element) element.replaceChildren();
   }
 
-  document.addEventListener("DOMContentLoaded", loadParticles);
+  function loadParticles() {
+    const element = document.getElementById("particles-js");
+    if (!element || typeof window.particlesJS === "undefined") return;
+    destroyParticles();
+    if (reducedMotion.matches || document.hidden) return;
+    window.particlesJS("particles-js", particleConfig(currentTheme()));
+  }
 
-  const observer = new MutationObserver(loadParticles);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme", "class"]
-  });
-  observer.observe(document.body, {
-    attributes: true,
-    attributeFilter: ["class"]
-  });
+  function scheduleReload() {
+    window.clearTimeout(reloadTimer);
+    reloadTimer = window.setTimeout(loadParticles, 120);
+  }
+
+  window.addEventListener("load", loadParticles, { once: true });
+  document.addEventListener("visibilitychange", function () { document.hidden ? destroyParticles() : loadParticles(); });
+  window.addEventListener("resize", scheduleReload, { passive: true });
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", loadParticles);
+
+  const observer = new MutationObserver(scheduleReload);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 </script>

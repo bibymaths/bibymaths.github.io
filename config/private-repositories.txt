@@ -1,0 +1,4 @@
+# Publicly described projects whose source repositories must never be linked.
+phospho-velocity
+cancer-rlto
+hsp90-smFRET-model

@@ -1,0 +1,17 @@
+{{- $description := .Description | default .Summary | plainify -}}
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- $images := .Params.images | default site.Params.images -}}
+{{- with index $images 0 }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:image" content="{{ . | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+{{- with .Params.schema_type }}
+{{- $schema := dict "@context" "https://schema.org" "@type" . "name" $.Title "description" $description "url" $.Permalink "author" (dict "@type" "Person" "name" "Abhinav Mishra") -}}
+{{- with $.Params.output_id }}{{ $matches := where site.Data.outputs "id" . }}{{ with index $matches 0 }}{{ $authors := slice }}{{ range .authors }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end }}{{ $schema = merge (dict "datePublished" (printf "%v" .year) "author" $authors) $schema }}{{ with .doi }}{{ $schema = merge (dict "sameAs" (printf "https://doi.org/%s" .)) $schema }}{{ end }}{{ end }}{{ end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end }}

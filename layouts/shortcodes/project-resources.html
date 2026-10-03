@@ -1,0 +1,15 @@
+{{- $id := .Get "id" -}}
+{{- $matches := where site.Data.projects "id" $id -}}
+{{- with index $matches 0 -}}
+<section class="dossier-resources" aria-labelledby="resources-{{ $id }}">
+  <h2 id="resources-{{ $id }}">Resources</h2>
+  <nav class="resource-links" aria-label="Resources for {{ .title }}">
+    {{ if and (eq .repo_visibility "public") .repo }}<a href="{{ .repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>{{ end }}
+    {{ with .docs }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Documentation</a>{{ end }}
+    {{ with .pypi }}<a href="https://pypi.org/project/{{ . }}/" target="_blank" rel="noopener noreferrer">PyPI</a>{{ end }}
+    {{ with .doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">DOI</a>{{ end }}
+    {{ with .publication }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Publication</a>{{ end }}
+    {{ with .report }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Report</a>{{ end }}
+  </nav>
+</section>
+{{- end -}}

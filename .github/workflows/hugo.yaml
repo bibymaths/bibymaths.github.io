@@ -31,8 +31,11 @@ jobs:
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
+      - name: Install build dependencies
+        run: |
+          sudo snap install dart-sass
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,9 +47,25 @@ jobs:
         id: pages
         uses: actions/configure-pages@v4
 
+      - name: Validate curated public data
+        run: |
+          ruby scripts/check_projects.rb
+          ruby scripts/check_site_data.rb
+          ruby scripts/check_relationships.rb
+
+      - name: Scan repository with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+
       - name: Install Node.js dependencies
         run: |
           [[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true
+
+      - name: Generate social preview cards
+        run: |
+          ruby scripts/generate_social_cards.rb
+          for card in static/images/social/*.svg; do
+            rsvg-convert --width 1200 --height 630 "$card" --output "${card%.svg}.png"
+          done
 
       - name: Build with Hugo
         env:
@@ -71,6 +90,18 @@ jobs:
             --buildFuture \
             --baseURL "${{ steps.pages.outputs.base_url }}/signal/" \
             --destination ../public/signal
+
+      - name: Generate static search index
+        run: npx --yes pagefind@1.4.0 --site public
+
+      - name: Validate public build privacy
+        run: python3 scripts/check_public_build.py
+
+      - name: Check generated-site links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml --root-dir public --no-progress 'public/**/*.html'
+          fail: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
