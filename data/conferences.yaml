@@ -1,0 +1,6 @@
+# Add only conference participation that is approved for public display.
+# Every published entry requires a stable id.
+# section: upcoming | submitted | attended
+# Supported status labels: Planning to attend, Registered, Abstract submitted,
+# Accepted, Presenting, Attended.
+conferences: []

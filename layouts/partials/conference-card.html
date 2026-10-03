@@ -1,0 +1,27 @@
+{{- $event := . -}}
+<article class="conference-card" id="{{ $event.id }}">
+  <div class="conference-date" aria-label="Conference dates">{{ partial "conference-date.html" $event }}</div>
+  <div class="conference-card__body">
+    <header>
+      <div>
+        {{ with $event.short_name }}<p class="eyebrow">{{ . }}{{ with $event.edition }} · {{ . }}{{ end }}</p>{{ end }}
+        <h3>{{ $event.name }}</h3>
+      </div>
+      <span class="conference-status">{{ $event.status }}</span>
+    </header>
+    {{ if or $event.city $event.country }}
+      <p class="conference-location"><span aria-hidden="true">⌖</span> {{ with $event.city }}{{ . }}{{ end }}{{ with $event.region }}{{ if $event.city }}, {{ end }}{{ . }}{{ end }}{{ with $event.country }}{{ if or $event.city $event.region }}, {{ end }}{{ . }}{{ end }}</p>
+    {{ end }}
+    {{ with $event.venue }}<p class="conference-venue">{{ . }}</p>{{ end }}
+    {{ with $event.organizer }}<p class="conference-organizer"><strong>Organizer:</strong> {{ . }}</p>{{ end }}
+    {{ with $event.notes }}<p>{{ . }}</p>{{ end }}
+    {{ with $event.presentation_type }}
+      <p class="conference-presentation"><strong>{{ . }}</strong>{{ with $event.presentation_title }} — {{ . }}{{ else }}{{ with $event.abstract_title }} — {{ . }}{{ end }}{{ end }}</p>
+    {{ end }}
+    <nav class="resource-links" aria-label="Public links for {{ $event.name }}">
+      {{ with $event.conference_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Official website</a>{{ end }}
+      {{ with $event.program_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Programme</a>{{ end }}
+    </nav>
+    {{ partial "conference-related.html" $event }}
+  </div>
+</article>

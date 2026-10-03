@@ -1,0 +1,18 @@
+# Add people and relationships only after the details are approved for public display.
+# Optional person fields: title, affiliation, affiliation_at_time,
+# current_affiliation, image, url.
+center:
+  id: abhinav
+  name: Abhinav Mishra
+  role: Computational Systems Biology
+  image_asset: photo.png
+people:
+  - id: matthias-koenig
+    name: Matthias König
+relationships:
+  - source: abhinav
+    target: matthias-koenig
+    label: PBPK model output
+    project: Physiologically Based Pharmacokinetic Model of Tirzepatide
+    period: "2025"
+    description: Jointly authored public Zenodo model output

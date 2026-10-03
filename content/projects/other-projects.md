@@ -1,15 +1,15 @@
 ---
-title: "More Projects"
+title: "Earlier Work"
 categories: ["Projects"]
-draft: false 
+draft: false
 hideSummary: true
+url: "/projects/earlier-work/"
 ---
 
-### 1. Early Work & Snippets
+## Early work & snippets
 
-A collection of small Perl scripts for bioinformatics and algorithmic practice, covering sequence analysis, string
-manipulation, alignment, motif search, and classic problems (e.g., Fibonacci, Tower of Hanoi).
+A collection of small Perl scripts for bioinformatics and algorithmic practice, covering sequence analysis, string manipulation, alignment, motif search and classic algorithmic problems.
 
-Not a standalone research project, but an early codebase that reflects foundational scripting and problem-solving.
+This is not a standalone research project; it is retained as an early codebase that documents foundational scripting and problem-solving.
 
 {{< github url="https://github.com/bibymaths/perl_snippets" >}}

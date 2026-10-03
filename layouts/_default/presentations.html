@@ -1,57 +1,16 @@
 {{ define "main" }}
-<main class="page presentations-page">
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
-    <div class="page-intro">
-      {{ .Content }}
-    </div>
-  </header>
-
-  {{ $files := readDir "static/presentations" }}
-
-  {{ if $files }}
-    <section class="presentations-grid">
-      {{ range sort $files "Name" "asc" }}
-        {{ $name := .Name }}
-        {{ $ext := lower (delimit (last 1 (split .Name ".")) "") }}
-        {{ $base := replaceRE "\\..+$" "" $name }}
-        {{ $title := replace $base "-" " " | title }}
-
-        <article class="presentation-card">
-          <header class="presentation-header">
-            <h2 class="presentation-title">{{ $title }}</h2>
-<!--            <span class="presentation-badge">{{ upper $ext }}</span>-->
-          </header>
-
-          <div class="presentation-preview">
-            {{ if eq $ext "pdf" }}
-              <object
-                data="/presentations/{{ $name }}#toolbar=0"
-                type="application/pdf"
-                class="presentation-embed"
-              >
-                <p>
-                  Preview not available.
-                  <a href="/presentations/{{ $name }}">Open PDF</a>
-                </p>
-              </object>
-            {{ else if eq $ext "pptx" }}
-              <p>📊 PowerPoint presentation</p>
-            {{ else }}
-              <p>📎 File download</p>
-            {{ end }}
-          </div>
-
-          <footer class="presentation-footer">
-            <a href="/presentations/{{ $name }}" download class="btn btn-secondary">
-              📥 Download
-            </a>
-          </footer>
-        </article>
-      {{ end }}
-    </section>
-  {{ else }}
-    <p>No presentations available yet.</p>
+<div class="page presentations-page">
+  <header class="page-header"><h1>{{ .Title }}</h1><div class="page-intro">{{ .Content }}</div></header>
+  {{ $items := where site.Data.conference_outputs.outputs "type" "Presentation" }}
+  <section class="presentations-grid" aria-label="Presentation archive">
+  {{ range $items }}
+    <article class="presentation-card" id="{{ .id }}">
+      <header class="presentation-header"><h2 class="presentation-title">{{ .title }}</h2></header>
+      <div class="presentation-preview"><object data="{{ printf "/presentations/%s#toolbar=0" .file | relURL }}" type="application/pdf" class="presentation-embed"><p>Preview not available. <a href="{{ printf "/presentations/%s" .file | relURL }}">Open PDF</a></p></object></div>
+      {{ with .conference }}{{ $matches := where site.Data.conferences.conferences "id" . }}{{ with index $matches 0 }}<aside class="presented-at"><p class="eyebrow">Presented at</p><p><a href="/conferences/#{{ .id }}">{{ .name }}</a> · {{ partial "conference-date.html" . }} · {{ with .city }}{{ . }}, {{ end }}{{ .country }}</p></aside>{{ end }}{{ end }}
+      <footer class="presentation-footer"><a href="{{ printf "/presentations/%s" .file | relURL }}" download class="btn btn-secondary">📥 Download</a></footer>
+    </article>
   {{ end }}
-</main>
+  </section>
+</div>
 {{ end }}

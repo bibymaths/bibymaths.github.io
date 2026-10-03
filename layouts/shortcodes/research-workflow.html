@@ -1,0 +1,5 @@
+{{- $steps := split (.Get "steps") "|" -}}
+<figure class="research-workflow" aria-label="Scientific and computational workflow">
+  <ol>{{ range $steps }}<li>{{ . }}</li>{{ end }}</ol>
+  <figcaption>Conceptual workflow schematic; this is not a result figure.</figcaption>
+</figure>

@@ -1,0 +1,317 @@
+- title: PhosKinTime
+  slug: phoskintime
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Flagship Research
+  summary: Mechanistic framework for reconstructing phosphorylation dynamics from time-resolved molecular measurements and kinase–substrate networks using ODE models, constrained optimization and sensitivity analysis.
+  methods: ODE modelling · constrained optimization · sensitivity analysis
+  repo_visibility: public
+  repo: https://github.com/bibymaths/phoskintime
+  docs: https://bibymaths.github.io/phoskintime/
+  pypi: phoskintime
+  doi: 10.5281/zenodo.15351017
+  featured: true
+  order: 1
+  id: phoskintime
+  research_tags:
+  - ODE/PDE
+  - Optimization
+  - Proteomics
+  - Networks
+  detail_url: "/research/phoskintime/"
+- title: PhosCrosstalk
+  slug: phoscrosstalk
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Active Research
+  summary: Systems-level phospho-network modelling that integrates post-translational crosstalk, kinase–substrate networks and phosphosite time series with multi-objective evolutionary optimization.
+  methods: ODE networks · PTM crosstalk · multi-objective optimization
+  repo_visibility: public
+  repo: https://github.com/bibymaths/phoscrosstalk
+  featured: true
+  order: 2
+  id: phoscrosstalk
+  research_tags:
+  - ODE/PDE
+  - Optimization
+  - Proteomics
+  - Networks
+- title: PhosphoVelocity
+  slug: phosphovelocity
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Research Prototype
+  summary: Bayesian phosphosite-velocity pipeline for reconstructing latent trajectories and kinase-activity dynamics from time-course LC–MS/MS phosphoproteomics.
+  methods: Bayesian inference · latent trajectories · phosphoproteomics
+  repo_visibility: private
+  docs: https://bibymaths.github.io/phospho-velocity/
+  order: 3
+  id: phosphovelocity
+  research_tags:
+  - Bayesian
+  - Proteomics
+  - Networks
+- title: Tirzepatide PBPK model
+  slug: tirzepatide-pbpk
+  theme: Mechanistic Cancer & Drug-Response Modelling
+  status: Research Model
+  summary: SBML-based ordinary differential equation model of tirzepatide absorption, distribution and elimination, developed as a reproducible pharmacokinetic modelling study.
+  methods: PBPK · ODEs · SBML · parameter estimation
+  repo_visibility: public
+  repo: https://github.com/bibymaths/tirzepatide-model
+  doi: 10.5281/zenodo.14976788
+  featured: true
+  order: 4
+  id: tirzepatide-pbpk
+  research_tags:
+  - ODE/PDE
+  - Optimization
+  detail_url: "/research/tirzepatide-pbpk/"
+- title: Hsp90 smFRET analysis pipeline
+  slug: hsp90-smfret
+  theme: Mechanistic Cancer & Drug-Response Modelling
+  status: Research Software
+  summary: Single-molecule FRET kinetic modelling workflow using multistart optimization, bootstrap analysis and sensitivity analysis.
+  methods: kinetic modelling · multistart optimization · bootstrapping
+  repo_visibility: private
+  docs: https://bibymaths.github.io/hsp90-smfret-model/
+  doi: 10.5281/zenodo.19708499
+  order: 5
+  id: hsp90-smfret
+  research_tags:
+  - Optimization
+- title: Allen–Cahn tumour growth model
+  slug: acthermal-tumor
+  theme: Mechanistic Cancer & Drug-Response Modelling
+  status: Research Software
+  summary: JAX-based simulation of a non-isothermal Allen–Cahn tumour-growth model coupling cell, temperature and nutrient dynamics with spectral or finite-difference solvers.
+  methods: PDEs · JAX · spectral methods · finite differences
+  repo_visibility: public
+  repo: https://github.com/bibymaths/acthermal_tumor
+  pypi: acthermal-tumor
+  featured: true
+  order: 6
+  id: acthermal-tumor
+  research_tags:
+  - ODE/PDE
+  - HPC
+- title: Cancer robustness–load trade-off model
+  slug: cancer-rlto
+  theme: Mechanistic Cancer & Drug-Response Modelling
+  status: Research Prototype
+  summary: Python framework adapting the robustness–load trade-off model described by Choi et al. to questions in cancer systems biology.
+  methods: quantitative modelling · parameter exploration
+  repo_visibility: private
+  docs: https://bibymaths.github.io/cancer-rlto/
+  doi: 10.5281/zenodo.19516930
+  order: 7
+  id: cancer-rlto
+  research_tags:
+  - Optimization
+- title: CNA-ResistDynamics
+  slug: cna-resistdynamics
+  theme: Mechanistic Cancer & Drug-Response Modelling
+  status: Research Prototype
+  summary: Dynamical modelling of chemotherapy-resistance trajectories from longitudinal liquidCNA measurements.
+  methods: dynamical systems · liquid biopsy · treatment response
+  repo_visibility: public
+  repo: https://github.com/bibymaths/cna-resistdynamics
+  docs: https://bibymaths.github.io/cna-resistdynamics/
+  doi: 10.5281/zenodo.19645484
+  order: 8
+  id: cna-resistdynamics
+  research_tags:
+  - ODE/PDE
+  - Optimization
+- title: CETSAxNADPH
+  slug: cetsax
+  theme: Proteomics & Multi-Omics Inference
+  status: Research Software
+  summary: CETSA-MS modelling toolkit for dose–response analysis, binder classification, Bayesian inference, curve typing and proteome-wide stability networks.
+  methods: CETSA-MS · Bayesian inference · dose–response modelling
+  repo_visibility: public
+  repo: https://github.com/bibymaths/CETSAx
+  docs: https://bibymaths.github.io/CETSAx/
+  doi: 10.5281/zenodo.19634908
+  order: 9
+  id: cetsax
+  research_tags:
+  - Bayesian
+  - Proteomics
+  - Networks
+- title: nf-illumina2lineage
+  slug: nf-illumina2lineage
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Nextflow workflow for reproducible SARS-CoV-2 genome reconstruction and lineage analysis from Illumina reads.
+  methods: Nextflow · containers · genome reconstruction
+  repo_visibility: public
+  repo: https://github.com/bibymaths/nf-illumina2lineage
+  docs: https://bibymaths.github.io/nf-illumina2lineage/
+  doi: 10.5281/zenodo.17956460
+  order: 10
+  id: nf-illumina2lineage
+  research_tags:
+  - Workflow
+- title: nf-grmap
+  slug: nf-grmap
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Nextflow workflow for mapping sequencing reads to a reference genome and annotating matches with gene, TSS, CpG and repeat metadata.
+  methods: Nextflow · read mapping · genomic annotation
+  repo_visibility: public
+  repo: https://github.com/bibymaths/nf-grmap
+  docs: https://bibymaths.github.io/nf-grmap/
+  doi: 10.5281/zenodo.15390190
+  order: 11
+  id: nf-grmap
+  research_tags:
+  - Workflow
+- title: nf-codonanalyzer
+  slug: nf-codonanalyzer
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Nextflow DSL2 workflow for multi-FASTA sequence analysis with per-record fan-out to modular processing steps.
+  methods: Nextflow DSL2 · sequence analysis · Perl
+  repo_visibility: public
+  repo: https://github.com/bibymaths/codonanalyzer
+  docs: https://bibymaths.github.io/codonanalyzer/
+  doi: 10.5281/zenodo.15384943
+  order: 12
+  id: nf-codonanalyzer
+  research_tags:
+  - Workflow
+- title: ode2sbml
+  slug: ode2sbml
+  theme: Scientific Computing & Research Infrastructure
+  status: Released
+  summary: Python package that converts Python-defined ODE systems into SBML Level 3 models and PEtab bundles for parameter estimation.
+  methods: SBML · PEtab · model interoperability
+  repo_visibility: public
+  repo: https://github.com/bibymaths/ode2sbml
+  pypi: ode2sbml
+  order: 13
+  id: ode2sbml
+  research_tags:
+  - ODE/PDE
+  - Workflow
+- title: SequenceAligner
+  slug: sequence-aligner
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Parallel implementation of global and local alignment and longest-common-subsequence algorithms for nucleotide and protein sequences.
+  methods: C++ · MPI · OpenMP · SIMD
+  repo_visibility: public
+  repo: https://github.com/bibymaths/SequenceAligner
+  docs: https://bibymaths.github.io/SequenceAligner/
+  doi: 10.5281/zenodo.15414690
+  order: 14
+  id: sequence-aligner
+  research_tags:
+  - HPC
+- title: SequenceMSAligner
+  slug: sequence-ms-aligner
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Prototype
+  summary: Multiple-sequence alignment implementation combining AVX2 acceleration with affine-gap scoring.
+  methods: C++ · AVX2 · sequence alignment
+  repo_visibility: public
+  repo: https://github.com/bibymaths/SequenceMSAligner
+  docs: https://bibymaths.github.io/SequenceMSAligner/
+  order: 15
+  id: sequence-ms-aligner
+  research_tags:
+  - HPC
+- title: PyNetPhorest
+  slug: pynetphorest
+  theme: Scientific Computing & Research Infrastructure
+  status: Released
+  summary: Python reimplementation of NetPhorest for kinase–substrate scoring and phosphorylation-crosstalk analysis.
+  methods: kinase prediction · network biology · Python
+  repo_visibility: public
+  repo: https://github.com/bibymaths/pynetphorest
+  pypi: pynetphorest
+  doi: 10.5281/zenodo.17784008
+  order: 16
+  id: pynetphorest
+  research_tags:
+  - Proteomics
+  - Networks
+- title: PyNetworKIN
+  slug: pynetworkin
+  theme: Scientific Computing & Research Infrastructure
+  status: Released
+  summary: Python 3 port of NetworKIN 3.0, with support for contemporary STRING protein-interaction data.
+  methods: kinase prediction · protein networks · Python
+  repo_visibility: public
+  repo: https://github.com/bibymaths/pynetworkin
+  docs: https://bibymaths.github.io/pynetworkin/
+  pypi: pynetworkin-bio
+  order: 17
+  id: pynetworkin
+  research_tags:
+  - Proteomics
+  - Networks
+- title: bio-sea-pearl
+  slug: bio-sea-pearl
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Hybrid Python and Perl toolkit for sequence alignment, Markov modelling, sequence analysis and FM-index search through a unified CLI and API.
+  methods: sequence algorithms · FM-index · Python · Perl
+  repo_visibility: public
+  repo: https://github.com/bibymaths/bio-sea-pearl
+  docs: https://bibymaths.github.io/bio-sea-pearl/
+  doi: 10.5281/zenodo.19435099
+  order: 18
+  id: bio-sea-pearl
+  research_tags:
+  - Workflow
+- title: Fast DP Plotter
+  slug: fast-dp-plotter
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Rust-accelerated dot-plot renderer for bioinformatics data, provided as a Python library, command-line tool and desktop interface.
+  methods: Rust · Python · scientific visualization
+  repo_visibility: public
+  repo: https://github.com/bibymaths/fast-dp-plotter
+  docs: https://bibymaths.github.io/fast-dp-plotter/
+  order: 19
+  id: fast-dp-plotter
+  research_tags:
+  - HPC
+- title: Liver Prediction
+  slug: liver-prediction
+  theme: Earlier Work
+  status: Archived / Earlier Work
+  summary: Coursework project exploring liver-cancer tissue classification with transcriptomic and epigenomic data.
+  methods: machine learning · transcriptomics · epigenomics
+  repo_visibility: public
+  repo: https://github.com/bibymaths/liver_prediction
+  report: https://github.com/bibymaths/liver_prediction/blob/802744ab89e8aa0289a2f82b102f22f1c62edb70/report/DSLS_Project_Report_SS2022.pdf
+  archived: true
+  order: 20
+  id: liver-prediction
+  research_tags: []
+- title: Prostate Cancer Biomarker Discovery
+  slug: bachelor-thesis
+  theme: Earlier Work
+  status: Thesis / Earlier Work
+  summary: Bachelor’s thesis on candidate biomarker identification through pathway mining and gene-expression meta-analysis across AR, MAPK and mTOR signalling.
+  methods: gene-expression meta-analysis · pathway analysis
+  repo_visibility: public
+  repo: https://github.com/bibymaths/bachelor_thesis
+  publication: https://doi.org/10.1515/jib-2018-0080
+  archived: true
+  order: 21
+  id: bachelor-thesis
+  research_tags:
+  - Networks
+- title: Perl bioinformatics snippets
+  slug: perl-snippets
+  theme: Earlier Work
+  status: Educational / Earlier Work
+  summary: Early scripts for sequence analysis, string manipulation, alignment, motif search and algorithmic practice.
+  methods: Perl · bioinformatics algorithms
+  repo_visibility: public
+  repo: https://github.com/bibymaths/perl_snippets
+  archived: true
+  order: 22
+  id: perl-snippets
+  research_tags: []

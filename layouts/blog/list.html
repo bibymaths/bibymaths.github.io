@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="blog-index">
+  <header class="page-header"><h1>{{ .Title }}</h1><div class="post-description">{{ .Content }}</div></header>
+  {{ $pages := .RegularPages.ByDate.Reverse }}
+  {{ if $pages }}
+    <div class="blog-list">
+    {{ range $pages }}
+      <article class="blog-card">
+        <p class="blog-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ with .Params.type }}<span>{{ . }}</span>{{ end }}{{ if (.Param "ShowReadingTime") }}<span>{{ .ReadingTime }} min read</span>{{ end }}</p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.tags }}<ul class="blog-tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ if or .Params.source_url .Params.doi }}<p class="blog-source-indicator">Includes commentary on an external source</p>{{ end }}
+      </article>
+    {{ end }}
+    </div>
+  {{ else }}
+    <p class="empty-state">No public notes yet. New writing will appear here as it is published.</p>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,3 @@
+{{- $id := .Get "id" -}}{{- $matches := where site.Data.outputs "id" $id -}}{{- with index $matches 0 -}}
+<div class="output-detail-summary"><p class="eyebrow">{{ .type }}</p><p class="lead">{{ .citation }}</p>{{ partial "output-actions.html" . }}{{ with .project }}{{ $project := index (where site.Data.projects "id" .) 0 }}<p class="output-related-project"><strong>Related project:</strong> {{ if $project.detail_url }}<a href="{{ $project.detail_url }}">{{ $project.title }}</a>{{ else }}<a href="/projects/#{{ $project.slug }}">{{ $project.title }}</a>{{ end }}</p>{{ end }}</div>
+{{- end -}}
