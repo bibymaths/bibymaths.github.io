@@ -10,16 +10,37 @@ PUBLIC = ROOT / "public"
 PRIVATE_NAMES = [line.strip() for line in (ROOT / "config/private-repositories.txt").read_text().splitlines() if line.strip() and not line.startswith("#")]
 TEXT_SUFFIXES = {".html", ".xml", ".json", ".js", ".css", ".txt", ".svg"}
 patterns = {
-    "localhost URL": re.compile(r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?", re.I),
+    "localhost URL": re.compile(
+        r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?", re.I
+    ),
     "file URL": re.compile(r"file://", re.I),
-    "filesystem path": re.compile(r"(?:/workspace/|/home/[^/]+/|[A-Z]:\\\\Users\\\\)"),
-    "authenticated Git URL": re.compile(r"(?:git@github\.com:|https://[^/\s]+@github\.com/)", re.I),
-    "GitHub API repository URL": re.compile(r"api\.github\.com/repos/bibymaths/", re.I),
-    "credential-like token": re.compile(r"(?:github_pat_|ghp_)[A-Za-z0-9_]{16,}"),
+    "filesystem path": re.compile(
+        r"(?:/workspace/|/home/[^/]+/|[A-Z]:\\\\Users\\\\)"
+    ),
+    "authenticated Git URL": re.compile(
+        r"(?:git@github\.com:|https://[^/\s]+@github\.com/)", re.I
+    ),
+    "credential-like token": re.compile(
+        r"(?:github_pat_|ghp_)[A-Za-z0-9_]{16,}"
+    ),
 }
 for name in PRIVATE_NAMES:
-    patterns[f"private repository link ({name})"] = re.compile(rf"https?://(?:www\.)?github\.com/bibymaths/{re.escape(name)}(?:[/?#\"'<]|$)", re.I)
+    escaped = re.escape(name)
 
+    patterns[f"private repository GitHub link ({name})"] = re.compile(
+        rf"https?://(?:www\.)?github\.com/bibymaths/{escaped}(?:[/?#\"'<]|$)",
+        re.I,
+    )
+
+    patterns[f"private repository API link ({name})"] = re.compile(
+        rf"https?://api\.github\.com/repos/bibymaths/{escaped}(?:[/?#\"'<]|$)",
+        re.I,
+    )
+
+    patterns[f"private repository raw link ({name})"] = re.compile(
+        rf"https?://raw\.githubusercontent\.com/bibymaths/{escaped}(?:[/?#\"'<]|$)",
+        re.I,
+    )
 if not PUBLIC.is_dir():
     raise SystemExit("public build directory does not exist")
 errors: list[str] = []
