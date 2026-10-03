@@ -6,6 +6,10 @@ accept = ["200..=299", "429"]
 
 include_mail = false
 
+method = "get"
+
+user_agent = "Mozilla/5.0 (compatible; bibymaths-link-checker/1.0)"
+
 exclude = [
   "^https://www.linkedin.com/",
   "^https://www.researchgate.net/",
@@ -13,5 +17,6 @@ exclude = [
   "^https://(?:www\\.)?reddit\\.com/submit",
   "^https://join\\.slack\\.com/",
   "^https://img\\.shields\\.io/",
-  "^https://zenodo\\.org/badge/"
+  "^https://zenodo\\.org/badge/",
+  "^https://bibymaths\\.github\\.io/SequenceMSAligner(?:/|$)"
 ]
