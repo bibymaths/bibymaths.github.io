@@ -1,15 +1,17 @@
 max_retries = 3
 max_concurrency = 8
 timeout = 20
-accept = [200, 204, 206, 429]
 
-# Do not check mailto: links.
+accept = ["200..=299", "429"]
+
 include_mail = false
 
 exclude = [
   "^https://www.linkedin.com/",
   "^https://www.researchgate.net/",
   "^https://x.com/",
-  "^https://img.shields.io/",
-  "^https://zenodo.org/badge/"
+  "^https://(?:www\\.)?reddit\\.com/submit",
+  "^https://join\\.slack\\.com/",
+  "^https://img\\.shields\\.io/",
+  "^https://zenodo\\.org/badge/"
 ]

@@ -1,35 +1,84 @@
-{{- $tags := slice "ODE/PDE" "Bayesian" "Optimization" "Proteomics" "Networks" "HPC" "Workflow" -}}
-<div class="research-filter" data-research-filter>
-  <p class="research-filter__label" id="research-filter-label">Filter by method or data context</p>
-  <div class="research-filter__controls" role="group" aria-labelledby="research-filter-label">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    {{ range $tags }}<button type="button" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
-  </div>
-  <p class="sr-only" aria-live="polite" data-filter-status></p>
-</div>
 <script>
 (function () {
   "use strict";
-  const root = document.currentScript.previousElementSibling;
+
+  const script = document.currentScript;
+  const root = script.previousElementSibling;
+
   if (!root || !root.matches("[data-research-filter]")) return;
-  const buttons = Array.from(root.querySelectorAll("button[data-filter]"));
-  const status = root.querySelector("[data-filter-status]");
-  const cards = Array.from(document.querySelectorAll(".research-card[data-research-tags]"));
-  function applyFilter(value) {
-    let visible = 0;
-    cards.forEach(function (card) {
-      const tags = card.dataset.researchTags.split("|").filter(Boolean);
-      const show = value === "all" || tags.includes(value);
-      card.hidden = !show;
-      if (show) visible += 1;
+
+  function initResearchFilter() {
+    const buttons = Array.from(
+      root.querySelectorAll("button[data-filter]")
+    );
+
+    const status = root.querySelector("[data-filter-status]");
+
+    const cards = Array.from(
+      document.querySelectorAll(
+        ".research-card[data-research-tags]"
+      )
+    );
+
+    function applyFilter(value) {
+      let visible = 0;
+
+      cards.forEach(function (card) {
+        const tags = card.dataset.researchTags
+          .split("|")
+          .filter(Boolean);
+
+        const show =
+          value === "all" || tags.includes(value);
+
+        card.hidden = !show;
+
+        if (show) visible += 1;
+      });
+
+      document
+        .querySelectorAll(".project-theme")
+        .forEach(function (section) {
+          const hasVisible = Array.from(
+            section.querySelectorAll(".research-card")
+          ).some(function (card) {
+            return !card.hidden;
+          });
+
+          section.hidden = !hasVisible;
+        });
+
+      buttons.forEach(function (button) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === value)
+        );
+      });
+
+      if (status) {
+        status.textContent =
+          visible +
+          (visible === 1
+            ? " project shown"
+            : " projects shown");
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyFilter(button.dataset.filter);
+      });
     });
-    document.querySelectorAll(".project-theme").forEach(function (section) {
-      const hasVisible = Array.from(section.querySelectorAll(".research-card")).some(function (card) { return !card.hidden; });
-      section.hidden = !hasVisible;
-    });
-    buttons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.filter === value)); });
-    status.textContent = visible + (visible === 1 ? " project shown" : " projects shown");
   }
-  buttons.forEach(function (button) { button.addEventListener("click", function () { applyFilter(button.dataset.filter); }); });
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initResearchFilter,
+      { once: true }
+    );
+  } else {
+    initResearchFilter();
+  }
 })();
 </script>

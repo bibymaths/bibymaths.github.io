@@ -100,7 +100,13 @@ jobs:
       - name: Check generated-site links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config .lychee.toml --root-dir public --no-progress 'public/**/*.html'
+          args: >-
+            --config .lychee.toml
+            --root-dir '${{ github.workspace }}/public'
+            --index-files index.html
+            --remap '^https://bibymaths\.github\.io/(about|blog|conferences|publications|search|software|research|projects|portfolio|posters|presentations|gallery|biobaes|impressum|categories|tags|posts)(.*)$ file://${{ github.workspace }}/public/$1$2'
+            --no-progress
+            'public/**/*.html'
           fail: true
 
       - name: Upload artifact

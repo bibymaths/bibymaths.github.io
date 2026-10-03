@@ -24,8 +24,8 @@
   status: Active Research
   summary: Systems-level phospho-network modelling that integrates post-translational crosstalk, kinase–substrate networks and phosphosite time series with multi-objective evolutionary optimization.
   methods: ODE networks · PTM crosstalk · multi-objective optimization
-  repo_visibility: public
-  repo: https://github.com/bibymaths/phoscrosstalk
+  repo_visibility: private
+#  repo: https://github.com/bibymaths/phoscrosstalk
   featured: true
   order: 2
   id: phoscrosstalk
@@ -171,8 +171,8 @@
   summary: Nextflow DSL2 workflow for multi-FASTA sequence analysis with per-record fan-out to modular processing steps.
   methods: Nextflow DSL2 · sequence analysis · Perl
   repo_visibility: public
-  repo: https://github.com/bibymaths/codonanalyzer
-  docs: https://bibymaths.github.io/codonanalyzer/
+  repo: https://github.com/bibymaths/nf-codonanalyzer
+  docs: https://bibymaths.github.io/nf-codonanalyzer/
   doi: 10.5281/zenodo.15384943
   order: 12
   id: nf-codonanalyzer
@@ -270,8 +270,8 @@
   summary: Rust-accelerated dot-plot renderer for bioinformatics data, provided as a Python library, command-line tool and desktop interface.
   methods: Rust · Python · scientific visualization
   repo_visibility: public
-  repo: https://github.com/bibymaths/fast-dp-plotter
-  docs: https://bibymaths.github.io/fast-dp-plotter/
+  repo: https://github.com/bibymaths/fastdpplot
+  docs: https://bibymaths.github.io/fastdpplot/
   order: 19
   id: fast-dp-plotter
   research_tags:
