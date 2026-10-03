@@ -1,0 +1,73 @@
+{{ define "main" }}
+
+<div class="site-search">
+
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Description }}
+      <p>{{ . }}</p>
+    {{ end }}
+  </header>
+
+  <div
+    id="pagefind-search"
+    role="search"
+    aria-label="Search public website content">
+  </div>
+
+  <noscript>
+    <p class="empty-state">
+      Search requires JavaScript.
+      All content remains available through the site navigation.
+    </p>
+  </noscript>
+
+</div>
+
+<link
+  href="{{ "pagefind/pagefind-ui.css" | relURL }}"
+  rel="stylesheet">
+
+<script
+  src="{{ "pagefind/pagefind-ui.js" | relURL }}">
+</script>
+
+<script>
+(function () {
+  function initPagefind() {
+    const element =
+      document.querySelector("#pagefind-search");
+
+    if (!element) {
+      return;
+    }
+
+    if (typeof window.PagefindUI !== "function") {
+      console.error(
+        "PagefindUI was not loaded."
+      );
+      return;
+    }
+
+    new PagefindUI({
+      element: "#pagefind-search",
+      showSubResults: true,
+      showImages: false,
+      excerptLength: 24
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initPagefind,
+      { once: true }
+    );
+  } else {
+    initPagefind();
+  }
+})();
+</script>
+
+{{ end }}
