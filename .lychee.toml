@@ -2,7 +2,10 @@ max_retries = 3
 max_concurrency = 8
 timeout = 20
 accept = [200, 204, 206, 429]
-exclude_mail = true
+
+# Do not check mailto: links.
+include_mail = false
+
 exclude = [
   "^https://www.linkedin.com/",
   "^https://www.researchgate.net/",
