@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bibymaths.github.io/metrics/schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pypi": {"$ref": "#/$defs/sourceState"},
+        "zenodo": {"$ref": "#/$defs/sourceState"},
+        "ghcr": {"$ref": "#/$defs/sourceState"},
+        "github": {"$ref": "#/$defs/sourceState"}
+      },
+      "required": ["pypi", "zenodo", "ghcr", "github"]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pypi_downloads_30d": {"$ref": "#/$defs/summary"},
+        "zenodo_unique_downloads": {"$ref": "#/$defs/summary"},
+        "public_ghcr_packages": {"$ref": "#/$defs/summary"}
+      },
+      "required": ["pypi_downloads_30d", "zenodo_unique_downloads", "public_ghcr_packages"]
+    },
+    "projects": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9-]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pypi": {"$ref": "#/$defs/pypiEntry"},
+          "zenodo": {"$ref": "#/$defs/zenodoEntry"},
+          "ghcr": {"$ref": "#/$defs/ghcrEntry"},
+          "github": {"$ref": "#/$defs/githubEntry"}
+        },
+        "required": []
+      }
+    }
+  },
+  "required": ["schema_version", "generated_at", "sources", "summary", "projects"],
+  "$defs": {
+    "pypiEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "available": {"type": "boolean"},
+        "status": {
+          "enum": ["current", "stale", "missing", "unavailable"]
+        },
+        "collected_at": {"type": "string", "format": "date-time"},
+        "last_attempt_at": {"type": "string", "format": "date-time"},
+        "error": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "package": {"type": "string"},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "api_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "downloads_30d": {"type": "integer", "minimum": 0},
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "days", "bounds", "mirrors"],
+          "properties": {
+            "kind": {"const": "provider_last_month"},
+            "days": {"const": 30},
+            "bounds": {"const": "not_reported_by_api"},
+            "mirrors": {"const": "excluded"}
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "date": {"type": "string", "format": "date"},
+              "downloads": {"type": "integer", "minimum": 0}
+            },
+            "required": ["date", "downloads"]
+          }
+        },
+        "history_status": {
+          "enum": ["current", "unavailable"]
+        }
+      },
+      "required": ["available", "status", "last_attempt_at"],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {"const": true}
+            }
+          },
+          "then": {
+            "required": ["collected_at", "package", "url", "api_url", "downloads_30d", "period"],
+            "properties": {
+              "status": {
+                "enum": ["current", "stale"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": ["missing", "unavailable"]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["collected_at"]
+                },
+                {
+                  "required": ["package"]
+                },
+                {
+                  "required": ["url"]
+                },
+                {
+                  "required": ["api_url"]
+                },
+                {
+                  "required": ["downloads_30d"]
+                },
+                {
+                  "required": ["period"]
+                },
+                {
+                  "required": ["history"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["stale", "missing", "unavailable"]
+              }
+            }
+          },
+          "then": {
+            "required": ["error"]
+          }
+        }
+      ]
+    },
+    "zenodoEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "available": {"type": "boolean"},
+        "status": {
+          "enum": ["current", "stale", "missing", "unavailable"]
+        },
+        "collected_at": {"type": "string", "format": "date-time"},
+        "last_attempt_at": {"type": "string", "format": "date-time"},
+        "error": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string"},
+              "concept_id": {"type": "string"},
+              "doi": {"type": "string"},
+              "concept_doi": {"type": "string"},
+              "title": {"type": "string"},
+              "resource_type": {"type": "string"},
+              "publication_date": {"type": "string"},
+              "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+              "api_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+              "period": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"const": "all_time_all_versions"}
+                },
+                "required": ["kind"]
+              },
+              "identity_evidence": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": ["curated_doi", "public_repository"]
+                  },
+                  "identifier": {"type": "string"}
+                },
+                "required": ["kind", "identifier"]
+              },
+              "downloads_record": {"type": "integer", "minimum": 0},
+              "unique_downloads_record": {"type": "integer", "minimum": 0},
+              "views_record": {"type": "integer", "minimum": 0},
+              "unique_views_record": {"type": "integer", "minimum": 0},
+              "downloads_all_versions": {"type": "integer", "minimum": 0},
+              "unique_downloads_all_versions": {"type": "integer", "minimum": 0},
+              "views_all_versions": {"type": "integer", "minimum": 0},
+              "unique_views_all_versions": {"type": "integer", "minimum": 0}
+            },
+            "required": ["record_id", "concept_id", "doi", "concept_doi", "title", "resource_type", "publication_date", "url", "api_url", "period", "identity_evidence"]
+          }
+        }
+      },
+      "required": ["available", "status", "last_attempt_at"],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {"const": true}
+            }
+          },
+          "then": {
+            "required": ["collected_at", "records"],
+            "properties": {
+              "status": {
+                "enum": ["current", "stale"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": ["missing", "unavailable"]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["collected_at"]
+                },
+                {
+                  "required": ["records"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["stale", "missing", "unavailable"]
+              }
+            }
+          },
+          "then": {
+            "required": ["error"]
+          }
+        }
+      ]
+    },
+    "ghcrEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "available": {"type": "boolean"},
+        "status": {
+          "enum": ["current", "stale", "missing", "unavailable"]
+        },
+        "collected_at": {"type": "string", "format": "date-time"},
+        "last_attempt_at": {"type": "string", "format": "date-time"},
+        "error": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+              "image": {"type": "string"},
+              "repository": {"type": "string", "format": "uri", "pattern": "^https://"},
+              "updated_at": {"type": "string", "format": "date-time"},
+              "api_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {"type": "string"},
+                    "tags": {
+                      "type": "array",
+                      "items": {"type": "string"}
+                    },
+                    "created_at": {"type": "string", "format": "date-time"},
+                    "updated_at": {"type": "string", "format": "date-time"}
+                  },
+                  "required": ["id", "tags", "created_at", "updated_at"]
+                }
+              }
+            },
+            "required": ["name", "url", "image", "repository", "updated_at", "api_url", "versions"]
+          }
+        },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "public_package_inventory"}
+          },
+          "required": ["kind"]
+        }
+      },
+      "required": ["available", "status", "last_attempt_at"],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {"const": true}
+            }
+          },
+          "then": {
+            "required": ["collected_at", "packages", "period"],
+            "properties": {
+              "status": {
+                "enum": ["current", "stale"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": ["missing", "unavailable"]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["collected_at"]
+                },
+                {
+                  "required": ["packages"]
+                },
+                {
+                  "required": ["period"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["stale", "missing", "unavailable"]
+              }
+            }
+          },
+          "then": {
+            "required": ["error"]
+          }
+        }
+      ]
+    },
+    "githubEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "available": {"type": "boolean"},
+        "status": {
+          "enum": ["current", "stale", "missing", "unavailable"]
+        },
+        "collected_at": {"type": "string", "format": "date-time"},
+        "last_attempt_at": {"type": "string", "format": "date-time"},
+        "error": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "repository": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "api_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "stars": {"type": "integer", "minimum": 0},
+        "forks": {"type": "integer", "minimum": 0},
+        "release_count": {"type": "integer", "minimum": 0},
+        "release_asset_downloads": {"type": "integer", "minimum": 0},
+        "latest_release": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tag": {"type": "string"},
+                "published_at": {"type": "string", "format": "date-time"}
+              },
+              "required": ["tag", "published_at"]
+            }
+          ]
+        },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "snapshot_public_releases"}
+          },
+          "required": ["kind"]
+        }
+      },
+      "required": ["available", "status", "last_attempt_at"],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {"const": true}
+            }
+          },
+          "then": {
+            "required": ["collected_at", "repository", "url", "api_url", "stars", "forks", "release_count", "release_asset_downloads", "latest_release", "period"],
+            "properties": {
+              "status": {
+                "enum": ["current", "stale"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": ["missing", "unavailable"]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["collected_at"]
+                },
+                {
+                  "required": ["repository"]
+                },
+                {
+                  "required": ["url"]
+                },
+                {
+                  "required": ["api_url"]
+                },
+                {
+                  "required": ["stars"]
+                },
+                {
+                  "required": ["forks"]
+                },
+                {
+                  "required": ["release_count"]
+                },
+                {
+                  "required": ["release_asset_downloads"]
+                },
+                {
+                  "required": ["latest_release"]
+                },
+                {
+                  "required": ["period"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["stale", "missing", "unavailable"]
+              }
+            }
+          },
+          "then": {
+            "required": ["error"]
+          }
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "included_projects": {"type": "integer", "minimum": 0},
+        "eligible_projects": {"type": "integer", "minimum": 0},
+        "status": {
+          "enum": ["current", "partial", "unavailable"]
+        },
+        "oldest_collected_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      },
+      "required": ["value", "included_projects", "eligible_projects", "status", "oldest_collected_at"]
+    },
+    "sourceState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {"type": "string", "format": "date-time"},
+        "status": {
+          "enum": ["current", "partial", "unavailable"]
+        }
+      },
+      "required": ["checked_at", "status"]
+    }
+  }
+}

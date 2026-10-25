@@ -20,3 +20,9 @@ __pycache__/
 # Local editor metadata
 .idea/
 .vscode/
+
+# Local metrics fallback and unapproved discovery (never publish these reports)
+/generated/discovery-candidates.json
+/generated/previous-metrics.json
+# Generated public JSON is copied from validated data/metrics.json by the collector
+/static/metrics/

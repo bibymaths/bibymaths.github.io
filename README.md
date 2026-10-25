@@ -107,3 +107,135 @@ Lychee checks generated internal and external links in CI. Narrow exceptions for
 ## Social cards
 
 `data/social_cards.yaml` defines important static cards. `scripts/generate_social_cards.rb` also discovers published Blog posts and conference entries. CI renders the generated SVG templates to 1200×630 PNG files before Hugo builds. Page front matter selects a card; all other pages use the site-level fallback.
+
+## Automated research software metrics
+
+The existing `data/projects.yaml` remains the project registry; `data/outputs.yaml`
+provides additional explicit software/model DOI relationships. Neither is rewritten.
+`python scripts/update_metrics.py` generates validated `data/metrics.json`, the identical
+public `/metrics/software.json`, `generated/stats.tex`, and a local-only
+`generated/discovery-candidates.json`. The catalogue renders approved metrics during
+Hugo's build, without browser API calls or a second catalogue.
+
+```bash
+python3 -m pip install -r scripts/requirements-metrics.txt
+python3 -m unittest discover -s tests -v
+python3 scripts/update_metrics.py --github
+python3 scripts/validate_metrics.py
+# Optional: retain the available daily PyPI history, capped at 180 days.
+python3 scripts/update_metrics.py --history
+# Optional live integration check; nonzero if a requested platform is unavailable.
+python3 scripts/update_metrics.py --github --live-smoke --output-root /tmp/metrics-smoke
+```
+
+**Measurements and identity.** PyPI names come exclusively from the curated registry,
+are normalized using PyPI name rules, and are checked against PyPI's JSON metadata.
+PyPI Stats' `recent?period=month` supplies its authoritative **last 30 days** count,
+excluding known mirrors. The API does not report exact window boundary dates, so
+`period.bounds` explicitly records `not_reported_by_api`; collection time is not
+misrepresented as the window end. This is neither an all-time count nor an author
+search. Optional `overall?mirrors=false` history uses only `without_mirrors` records,
+keeps available dates (missing days are not invented zeros), and never adds overlapping
+categories or historical records to the recent aggregate.
+
+Zenodo discovery searches creators/contributors for ORCID `0009-0005-3179-7408`,
+with anonymous pagination (25 records/page), and also resolves explicitly curated
+Zenodo DOIs. Concept DOI resolution falls back to exact DOI/concept DOI search.
+Records match through exact curated DOIs (including software/model entries in
+`outputs.yaml`) or explicit `isSupplementTo`, `isIdenticalTo`, or `isVersionOf`
+relationships to curated **public** repository URLs. Title similarity is never evidence.
+One concept is counted once, including when multiple version DOIs refer to it.
+In Zenodo's legacy API, counterintuitively, `version_*` statistics cover **all versions**;
+unprefixed statistics cover a **single record**. Both are stored with explicit scope;
+only all-version unique downloads enter the summary. Explicit nested all-version
+statistics are supported too. Unique counts are Zenodo's event statistics, not a count
+of distinct people across artifacts. Approved software, models, datasets and workflows
+can be distribution artifacts; publications/theses remain scholarly outputs and are
+listed only in discovery reconciliation, never folded into software totals.
+
+GHCR discovery lists public `container` packages in `bibymaths`'s namespace and
+paginates their versions/tags. Only an exact association with a curated public
+repository permits publication. Unassociated packages remain candidates. Package
+counts are image inventory, **not pulls**; GitHub exposes no general GHCR pull counter.
+Optional GitHub enrichment checks repository visibility before collecting stars,
+forks, public non-draft releases, latest stable release and separately named
+release-asset downloads (including non-draft prereleases). These are not PyPI
+downloads or container pulls. GitHub enrichment is available in JSON, without adding
+extra promotional statistics to project cards.
+
+**Availability, provenance and privacy.** Each source records API/canonical URLs,
+collection and attempt timestamps, measurement scope, and an explicit state:
+`current`, `stale`, `missing` (404 with no prior observation), or `unavailable`.
+Unsupported statistics are absent from the schema. Real zero counts remain zero.
+Failures retain previously validated observations and their original timestamps,
+mark them stale, and never turn failures into zero. Observations older than 14 days
+are stale. PyPI does not expose window end dates, so independently verifying its
+upstream reporting lag is not possible from the recent endpoint.
+Stale values remain labelled on cards but are excluded from summary totals.
+Summary objects disclose included/eligible project coverage and use `null` when no
+current observations exist; partial totals are explicitly marked `partial`.
+PyPI windows are provider-defined and may lag collection time; exact bounds are unavailable.
+Validated PyPI observations are reused for the same UTC day, following the provider's
+daily-update caching guidance; reuse preserves the original observation timestamp.
+There is no cross-platform download total. The note's last-success date describes
+the latest individual observation, not universal freshness.
+
+The strict schema in `scripts/metrics/schema.json` and semantic validator check
+identities, nonnegative integer counts, deduplication, periods, summary derivation,
+public repository associations, safe URLs, and protected names. Restricted Zenodo
+artifacts and private GitHub repositories/packages are excluded. API response bodies,
+credentials, and unmatched discovery reports are not copied into the public snapshot.
+Candidates carry exact matching evidence, proposed project IDs, output references,
+and reasons for rejection. Review them before adding genuine identifiers or links to
+the **existing** curated registries; a new name alone never authorizes publication.
+Missing/contradictory schema fields fail closed. HTTP uses verified TLS, timeouts,
+bounded retries/backoff, rate-limit handling and capped pagination; credentials are
+sent only to the GitHub API and redirects are not followed.
+
+**Actions and persistence.** The existing Pages workflow retains push/manual triggers
+and runs every Sunday at **03:17 UTC** (`17 3 * * 0`). It tests/collects/validates metrics
+before the existing data checks, Hugo/Signal builds, Pagefind, privacy and link checks,
+and Pages deployment. It deploys directly, without generated-file commits or competing
+workflows. Collection needs no write permissions. `GITHUB_TOKEN` supplies optional
+public repository enrichment. GHCR is attempted anonymously; if the Packages API
+requires authentication, optionally add a **classic PAT with only `read:packages`**
+as the repository Actions secret `GHCR_READ_TOKEN`. Do not add private-repository or
+write scopes just to collect public inventory. No Zenodo/PyPI token is required.
+Required HTTPS hosts are `pypi.org`, `pypistats.org`, `zenodo.org`, `api.github.com`,
+and `bibymaths.github.io` (the deployed fallback). A rate limit or missing optional
+Packages token yields unavailable/stale data, not a failing website build.
+
+Each run first validates the deployed public snapshot, the restored Actions-cache
+snapshot, and any local dataset, then uses the newest valid `generated_at`. Observation
+timestamps still determine freshness; a recently generated file does not refresh old
+measurements. The deployment provides durable fallback beyond cache eviction; the
+cache provides another copy when the deployed site is unreachable. Both are untrusted
+until validated against the current registry. A first run or simultaneous loss of all
+snapshots/API access has no recoverable values and reports unavailable data. A schema
+or registry change may invalidate old snapshots; such snapshots are rejected rather
+than silently accepted. Per-project Zenodo updates conservatively retain the previous
+complete set if a known concept cannot be refreshed. Cache artifacts do not prove a
+successful deployment. Only the Pages deploy job publishes the generated website.
+
+**LaTeX CV.** No canonical LaTeX CV source exists here; the fixed downloadable CV PDF
+and application-specific CVs are unchanged. Use `\input{generated/stats.tex}` in your
+canonical CV repository after copying the export (or downloading the
+`research-metrics-cv` Actions artifact, retained for 90 days). The artifact also
+contains the canonical JSON. `\PyPIDownloadsThirtyDays` sums current verified 30-day
+PyPI observations; `\ZenodoUniqueDownloads` sums current unique downloads over
+nonoverlapping approved Zenodo concepts; `\PublicGHCRPackages` counts mapped public
+container images. Each has a corresponding `...Coverage` macro, e.g.
+`\PyPIDownloadsThirtyDaysCoverage` (`included/eligible`). Render that coverage when
+using a partial total. `\MetricsAsOfDate` is the **oldest** contributing observation
+across these totals, or `N/A`; `\MetricsGeneratedAt` is generation time. Unknown
+counts render as `N/A`, and integers use consistent comma grouping. Exported text is
+LaTeX-escaped and needs no extra LaTeX package. This generation does not rebuild a CV
+PDF. Numbers describe distribution activity, not verified users, citations or impact.
+
+API contracts: [PyPI JSON API](https://docs.pypi.org/api/json/),
+[PyPI Stats API](https://pypistats.org/api/),
+[Zenodo REST API](https://developers.zenodo.org/#records),
+[Zenodo counter implementation](https://github.com/zenodo/zenodo/blob/master/zenodo/modules/stats/utils.py),
+[GitHub Packages API](https://docs.github.com/en/rest/packages/packages), and
+[GitHub Releases API](https://docs.github.com/en/rest/releases/releases).
+The documented GitHub REST API version is pinned to `2022-11-28` in requests.
