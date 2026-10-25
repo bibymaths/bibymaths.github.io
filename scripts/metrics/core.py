@@ -19,6 +19,8 @@ from .http import Client, SourceError
 ROOT = Path(__file__).resolve().parents[2]
 MAX_AGE_DAYS = 14
 SOURCES = ("pypi", "zenodo", "ghcr", "github")
+# Ordered by precedence; confirmed exclusions must never use stale fallback.
+PUBLICATION_EXCLUSIONS = ("not_public", "identity_mismatch", "ambiguous_identity", "non_software_output")
 SUMMARY = {"pypi_downloads_30d": "pypi", "zenodo_unique_downloads": "zenodo",
            "public_ghcr_packages": "ghcr"}
 
@@ -145,7 +147,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
             return None, "malformed_response"
 
     def put(pid: str, source: str, payload, error):
-        old = prior(pid, source) if error not in ("not_public", "identity_mismatch", "ambiguous_identity") else None
+        old = prior(pid, source) if error not in PUBLICATION_EXCLUSIONS else None
         entry = state(payload, now, error, old)
         expire(entry, now)
         data["projects"].setdefault(pid, {})[source] = entry
@@ -224,6 +226,16 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
             ["ambiguous_identity" if len(associations) > 1 else "non_software_output" if not artifact else "no_exact_mapping"]})
         if len(associations) > 1:
             quarantined.update(associations)
+        if not artifact:
+            excluded_projects = set(associations)
+            # A confirmed reclassification also revokes prior repository-only
+            # matches when the current record no longer links that repository.
+            for p in projects:
+                old_records = (prior(p["id"], "zenodo") or {}).get("records", [])
+                if any(r["concept_id"] == concept for r in old_records):
+                    excluded_projects.add(p["id"])
+            for pid in excluded_projects:
+                concept_errors.setdefault(pid, {}).setdefault(concept, "non_software_output")
         if verified:
             value, error = run("zenodo", lambda: api.zenodo_metrics(raw))
             if value:
@@ -257,7 +269,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
             # Conservative per-project fallback avoids publishing incomplete concept totals.
             # Explicit exclusions outrank transient errors so put() cannot retain
             # an observation whose publication eligibility has been revoked.
-            error = next((code for code in ("not_public", "identity_mismatch", "ambiguous_identity")
+            error = next((code for code in PUBLICATION_EXCLUSIONS
                           if code in errors), None)
             put(pid, "zenodo", None, error or next(iter(sorted(errors)), None) or
                 discovery_error or "unresolved_record")

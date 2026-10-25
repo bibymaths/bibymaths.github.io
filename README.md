@@ -218,7 +218,10 @@ complete set if any verified concept, including a newly discovered one, cannot b
 refreshed. Without a prior complete set, that project's Zenodo metrics are unavailable.
 Confirmed restricted, closed, or embargoed records revoke the project's Zenodo
 observation rather than retaining it as stale; no rejected record or associated
-counts are published through fallback. Cache artifacts do not prove a
+counts are published through fallback. The same exclusion applies when any version
+of a previously published concept is confirmed to be a publication or another
+unsupported resource type, even if its repository relationship has disappeared.
+Cache artifacts do not prove a
 successful deployment. Only the Pages deploy job publishes the generated website.
 
 **LaTeX CV.** No canonical LaTeX CV source exists here; the fixed downloadable CV PDF

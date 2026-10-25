@@ -274,6 +274,67 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(data["summary"]["zenodo_unique_downloads"]["value"])
         self.assertFalse(report["candidates"][0]["verified"])
 
+    def test_reclassified_concept_revokes_prior_software_observation(self):
+        old,_=self.dataset()
+        for resource_type in ["publication","poster","other"]:
+            with self.subTest(resource_type=resource_type):
+                client=FakeClient()
+                client.records[0]["metadata"]["resource_type"]["type"]=resource_type
+                original=client.get
+                client.get=lambda url: client.records[0] if "zenodo.org" in url else original(url)
+                data,report=self.dataset(client,old)
+                validate(data,PROJECTS,[])
+                entry=data["projects"]["example"]["zenodo"]
+                self.assertEqual(entry["error"],"non_software_output")
+                self.assertEqual(entry["status"],"unavailable")
+                self.assertFalse(entry["available"])
+                self.assertNotIn("records",entry)
+                self.assertIsNone(data["summary"]["zenodo_unique_downloads"]["value"])
+                self.assertEqual(data["summary"]["zenodo_unique_downloads"]["included_projects"],0)
+                self.assertTrue(all(not c["verified"] for c in report["candidates"] if c["source"]=="zenodo"))
+                self.assertEqual(data["projects"]["example"]["pypi"]["status"],"current")
+
+    def test_reclassified_repository_only_concept_revoked_after_relationship_loss(self):
+        projects=copy.deepcopy(PROJECTS); projects[0].pop("doi")
+        old,_=collect(FakeClient(),projects,[])
+        client=FakeClient()
+        client.records[0]["metadata"]["resource_type"]["type"]="publication"
+        client.records[0]["metadata"]["related_identifiers"]=[]
+        data,_=collect(client,projects,[],old)
+        validate(data,projects,[])
+        entry=data["projects"]["example"]["zenodo"]
+        self.assertEqual(entry["error"],"non_software_output")
+        self.assertFalse(entry["available"])
+        self.assertNotIn("records",entry)
+
+    def test_non_software_version_exclusion_outranks_discovery_failure(self):
+        old,_=self.dataset(); client=FakeClient(); rejected=fixture("zenodo")
+        rejected["metadata"]["resource_type"]["type"]="publication"
+        original_get,original_pages=client.get,client.pages
+        client.get=lambda url: rejected if "zenodo.org" in url else original_get(url)
+        def pages(url,*args,**kwargs):
+            if "zenodo.org" in url: raise SourceError("network_error")
+            return original_pages(url,*args,**kwargs)
+        client.pages=pages
+        data,_=self.dataset(client,old)
+        validate(data,PROJECTS,[])
+        self.assertEqual(data["projects"]["example"]["zenodo"]["error"],"non_software_output")
+        self.assertFalse(data["projects"]["example"]["zenodo"]["available"])
+
+    def test_conflicting_resource_types_revoke_whole_concept(self):
+        old,_=self.dataset()
+        for rejected_is_latest in [False,True]:
+            with self.subTest(rejected_is_latest=rejected_is_latest):
+                client=FakeClient(); rejected=fixture("zenodo")
+                rejected.update(id=102 if rejected_is_latest else 99,
+                                doi="10.5281/zenodo.102" if rejected_is_latest else "10.5281/zenodo.99")
+                rejected["metadata"]["resource_type"]["type"]="publication"
+                client.records.append(rejected)
+                data,_=self.dataset(client,old)
+                validate(data,PROJECTS,[])
+                self.assertEqual(data["projects"]["example"]["zenodo"]["error"],"non_software_output")
+                self.assertFalse(data["projects"]["example"]["zenodo"]["available"])
+
     def test_outputs_doi_cross_reference(self):
         p=copy.deepcopy(PROJECTS); p[0].pop("doi")
         identity=api.zenodo_identity(fixture("zenodo")); identity["repositories"]=[]
