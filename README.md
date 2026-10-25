@@ -167,7 +167,7 @@ extra promotional statistics to project cards.
 collection and attempt timestamps, measurement scope, and an explicit state:
 `current`, `stale`, `missing` (404 with no prior observation), or `unavailable`.
 Unsupported statistics are absent from the schema. Real zero counts remain zero.
-Failures retain previously validated observations and their original timestamps,
+Transient failures retain previously validated observations and their original timestamps,
 mark them stale, and never turn failures into zero. Observations older than 14 days
 are stale. PyPI does not expose window end dates, so independently verifying its
 upstream reporting lag is not possible from the recent endpoint.
@@ -214,7 +214,11 @@ until validated against the current registry. A first run or simultaneous loss o
 snapshots/API access has no recoverable values and reports unavailable data. A schema
 or registry change may invalidate old snapshots; such snapshots are rejected rather
 than silently accepted. Per-project Zenodo updates conservatively retain the previous
-complete set if a known concept cannot be refreshed. Cache artifacts do not prove a
+complete set if any verified concept, including a newly discovered one, cannot be
+refreshed. Without a prior complete set, that project's Zenodo metrics are unavailable.
+Confirmed restricted, closed, or embargoed records revoke the project's Zenodo
+observation rather than retaining it as stale; no rejected record or associated
+counts are published through fallback. Cache artifacts do not prove a
 successful deployment. Only the Pages deploy job publishes the generated website.
 
 **LaTeX CV.** No canonical LaTeX CV source exists here; the fixed downloadable CV PDF

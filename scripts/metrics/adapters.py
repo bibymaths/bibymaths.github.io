@@ -114,7 +114,8 @@ def zenodo_record(client: Client, identifier: str) -> dict:
     return max(matches, key=lambda r: int(r["id"]))
 
 
-def zenodo_identity(record: dict) -> dict:
+def zenodo_identity(record: dict, *, require_public: bool = True) -> dict:
+    """Parse identity; bypass access checks only when reconciling exclusions."""
     metadata = record["metadata"]
     record_id = str(record["id"])
     concept_id = str(record.get("conceptrecid") or record_id)
@@ -123,7 +124,7 @@ def zenodo_identity(record: dict) -> dict:
     if metadata.get("access_right") not in ("open", "embargoed", "restricted", "closed"):
         raise SourceError("unknown_visibility")
     # Restricted/closed files are not eligible for software-distribution statistics.
-    if metadata["access_right"] != "open":
+    if require_public and metadata["access_right"] != "open":
         raise SourceError("not_public")
     identity = doi(record.get("doi") or metadata.get("doi"))
     concept_doi = doi(record.get("conceptdoi"))

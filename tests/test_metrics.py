@@ -305,6 +305,91 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(data["summary"]["pypi_downloads_30d"]["value"])
         self.assertEqual(data["summary"]["zenodo_unique_downloads"]["value"],20)
 
+    def test_new_verified_concept_failure_prevents_current_partial_total(self):
+        old,_=self.dataset()
+        for stats in [{}, {"version_unique_downloads":"invalid"}]:
+            for previous in [None,old]:
+                with self.subTest(stats=stats,previous=bool(previous)):
+                    client=FakeClient(); new=fixture("zenodo")
+                    new.update(id=201,conceptrecid="200",doi="10.5281/zenodo.201",
+                               conceptdoi="10.5281/zenodo.200",stats=stats)
+                    client.records.append(new)
+                    data,_=self.dataset(client,previous)
+                    validate(data,PROJECTS,[])
+                    entry=data["projects"]["example"]["zenodo"]
+                    self.assertEqual(entry["status"],"stale" if previous else "unavailable")
+                    self.assertEqual(entry["error"],"missing_metric" if not stats else "invalid_count")
+                    if previous:
+                        self.assertEqual(entry["records"],old["projects"]["example"]["zenodo"]["records"])
+                        self.assertEqual(entry["collected_at"],old["projects"]["example"]["zenodo"]["collected_at"])
+                    else:
+                        self.assertNotIn("records",entry)
+                    summary=data["summary"]["zenodo_unique_downloads"]
+                    self.assertIsNone(summary["value"])
+                    self.assertEqual(summary["included_projects"],0)
+                    self.assertEqual(data["projects"]["example"]["pypi"]["status"],"current")
+
+    def test_failed_repository_only_concept_remains_eligible_but_unavailable(self):
+        projects=copy.deepcopy(PROJECTS); projects[0].pop("doi")
+        client=FakeClient(); client.records[0]["stats"]={}
+        data,_=collect(client,projects,[])
+        validate(data,projects,[])
+        self.assertEqual(data["projects"]["example"]["zenodo"]["status"],"unavailable")
+        self.assertEqual(data["summary"]["zenodo_unique_downloads"]["eligible_projects"],1)
+
+    def test_restricted_curated_record_revokes_fallback_despite_discovery_outage(self):
+        old,_=self.dataset()
+        for access in ["restricted","closed","embargoed"]:
+            with self.subTest(access=access):
+                client=FakeClient(); rejected=fixture("zenodo")
+                rejected["metadata"]["access_right"]=access
+                original_get,original_pages=client.get,client.pages
+                client.get=lambda url: rejected if "zenodo.org" in url else original_get(url)
+                def pages(url,*args,**kwargs):
+                    if "zenodo.org" in url: raise SourceError("network_error")
+                    return original_pages(url,*args,**kwargs)
+                client.pages=pages
+                data,_=self.dataset(client,old)
+                validate(data,PROJECTS,[])
+                entry=data["projects"]["example"]["zenodo"]
+                self.assertEqual(entry["error"],"not_public")
+                self.assertFalse(entry["available"])
+                self.assertNotIn("records",entry)
+                self.assertIsNone(data["summary"]["zenodo_unique_downloads"]["value"])
+
+    def test_restricted_discovered_record_revokes_prior_repository_match(self):
+        projects=copy.deepcopy(PROJECTS); projects[0].pop("doi")
+        old,_=collect(FakeClient(),projects,[])
+        for access in ["restricted","closed"]:
+            with self.subTest(access=access):
+                client=FakeClient()
+                client.records[0]["metadata"]["access_right"]=access
+                # Even loss of the relationship cannot resurrect the prior concept.
+                client.records[0]["metadata"]["related_identifiers"]=[]
+                data,report=collect(client,projects,[],old)
+                validate(data,projects,[])
+                entry=data["projects"]["example"]["zenodo"]
+                self.assertEqual(entry["error"],"not_public")
+                self.assertFalse(entry["available"])
+                self.assertNotIn("records",entry)
+                self.assertFalse(any(c["source"]=="zenodo" for c in report["candidates"]))
+
+    def test_restricted_concept_cannot_reenter_through_other_open_versions(self):
+        old,_=self.dataset()
+        for stats in [fixture("zenodo")["stats"],{}]:
+            with self.subTest(stats=stats):
+                client=FakeClient(); rejected=fixture("zenodo")
+                rejected["id"]=102; rejected["doi"]="10.5281/zenodo.102"
+                rejected["metadata"]["access_right"]="restricted"
+                client.records[0]["stats"]=stats
+                client.records.append(rejected)
+                original=client.get
+                client.get=lambda url: client.records[0] if "zenodo.org" in url else original(url)
+                data,_=self.dataset(client,old)
+                validate(data,PROJECTS,[])
+                self.assertEqual(data["projects"]["example"]["zenodo"]["error"],"not_public")
+                self.assertFalse(data["projects"]["example"]["zenodo"]["available"])
+
     def test_unknown_and_unavailable_distinct(self):
         client=FakeClient(); client.fail={"pypistats.org"}; data,_=self.dataset(client)
         e=data["projects"]["example"]["pypi"]; self.assertFalse(e["available"]); self.assertNotIn("downloads_30d",e)
