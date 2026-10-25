@@ -191,6 +191,11 @@ the **existing** curated registries; a new name alone never authorizes publicati
 Missing/contradictory schema fields fail closed. HTTP uses verified TLS, timeouts,
 bounded retries/backoff, rate-limit handling and capped pagination; credentials are
 sent only to the GitHub API and redirects are not followed.
+Confirmed access/type exclusions are checked using minimal identity metadata before
+requiring titles, publication dates, or statistics. Missing display fields cannot
+turn a confirmed rejection into stale fallback. All errors for a concept are retained
+so exclusion precedence does not depend on API response order. The state builder and
+validator also reject available observations carrying a publication-exclusion error.
 
 **Actions and persistence.** The existing Pages workflow retains push/manual triggers
 and runs every Sunday at **03:17 UTC** (`17 3 * * 0`). It tests/collects/validates metrics
@@ -221,6 +226,11 @@ observation rather than retaining it as stale; no rejected record or associated
 counts are published through fallback. The same exclusion applies when any version
 of a previously published concept is confirmed to be a publication or another
 unsupported resource type, even if its repository relationship has disappeared.
+Previously published versions are refreshed by their record IDs when absent from
+discovery, including after ORCID/search metadata changes. A changed project association
+quarantines both the prior and proposed project rather than reassigning the concept
+while leaving a duplicate stale observation. A fresh eligible observation can restore
+publication after a rejection; a subsequent outage cannot restore the rejected counts.
 Cache artifacts do not prove a
 successful deployment. Only the Pages deploy job publishes the generated website.
 

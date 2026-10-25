@@ -81,6 +81,8 @@ def reconcile(record: dict, projects: list[dict], outputs: list[dict]) -> tuple[
 
 
 def state(payload: dict | None, now: str, code: str | None = None, previous: dict | None = None) -> dict:
+    if code in PUBLICATION_EXCLUSIONS:
+        payload, previous = None, None
     if payload is not None:
         return {**payload, "available": True, "status": "current", "collected_at": now,
                 "last_attempt_at": now}
@@ -147,8 +149,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
             return None, "malformed_response"
 
     def put(pid: str, source: str, payload, error):
-        old = prior(pid, source) if error not in PUBLICATION_EXCLUSIONS else None
-        entry = state(payload, now, error, old)
+        entry = state(payload, now, error, prior(pid, source))
         expire(entry, now)
         data["projects"].setdefault(pid, {})[source] = entry
 
@@ -177,6 +178,13 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
     records = list(discovered or [])
     mapped = doi_mappings(projects, outputs)
     errors_by_doi = {}
+    prior_records = {p["id"]: (prior(p["id"], "zenodo") or {}).get("records", []) for p in projects}
+
+    def prior_projects(reference: dict) -> set[str]:
+        return {pid for pid, observations in prior_records.items()
+                if any(r["concept_id"] == reference["concept_id"] or
+                       r["record_id"] == reference["record_id"] for r in observations)}
+
     for identifier in sorted(mapped):
         if not identifier.startswith("10.5281/zenodo."):
             continue
@@ -186,25 +194,40 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
         else:
             errors_by_doi[identifier] = error
     groups: dict[str, list[tuple[dict, dict, list[str], list[str]]]] = {}
-    concept_errors: dict[str, dict[str, str]] = {}
+    concept_errors: dict[str, dict[str, set[str]]] = {}
+
+    def note_concept_error(pid: str, concept: str, error: str) -> None:
+        concept_errors.setdefault(pid, {}).setdefault(concept, set()).add(error)
+
+    # A prior repository-only discovery must not disappear from verification when
+    # ORCID metadata or search results change. Refresh its known version directly.
+    observed_ids = {str(r.get("id")) for r in records}
+    for pid, observations in prior_records.items():
+        for observation in observations:
+            record_id = observation["record_id"]
+            if record_id in observed_ids or observation["doi"] in errors_by_doi:
+                continue
+            raw, error = run("zenodo", lambda: api.zenodo_record_by_id(client, record_id))
+            if raw is None:
+                note_concept_error(pid, observation["concept_id"], error)
+            else:
+                records.append(raw)
+                observed_ids.add(record_id)
     for raw in records:
+        reference, _ = run("zenodo", lambda: api.zenodo_reference(raw))
+        exclusion, _ = run("zenodo", lambda: api.zenodo_exclusion(raw))
+        associations = set(reconcile(reference, projects, outputs)[0]) | prior_projects(reference) if reference else set()
+        if exclusion:
+            for pid in associations:
+                note_concept_error(pid, reference["concept_id"], exclusion)
+            if exclusion == "not_public":
+                # Restricted metadata is correlation evidence only, never a
+                # discovery candidate or a publishable observation.
+                continue
         identity, error = run("zenodo", lambda: api.zenodo_identity(raw))
         if not identity:
-            if error == "not_public":
-                # Reconcile rejected identities only to revoke publication. They
-                # must never enter discovery reports or public observations.
-                rejected, _ = run("zenodo", lambda: api.zenodo_identity(raw, require_public=False))
-                associations = set(reconcile(rejected, projects, outputs)[0]) if rejected else set()
-                concept = str(raw.get("conceptrecid") or raw.get("id"))
-                record_id = str(raw.get("id"))
-                # Preserve exclusions for prior repository-only discoveries even
-                # when their current metadata no longer carries the relationship.
-                for p in projects:
-                    old_records = (prior(p["id"], "zenodo") or {}).get("records", [])
-                    if any(r["concept_id"] == concept or r["record_id"] == record_id for r in old_records):
-                        associations.add(p["id"])
-                for pid in associations:
-                    concept_errors.setdefault(pid, {})[concept] = error
+            for pid in associations:
+                note_concept_error(pid, reference["concept_id"], error)
             continue
         matches, reasons = reconcile(identity, projects, outputs)
         groups.setdefault(identity["concept_id"], []).append((raw, identity, matches, reasons))
@@ -216,14 +239,20 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
         raw, identity, _, _ = max(versions, key=lambda row: int(row[1]["record_id"]))
         # Conflicting classifications inside one concept are quarantined too.
         artifact = all(row[1]["resource_type"] in api.ARTIFACT_TYPES for row in versions)
-        verified = len(associations) == 1 and artifact
+        previous_associations = set().union(*(prior_projects(row[1]) for row in versions))
+        identity_conflict = bool(associations) and bool(previous_associations - set(associations))
+        verified = len(associations) == 1 and artifact and not identity_conflict
         matched_outputs = sorted({o["id"] for o in outputs
                                   if api.doi(o.get("doi")) in {d for _, ident, _, _ in versions
                                                              for d in (ident["doi"], ident["concept_doi"])}})
         report["candidates"].append({"source": "zenodo", "identity": identity,
             "proposed_projects": associations, "matched_outputs": matched_outputs,
             "verified": verified, "reason": reasons if verified else
-            ["ambiguous_identity" if len(associations) > 1 else "non_software_output" if not artifact else "no_exact_mapping"]})
+            ["identity_mismatch" if identity_conflict else "ambiguous_identity" if len(associations) > 1
+             else "non_software_output" if not artifact else "no_exact_mapping"]})
+        if identity_conflict:
+            for pid in set(associations) | previous_associations:
+                note_concept_error(pid, concept, "identity_mismatch")
         if len(associations) > 1:
             quarantined.update(associations)
         if not artifact:
@@ -235,7 +264,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
                 if any(r["concept_id"] == concept for r in old_records):
                     excluded_projects.add(p["id"])
             for pid in excluded_projects:
-                concept_errors.setdefault(pid, {}).setdefault(concept, "non_software_output")
+                note_concept_error(pid, concept, "non_software_output")
         if verified:
             value, error = run("zenodo", lambda: api.zenodo_metrics(raw))
             if value:
@@ -247,7 +276,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
                     {"kind": "public_repository", "identifier": next(api.repository(p["repo"]) for p in projects if p["id"] == pid)})
                 by_project.setdefault(associations[0], []).append(value)
             else:
-                concept_errors.setdefault(associations[0], {}).setdefault(concept, error or "missing_metric")
+                note_concept_error(associations[0], concept, error or "missing_metric")
     zenodo_ids = {pid for d, ids in mapped.items() if d.startswith("10.5281/zenodo.") for pid in ids}
     # Prior relationships may only survive while still reproducible from curated
     # identifiers or the previously verified exact public repository relationship.
@@ -258,7 +287,7 @@ def collect(client: Client, projects: list[dict], outputs: list[dict], previous:
         found = by_project.get(pid, [])
         old_records = (prior(pid, "zenodo") or {}).get("records", [])
         found_concepts = {r["concept_id"] for r in found}
-        errors = set(concept_errors.get(pid, {}).values())
+        errors = {error for codes in concept_errors.get(pid, {}).values() for error in codes}
         errors.update(error for d, error in errors_by_doi.items() if pid in mapped[d])
         if pid in quarantined:
             errors.add("ambiguous_identity")
@@ -325,6 +354,8 @@ def validate(data: dict, projects: list[dict], outputs: list[dict], *, root: Pat
             raise ValueError("unknown project ID")
         project = index[pid]
         for source, entry in sources.items():
+            if entry.get("error") in PUBLICATION_EXCLUSIONS and entry["available"]:
+                raise ValueError("excluded observation cannot remain available")
             if timestamp(entry["last_attempt_at"]) > now + timedelta(minutes=5):
                 raise ValueError("future attempt")
             if not entry["available"]:

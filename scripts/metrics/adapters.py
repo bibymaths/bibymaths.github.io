@@ -96,9 +96,12 @@ def zenodo_record(client: Client, identifier: str) -> dict:
         raise SourceError("unsupported_doi")
     try:
         record = client.get(f"https://zenodo.org/api/records/{match[1]}")
-        identity = zenodo_identity(record)
+        identity = zenodo_reference(record)
         if doi(identifier) not in (identity["doi"], identity["concept_doi"]):
             raise SourceError("identity_mismatch")
+        if error := zenodo_exclusion(record):
+            raise SourceError(error)
+        zenodo_identity(record)
         return record
     except SourceError as exc:
         if exc.code not in ("not_found", "http_301", "http_302", "http_303", "http_307", "http_308"):
@@ -111,38 +114,89 @@ def zenodo_record(client: Client, identifier: str) -> dict:
                (doi(r.get("doi") or r.get("metadata", {}).get("doi")), doi(r.get("conceptdoi")))]
     if not matches:
         raise SourceError("not_found")
-    return max(matches, key=lambda r: int(r["id"]))
+    record = max(matches, key=lambda r: int(r["id"]))
+    if error := zenodo_exclusion(record):
+        raise SourceError(error)
+    zenodo_identity(record)
+    return record
 
 
-def zenodo_identity(record: dict, *, require_public: bool = True) -> dict:
-    """Parse identity; bypass access checks only when reconciling exclusions."""
+def zenodo_record_by_id(client: Client, record_id: str) -> dict:
+    """Refresh a previously approved version even if discovery no longer finds it."""
+    if not record_id.isdigit():
+        raise SourceError("invalid_record")
+    record = client.get(f"https://zenodo.org/api/records/{record_id}")
+    if zenodo_reference(record)["record_id"] != record_id:
+        raise SourceError("identity_mismatch")
+    # Return raw metadata so the collector can correlate exclusions with the
+    # prior identity without requiring titles, dates, DOI, or current repo links.
+    return record
+
+
+def zenodo_exclusion(record: dict) -> str | None:
+    """Confirmed ineligibility is independent of presentation/metric completeness."""
+    metadata = record.get("metadata", {})
+    if metadata.get("access_right") in ("embargoed", "restricted", "closed"):
+        return "not_public"
+    resource = metadata.get("resource_type") or {}
+    if not isinstance(resource, dict):
+        return None
+    resource_type = resource.get("type")
+    if isinstance(resource_type, str) and resource_type and resource_type not in ARTIFACT_TYPES:
+        return "non_software_output"
+    return None
+
+
+def zenodo_reference(record: dict) -> dict:
+    """Minimal correlation evidence; never sufficient for publication alone."""
     metadata = record["metadata"]
     record_id = str(record["id"])
     concept_id = str(record.get("conceptrecid") or record_id)
     if not record_id.isdigit() or not concept_id.isdigit():
         raise SourceError("invalid_record")
-    if metadata.get("access_right") not in ("open", "embargoed", "restricted", "closed"):
-        raise SourceError("unknown_visibility")
-    # Restricted/closed files are not eligible for software-distribution statistics.
-    if require_public and metadata["access_right"] != "open":
-        raise SourceError("not_public")
     identity = doi(record.get("doi") or metadata.get("doi"))
     concept_doi = doi(record.get("conceptdoi"))
-    if not identity:
-        raise SourceError("missing_doi")
-    related = metadata.get("related_identifiers", [])
-    repos = sorted({r for item in related
-                    if item.get("relation") in ("isSupplementTo", "isIdenticalTo", "isVersionOf")
-                    if (r := repository(item.get("identifier")))})
+    related = metadata.get("related_identifiers") or []
+    repos = set()
+    if isinstance(related, list):
+        for item in related:
+            if not isinstance(item, dict) or item.get("relation") not in ("isSupplementTo", "isIdenticalTo", "isVersionOf"):
+                continue
+            try:
+                repo = repository(item.get("identifier"))
+            except ValueError:
+                continue
+            if repo:
+                repos.add(repo)
     return {"record_id": record_id, "concept_id": concept_id, "doi": identity,
-            "concept_doi": concept_doi, "title": str(metadata["title"]),
-            "resource_type": metadata["resource_type"]["type"],
-            "publication_date": metadata["publication_date"], "repositories": repos,
-            "url": f"https://zenodo.org/records/{record_id}",
-            "api_url": f"https://zenodo.org/api/records/{record_id}"}
+            "concept_doi": concept_doi, "repositories": sorted(repos)}
+
+
+def zenodo_identity(record: dict) -> dict:
+    """Complete public identity for discovery reports and metric collection."""
+    reference = zenodo_reference(record)
+    metadata = record["metadata"]
+    if metadata.get("access_right") not in ("open", "embargoed", "restricted", "closed"):
+        raise SourceError("unknown_visibility")
+    if metadata["access_right"] != "open":
+        raise SourceError("not_public")
+    if not reference["doi"]:
+        raise SourceError("missing_doi")
+    resource = metadata.get("resource_type")
+    if (not isinstance(resource, dict) or not isinstance(resource.get("type"), str)
+            or not resource["type"] or any(not isinstance(metadata.get(field), str)
+                                           or not metadata[field].strip() for field in ("title", "publication_date"))):
+        raise SourceError("malformed_response")
+    return {**reference, "title": metadata["title"],
+            "resource_type": resource["type"],
+            "publication_date": metadata["publication_date"],
+            "url": f'https://zenodo.org/records/{reference["record_id"]}',
+            "api_url": f'https://zenodo.org/api/records/{reference["record_id"]}'}
 
 
 def zenodo_metrics(record: dict) -> dict:
+    if error := zenodo_exclusion(record):
+        raise SourceError(error)
     result = zenodo_identity(record)
     stats = record.get("stats", {})
     # Zenodo's build_record_stats maps version_* to *-all-versions queries.
