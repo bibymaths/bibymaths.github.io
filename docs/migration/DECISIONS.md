@@ -534,3 +534,14 @@ The user's words are quoted; the line after each quote is how it is carried out.
   dropped from the page; the source files and the data stay). To show it again, put `<ResearchNetwork />` in a
   page. This replaces PAGE-DESIGNS "About: Research connections" for P3.7a.
 - The conventions name svelteplot for the software map; this second use is the user's request.
+
+## D-36 P3.7a /about/ "Editorial" — user approved (2026-11-25)
+- Own route (`src/pages/about/index.astro`, head via pageHead, unchanged). New optional pages field `headline`
+  (the H1 when it differs from the title): /about/'s H1 is Hugo's first H2 "I make biological dynamics
+  computationally tractable", moved verbatim from the body into front matter.
+- Left column (sticky from 60rem, 340 px): portrait src/assets/photo.png via astro:assets, radius 20 px, on a
+  surface tile (the photo is a transparent cut-out); greeting "Hi there." in italic serif, replacing Hugo's
+  twemoji image and "Hi there — a waving hello." (PAGE-DESIGNS); links Email, LinkedIn, GitHub, CV from SITE.
+- Right column: eyebrow "About", H1, serif body (first paragraph 22 px, the rest 20 px; 20/18 px on phones);
+  "Reproducibility is part of the method" stays an <h2>, styled as an accent pull quote (34 px, accent rule).
+- No research connections (D-35). Fonts and tokens as D-24. User: "commit" after review.

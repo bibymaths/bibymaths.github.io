@@ -39,7 +39,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.5b Talks & posters "Gallery" (thumbnails per D-U25)
 - [x] P3.6 Blog list "Lab notebook", feeds (post pages render with a plain layout until P3.6b)
 - [x] P3.6b Blog post "Article" layout (D-34, approved by the user)
-- [ ] P3.7a About "Editorial"
+- [x] P3.7a About "Editorial" (D-36, approved by the user)
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
 - [ ] P3.7c Gallery, BioBaes (kept as ported)
 - [ ] P3.8 Search (Pagefind)
@@ -409,3 +409,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   after removal: `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 103 files, no leakage patterns found; `grep -rln ResearchNetwork site/src` → only the two component files and lib/network.ts;
   `text_parity.py` /about/ → 0.861: only in old = Hugo chrome (Home, description, date line) and the research-connections section (removed by the user, D-35); the rest of /about/ unchanged;
   `validation_parity.py --only network-duplicate-id network-missing-center-image network-missing-person-image network-unknown-target network-missing-label` → 5 PASS (the data is still validated on every build).
+2026-11-25 · P3.7a (built, not committed: shown to the user first) · site/src/pages/about/index.astro (new route), site/src/lib/pages.ts (/about/ in DEDICATED_PAGE_PATHS), site/src/content.config.ts (optional pages `headline`), site/src/content/pages/about/index.mdx → index.md (greeting block removed, first H2 moved to `headline`; no other change) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 103 files, no leakage patterns found;
+  `text_parity.py` /about/ → 0.852: body verbatim incl. "Beyond research" and "Collaboration"; only in old = Hugo chrome (Home, description line, date line), "Hi there" + "— a waving hello." (now "Hi there.", PAGE-DESIGNS) and the research-connections section (D-35); only in new = "Hi there." and the Email/LinkedIn/GitHub/CV links;
+  `head_parity.py /about/` → 0 MISSING/DIFF (og:locale intentional, RSS link added — unchanged);
+  headless Chrome (about-check.mjs) → ALL PASS (14): JS/no-JS × 360/768/1280 × light/dark: one H1 = the headline, portrait loaded with 20 px radius (340 px wide from 60rem, 192 px below), pull-quote H2 34 px in the accent colour, body 22/20 px (20/18 px on phones), 4 links ≥ 44 px, side column sticky from 60rem, no overflow; scrolled: portrait column stays at 32 px; keyboard reaches Email, LinkedIn, GitHub, CV with a focus ring.
+2026-11-25 · P3.7a committed · user: "commit." (approval after review; the portrait tile was added before the approval) · docs/migration/DECISIONS.md (D-36).

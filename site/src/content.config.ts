@@ -220,6 +220,7 @@ const pages = defineCollection({
     .object({
       path: sitePath,
       title: z.string().min(1),
+      headline: z.string().optional(), // page H1 when it differs from the title (e.g. /about/, P3.7a)
       description: z.string().optional(),
       date: z.coerce.date().optional(),
       updated: z.coerce.date().optional(),

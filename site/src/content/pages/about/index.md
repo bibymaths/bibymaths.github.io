@@ -1,19 +1,11 @@
 ---
 title: About
+headline: I make biological dynamics computationally tractable
 description: About Abhinav Mishra, a computational systems biologist developing mechanistic models and reproducible scientific software.
 date: 2025-09-12
 path: /about/
 hugo_source: content/about.md
 ---
-<p class="about-greeting">
-  Hi there
-  <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f44b.svg"
-       alt="" aria-hidden="true" class="wave-hand" width="24" height="24" />
-  <span class="sr-only">— a waving hello.</span>
-</p>
-
-## I make biological dynamics computationally tractable
-
 I am a computational systems biologist interested in how molecular networks change over time and in response to perturbation. My work focuses on signalling dynamics, cancer systems biology, multi-omics measurements and pharmacological processes.
 
 Mathematical modelling is central to that work. I translate a biological question into an explicit quantitative representation, implement its ODE or PDE dynamics, and use numerical optimization, Bayesian inference and sensitivity analysis to connect model behaviour with measurements. Projects such as [PhosKinTime](/projects/#phoskintime), [PhosCrosstalk](/projects/#phoscrosstalk) and the [tirzepatide PBPK model](/projects/#tirzepatide-pbpk) show different parts of that trajectory.

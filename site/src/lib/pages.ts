@@ -9,7 +9,7 @@ import type { ArticleMeta, Crumb } from './seo';
 import { plainSummary } from './format';
 
 /** `pages` entries rendered by their own route in src/pages/, not by src/pages/[...path].astro. */
-export const DEDICATED_PAGE_PATHS = new Set(['/presentations/', '/posters/']);
+export const DEDICATED_PAGE_PATHS = new Set(['/presentations/', '/posters/', '/about/']);
 
 export interface PageHead {
   title: string;
