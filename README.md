@@ -67,8 +67,8 @@ A talk is a Quarto deck: `python3 talks/new_talk.py <slug> "<title>"`, then foll
 
 | File | Made by | When |
 |---|---|---|
-| `src/data/github-snapshot.json` | `npm run snapshot` (`scripts/fetch_github_snapshot.py`) | weekly workflow, or by hand |
-| `src/data/zotero-snapshot.json`, `openalex-cache.json` | `scripts/fetch_zotero_snapshot.py` (needs `ZOTERO_API_KEY`) | weekly workflow |
+| `src/data/github-snapshot.json` | `npm run snapshot` (`scripts/fetch_github_snapshot.py`) | monthly workflow, or by hand |
+| `src/data/zotero-snapshot.json`, `openalex-cache.json` | `scripts/fetch_zotero_snapshot.py` (needs `ZOTERO_API_KEY`) | monthly workflow |
 | `src/data/ghcr-snapshot.json` | `scripts/fetch_ghcr_snapshot.py` | by hand |
 | `src/data/gallery-places.json` | `scripts/gallery_places.py` | by hand, after adding photos |
 | `data/metrics.json`, `generated/stats.tex` | `scripts/update_metrics.py` | every deploy |
@@ -78,8 +78,8 @@ A talk is a Quarto deck: `python3 talks/new_talk.py <slug> "<title>"`, then foll
 
 ## Deploys
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`, weekly, and after the weekly
-snapshot workflow (`.github/workflows/github-snapshot.yml`) commits new data. It collects the
+`.github/workflows/deploy.yml` builds and deploys on every push to `main` and once a month, right after the
+monthly snapshot workflow (`.github/workflows/github-snapshot.yml`, 1st of the month) succeeds. It collects the
 distribution statistics, builds the site, scans the repository with Gitleaks and checks links before
 publishing. Repository secrets used: `CV_FORBIDDEN` (privacy scan of the CV), `ZOTERO_API_KEY`, and
 optionally `GHCR_READ_TOKEN`.

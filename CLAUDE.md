@@ -7,11 +7,11 @@ Abhinav Mishra's academic website: Astro (static) + Svelte islands, deployed to 
 
 ```
 data/*.yaml            facts: projects, outputs, conferences, conference_outputs, research_network, cv, social_cards, zotero
-data/metrics.json      distribution statistics (collected by scripts/update_metrics.py on every deploy)
+data/metrics.json      distribution statistics (collected by scripts/update_metrics.py on every deploy; deploys run monthly and on push)
 src/content/           prose: pages/, publications/, blog/
 src/content.config.ts  schemas (per-entry rules)   ·   src/lib/integrity.ts  cross-file rules
-src/data/*.json        snapshots (never hand-edit): github-snapshot (weekly workflow), zotero-snapshot and
-                       openalex-cache (weekly workflow), ghcr-snapshot (scripts/fetch_ghcr_snapshot.py, by hand)
+src/data/*.json        snapshots (never hand-edit): github-snapshot (monthly workflow), zotero-snapshot and
+                       openalex-cache (monthly workflow), ghcr-snapshot (scripts/fetch_ghcr_snapshot.py, by hand)
 src/redirects.json     legacy URLs that must keep working
 public/                files served as is: CV PDF, gallery, talk decks, posters, blog media
 talks/                 Quarto sources of the talk decks; talks/README.md explains how to add a talk

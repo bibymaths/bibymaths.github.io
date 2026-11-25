@@ -1,7 +1,7 @@
 """Structural checks for the GitHub Pages deployment workflow (Astro site, installed at cutover, D-30).
 
 Replaces the Hugo-era tests/test_metrics_workflow.py, which read .github/workflows/hugo.yaml.
-Same guarantees: weekly schedule, statistics collected and validated before the build, no pushes or
+Same guarantees: monthly refresh through the snapshot workflow (D-71), statistics collected and validated before the build, no pushes or
 commits from the deploy, cache restore/save share a key, the CV export never publishes candidates.
 """
 from pathlib import Path
@@ -17,7 +17,11 @@ class WorkflowTests(unittest.TestCase):
     def test_schedule_and_existing_deployment_preserved(self):
         # BaseLoader preserves the YAML 'on' key instead of YAML 1.1 boolean coercion.
         d=yaml.load(WORKFLOW.read_text(),Loader=yaml.BaseLoader)
-        self.assertEqual(d['on']['schedule'],[{'cron':'17 3 * * 0'}])
+        # monthly (D-71): no schedule of its own; it runs after the monthly snapshot workflow and on push
+        self.assertNotIn('schedule',d['on'])
+        self.assertEqual(d['on']['workflow_run']['workflows'],['Refresh GitHub snapshot'])
+        snap=yaml.load((ROOT/'.github/workflows/github-snapshot.yml').read_text(),Loader=yaml.BaseLoader)
+        self.assertEqual(snap['on']['schedule'],[{'cron':'17 3 1 * *'}])
         self.assertIn('push',d['on']); self.assertIn('workflow_dispatch',d['on'])
         self.assertEqual(d['permissions'],{'contents':'read','pages':'write','id-token':'write'})
         self.assertEqual(d['jobs']['deploy']['needs'],'build')

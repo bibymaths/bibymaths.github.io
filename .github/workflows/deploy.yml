@@ -5,10 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # weekly rebuild so the distribution statistics stay current (same schedule as Hugo's deploy, D-30)
-  schedule:
-    - cron: '17 3 * * 0'
-  # redeploy after the weekly snapshot commit (commits made with GITHUB_TOKEN do not trigger `push`)
+  # No schedule of its own (D-71, monthly): the monthly snapshot workflow triggers this rebuild when it succeeds,
+  # which also refreshes the distribution statistics (D-30). Commits made with GITHUB_TOKEN do not trigger `push`.
   workflow_run:
     workflows: ["Refresh GitHub snapshot"]
     types: [completed]

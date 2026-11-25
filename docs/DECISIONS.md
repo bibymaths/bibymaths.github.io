@@ -1033,3 +1033,11 @@ The user's words are quoted; the line after each quote is how it is carried out.
   and a weekly Zotero step); README, CLAUDE.md and the Claude Code configuration replaced. Final verification before
   this step: npm ci, build (0/0/0, privacy scan clean), parity 0 missing, 77 tests OK, privacy-auditor CLEAN, preview
   spot checks all pass.
+
+## D-71 Scheduled workflows run once a month — user decision (2026-11-26)
+- User: "Make sure the github workflow only runs once a month."
+- `.github/workflows/github-snapshot.yml` (GitHub and Zotero snapshots): cron `17 3 1 * *`, the 1st of each month
+  (was weekly, Mondays). `.github/workflows/deploy.yml`: its own weekly schedule (Sundays, D-30) removed; it still runs
+  after the snapshot workflow succeeds, so the site and the distribution statistics refresh once a month, and on every
+  push to `main` (needed to publish changes) and by hand. Dependabot was already monthly.
+- tests/test_metrics_workflow.py asserts this; README.md and CLAUDE.md say monthly.
