@@ -100,16 +100,27 @@ visible, with a collapsible "Table view" `<details open>`.
 
 ## Acceptance checklist (P4.5)
 
-- [ ] Every circle's numbers equal the snapshot values (spot-check 3 against github.com)
-- [ ] No private project shows a link or a number; with default settings no private project is drawn
-- [ ] Clicking each of 3 sample circles lands on the expected page (write-up / docs / repo)
-- [ ] Tooltip shows all listed fields; missing values are omitted, not shown as 0
-- [ ] Legend matches fill colours in both themes; contrast of circles against background ≥ 3:1
-- [ ] 360 px width: map scrolls inside its box, page does not; table readable
-- [ ] JS disabled: table and data-as-of caption present; no empty gap larger than the min-height
-- [ ] Screen reader: map has an accessible name and points to the table; table has caption and headers
-- [ ] `npm run build` green; privacy scan clean; `astro check` clean
-- [ ] D-10 recorded (SveltePlot vs Observable Plot) with the reason
+- [x] Every circle's numbers equal the snapshot values (spot-check 3 against github.com) — 22/22 circles carry their
+  snapshot stars; tooltips of PhosKinTime, KinOpt, acthermal-tumor and noisecov match stars, commits, commits 12 mo,
+  release; `gh api graphql` (2026-11-25) for phoskintime, KinOpt, acthermal_tumor = snapshot (stars, commits, pushedAt)
+- [x] No private project shows a link or a number; with default settings no private project is drawn — map section:
+  0 private ids/slugs/aliases/titles, 0 protected names (any form); 22 drawn points, all public
+- [x] Clicking each of 3 sample circles lands on the expected page (write-up / docs / repo) — PhosKinTime click →
+  /research/phoskintime/ (write-up, detail_url); KinOpt → https://bibymaths.github.io/KinOpt/ (docs); acthermal-tumor →
+  https://github.com/bibymaths/acthermal_tumor (repo, no write-up or docs)
+- [x] Tooltip shows all listed fields; missing values are omitted, not shown as 0 — e.g. KinOpt and noisecov (no release,
+  no DOI): no Release/DOI line; PhosKinTime shows every field incl. release v0.5.0 and DOI
+- [x] Legend matches fill colours in both themes; contrast of circles against background ≥ 3:1 — all 4 fills are in the
+  legend; contrast light 5.58 / 4.62 / 4.25 / 3.77, dark 8.31 / 9.61 / 9.02 / 6.74
+- [x] 360 px width: map scrolls inside its box, page does not; table readable — chart 600 px in a 312 px box, page ok,
+  table scrolls in its own box at 13.3 px (touch swipe checked in P4.4)
+- [x] JS disabled: table and data-as-of caption present; no empty gap larger than the min-height — 22 rows, "GitHub data
+  as of 25 Nov 2026", placeholder min-height 0; the chart is drawn only in the browser (svelteplot's server render piled
+  all circles at the left edge, D-55)
+- [x] Screen reader: map has an accessible name and points to the table; table has caption and headers — role figure,
+  aria-label per view, aria-describedby names the table; caption, 8 column headers, 22 row headers; 22 named links
+- [x] `npm run build` green; privacy scan clean; `astro check` clean — 0 errors / 0 warnings / 0 hints
+- [x] D-10 recorded (SveltePlot vs Observable Plot) with the reason — DECISIONS.md D-10 (user chose svelteplot)
 
 ## Second view: "Lines of code" streamgraph (user request after P4.4, D-53)
 

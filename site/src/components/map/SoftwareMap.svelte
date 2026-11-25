@@ -100,6 +100,12 @@
   const streamLeave = () => (streamTip = null);
 
   let canvas: HTMLDivElement | undefined = $state();
+  // Draw only in the browser: svelteplot cannot lay out dodge/time scales on the server (the server-rendered SVG
+  // piled every circle at the left edge). Without JS, the table below carries the data (P4.5).
+  let mounted = $state(false);
+  $effect(() => {
+    mounted = true;
+  });
   let hovered: Row | null = $state(null);
   let tipPos = $state({ x: 0, y: 0 });
 
@@ -145,10 +151,23 @@
   <button type="button" aria-pressed={view === 'projects'} onclick={() => (view = 'projects')}>Projects</button>
   <button type="button" aria-pressed={view === 'lines'} onclick={() => (view = 'lines')} disabled={streamRows.length === 0}>Lines of code</button>
 </div>
-<div class="map-frame">
+<p id="software-map-desc" class="visually-hidden">
+  {view === 'projects'
+    ? 'The same data is in the table below the map: "Research software, by domain and start date".'
+    : 'The same data is in the table below the map: "Lines of code, table view".'}
+</p>
+<div
+  class="map-frame"
+  role="figure"
+  aria-label={view === 'projects'
+    ? 'Research software map: projects by domain and start date'
+    : 'Lines of code: lines added and deleted per month for each project'}
+  aria-describedby="software-map-desc">
   <div class="map-canvas" bind:this={canvas} style={`min-height: ${height + 42}px`}>
     <div class="map-views">
-    {#if view === 'projects' && data.length > 0}
+    {#if !mounted}
+      <!-- server render and no-JS: nothing here; the table below the map has the same data -->
+    {:else if view === 'projects' && data.length > 0}
       <div class="map-view" in:grow out:grow>
       <Plot
         {height}

@@ -53,7 +53,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.3 Observable Plot reference map + static table on /software/index/ (spec placement, D-23/D-51)
 - [x] P4.4 SveltePlot map + comparison, user picks (USER) — svelteplot chosen (D-10)
 - [x] P4.4b Lines-of-code streamgraph view on the software map (user request, D-53)
-- [ ] P4.5 Spec acceptance checklist
+- [x] P4.5 Spec acceptance checklist (10/10, D-55)
 - [ ] P4.6 Home-page teaser (optional, USER decides)
 - [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
@@ -558,3 +558,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   tables: projects 22 rows with Code size (PhosKinTime 2.0 MB · Python, PyNetPhorest 141 kB · Python); lines 22 rows with Net (PhosKinTime +81,974, PyNetworKIN −2,191,177);
   tooltips (headless Chrome): projects "Code: Python 1.8 MB · Jupyter Notebook 205 kB · Dockerfile 390 B"; stream "PyNetPhorest · Nov 2025 | +9,434,270 | −8,187,844 | Net +1,246,426";
   `npm run parity` → missing 0; lychee → 0 errors.
+2026-11-25 · P4.5 · site/src/components/map/{SoftwareMap.svelte (figure name/description, client-only drawing),SoftwareList.astro,LinesList.astro (caption ids)}, docs/migration/{SOFTWARE-MAP-SPEC (checklist ticked with evidence),DECISIONS (D-55),PROGRESS}.md ·
+  headless Chrome (p45.mjs, scratchpad) on /software/index/: 22 circles with snapshot stars in their names; tooltips of 4 projects equal the snapshot, missing release/DOI omitted; click PhosKinTime → /research/phoskintime/; fills = legend, contrast light ≥ 3.77, dark ≥ 6.74; 360 px chart 600 px in a 312 px box, page ok; no-JS: table 22 rows, as-of caption, min-height 0, no SVG; figure role/name/description, table caption + 8 col / 22 row headers, 22 named links;
+  first no-JS run found svelteplot's server-rendered chart with all circles at the left edge → client-only drawing;
+  privacy: map section 0 private ids/slugs/aliases/titles, 0 protected names; `gh api graphql` phoskintime/KinOpt/acthermal_tumor = snapshot (stars, commits, pushedAt);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; lychee → 970 OK, 0 errors.

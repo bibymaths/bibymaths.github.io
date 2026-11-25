@@ -781,3 +781,12 @@ The user's words are quoted; the line after each quote is how it is carried out.
   pynetphorest), "Code: …" in the projects tooltip, "Code size" column in the projects table (e.g. PyNetPhorest 141 kB ·
   Python, against 9.4 M "lines" added in one month — data files).
 - New wording added to the draft labels (D-U24): "Net", "Code:", "Code size", the lines-table caption sentences.
+
+## D-55 P4.5 software-map acceptance fixes (2026-11-25)
+
+- The map region had no accessible name and no pointer to its table: `role="figure"`, an aria-label per view and
+  `aria-describedby` with a hidden sentence naming the matching table ("Research software, by domain and start date" or
+  "Lines of code, table view"); the table captions got ids.
+- Without JS, svelteplot's server-rendered SVG put every circle at the left edge (no dodge or time scale on the server):
+  misleading. The chart is now drawn only after the component mounts; without JS the table carries the data and there
+  is no gap (placeholder min-height 0).
