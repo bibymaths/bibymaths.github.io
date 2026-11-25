@@ -2,6 +2,10 @@
 # Monthly refresh (D-71) of src/data/github-snapshot.json (stars, commits, last push) for curated public
 # projects, and of the Zotero research areas (src/data/zotero-snapshot.json, P4.7, D-57). Commits only
 # when data changed; the deploy workflow then rebuilds the site.
+# main is protected (ruleset "main protection", D-82): this workflow pushes with a write-enabled deploy key
+# (secret SNAPSHOT_DEPLOY_KEY), which the ruleset lets bypass the pull-request rule. Deploy keys may bypass because
+# the GitHub Actions app cannot be a bypass actor in a personal (non-organization) repository. The commit carries
+# [skip ci]: the deploy already runs after this workflow (workflow_run), so the push must not start a second one.
 name: Refresh GitHub snapshot
 
 on:
@@ -10,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read # the push uses the deploy key, not this token
 
 concurrency:
   group: github-snapshot
@@ -21,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
 
       - uses: actions/setup-python@v5
         with:
@@ -51,5 +57,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $FILES
-          git commit -m "data: refresh GitHub and Zotero snapshots"
+          git commit -m "data: refresh GitHub and Zotero snapshots [skip ci]"
           git push

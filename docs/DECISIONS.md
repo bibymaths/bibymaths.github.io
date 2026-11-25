@@ -1188,3 +1188,11 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - New .github/workflows/ci.yml (job "Build and check", on pull requests into main): tests, npm ci, the full build with
   the CV_FORBIDDEN secret (cards, astro check, Pagefind, privacy scan, output checks), Gitleaks, internal link check
   (offline). It never deploys and does not collect fresh statistics; external links stay with the deploy.
+- Then (user: imported the ruleset JSON, then "Yes" and "1."): the repository ruleset "main protection" (id 28119615)
+  holds the rules (deletion and force pushes blocked; pull request with 0 approvals and resolved conversations;
+  "Build and check" required, branch up to date); the classic branch protection was deleted so the rules live in one
+  place. Bypass: the admin role (id 5, confirmed "admin") and deploy keys. The monthly snapshot workflow pushes to
+  main; the GitHub Actions app cannot be a bypass actor in a personal repository (API: "must be part of the ruleset
+  source or owner organization"), so it pushes with a write-enabled deploy key (secret SNAPSHOT_DEPLOY_KEY; the key
+  was generated in memory, stored only as the secret and deleted locally), its token is read-only, and its commit
+  carries [skip ci] so the deploy runs once (after the workflow), not twice.
