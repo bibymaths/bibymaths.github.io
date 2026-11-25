@@ -52,6 +52,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.2 software.ts merge and validation (D-49)
 - [x] P4.3 Observable Plot reference map + static table on /software/index/ (spec placement, D-23/D-51)
 - [x] P4.4 SveltePlot map + comparison, user picks (USER) — svelteplot chosen (D-10)
+- [x] P4.4b Lines-of-code streamgraph view on the software map (user request, D-53)
 - [ ] P4.5 Spec acceptance checklist
 - [ ] P4.6 Home-page teaser (optional, USER decides)
 - [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
@@ -104,6 +105,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /presentations/ H1 "Gallery";
   - /publications/ entry link "Details" (D-U27);
   - /presentations/ section heading "Posters" (P3.5b, D-31); the three report names (D-32).
+  - /software/index/ lines-of-code view (D-53): switch "Projects" | "Lines of code", "Lines added ↑", "Lines deleted ↓", the caption under the streamgraph, "Lines of code, table view" and its table caption.
   - /software/index/ map section (kit wording, D-51): eyebrow "Research software map", heading "Projects by domain and time", caption tail "Circle size: stars. Faded: no commits in the last 12 months. Click a circle to open the project.", summary "Table view".
 - [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
 - [x] D-U26 (decided 2026-11-25, D-28: yes, add them back) /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
@@ -540,3 +542,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   comparison (headless Chrome, light/dark × 1280/768/360): both 1152/720 px = box, 600 px in a 312 px box on phones, page never overflows; B: 22 links, 3 dashed archived rings, legend; island JS gzip A 117 KiB, B 98 KiB;
   user: "B. Confirm for mobile view if the plot is not cutting, at least it can be scrolled left-right or up-down" → 360/390/412 px (touch emulation): points 22/22, labels 10/10 and legend inside the scrollable area, vertical clip 0; raw touch swipe scrolls the map box (232 px for 200 px, same as a control box; synthesizeScrollGesture moved neither, a headless limit); two swipes → scrolled 288/288 (360 px), 20 points and "2027" visible;
   `npm run parity` → missing 0; lychee (podman) → 971 OK, 0 errors; sitemap has no map-compare URL.
+2026-11-25 · P4.4b lines-of-code streamgraph (user request) · site/scripts/fetch_github_snapshot.py (code_frequency), site/src/data/github-snapshot.json, site/src/lib/software.ts (schema field, buildStreams), site/src/components/map/SoftwareMap.svelte (view switch, AreaY streamgraph, tooltips, transition), site/src/components/map/LinesList.astro (new), site/src/components/map/SoftwareMapSection.astro, docs/migration/{SOFTWARE-MAP-SPEC,DECISIONS (D-53),PROGRESS}.md ·
+  svelteplot streamgraph page code is client-rendered (web-fetch got none) → API read from the installed package: stack offsets none/wiggle/center/normalize/diverging, orders incl. inside-out, AreaY stack/z/curve, event handlers with dataX;
+  `gh api repos/bibymaths/phoskintime/stats/code_frequency` → 202 first, then 200 with 88 weeks; `npm run snapshot` → "22 repos fetched, 0 errors", code_frequency for all 22, 0 protected names;
+  imported history found (pynetworkin from 2013, pynetphorest from 2018, tirzepatide fork from Feb 2025) → streams start at each project's map date;
+  comparison page (4 variants × light/dark × 1280/360; mid-transition frame captured) → user "2b with hover tooltips";
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  live /software/index/ (headless Chrome, light/dark × 1280/360): "Lines of code" → 44 areas (22 projects × added/deleted), aria-pressed switches, caption, page never overflows; back to "Projects" → 22 linked dots; tooltip at a point inside a stream: "PyNetPhorest | Scientific computing · Nov 2025 | +9,434,270 added | −8,187,844 deleted" = snapshot ['2025-11', 9434270, 8187844]; 360 px: "nf-illumina2lineage · Oct 2023 | +11,129 | −1,324" = snapshot;
+  LinesList: 22 rows; PhosKinTime 462,104 / 380,130, 9 months, Mar 2025 – Jun 2026 = snapshot from its start;
+  `npm run parity` → missing 0; lychee → 971 OK, 0 errors; `head_parity.py /software/` → 0 MISSING/DIFF; comparison page deleted, not in sitemap.

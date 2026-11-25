@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -29,6 +30,8 @@ from pathlib import Path
 import yaml
 
 API = "https://api.github.com/graphql"
+REST = "https://api.github.com"
+CODE_FREQ_TRIES = 8  # GitHub answers 202 while it computes repository statistics
 OWNER = "bibymaths"
 BATCH = 20
 WINDOW_DAYS = 365
@@ -103,6 +106,40 @@ def graphql(tok: str, query: str, variables: dict) -> dict:
     if payload.get("errors") and not payload.get("data"):
         raise SystemExit(f"GitHub API error: {payload['errors']}")
     return payload
+
+
+def code_frequency(tok: str, owner: str, name: str) -> list[list] | None:
+    """Monthly lines added/deleted on the default branch, from GET /repos/{o}/{n}/stats/code_frequency
+    (weekly [unix_week_start, additions, -deletions]). Returns [["YYYY-MM", added, deleted], ...] for months
+    with any change, sorted; None when GitHub has no statistics (202 after all retries, 204 empty or a
+    repository with 10,000+ commits, which GitHub does not compute). Never guessed or filled in."""
+    req = urllib.request.Request(f"{REST}/repos/{owner}/{name}/stats/code_frequency", headers={
+        "Authorization": f"bearer {tok}", "Accept": "application/vnd.github+json",
+        "User-Agent": "bibymaths-site-snapshot"})
+    for attempt in range(CODE_FREQ_TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                status, raw = resp.status, resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code == 422:  # too many commits for GitHub to compute
+                return None
+            raise SystemExit(f"GitHub API HTTP {exc.code} for {owner}/{name} code_frequency")
+        if status == 202 or not raw.strip():
+            if status == 204:
+                return None
+            time.sleep(3 + 2 * attempt)
+            continue
+        weeks = json.loads(raw)
+        if not isinstance(weeks, list):
+            return None
+        months: dict[str, list[int]] = {}
+        for ts, added, deleted in weeks:
+            key = dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m")
+            m = months.setdefault(key, [0, 0])
+            m[0] += int(added)
+            m[1] += -int(deleted)
+        return [[k, a, d] for k, (a, d) in sorted(months.items()) if a or d]
+    return None
 
 
 def curated_repos() -> tuple[dict[str, tuple[str, str]], set[str]]:
@@ -182,6 +219,7 @@ def main() -> int:
             if node.get("isPrivate"):
                 raise SystemExit(f"ABORT: GitHub reports {owner}/{name} ('{pid}') as PRIVATE. Nothing written.")
             result[pid] = normalise(node)
+            result[pid]["code_frequency"] = code_frequency(tok, owner, name)
 
     if errors and not args.allow_missing:
         for pid, msg in errors.items():

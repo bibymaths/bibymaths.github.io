@@ -8,6 +8,7 @@ import { getSoftwareMapData } from '../../lib/software';
 import { formatDate } from '../../lib/format';
 import SoftwareMap from './SoftwareMap.svelte';
 import SoftwareList from './SoftwareList.astro';
+import LinesList from './LinesList.astro';
 
 const data = await getSoftwareMapData();
 ---
@@ -18,7 +19,7 @@ const data = await getSoftwareMapData();
   {
     data.points.length > 0 ? (
       <>
-        <SoftwareMap client:visible points={data.points} rows={data.rows} generatedAt={data.generatedAt} />
+        <SoftwareMap client:visible points={data.points} rows={data.rows} generatedAt={data.generatedAt} streams={data.streams} streamGroup="project" streamScale="symlog" />
         <p class="map-caption">
           {data.generatedAt
             ? `GitHub data as of ${formatDate(data.generatedAt)}. Commit counts cover each repository's default branch.`
@@ -26,6 +27,7 @@ const data = await getSoftwareMapData();
           {' '}Circle size: stars. Faded: no commits in the last 12 months. Click a circle to open the project.
         </p>
         <SoftwareList data={data} />
+        <LinesList data={data} />
       </>
     ) : (
       <p>No projects to show yet.</p>

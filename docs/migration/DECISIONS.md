@@ -754,3 +754,18 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Kit wording now visible on the site, added to the draft labels (D-U24): eyebrow "Research software map", heading
   "Projects by domain and time", caption tail "Circle size: stars. Faded: no commits in the last 12 months. Click a
   circle to open the project.", summary "Table view".
+
+## D-53 Lines-of-code streamgraph on the software map — user decisions (2026-11-25)
+
+- User: "For number of lines of code added / deleted, I want a Streamgraph with an option to this existing map to display,
+  and switch on a click with nice transition" (svelteplot.dev streamgraph example). Choices (AskUserQuestion and after a
+  side-by-side page with four variants, deleted): streams per project and per domain compared → "2b" (one stream per
+  project, symlog scale) "with hover tooltips"; added up / deleted down; segmented control.
+- Data rule (rule 3): numbers come only from the committed snapshot (`code_frequency`, GitHub REST stats, default branch).
+  Months before a project's map date are left out (imported history: e.g. pynetworkin from 2013, the tirzepatide fork's
+  upstream months). Known limitation, stated under the chart: every file counts (pynetphorest has ~9.4 M lines added in
+  Nov 2025, very likely data files).
+- svelteplot API used as installed (0.14.2): `ticks` is an array (use `tickSpacing`), AreaY event handlers receive the
+  series' datum and `event.dataX`; the tooltip looks the month's numbers up in the data.
+- New wording, added to the draft labels (D-U24): "Projects" | "Lines of code", "Lines added ↑", "Lines deleted ↓", the
+  caption under the chart, "Lines of code, table view" and its table caption.

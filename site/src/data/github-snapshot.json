@@ -1,10 +1,22 @@
 {
   "commits_window_days": 365,
   "errors": {},
-  "generated_at": "2026-11-25T08:22:19Z",
+  "generated_at": "2026-11-25T09:43:57Z",
   "repos": {
     "acthermal-tumor": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2026-03",
+          1502,
+          13
+        ],
+        [
+          "2026-04",
+          2216,
+          179
+        ]
+      ],
       "commits_recent": 17,
       "commits_total": 17,
       "created_at": "2026-03-17T14:46:21Z",
@@ -21,6 +33,18 @@
     },
     "bachelor-thesis": {
       "archived": true,
+      "code_frequency": [
+        [
+          "2024-12",
+          22,
+          0
+        ],
+        [
+          "2025-01",
+          557,
+          13
+        ]
+      ],
       "commits_recent": 0,
       "commits_total": 9,
       "created_at": "2024-12-16T14:06:28Z",
@@ -34,6 +58,23 @@
     },
     "bio-sea-pearl": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-05",
+          11432,
+          5261
+        ],
+        [
+          "2026-03",
+          3680,
+          932
+        ],
+        [
+          "2026-04",
+          31283,
+          28143
+        ]
+      ],
       "commits_recent": 40,
       "commits_total": 52,
       "created_at": "2025-05-26T11:17:28Z",
@@ -50,6 +91,28 @@
     },
     "cetsax": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-11",
+          24014,
+          3006
+        ],
+        [
+          "2025-12",
+          5293,
+          2720
+        ],
+        [
+          "2026-03",
+          4900,
+          1735
+        ],
+        [
+          "2026-04",
+          7619,
+          1372
+        ]
+      ],
       "commits_recent": 68,
       "commits_total": 106,
       "created_at": "2025-11-17T02:07:39Z",
@@ -66,6 +129,18 @@
     },
     "cna-resistdynamics": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-12",
+          13781,
+          9107
+        ],
+        [
+          "2026-04",
+          122811,
+          116946
+        ]
+      ],
       "commits_recent": 54,
       "commits_total": 54,
       "created_at": "2025-12-23T18:37:18Z",
@@ -82,6 +157,13 @@
     },
     "curvefit-stats": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2026-10",
+          17347,
+          840
+        ]
+      ],
       "commits_recent": 22,
       "commits_total": 22,
       "created_at": "2026-10-12T23:09:55Z",
@@ -98,6 +180,18 @@
     },
     "fast-dp-plotter": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-07",
+          90,
+          0
+        ],
+        [
+          "2026-04",
+          28411,
+          18722
+        ]
+      ],
       "commits_recent": 90,
       "commits_total": 91,
       "created_at": "2025-07-31T11:43:15Z",
@@ -114,6 +208,28 @@
     },
     "kinopt": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-04",
+          8151,
+          2632
+        ],
+        [
+          "2025-05",
+          531,
+          549
+        ],
+        [
+          "2026-01",
+          2423,
+          975
+        ],
+        [
+          "2026-05",
+          36213,
+          14719
+        ]
+      ],
       "commits_recent": 25,
       "commits_total": 60,
       "created_at": "2026-05-19T10:06:54Z",
@@ -127,6 +243,33 @@
     },
     "liver-prediction": {
       "archived": true,
+      "code_frequency": [
+        [
+          "2022-06",
+          1265,
+          789
+        ],
+        [
+          "2022-07",
+          6851,
+          221
+        ],
+        [
+          "2024-03",
+          3,
+          0
+        ],
+        [
+          "2025-01",
+          112,
+          4
+        ],
+        [
+          "2025-03",
+          0,
+          9
+        ]
+      ],
       "commits_recent": 0,
       "commits_total": 38,
       "created_at": "2025-01-18T20:18:42Z",
@@ -140,6 +283,13 @@
     },
     "neuralopt": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2026-11",
+          432874,
+          3127
+        ]
+      ],
       "commits_recent": 67,
       "commits_total": 67,
       "created_at": "2026-11-14T18:48:38Z",
@@ -153,6 +303,23 @@
     },
     "nf-codonanalyzer": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-01",
+          857547,
+          1
+        ],
+        [
+          "2025-05",
+          225590,
+          1007223
+        ],
+        [
+          "2026-04",
+          785519,
+          76145
+        ]
+      ],
       "commits_recent": 25,
       "commits_total": 40,
       "created_at": "2025-01-18T18:54:52Z",
@@ -169,6 +336,33 @@
     },
     "nf-grmap": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2023-01",
+          383,
+          0
+        ],
+        [
+          "2025-01",
+          3146,
+          440
+        ],
+        [
+          "2025-02",
+          31379,
+          8311
+        ],
+        [
+          "2025-05",
+          2164,
+          26644
+        ],
+        [
+          "2026-04",
+          3034,
+          1019
+        ]
+      ],
       "commits_recent": 13,
       "commits_total": 41,
       "created_at": "2023-01-23T16:15:36Z",
@@ -185,6 +379,38 @@
     },
     "nf-illumina2lineage": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2023-09",
+          21,
+          0
+        ],
+        [
+          "2023-10",
+          11129,
+          1324
+        ],
+        [
+          "2025-01",
+          1235,
+          10018
+        ],
+        [
+          "2025-05",
+          3011,
+          2329
+        ],
+        [
+          "2025-12",
+          1539,
+          752
+        ],
+        [
+          "2026-05",
+          5250,
+          1350
+        ]
+      ],
       "commits_recent": 21,
       "commits_total": 80,
       "created_at": "2023-09-26T22:28:39Z",
@@ -201,6 +427,13 @@
     },
     "noisecov": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2026-11",
+          7922,
+          18
+        ]
+      ],
       "commits_recent": 9,
       "commits_total": 9,
       "created_at": "2026-11-20T12:38:42Z",
@@ -214,6 +447,18 @@
     },
     "ode2sbml": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2026-03",
+          3264,
+          74
+        ],
+        [
+          "2026-04",
+          4381,
+          364
+        ]
+      ],
       "commits_recent": 21,
       "commits_total": 21,
       "created_at": "2026-03-30T13:47:08Z",
@@ -230,6 +475,13 @@
     },
     "perl-snippets": {
       "archived": true,
+      "code_frequency": [
+        [
+          "2025-01",
+          1435,
+          5
+        ]
+      ],
       "commits_recent": 0,
       "commits_total": 10,
       "created_at": "2025-01-18T21:19:05Z",
@@ -243,6 +495,53 @@
     },
     "phoskintime": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-03",
+          21587,
+          10591
+        ],
+        [
+          "2025-04",
+          297342,
+          287835
+        ],
+        [
+          "2025-05",
+          4036,
+          3053
+        ],
+        [
+          "2025-11",
+          3239,
+          1145
+        ],
+        [
+          "2025-12",
+          14686,
+          16294
+        ],
+        [
+          "2026-01",
+          40296,
+          17624
+        ],
+        [
+          "2026-03",
+          1665,
+          274
+        ],
+        [
+          "2026-05",
+          43733,
+          32719
+        ],
+        [
+          "2026-06",
+          35520,
+          10595
+        ]
+      ],
       "commits_recent": 254,
       "commits_total": 629,
       "created_at": "2025-03-26T14:40:42Z",
@@ -259,6 +558,23 @@
     },
     "pynetphorest": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2018-10",
+          806009,
+          0
+        ],
+        [
+          "2025-11",
+          9434270,
+          8187844
+        ],
+        [
+          "2026-04",
+          0,
+          338762
+        ]
+      ],
       "commits_recent": 53,
       "commits_total": 69,
       "created_at": "2025-11-10T23:39:55Z",
@@ -275,6 +591,73 @@
     },
     "pynetworkin": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2013-07",
+          73939,
+          805
+        ],
+        [
+          "2013-08",
+          61,
+          19
+        ],
+        [
+          "2013-10",
+          29411,
+          13500
+        ],
+        [
+          "2013-11",
+          342,
+          75
+        ],
+        [
+          "2013-12",
+          2,
+          1
+        ],
+        [
+          "2014-02",
+          23,
+          6
+        ],
+        [
+          "2014-10",
+          535300,
+          9
+        ],
+        [
+          "2015-08",
+          4,
+          17
+        ],
+        [
+          "2024-07",
+          470393,
+          506
+        ],
+        [
+          "2024-08",
+          2594699,
+          46674
+        ],
+        [
+          "2024-09",
+          254333,
+          804891
+        ],
+        [
+          "2025-01",
+          1000815,
+          69911
+        ],
+        [
+          "2026-04",
+          1349119,
+          3540296
+        ]
+      ],
       "commits_recent": 104,
       "commits_total": 135,
       "created_at": "2025-11-11T03:45:06Z",
@@ -291,6 +674,28 @@
     },
     "sequence-aligner": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-03",
+          3511,
+          47
+        ],
+        [
+          "2025-05",
+          39256,
+          30883
+        ],
+        [
+          "2026-03",
+          29544,
+          12806
+        ],
+        [
+          "2026-04",
+          1230,
+          729
+        ]
+      ],
       "commits_recent": 43,
       "commits_total": 99,
       "created_at": "2025-03-20T12:40:50Z",
@@ -307,6 +712,28 @@
     },
     "sequence-ms-aligner": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-06",
+          4837,
+          2987
+        ],
+        [
+          "2026-03",
+          8585,
+          3325
+        ],
+        [
+          "2026-04",
+          830,
+          594
+        ],
+        [
+          "2026-05",
+          1433,
+          584
+        ]
+      ],
       "commits_recent": 15,
       "commits_total": 29,
       "created_at": "2025-06-06T23:39:41Z",
@@ -323,6 +750,23 @@
     },
     "tirzepatide-pbpk": {
       "archived": false,
+      "code_frequency": [
+        [
+          "2025-02",
+          9750,
+          0
+        ],
+        [
+          "2025-03",
+          759034,
+          80
+        ],
+        [
+          "2026-10",
+          919130,
+          729369
+        ]
+      ],
       "commits_recent": 2,
       "commits_total": 9,
       "created_at": "2025-09-14T03:01:09Z",

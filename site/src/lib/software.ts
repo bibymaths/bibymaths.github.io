@@ -28,6 +28,8 @@ const SnapshotRepo = z.object({
   latest_release: z.object({ tag: z.string(), published_at: z.string().nullable() }).nullable(),
   commits_total: z.number().int().nonnegative().nullable(),
   commits_recent: z.number().int().nonnegative().nullable(),
+  /** monthly [YYYY-MM, lines added, lines deleted] on the default branch; null = GitHub has no statistics */
+  code_frequency: z.array(z.tuple([z.string().regex(/^\d{4}-\d{2}$/), z.number().int().nonnegative(), z.number().int().nonnegative()])).nullable().optional(),
 });
 
 const Snapshot = z.object({
@@ -61,12 +63,24 @@ export type SoftwarePoint = {
   linked: boolean;
 };
 
+/** One month of one stream (a domain or a project) for the lines-of-code streamgraph. */
+export type StreamRow = {
+  key: string; // row label (domain) or project id
+  label: string; // shown in the legend/tooltip
+  row: string; // the project's or the domain's map row
+  date: string; // YYYY-MM-01
+  added: number;
+  deleted: number;
+};
+
 export type SoftwareMapData = {
   points: SoftwarePoint[];
   rows: string[];
   generatedAt: string | null;
   commitsWindowDays: number | null;
   excluded: { id: string; reason: string }[];
+  /** lines added/deleted per month, zero-filled; from each repository's map date (started, else created) */
+  streams: { byDomain: StreamRow[]; byProject: StreamRow[] };
 };
 
 // Vite resolves this at build time; an absent file yields an empty object instead of a crash.
@@ -152,5 +166,54 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
     generatedAt: snapshot?.generated_at ?? null,
     commitsWindowDays: snapshot?.commits_window_days ?? null,
     excluded,
+    streams: buildStreams(points, snapshot),
   };
+}
+
+/**
+ * Streams for the lines-of-code view (user request after P4.4): per project and per domain (sum of its
+ * projects), one row per month from the first to the last month with data, zero-filled. Months before a
+ * project's map date (`started`, else the repository's creation month) are left out: lines dated earlier are
+ * imported history (e.g. ports of older projects, forks). Only drawn points count, so private projects never do.
+ */
+function buildStreams(points: SoftwarePoint[], snapshot: Snapshot | null): SoftwareMapData['streams'] {
+  const monthly = new Map<string, Map<string, [number, number]>>(); // project id → YYYY-MM → [added, deleted]
+  for (const p of points) {
+    const cf = snapshot?.repos[p.id]?.code_frequency;
+    if (!cf) continue;
+    const from = p.date.slice(0, 7);
+    const m = new Map<string, [number, number]>();
+    for (const [month, added, deleted] of cf) if (month >= from) m.set(month, [added, deleted]);
+    if (m.size) monthly.set(p.id, m);
+  }
+  const all = [...monthly.values()].flatMap((m) => [...m.keys()]).sort();
+  if (!all.length) return { byDomain: [], byProject: [] };
+  const months: string[] = [];
+  for (let [y, mo] = all[0].split('-').map(Number); `${y}-${String(mo).padStart(2, '0')}` <= all.at(-1)!; mo === 12 ? (y++, (mo = 1)) : mo++)
+    months.push(`${y}-${String(mo).padStart(2, '0')}`);
+
+  const byProject: StreamRow[] = [];
+  const domainSum = new Map<string, Map<string, [number, number]>>();
+  for (const p of points) {
+    const m = monthly.get(p.id);
+    if (!m) continue;
+    const d = domainSum.get(p.row) ?? new Map<string, [number, number]>();
+    domainSum.set(p.row, d);
+    for (const month of months) {
+      const [a, del] = m.get(month) ?? [0, 0];
+      byProject.push({ key: p.id, label: p.title, row: p.row, date: `${month}-01`, added: a, deleted: del });
+      const s = d.get(month) ?? [0, 0];
+      d.set(month, [s[0] + a, s[1] + del]);
+    }
+  }
+  const byDomain: StreamRow[] = [];
+  for (const row of THEMES.map((t) => THEME_SHORT[t])) {
+    const d = domainSum.get(row);
+    if (!d) continue;
+    for (const month of months) {
+      const [a, del] = d.get(month) ?? [0, 0];
+      byDomain.push({ key: row, label: row, row, date: `${month}-01`, added: a, deleted: del });
+    }
+  }
+  return { byDomain, byProject };
 }

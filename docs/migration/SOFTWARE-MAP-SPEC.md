@@ -110,3 +110,21 @@ visible, with a collapsible "Table view" `<details open>`.
 - [ ] Screen reader: map has an accessible name and points to the table; table has caption and headers
 - [ ] `npm run build` green; privacy scan clean; `astro check` clean
 - [ ] D-10 recorded (SveltePlot vs Observable Plot) with the reason
+
+## Second view: "Lines of code" streamgraph (user request after P4.4, D-53)
+
+- Data: the snapshot script also reads `GET /repos/{owner}/{name}/stats/code_frequency` for each curated public
+  repository and stores `code_frequency: [["YYYY-MM", added, deleted], …]` (months with any change; `null` when GitHub
+  has no statistics: 202 after all retries, 204, or 10,000+ commits). Never computed at build time.
+- `software.ts` `streams.byProject` / `streams.byDomain`: monthly rows, zero-filled, counted from each project's map date
+  (`started`, else the repository's creation month); earlier months are imported history and are left out.
+- Drawing (svelteplot): `AreaY`, `stack { offset: 'diverging', order: 'inside-out' }`, `curve: 'monotone-x'`; lines added
+  above the centre line, deleted below; one stream per project, coloured by domain; y = symlog (constant 1000) with true
+  values on the axis; same x domain and height as the projects view. Hover tooltip: project, domain, month, exact added
+  and deleted for that month (from the data).
+- Switch: segmented control "Projects" | "Lines of code" (aria-pressed); the views scale into/out of the centre line with a
+  fade (0 ms with prefers-reduced-motion). Hidden without JS.
+- Text equivalent: `LinesList.astro` (`<details>` "Lines of code, table view"): per project lines added, deleted, months
+  with changes, first–last month.
+- Caveat shown under the chart: GitHub counts every file (data, notebooks, generated files); symlog areas are not
+  proportional.
