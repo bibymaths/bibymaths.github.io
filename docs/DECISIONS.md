@@ -1210,3 +1210,13 @@ The user's list before merging PR #4, with the answers to the follow-up question
   same domain are not in the list and stay checked (13 of 14; SequenceMSAligner was already excluded). Checked: all 33
   absolute own-site URLs in dist/ are excluded, the doc sites are not, other hosts are untouched. A new top-level
   section of the site must be added to the list.
+
+## D-84 Timestamps to the second — fix after the second deploy (2026-11-26)
+- The deploy after #5 (run 45724411196) failed in the build: the privacy scan found CV forbidden string #9 (a short
+  decimal string, see D-73) in llms.txt. The cause was the build time in the provenance stamp (D-81), written with
+  milliseconds (e.g. "…:12.345Z"): whether a build time contains a forbidden decimal is chance, so local builds and
+  the PR check passed while the deploy's did not. api/cv.json ("generated") had the same weakness. Nothing was
+  published; GitHub Pages kept the Hugo site.
+- Fix: the build time, the JSON "generated" fields and the Atom fallback "updated" are written to the second
+  (isoNow in src/lib/machine.ts), so they hold no decimal point. scripts/check_machine_outputs.py now fails the build
+  if any machine-readable output has a sub-second timestamp, so the failure cannot come back by chance.

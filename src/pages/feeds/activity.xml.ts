@@ -8,7 +8,7 @@
  */
 import type { APIRoute } from 'astro';
 import { SITE } from '../../lib/site';
-import { abs, conferences, posts, publications } from '../../lib/machine';
+import { abs, conferences, isoNow, posts, publications } from '../../lib/machine';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const stamp = (day: string) => `${day}T00:00:00Z`;
@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
     .sort((a, b) => b.updated.localeCompare(a.updated))
     .slice(0, 50);
 
-  const updated = entries[0]?.updated ?? new Date().toISOString();
+  const updated = entries[0]?.updated ?? isoNow();
   const xml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${esc(abs('/feeds/activity.xml'))}</id>
