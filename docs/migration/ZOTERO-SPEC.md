@@ -142,6 +142,9 @@ VERIFY, THEN STOP
 
 ## To settle with the user when P4.7 starts (added when recording)
 
+Settled on 2026-11-25 (D-29): 1 yes, 2 yes, 3 the email stays in data/zotero.yaml (private repository) and
+is never rendered into the built site.
+
 1. **People and affiliations (CLAUDE.md rule 2).** The chart publishes other people's names (Zotero
    creatorSummary) and their first-author institution at publication. These are facts about published
    works, not claims of a relationship with the user. Rule 2, though, forbids adding affiliations the user
