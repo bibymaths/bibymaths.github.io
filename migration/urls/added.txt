@@ -2,3 +2,13 @@
 # One per line: "<path>  <decision id> <short note>". The decision must exist in docs/migration/DECISIONS.md.
 /software/index/  D-23 full package index (P3.3b, user spec)
 /metrics/software.json  D-30 distribution statistics, read back by scripts/update_metrics.py --deployed-snapshot
+/images/social/site.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/blog.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/conferences.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/posters.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/talks.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/phoskintime.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/tirzepatide-pbpk.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/mishra-koenig-2025-tirzepatide.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/mishra-2025-masters-thesis.png  D-61 og:image card made by CI outside the Hugo build (D-U7)
+/images/social/mishra-2019-prostate.png  D-61 og:image card made by CI outside the Hugo build (D-U7)

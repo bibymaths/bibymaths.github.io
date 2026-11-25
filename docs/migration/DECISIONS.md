@@ -859,3 +859,14 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Raised with the user at the same time: the snapshot covers the whole Zotero library with no collection filter, so
   items from collections the user called private may appear (as author, institution and DOI only).
 - User: "acknowledged". The snapshot stays as published (no collection filter).
+
+## D-61 D-U7: the 10 CI-only social-card URLs are protected by the parity check — user decision (2026-11-25)
+- The live site serves 11 URLs that Hugo's CI makes outside the Hugo build, so migration/urls/hugo.txt (the P0.2
+  build inventory) lacks them. /metrics/software.json is already required (D-30). The other 10 are the og:image
+  cards /images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,
+  mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png, linked from every shared
+  page preview.
+- They go into migration/urls/added.txt (required URLs outside the Hugo baseline), not into hugo.txt, so hugo.txt stays
+  the exact Hugo-build inventory. `npm run parity` fails if any of them is missing from the build. The Astro build
+  already produces all 10 (site/scripts/social_cards.py, D-39).
+- User: "add them" (after the recommendation to use added.txt).
