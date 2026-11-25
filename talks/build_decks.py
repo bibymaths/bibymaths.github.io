@@ -61,9 +61,12 @@ def talks() -> list[dict]:
         if o.get("type") != "Presentation" or not o.get("file"):
             continue
         pdf = next((d / o["file"] for d in PDF_DIRS if (d / o["file"]).is_file()), None)
-        if pdf is None:
-            raise SystemExit(f"{o['id']}: PDF {o['file']} not found in {', '.join(map(str, PDF_DIRS))}")
-        out.append({"id": o["id"], "slug": o["id"].removeprefix("talk-"), "title": o["title"], "pdf": pdf})
+        slug = o["id"].removeprefix("talk-")
+        if pdf is None and not (OUT / slug / "slides").is_dir():
+            raise SystemExit(f"{o['id']}: PDF {o['file']} not found in {', '.join(map(str, PDF_DIRS))} and no slides yet")
+        # pdf None: the PDF is gone (not published since D-67; Hugo's static/ removed at cutover); the committed
+        # slides are kept and checked against the deck
+        out.append({"id": o["id"], "slug": slug, "title": o["title"], "pdf": pdf})
     return out
 
 
@@ -231,6 +234,8 @@ def write_qmd(t: dict, n: int, w: float, h: float, texts: list[tuple[str, str]])
 
 
 def convert(t: dict, force: bool) -> dict:
+    if t["pdf"] is None:
+        return {"pages": len(list((OUT / t["slug"] / "slides").glob("slide-*.svg"))), "converted": 0, "mutool": 0, "shrunk": 0}
     n, w, h = pdf_info(t["pdf"])
     slides = OUT / t["slug"] / "slides"
     slides.mkdir(parents=True, exist_ok=True)
@@ -286,8 +291,8 @@ def tree_digest(root: Path) -> str:
 def check(selected: list[dict]) -> list[str]:
     problems = []
     for t in selected:
-        n, _, _ = pdf_info(t["pdf"])
         svgs = sorted((OUT / t["slug"] / "slides").glob("slide-*.svg"))
+        n = pdf_info(t["pdf"])[0] if t["pdf"] else len(svgs)
         if len(svgs) != n:
             problems.append(f"{t['slug']}: {len(svgs)} SVG slides, PDF has {n} pages")
         page = OUT / t["slug"] / "index.html"
@@ -318,7 +323,7 @@ def main() -> int:
     if problems:
         print("build_decks: check failed:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 1
-    total = sum(pdf_info(t["pdf"])[0] for t in selected)
+    total = sum(len(list((OUT / t["slug"] / "slides").glob("slide-*.svg"))) for t in selected)
     print(f"build_decks: {len(selected)} decks, {total} slides; SVG count = PDF page count, one section per slide")
     return 0
 

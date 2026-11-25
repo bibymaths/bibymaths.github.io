@@ -4,10 +4,11 @@
  * github/poster/report shortcodes of content/posters/index.md). The card carries the poster's id, so
  * every /posters/#poster-… link from conference_outputs.yaml still lands on it.
  * Order: A0 frame (thumbnail), venue in mono, the heading and text from the MDX (verbatim, as children),
- * "Presented at" when the output has a conference, then the links: "Poster PDF", "GitHub ↗" (never for
- * a protected or private repository, rule 2) and "Report" when a report belongs to the poster.
- * The frame is also a link to the PDF for the mouse; it is out of the tab order and hidden from
- * assistive technology, because "Poster PDF" is the same link.
+ * "Presented at" when the output has a conference, then the links: "Poster" (the full poster as SVG, D-67; the old
+ * PDF URL serves a stub that links back here), "GitHub ↗" (never for a protected or private repository, rule 2) and
+ * "Report" when a report belongs to the poster. All open in a new tab.
+ * The frame is also a link to the poster for the mouse; it is out of the tab order and hidden from
+ * assistive technology, because "Poster" is the same link.
  */
 import { getEntry } from 'astro:content';
 import PosterFrame from './PosterFrame.astro';
@@ -23,11 +24,12 @@ interface Props {
   /** venue line, from the poster's own text */
   venue: string;
   /** poster PDF, same URL as on Hugo */
-  pdf: string;
+  /** the poster as one SVG (scripts/poster_svgs.py), e.g. /posters/<id>.svg */
+  svg: string;
   github?: string;
 }
 
-const { id, venue, pdf, github } = Astro.props;
+const { id, venue, svg, github } = Astro.props;
 const output = await getEntry('conferenceOutputs', id);
 if (!output) throw new Error(`[PosterCard] ${Astro.url.pathname}: no conference output "${id}" in data/conference_outputs.yaml.`);
 const repo = github && !isHiddenRepo(github, await privateProjectIds()) ? github : undefined;
@@ -35,7 +37,7 @@ const reports = REPORTS.filter((r) => r.poster === id);
 ---
 
 <article class="poster" id={id}>
-  <a class="poster__frame" href={pdf} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+  <a class="poster__frame" href={svg} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
     <PosterFrame id={id} title={output.data.title} width={360} />
   </a>
   <p class="poster__venue">{venue}</p>
@@ -44,7 +46,7 @@ const reports = REPORTS.filter((r) => r.poster === id);
   </div>
   {output.data.conference && <PresentedAt conference={output.data.conference} />}
   <nav class="poster__links" aria-label={`Links for ${output.data.title}`}>
-    <a href={pdf} target="_blank" rel="noopener noreferrer"><Icon name="article" />Poster PDF</a>
+    <a href={svg} target="_blank" rel="noopener noreferrer"><Icon name="article" />Poster</a>
     {repo && <a href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" />GitHub ↗</a>}
     {reports.map((r) => <a href={r.url} target="_blank" rel="noopener noreferrer"><Icon name="report" />Report</a>)}
   </nav>

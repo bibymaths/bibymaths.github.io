@@ -18,6 +18,7 @@ counts as missing. migration/urls/hugo.txt stays an exact inventory of the Hugo 
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import sys
 from pathlib import Path
@@ -83,7 +84,10 @@ def load_approved_drops(file: Path = APPROVED_DROPS) -> dict[str, str]:
         line = line.split("#", 1)[0].strip() if line.lstrip().startswith("#") else line.strip()
         if not line:
             continue
-        path, _, note = line.partition(" ")
+        # "<path>  <decision id> <note>": two or more spaces end the path, which may contain single spaces
+        # (Hugo's talk PDFs, D-67); lines with one space still work
+        parts = re.split(r"\s{2,}", line, maxsplit=1)
+        path, note = (parts[0], parts[1]) if len(parts) == 2 else (line.partition(" ")[0], line.partition(" ")[2])
         ids = [t for t in note.split() if t.startswith("D-")]
         if not ids or not all(f"## {i} " in decisions for i in ids):
             raise SystemExit(f"{file.name}:{n}: {path} must cite a decision id that exists in DECISIONS.md")

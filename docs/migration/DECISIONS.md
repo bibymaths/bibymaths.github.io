@@ -976,3 +976,24 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - /software/index/ rows of those projects: a container icon (like the other resource icons) linking to the package page,
   and a `docker pull ghcr.io/bibymaths/<name>` line with the same copy button as `pip install`. integrity.ts fails the
   build if a package names an unknown or private project.
+
+## D-67 P5.3 talk and poster PDFs replaced — user decisions per URL group (2026-11-25)
+- Constraint shown to the user: GitHub Pages cannot redirect a `.pdf` URL (a meta-refresh page is HTML; an HTML file
+  named `….pdf` is served as a broken PDF). Options per group: keep, one-page stub PDF, or drop. The facts per URL
+  (size, pages, where Hugo linked it, its replacement) were listed first: each was linked only from /presentations/ or
+  /posters/.
+- 14 talk PDFs (/presentations/<name>.pdf): user "2nd option & each presentation talk opens in another window of the
+  browser" → **dropped** (approved drops, migration/urls/approved-drops.txt, D-67); the SVG decks replace them
+  (P5.2). /presentations/: the title opens the deck in a new window (target _blank, "(slides, open in a new window)" for
+  screen readers); no "PDF ↓". sync_static.py no longer copies them; a talk must have a deck (build error otherwise).
+  data/conference_outputs.yaml keeps `file` (Hugo, rule R26) until cutover; talks/build_decks.py keeps the committed
+  slides when the PDF is gone.
+- 3 poster PDFs (/images/posters/*.pdf): user "One-page stub PDF" → each poster is one SVG at /posters/<id>.svg
+  (site/scripts/poster_svgs.py: the decks' converter and photo limit; 1.0, 1.0 and 5.0 MB), shown via "Poster" (opens in a
+  new tab) and the frame; the old URL serves a 1.3 KB A4 PDF with the title, "This poster is now on the website, as an
+  image you can zoom:" and a link to https://bibymaths.github.io/posters/#<id> (clickable URI annotation). The frame
+  thumbnails stay the committed PNGs (D-31).
+- 3 report PDFs (/files/*_IFA_2023.pdf): user "Keep the PDFs" → unchanged.
+- The originals stay in git history (no rewrite; D-U2). At cutover they are removed from Hugo's static/ instead of moved
+  (CUTOVER.md step 2), and rule R26 / validation case conference-output-missing-file (talk `file` must exist) is changed
+  then to accept a deck, since the talk PDFs will not exist.

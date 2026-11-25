@@ -43,3 +43,17 @@
 /signal/sitemap.xml  D-28 /signal retired: asset, feed or file of the sub-site (its pages redirect to /)
 /signal/tags/index.xml  D-28 /signal retired: asset, feed or file of the sub-site (its pages redirect to /)
 /assets/css/stylesheet.a113ba20cd657b48cabcdb8c19add06502a8903b56dbb88ecba89778bbab9f2c.css  D-41 Hugo/PaperMod content-hashed stylesheet, unused by the new site
+/presentations/Bayesian Cancer Classification using Machine Learning.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Castor Oil.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Clinical Data Management of Prostate Cancer.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Dynamic Programming.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Exploratory Data Analysis & Machine Learning in Data Science.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Genomic Circuits (Advances & Prospects).pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Human Evolution.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Linear Models.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Liver Prediction.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Nucleic Acid Matrices.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/SARS-CoV-2 genome assembly.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Simulations of Prokaryotic Genetic Circuits.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Sugarcane.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it
+/presentations/Support Vector Machines.pdf  D-67 talk PDF replaced by its SVG deck; user chose to drop it

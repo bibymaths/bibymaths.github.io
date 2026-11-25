@@ -3,8 +3,8 @@
  * The presentations on /presentations/ (port of layouts/_default/presentations.html, PAGE-DESIGNS
  * "Gallery"): every conference output of type Presentation, in data order. Each `<li id="talk-…">`
  * keeps the anchor that conference_outputs.url points to. The title opens the talk's slide deck
- * (/presentations/<slug>/, built by talks/build_decks.py, P5.2) when it exists, otherwise the PDF (Hugo's
- * "Open PDF"); "PDF ↓" downloads the PDF (Hugo's "Download"). The PDFs keep their URLs (/presentations/<file>).
+ * (/presentations/<slug>/, built by talks/build_decks.py, P5.2) in a new window (user, D-67). The talk PDFs are not
+ * on the new site (approved drops, D-67); data/conference_outputs.yaml keeps `file` for Hugo until cutover.
  * Hugo's embedded PDF preview is not kept (PAGE-DESIGNS). "Presented at" appears when an output has
  * a conference, as in Hugo.
  */
@@ -20,24 +20,20 @@ const talks = inDataOrder(
 );
 const deckOf = (id: string) => `/presentations/${id.replace(/^talk-/, '')}/`;
 const hasDeck = (id: string) => resolvePublicFile(`${deckOf(id)}index.html`) !== null;
-// a talk needs a PDF (`file`) or a deck (talks/README.md)
-const missing = talks.filter((t) => !t.data.file && !hasDeck(t.id)).map((t) => t.id);
-if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations with neither "file" nor a deck in talks/: ${missing.join(', ')}`);
+// every talk is a deck (talks/README.md); PDFs are not published any more (D-67)
+const missing = talks.filter((t) => !hasDeck(t.id)).map((t) => t.id);
+if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations without a deck (run python3 talks/build_decks.py): ${missing.join(', ')}`);
 ---
 
 <ol class="talks">
   {
     talks.map((t) => {
-      const pdf = t.data.file ? encodeURI(`/presentations/${t.data.file}`) : null;
-      const deck = hasDeck(t.id) ? deckOf(t.id) : null;
       return (
         <li id={t.id}>
-          <a class="talks__title" href={(deck ?? pdf)!}>{t.data.title}</a>{' '}
-          {pdf && (
-            <a class="talks__pdf" href={pdf} download aria-label={`Download PDF: ${t.data.title}`}>
-              PDF ↓
-            </a>
-          )}
+          <a class="talks__title" href={deckOf(t.id)} target="_blank" rel="noopener noreferrer">
+            {t.data.title}
+            <span class="visually-hidden"> (slides, open in a new window)</span>
+          </a>
           {t.data.conference && <PresentedAt conference={t.data.conference} />}
         </li>
       );
@@ -53,7 +49,7 @@ if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: pr
   }
   .talks li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 0 var(--space-4);
     border-top: var(--border-width) solid var(--color-border);
@@ -81,19 +77,5 @@ if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: pr
   .talks__title:hover {
     color: var(--color-accent);
     text-decoration: underline;
-  }
-  .talks__pdf {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding-inline: var(--space-2);
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    white-space: nowrap;
-    text-decoration: none;
-  }
-  .talks__pdf:hover {
-    color: var(--color-accent);
   }
 </style>

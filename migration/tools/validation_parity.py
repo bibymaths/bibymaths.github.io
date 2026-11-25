@@ -163,6 +163,9 @@ def make_workspace(tmp: Path) -> Path:
 
     shutil.copytree(site_src, root / "site", ignore=ignore)
     (root / "site" / "node_modules").symlink_to(REPO / "site" / "node_modules", target_is_directory=True)
+    # the committed talk decks (P5.2): /presentations/ requires a deck per talk (D-67); linked, not copied (87 MB)
+    if (site_src / "public" / "presentations").is_dir():
+        (root / "site" / "public" / "presentations").symlink_to(site_src / "public" / "presentations", target_is_directory=True)
     return root
 
 
