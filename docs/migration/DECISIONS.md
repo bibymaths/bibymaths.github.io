@@ -155,6 +155,7 @@ lines as the Hugo partial: wording, order, `en-US` thousands separators, " · st
 collection date. It never fetches. `src/components/catalog/ProjectCard.astro` renders them and is reused in
 P3.1. This is not the software map, whose numbers still come only from `github-snapshot.json`.
 Open: refreshing the numbers in the new deploy workflow at cutover (D-U12).
+User approved this source on 2026-11-25 (D-U14).
 
 ## D-19 Home page, header and card changes from the user's review — accepted (2026-11-25, P2.4 round 1)
 User request: remove the headline "Mechanistic models and scientific software for signalling dynamics,
