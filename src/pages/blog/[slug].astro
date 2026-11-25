@@ -1,0 +1,15 @@
+---
+/** /blog/<slug>/ — blog posts whose URL is under /blog/ (P3.6; layout in PostPage, P3.6b restyles it). */
+import { getCollection } from 'astro:content';
+import PostPage from '../../components/blog/PostPage.astro';
+import { postPath, postSection, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft && postSection(p) === 'blog');
+  return posts.map((post) => ({ params: { slug: postPath(post).split('/').filter(Boolean)[1] }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+---
+
+<PostPage post={post} />

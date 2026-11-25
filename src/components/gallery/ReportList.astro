@@ -1,0 +1,63 @@
+---
+/**
+ * The reports from Hugo's /posters/ page (src/lib/gallery.ts REPORTS): below the poster gallery on
+ * /posters/, and as the "Reports" column on /presentations/. Each item keeps its anchor id on /posters/
+ * only (`withIds`), so ids stay unique per page. Links open the PDF in a new tab, as Hugo's did.
+ */
+import Icon from '../ui/Icon.astro';
+import { REPORTS } from '../../lib/gallery';
+
+interface Props {
+  withIds?: boolean;
+}
+
+const { withIds = false } = Astro.props;
+---
+
+<ul class="reports">
+  {
+    REPORTS.map((r) => (
+      <li id={withIds ? r.id : undefined}>
+        <a href={r.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="report" />
+          <span>{r.title}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .reports {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reports li {
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: var(--space-4);
+  }
+  .reports li:last-child {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .reports li:target {
+    background: var(--color-surface);
+  }
+  .reports a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-2);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .reports a:hover span {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .reports :global(svg) {
+    flex: none;
+    color: var(--color-muted);
+  }
+</style>

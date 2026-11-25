@@ -1,0 +1,109 @@
+---
+/**
+ * Static, accessible equivalent of the "Lines of code" streamgraph (always in the HTML, works without JS):
+ * per project, lines added and deleted on the default branch from the project's start date, their net
+ * (added − deleted; can be negative, and GitHub counts every file, so it is not the code size), the number of
+ * months with changes and the first and last such month. Same numbers as the streamgraph (src/lib/software.ts
+ * streams, from the snapshot's code_frequency).
+ */
+import type { SoftwareMapData } from '../../lib/software';
+import { formatMonth } from '../../lib/format';
+
+interface Props {
+  data: SoftwareMapData;
+}
+const { data } = Astro.props;
+const nf = new Intl.NumberFormat('en-US');
+
+type Total = { label: string; row: string; added: number; deleted: number; months: string[] };
+const totals = new Map<string, Total>();
+for (const r of data.streams.byProject) {
+  const t = totals.get(r.key) ?? { label: r.label, row: r.row, added: 0, deleted: 0, months: [] };
+  t.added += r.added;
+  t.deleted += r.deleted;
+  if (r.added || r.deleted) t.months.push(r.date);
+  totals.set(r.key, t);
+}
+const groups = data.rows
+  .map((row) => ({ row, items: [...totals.values()].filter((t) => t.row === row && t.months.length).sort((a, b) => b.added + b.deleted - (a.added + a.deleted)) }))
+  .filter((g) => g.items.length);
+---
+
+{
+  groups.length > 0 && (
+    <details class="lines-list">
+      <summary>Lines of code, table view</summary>
+      <table>
+        <caption id="software-lines-table">Lines added and deleted per project on the default branch, from the project's start date. Net = added − deleted over that period; it can be negative and is not the size of the code (GitHub counts every file). Code size: see the Code size column above.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col" class="num">Lines added</th>
+            <th scope="col" class="num">Lines deleted</th>
+            <th scope="col" class="num">Net</th>
+            <th scope="col" class="num">Months with changes</th>
+            <th scope="col">From – to</th>
+          </tr>
+        </thead>
+        {groups.map((g) => (
+          <tbody>
+            <tr>
+              <th scope="rowgroup" colspan="6" class="label">{g.row}</th>
+            </tr>
+            {g.items.map((t) => (
+              <tr>
+                <th scope="row">{t.label}</th>
+                <td class="num">{nf.format(t.added)}</td>
+                <td class="num">{nf.format(t.deleted)}</td>
+                <td class="num">{t.added - t.deleted >= 0 ? '+' : '−'}{nf.format(Math.abs(t.added - t.deleted))}</td>
+                <td class="num">{t.months.length}</td>
+                <td>{formatMonth(t.months[0])} – {formatMonth(t.months.at(-1)!)}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </details>
+  )
+}
+
+<style>
+  .lines-list {
+    margin-top: var(--space-4);
+  }
+  summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  .lines-list > table {
+    display: block;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    margin-top: var(--space-3);
+  }
+  caption {
+    text-align: start;
+    color: var(--color-muted);
+    padding-bottom: var(--space-2);
+  }
+  th,
+  td {
+    text-align: start;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+    vertical-align: top;
+  }
+  .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  th[scope='rowgroup'] {
+    padding-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+/**
+ * /about/ — "Editorial" (PAGE-DESIGNS "About", P3.7a; no research connections, D-35). Thin route: the pages entry
+ * (src/content/pages/about/index.md) gives the head (pageHead) and the body.
+ * User, 2026-11-26 (D-74): no portrait, greeting or link list; the content takes the full width. The H1 is "About"
+ * (styled as the eyebrow; the headline "I make biological dynamics computationally tractable" was removed). "What I
+ * read" (the research-areas chart) comes first, then the body in serif.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageByPath, pageHead } from '../../lib/pages';
+import ResearchAreas from '../../components/charts/ResearchAreas.astro';
+
+const entry = await pageByPath('/about/');
+const head = await pageHead(entry);
+const { Content } = await render(entry);
+---
+
+<BaseLayout {...head}>
+  <article class="about">
+    <h1 class="eyebrow">{entry.data.headline ?? entry.data.title}</h1>
+    <ResearchAreas />
+    <div class="about__body prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    min-width: 0; /* lets wide content (the research-areas chart) scroll in its own box on phones */
+  }
+  .about > h1.eyebrow {
+    margin: 0 0 var(--space-4);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+  /* space between the chart's caption and the text that follows */
+  .about :global(.research-areas) {
+    margin-block-end: var(--space-8);
+  }
+  .about__body {
+    max-width: 46rem;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  .about__body :global(> p:first-child) {
+    font-size: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .about__body {
+      font-size: 1.25rem;
+    }
+    .about__body :global(> p:first-child) {
+      font-size: 1.375rem;
+    }
+  }
+  .about__body :global(h2) {
+    font-family: var(--font-sans);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+</style>

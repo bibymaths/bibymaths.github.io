@@ -1,0 +1,189 @@
+---
+/**
+ * /portfolio/ — CV "Timeline" (PAGE-DESIGNS "CV", P3.7b). Thin route.
+ * Head, title and intro sentence: the section entry
+ * src/content/pages/sections/portfolio.md (Hugo content/portfolio/_index.md), verbatim.
+ * Timeline: data/cv.yaml (wording from docs/migration/CV-CONTEXT.md §3–§9; choices in docs/CV-DECISIONS.md).
+ * "Research profile" and "Selected outputs" are not shown on this page (user, D-64: covered by /about/ and
+ * /publications/); the CV PDF (scripts/cv_pdf.py) still has them. The portrait and profile links are those of Hugo's
+ * `portfolio-photo` shortcode, as text links. User, 2026-11-26: the profile links sit in one line under the intro
+ * sentence, the portrait spans the height of the intro up to that line, and "Technical competencies" is replaced by a
+ * dotted map of the places in the CV (src/lib/cv.ts, components/cv/DottedMap.svelte).
+ */
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CvTimeline from '../../components/cv/CvTimeline.astro';
+import DottedMap from '../../components/cv/DottedMap.svelte';
+import { placesFromCv } from '../../lib/cv';
+import Icon from '../../components/ui/Icon.astro';
+import { SITE } from '../../lib/site';
+import photo from '../../assets/photo.png';
+
+const entry = await getEntry('pages', 'sections/portfolio');
+if (!entry) throw new Error('src/content/pages/sections/portfolio.md is missing (the /portfolio/ section entry).');
+const body = entry.body ?? '';
+const intro = body.match(/<div class="cv-callout">.*?<p>(.*?)<\/p>/)?.[1];
+if (!intro) throw new Error('src/content/pages/sections/portfolio.md: the cv-callout intro sentence is missing.');
+const places = placesFromCv((await getCollection('cv')).map((e) => e.data.org ?? '').filter(Boolean));
+/** the CV keeps its URL (SITE.cvPath); the saved file is named by the update date, like the original CV file
+ * name (Abhinav_Mishra_CV_DD_MM_YYYY.pdf; user, 2026-11-26) */
+const [cvY, cvM, cvD] = SITE.cvUpdated.split('-');
+const cvFile = `Abhinav_Mishra_CV_${cvD}_${cvM}_${cvY}.pdf`;
+/** Europe to South Asia: all three places with room for their labels */
+const MAP_REGION = { lat: { min: 5, max: 62 }, lng: { min: -12, max: 100 } };
+
+/** the links of Hugo's portfolio-photo shortcode, same order and URLs */
+const profileLinks = [
+  { label: 'GitHub', href: 'https://github.com/bibymaths' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bibymaths' },
+  { label: 'X', href: 'https://x.com/shadytoyou' },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0005-3179-7408' },
+  { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Abhinav-Mishra-16?ev=hdr_xprf' },
+];
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/portfolio/index.xml">
+  <div class="cv">
+    <header class="cv__header">
+      <div class="cv__portrait">
+        <Image src={photo} alt="Abhinav Mishra" widths={[200, 400]} sizes="200px" class="cv__photo" loading="eager" />
+      </div>
+      <div class="cv__intro">
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>{entry.data.title}</h1>
+        <p class="cv__lead">{intro}</p>
+        <ul class="cv__profiles" aria-label="Profiles">
+          {
+            profileLinks.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a class="cv__download" href={SITE.cvPath} download={cvFile} aria-label={`Download CV (PDF, ${cvFile})`}>
+              <Icon name="download" size={14} />
+              CV
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <section aria-labelledby="cv-timeline">
+      <h2 id="cv-timeline" class="visually-hidden">Timeline</h2>
+      <CvTimeline />
+    </section>
+
+    <section class="cv__section" aria-labelledby="cv-places">
+      <h2 id="cv-places">Locations</h2>
+      <figure class="cv__map">
+        <DottedMap places={places} region={MAP_REGION} title="Map of Berlin, Solan and Hyderabad" />
+        <figcaption>
+          <ul class="cv__places">
+            {
+              places.map((p) => (
+                <li>
+                  <strong>{p.where}</strong> · {p.institutions.join(', ')}
+                </li>
+              ))
+            }
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .cv {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .cv__header {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .cv__portrait :global(.cv__photo) {
+    display: block;
+    width: 160px;
+    height: auto;
+    border-radius: 20px;
+  }
+  @media (min-width: 60rem) {
+    .cv__header {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+    /* the portrait runs from the top of the intro down to the line of profile links */
+    .cv__portrait {
+      align-self: stretch;
+      position: relative;
+    }
+    .cv__portrait :global(.cv__photo) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+  }
+  .cv__profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv__profiles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .cv__intro h1 {
+    margin: var(--space-1) 0 0;
+  }
+  .cv__lead {
+    max-width: var(--measure);
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+  .cv__profiles .cv__download {
+    gap: 0.3em;
+  }
+
+  .cv__section h2 {
+    margin: 0 0 var(--space-4);
+  }
+
+  .cv__map {
+    margin: 0;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .cv__places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  .cv__places strong {
+    color: var(--color-text);
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+/**
+ * /conferences/ body (PAGE-DESIGNS "Conferences", within D-24). Groups by `section` (upcoming, submitted,
+ * attended), dates ascending; group headings and eyebrows are Hugo's (conference-catalog.html).
+ * With no conferences at all, the empty state from PAGE-DESIGNS is shown instead; its explanation line is
+ * Hugo's empty-state sentence (no new wording besides the draft-label heading).
+ */
+import { getCollection } from 'astro:content';
+import ConferencePass from './ConferencePass.astro';
+import Icon from '../ui/Icon.astro';
+
+const events = await getCollection('conferences');
+const outputs = await getCollection('conferenceOutputs');
+const byDate = (a: (typeof events)[number], b: (typeof events)[number]) => a.data.start_date.localeCompare(b.data.start_date);
+const GROUPS = [
+  { section: 'upcoming', id: 'upcoming-conferences', eyebrow: 'Next meetings', heading: 'Upcoming / Planned' },
+  { section: 'submitted', id: 'submitted-conferences', eyebrow: 'In review', heading: 'Submitted / Awaiting Decision' },
+  { section: 'attended', id: 'attended-conferences', eyebrow: 'Archive', heading: 'Attended' },
+] as const;
+const groups = GROUPS.map((g) => ({ ...g, events: events.filter((e) => e.data.section === g.section).sort(byDate) })).filter(
+  (g) => g.events.length > 0,
+);
+const outputsFor = (id: string) => outputs.filter((o) => o.data.conference === id);
+const posters = outputs.filter((o) => o.data.type === 'Poster');
+---
+
+{
+  groups.length > 0 ? (
+    groups.map((g) => (
+      <section class="conf-group" aria-labelledby={g.id}>
+        <p class="eyebrow">{g.eyebrow}</p>
+        <h2 id={g.id}>{g.heading}</h2>
+        <div class="conf-group__list">
+          {g.events.map((event) => (
+            <ConferencePass event={event} outputs={outputsFor(event.id)} />
+          ))}
+        </div>
+      </section>
+    ))
+  ) : (
+    <section class="conf-empty" aria-labelledby="conf-empty-title">
+      <Icon name="calendar" size={32} />
+      <h2 id="conf-empty-title">Upcoming meetings appear here once participation is confirmed.</h2>
+      <p>No planned conference attendance has been approved for public display yet.</p>
+      <p class="conf-empty__actions">
+        <a class="conf-empty__primary" href="/presentations/">
+          Posters &amp; talks archive <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about/">Get in touch</a>
+      </p>
+      {posters.length > 0 && (
+        <>
+          <h3>Posters presented</h3>
+          <ul>
+            {posters.map((p) => (
+              <li>
+                <a href={p.data.url}>{p.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .conf-group {
+    margin-block: var(--space-7);
+  }
+  .conf-group h2 {
+    margin: var(--space-1) 0 var(--space-4);
+  }
+  .conf-group .eyebrow {
+    margin: 0;
+  }
+  .conf-group__list {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .conf-empty {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 48rem;
+    margin-block: var(--space-6);
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+  .conf-empty h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--step-2);
+  }
+  .conf-empty p {
+    margin: 0;
+  }
+  .conf-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+  }
+  .conf-empty__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .conf-empty__primary {
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    text-decoration: none;
+  }
+</style>

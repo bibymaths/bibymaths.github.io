@@ -1,7 +1,0 @@
-{{- $project := .Get "project" -}}
-{{- $posts := where site.RegularPages "Section" "blog" -}}
-{{- $related := slice -}}
-{{- range $posts }}{{ if in (.Params.related_projects | default (slice)) $project }}{{ $related = $related | append . }}{{ end }}{{ end -}}
-{{- if $related -}}
-<section class="related-entities"><h2>Related writing</h2><ul>{{ range $related }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></section>
-{{- end -}}

@@ -1,0 +1,139 @@
+---
+/**
+ * Hugo shortcode `output-detail` (id) with partial `output-actions`: one output from
+ * data/outputs.yaml on its /publications/<id>/ page. Same parts and order as
+ * layouts/shortcodes/output-detail.html: type eyebrow, the citation as lead, the resource links
+ * (DOI, PDF, Code, Data, Documentation, PyPI; only those present), the Cite / BibTeX disclosure,
+ * and "Related project:" (the project's write-up, else its card on /projects/).
+ * The citation and BibTeX are printed verbatim, never generated.
+ * Differences from Hugo: a site icon before each unchanged link label (as ProjectResources, D-22);
+ * "Copy BibTeX" works (Hugo's detail pages loaded no script for it) and is shown only with JS;
+ * a code link to a protected or private repository is never rendered (CLAUDE.md rule 2).
+ */
+import { getEntry } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import CopyButton from '../ui/CopyButton.astro';
+import { outputResources, privateProjectIds } from '../../lib/outputs';
+
+interface Props {
+  /** output id in data/outputs.yaml */
+  id: string;
+}
+
+const { id } = Astro.props;
+const output = await getEntry('outputs', id);
+if (!output) {
+  throw new Error(`[OutputDetail] ${Astro.url.pathname}: no output with id "${id}" in data/outputs.yaml; fix the id prop.`);
+}
+const o = output.data;
+
+let project: { title: string; href: string } | undefined;
+if (o.project) {
+  const entry = await getEntry('projects', o.project);
+  if (!entry) throw new Error(`[OutputDetail] outputs.yaml: ${id}: unknown project "${o.project}".`);
+  // the research write-ups (D-65) and /projects/ (D-72) were removed; the project's row on /software/index/ is its page
+  project = { title: entry.data.title, href: `/software/index/#${entry.data.slug}` };
+}
+const resources = outputResources(o, await privateProjectIds());
+const bibtexId = `bibtex-${id}`;
+---
+
+<div class="output-detail">
+  <p class="eyebrow">{o.type}</p>
+  {o.citation && <p class="output-detail__lead">{o.citation}</p>}
+  {
+    resources.length > 0 && (
+      <nav class="output-detail__links" aria-label={`Resources for ${o.title}`}>
+        {resources.map((r) => (
+          <a href={r.href} target="_blank" rel="noopener noreferrer">
+            <Icon name={r.icon} />
+            {r.label}
+          </a>
+        ))}
+      </nav>
+    )
+  }
+  {
+    (o.citation || o.bibtex) && (
+      <details class="output-detail__cite">
+        <summary>Cite{o.bibtex && ' / BibTeX'}</summary>
+        {o.citation && <p>{o.citation}</p>}
+        {o.bibtex && <pre><code id={bibtexId}>{o.bibtex}</code></pre>}
+        {o.bibtex && <CopyButton from={bibtexId} label="Copy BibTeX" ariaLabel={`Copy BibTeX for ${o.title}`} />}
+      </details>
+    )
+  }
+  {
+    project && (
+      <p class="output-detail__project">
+        <strong>Related project:</strong> <a href={project.href}>{project.title}</a>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .output-detail {
+    margin-block: var(--space-6);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .output-detail > * {
+    margin: 0;
+  }
+  .output-detail > * + * {
+    margin-block-start: var(--space-4);
+  }
+  .output-detail__lead {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .output-detail__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+  .output-detail__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .output-detail__links a:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* list-item keeps the disclosure triangle; padding gives a 44 px target */
+  .output-detail__cite summary {
+    display: list-item;
+    padding-block: 0.75rem;
+    line-height: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .output-detail__cite > p {
+    margin: var(--space-3) 0;
+  }
+  .output-detail__cite pre {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-4);
+    overflow-x: auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-bg);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,8 @@
+# Quarto project for the talk decks (P5.2, D-63). `python3 talks/build_decks.py` renders every deck into _site/ and
+# copies the HTML (and the shared site_libs/) into site/public/presentations/, where the slides already are.
+project:
+  type: default
+  output-dir: _site
+  render:
+    - "*/index.qmd"
+    - "!_template/"

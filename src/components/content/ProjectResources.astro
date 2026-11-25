@@ -1,0 +1,76 @@
+---
+/**
+ * Hugo shortcode `project-resources` (id): the resource links of one project from
+ * data/projects.yaml, in the order and wording of layouts/shortcodes/project-resources.html.
+ * Privacy (CLAUDE.md rule 2): GitHub only for repo_visibility: public with a repo, and never for a
+ * protected repository (src/lib/privacy.ts).
+ */
+import { getCollection, getEntry } from 'astro:content';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { isHiddenRepo, publicTitle } from '../../lib/privacy';
+
+interface Props {
+  /** project id in data/projects.yaml */
+  id: string;
+}
+
+const { id } = Astro.props;
+const project = await getEntry('projects', id);
+if (!project) {
+  throw new Error(`[ProjectResources] ${Astro.url.pathname}: no project with id "${id}" in data/projects.yaml; fix the id prop.`);
+}
+const p = project.data;
+const privateIds = (await getCollection('projects', (e) => e.data.repo_visibility === 'private')).flatMap((e) => [e.id, e.data.slug]);
+
+interface Resource {
+  label: string;
+  href: string;
+  icon: IconName;
+}
+const resources: Resource[] = [
+  p.repo_visibility === 'public' && p.repo && !isHiddenRepo(p.repo, privateIds) ? { label: 'GitHub', href: p.repo, icon: 'code' } : null,
+  p.docs ? { label: 'Documentation', href: p.docs, icon: 'book' } : null,
+  p.pypi ? { label: 'PyPI', href: `https://pypi.org/project/${p.pypi}/`, icon: 'package' } : null,
+  p.doi && p.repo_visibility === 'public' ? { label: 'DOI', href: `https://doi.org/${p.doi}`, icon: 'link' } : null, // D-58
+  p.publication ? { label: 'Publication', href: p.publication, icon: 'article' } : null,
+  p.report ? { label: 'Report', href: p.report, icon: 'report' } : null,
+].filter((r): r is Resource => r !== null);
+const headingId = `resources-${id}`;
+---
+
+<section class="dossier-resources" aria-labelledby={headingId}>
+  <h2 id={headingId}>Resources</h2>
+  <nav class="resource-links" aria-label={`Resources for ${publicTitle(p.title, p.theme, p.repo_visibility === 'private')}`}>
+    {
+      resources.map((r) => (
+        <a href={r.href} target="_blank" rel="noopener noreferrer">
+          <Icon name={r.icon} />
+          {r.label}
+        </a>
+      ))
+    }
+  </nav>
+</section>
+
+<style>
+  .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--color-accent);
+  }
+</style>

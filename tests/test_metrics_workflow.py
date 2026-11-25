@@ -1,30 +1,40 @@
-"""Structural checks for the existing single GitHub Pages deployment workflow."""
+"""Structural checks for the GitHub Pages deployment workflow (Astro site, installed at cutover, D-30).
+
+Replaces the Hugo-era tests/test_metrics_workflow.py, which read .github/workflows/hugo.yaml.
+Same guarantees: monthly refresh through the snapshot workflow (D-71), statistics collected and validated before the build, no pushes or
+commits from the deploy, cache restore/save share a key, the CV export never publishes candidates.
+"""
 from pathlib import Path
 import unittest
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
+WORKFLOW=ROOT/'.github/workflows/deploy.yml'
+BUILD='Build (cards, astro check, build, Pagefind, privacy scan)'
 
 
 class WorkflowTests(unittest.TestCase):
     def test_schedule_and_existing_deployment_preserved(self):
         # BaseLoader preserves the YAML 'on' key instead of YAML 1.1 boolean coercion.
-        d=yaml.load((ROOT/'.github/workflows/hugo.yaml').read_text(),Loader=yaml.BaseLoader)
-        self.assertEqual(d['on']['schedule'],[{'cron':'17 3 * * 0'}])
+        d=yaml.load(WORKFLOW.read_text(),Loader=yaml.BaseLoader)
+        # monthly (D-71): no schedule of its own; it runs after the monthly snapshot workflow and on push
+        self.assertNotIn('schedule',d['on'])
+        self.assertEqual(d['on']['workflow_run']['workflows'],['Refresh GitHub snapshot'])
+        snap=yaml.load((ROOT/'.github/workflows/github-snapshot.yml').read_text(),Loader=yaml.BaseLoader)
+        self.assertEqual(snap['on']['schedule'],[{'cron':'17 3 1 * *'}])
         self.assertIn('push',d['on']); self.assertIn('workflow_dispatch',d['on'])
         self.assertEqual(d['permissions'],{'contents':'read','pages':'write','id-token':'write'})
         self.assertEqual(d['jobs']['deploy']['needs'],'build')
         self.assertEqual(d['jobs']['deploy']['steps'][0]['uses'],'actions/deploy-pages@v4')
         steps=d['jobs']['build']['steps']; names=[s.get('name') for s in steps]
-        for name in ['Validate curated public data','Scan repository with Gitleaks','Generate social preview cards',
-                     'Build with Hugo','Generate static search index','Validate public build privacy','Check generated-site links','Upload artifact']:
+        for name in ['Install and test research metrics tools','Collect and validate research metrics',
+                     'Scan repository with Gitleaks',BUILD,'Check links']:
             self.assertIn(name,names)
-        self.assertLess(names.index('Collect and validate research metrics'),names.index('Build with Hugo'))
-        self.assertLess(names.index('Build with Hugo'),names.index('Generate static search index'))
+        self.assertLess(names.index('Collect and validate research metrics'),names.index(BUILD))
         self.assertFalse(any('git push' in s.get('run','') or 'git commit' in s.get('run','') for s in steps))
 
     def test_cache_and_export_do_not_publish_candidates(self):
-        d=yaml.load((ROOT/'.github/workflows/hugo.yaml').read_text(),Loader=yaml.BaseLoader)
+        d=yaml.load(WORKFLOW.read_text(),Loader=yaml.BaseLoader)
         steps=d['jobs']['build']['steps']
         restore=next(s for s in steps if s.get('uses')=='actions/cache/restore@v4')
         save=next(s for s in steps if s.get('uses')=='actions/cache/save@v4')

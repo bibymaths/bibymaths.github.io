@@ -1,0 +1,108 @@
+---
+/**
+ * Static, accessible equivalent of the software map. Always in the HTML (works without JS).
+ * Columns per SOFTWARE-MAP-SPEC.md: Project, Domain, Started, Stars, Commits (12 mo), Last push, Status, plus
+ * Code size (GitHub language statistics, D-54);
+ * grouped by row (domain), sorted by date.
+ */
+import type { SoftwareMapData } from '../../lib/software';
+import { formatBytes, formatCount, formatMonth } from '../../lib/format';
+
+interface Props {
+  data: SoftwareMapData;
+}
+const { data } = Astro.props;
+const groups = data.rows
+  .map((row) => ({
+    row,
+    points: data.points.filter((p) => p.row === row).sort((a, b) => a.date.localeCompare(b.date)),
+  }))
+  .filter((g) => g.points.length > 0);
+---
+
+<details class="software-list" open>
+  <summary>Table view</summary>
+  <table>
+    <caption id="software-map-table">Research software, by domain and start date</caption>
+    <thead>
+      <tr>
+        <th scope="col">Project</th>
+        <th scope="col">Domain</th>
+        <th scope="col">Started</th>
+        <th scope="col" class="num">Stars</th>
+        <th scope="col" class="num">Commits (12 mo)</th>
+        <th scope="col">Last push</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="num">Code size</th>
+      </tr>
+    </thead>
+    {
+      groups.map((g) => (
+        <tbody>
+          <tr>
+            <th scope="rowgroup" colspan="8" class="label">{g.row}</th>
+          </tr>
+          {g.points.map((p) => (
+            <tr>
+              <th scope="row">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</th>
+              <td>{p.theme}</td>
+              <td>
+                {formatMonth(p.date)}
+                {p.dateSource === 'github-created' && <span class="note"> (repo created)</span>}
+              </td>
+              <td class="num">{formatCount(p.stars)}</td>
+              <td class="num">{formatCount(p.commits12m)}</td>
+              <td>{p.lastPush ? formatMonth(p.lastPush) : '—'}</td>
+              <td>{p.status}{p.archived ? ' · archived' : ''}</td>
+              <td class="num">{p.codeBytes !== null ? `${formatBytes(p.codeBytes)} · ${p.languages[0].name}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</details>
+
+<style>
+  .software-list {
+    margin-top: var(--space-5);
+  }
+  summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  .software-list > table {
+    display: block;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    margin-top: var(--space-3);
+  }
+  caption {
+    text-align: start;
+    color: var(--color-muted);
+    padding-bottom: var(--space-2);
+  }
+  th,
+  td {
+    text-align: start;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+    vertical-align: top;
+  }
+  .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    color: var(--color-muted);
+  }
+  th[scope='rowgroup'] {
+    padding-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+/**
+ * The presentations on /presentations/ (port of layouts/_default/presentations.html, PAGE-DESIGNS
+ * "Gallery"): every conference output of type Presentation, in data order. Each `<li id="talk-…">`
+ * keeps the anchor that conference_outputs.url points to. The title opens the talk's slide deck
+ * (/presentations/<slug>/, built by talks/build_decks.py, P5.2) in a new window (user, D-67). The talk PDFs are not
+ * on the new site (approved drops, D-67); data/conference_outputs.yaml keeps `file` for Hugo until cutover.
+ * Hugo's embedded PDF preview is not kept (PAGE-DESIGNS). "Presented at" appears when an output has
+ * a conference, as in Hugo.
+ */
+import { getCollection } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+import PresentedAt from '../content/PresentedAt.astro';
+import { resolvePublicFile } from '../../lib/paths';
+
+const talks = inDataOrder(
+  await getCollection('conferenceOutputs', (o) => o.data.type === 'Presentation'),
+  'conference_outputs.yaml',
+  'outputs',
+);
+const deckOf = (id: string) => `/presentations/${id.replace(/^talk-/, '')}/`;
+const hasDeck = (id: string) => resolvePublicFile(`${deckOf(id)}index.html`) !== null;
+// every talk is a deck (talks/README.md); PDFs are not published any more (D-67)
+const missing = talks.filter((t) => !hasDeck(t.id)).map((t) => t.id);
+if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations without a deck (run python3 talks/build_decks.py): ${missing.join(', ')}`);
+---
+
+<ol class="talks">
+  {
+    talks.map((t) => {
+      return (
+        <li id={t.id}>
+          <a class="talks__title" href={deckOf(t.id)} target="_blank" rel="noopener noreferrer">
+            {t.data.title}
+            <span class="visually-hidden"> (slides, open in a new window)</span>
+          </a>
+          {t.data.conference && <PresentedAt conference={t.data.conference} />}
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .talks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .talks li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0 var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: var(--space-4);
+  }
+  .talks li:last-child {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .talks li:target {
+    background: var(--color-surface);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  .talks li > :global(.presented-at) {
+    grid-column: 1 / -1;
+    margin: 0 0 var(--space-3) var(--space-2);
+  }
+  .talks__title {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-2);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .talks__title:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+</style>

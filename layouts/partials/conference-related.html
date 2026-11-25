@@ -1,2 +1,0 @@
-{{- $conference := .id -}}{{- $related := where site.Data.conference_outputs.outputs "conference" $conference -}}
-{{- if $related }}<section class="conference-related"><h4>Presented at this conference</h4><ul>{{ range $related }}<li><a href="{{ .url }}">{{ .title }}</a> <span>· {{ .type }}</span></li>{{ end }}</ul></section>{{ end -}}

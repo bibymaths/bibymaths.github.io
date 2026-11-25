@@ -1,0 +1,47 @@
+---
+/**
+ * Drop-in section for /software/ (P4.3): heading, the map island, data-as-of caption and the
+ * static table. svelteplot version (SoftwareMap.svelte), chosen by the user in P4.4 (D-10);
+ * SoftwareMapPlot.svelte (Observable Plot) stays in the repository as the fallback.
+ */
+import { getSoftwareMapData } from '../../lib/software';
+import { formatDate } from '../../lib/format';
+import SoftwareMap from './SoftwareMap.svelte';
+import SoftwareList from './SoftwareList.astro';
+import LinesList from './LinesList.astro';
+
+const data = await getSoftwareMapData();
+---
+
+<section class="software-map" aria-labelledby="software-map-title">
+  <p class="eyebrow">Research software map</p>
+  <h2 id="software-map-title">Projects by domain and time</h2>
+  {
+    data.points.length > 0 ? (
+      <>
+        <SoftwareMap client:visible points={data.points} rows={data.rows} generatedAt={data.generatedAt} streams={data.streams} streamGroup="project" streamScale="symlog" />
+        <p class="map-caption">
+          {data.generatedAt
+            ? `GitHub data as of ${formatDate(data.generatedAt)}. Commit counts cover each repository's default branch.`
+            : 'GitHub statistics are not available yet (no snapshot).'}
+          {' '}Circle size: stars. Faded: no commits in the last 12 months. Click a circle to open the project.
+        </p>
+        <SoftwareList data={data} />
+        <LinesList data={data} />
+      </>
+    ) : (
+      <p>No projects to show yet.</p>
+    )
+  }
+</section>
+
+<style>
+  .software-map {
+    margin-block: var(--space-6) var(--space-7);
+  }
+  .map-caption {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    max-width: var(--measure);
+  }
+</style>

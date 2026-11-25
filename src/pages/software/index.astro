@@ -1,0 +1,46 @@
+---
+/**
+ * /software/ — methods transit map + quick search (P3.3b, D-23). The map is server-rendered; the quick
+ * search is a Svelte island. Hugo's /software/ wording now lives on /software/index/ (user decision).
+ */
+import { getEntry } from 'astro:content';
+import SoftwareLayout from '../../layouts/SoftwareLayout.astro';
+import TransitMap from '../../components/software/TransitMap.astro';
+import QuickSearch from '../../components/software/QuickSearch.svelte';
+import { getTools } from '../../lib/tools';
+import { MAP_LINES } from '../../lib/taxonomy';
+
+const section = await getEntry('pages', 'sections/software');
+if (!section) throw new Error('src/content/pages/sections/software.md is missing (the /software/ section entry).');
+const tools = await getTools();
+import ExploreLink from '../../components/ui/ExploreLink.astro';
+---
+
+<SoftwareLayout title={section.data.title} description={section.data.description} image={section.data.image} rss="/software/index.xml">
+  <header class="sw-head">
+    <h1>{section.data.title}</h1>
+    {section.data.description && <p class="sw-head__lede">{section.data.description}</p>}
+    <QuickSearch client:idle mode="dialog" total={tools.length} tags={MAP_LINES} />
+  </header>
+
+  <TransitMap tools={tools} />
+
+  <p class="sw-more"><ExploreLink href="/software/index/">Open the full index</ExploreLink></p>
+</SoftwareLayout>
+
+<style>
+  .sw-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-end: var(--space-6);
+  }
+  .sw-head h1 {
+    margin: 0;
+  }
+  .sw-head__lede {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step-1);
+  }
+</style>

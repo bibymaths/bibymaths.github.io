@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-25T17:23:14Z",
+  "packages": [
+    {
+      "image": "ghcr.io/bibymaths/bio-sea-pearl",
+      "name": "bio-sea-pearl",
+      "project": "bio-sea-pearl",
+      "url": "https://github.com/users/bibymaths/packages/container/package/bio-sea-pearl"
+    },
+    {
+      "image": "ghcr.io/bibymaths/cetsax",
+      "name": "cetsax",
+      "project": "cetsax",
+      "url": "https://github.com/users/bibymaths/packages/container/package/cetsax"
+    },
+    {
+      "image": "ghcr.io/bibymaths/cna-resistdynamics",
+      "name": "cna-resistdynamics",
+      "project": "cna-resistdynamics",
+      "url": "https://github.com/users/bibymaths/packages/container/package/cna-resistdynamics"
+    },
+    {
+      "image": "ghcr.io/bibymaths/codonanalyzer",
+      "name": "codonanalyzer",
+      "project": "nf-codonanalyzer",
+      "url": "https://github.com/users/bibymaths/packages/container/package/codonanalyzer"
+    },
+    {
+      "image": "ghcr.io/bibymaths/pynetworkin",
+      "name": "pynetworkin",
+      "project": "pynetworkin",
+      "url": "https://github.com/users/bibymaths/packages/container/package/pynetworkin"
+    }
+  ]
+}

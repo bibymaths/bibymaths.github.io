@@ -1,0 +1,4014 @@
+{
+  "area_method": "openalex_primary_topic_subfield",
+  "counts": [
+    {
+      "area": "Biophysics & imaging",
+      "n": 13,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "n": 1,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "n": 4,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "n": 5,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "n": 1,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 1,
+      "quarter": "2024-Q2"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 6,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 12,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 23,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 8,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "n": 5,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "n": 7,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "n": 2,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "n": 16,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "n": 5,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "n": 1,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "n": 13,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "n": 7,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "n": 19,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "n": 8,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "n": 3,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "n": 18,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "n": 6,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "n": 1,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Other topics",
+      "n": 12,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Other topics",
+      "n": 4,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Other topics",
+      "n": 3,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Other topics",
+      "n": 5,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Other topics",
+      "n": 3,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "n": 1,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "n": 3,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "n": 9,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "n": 6,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "n": 5,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 1,
+      "quarter": "2025-Q3"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 19,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 23,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 14,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 11,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "n": 3,
+      "quarter": "2026-Q4"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "n": 21,
+      "quarter": "2025-Q4"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "n": 17,
+      "quarter": "2026-Q1"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "n": 6,
+      "quarter": "2026-Q2"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "n": 10,
+      "quarter": "2026-Q3"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "n": 16,
+      "quarter": "2026-Q4"
+    }
+  ],
+  "generated_at": "2026-11-25T10:46:36Z",
+  "items": [
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Abi Nahed et al.",
+      "doi": "10.1007/978-1-0716-4284-9_2",
+      "institution": "Inserm",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Anandamurugan et al.",
+      "doi": "10.1016/j.bpj.2025.09.024",
+      "institution": "University of Freiburg",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Bendel et al.",
+      "doi": "10.1038/s41467-024-53195-4",
+      "institution": "University of Basel",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Crocker et al.",
+      "doi": "10.1042/bst20190347",
+      "institution": "University of Bristol",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Engel et al.",
+      "doi": "10.1371/journal.pcbi.1005900",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cell Image Analysis Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Gao et al.",
+      "doi": "10.1126/sciadv.adz4291",
+      "institution": "First Affiliated Hospital of Xi'an Jiaotong University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cellular Mechanics and Interactions"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Holm",
+      "doi": "10.1002/pro.3749",
+      "institution": "University of Helsinki",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Holm",
+      "doi": "10.1093/bioinformatics/btz536",
+      "institution": "University of Helsinki",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Lin et al.",
+      "doi": "10.1126/science.ade2574",
+      "institution": "New York University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Longden et al.",
+      "doi": "10.1016/j.celrep.2020.108657",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cell Image Analysis Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Molina et al.",
+      "doi": "10.1126/science.1233606",
+      "institution": "Karolinska Institutet",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "thermodynamics and calorimetric analyses"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Nahed et al.",
+      "doi": "10.1016/j.bpj.2024.11.2373",
+      "institution": "Inserm",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Schrangl et al.",
+      "doi": "10.3791/63124",
+      "institution": "TU Wien",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Jafarinia et al.",
+      "doi": "10.1038/s41540-024-00414-9",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Hippo pathway signaling and YAP/TAZ"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Arruda et al.",
+      "doi": "10.1038/s41540-026-00648-9",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cellular Mechanics and Interactions"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Chen and Chang",
+      "doi": "10.1016/j.isci.2026.116089",
+      "institution": "National Taiwan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Lee et al.",
+      "doi": "10.1016/j.celrep.2026.117267",
+      "institution": "National University of Singapore",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cellular Mechanics and Interactions"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Neill et al.",
+      "doi": "10.1158/2159-8290.cd-23-1173",
+      "institution": "Baylor College of Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Microtubule and mitosis dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Fadaei et al.",
+      "doi": "10.1093/bioinformatics/btag487",
+      "institution": "Ludwig Cancer Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Ling et al.",
+      "doi": "10.1126/sciadv.aed6844",
+      "institution": "Cornell University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Litvinov et al.",
+      "doi": "10.1093/bioinformatics/btag448",
+      "institution": "SIB Swiss Institute of Bioinformatics",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Nardi et al.",
+      "doi": "10.1016/j.isci.2026.117435",
+      "institution": "Centre National de la Recherche Scientifique",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Advanced Fluorescence Microscopy Techniques"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Ramasamy et al.",
+      "doi": "10.1002/pro.70376",
+      "institution": "Université Libre de Bruxelles",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Biophysics & imaging",
+      "area_source": "openalex",
+      "author": "Perthold et al.",
+      "doi": "10.1021/acs.jcim.6c01771",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q4",
+      "topic": "Protein Structure and Dynamics"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Asati et al.",
+      "doi": "10.1515/jib-2018-0080",
+      "institution": "Jaypee University of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2024-Q2",
+      "topic": "Prostate Cancer Treatment and Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Bianchini et al.",
+      "doi": "10.1038/nrclinonc.2016.66",
+      "institution": "IRCCS Ospedale San Raffaele",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Breast Cancer Treatment Studies"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Creixell et al.",
+      "doi": "10.1016/j.cell.2015.08.056",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cancer Genomics and Diagnostics"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Gross et al.",
+      "doi": "10.1172/jci76094",
+      "institution": "Blueprint Medicines (United States)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cancer Mechanisms and Therapy"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Hockings et al.",
+      "doi": "10.1158/0008-5472.can-25-0351",
+      "institution": "Queen Mary University of London",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Ovarian cancer diagnosis and treatment"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Jones et al.",
+      "doi": "10.1126/sciadv.add0636",
+      "institution": "Institute of Cancer Research",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cancer-related Molecular Pathways"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Tripathi and Jain",
+      "doi": "10.1016/j.humgen.2025.201447",
+      "institution": "Jaypee Institute of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cancer-related molecular mechanisms research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Alečković et al.",
+      "doi": "10.1158/1535-7163.mct-23-0303",
+      "institution": "Brigham and Women's Hospital",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Cancer Immunotherapy and Biomarkers"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Chakroborty et al.",
+      "doi": "10.1016/j.isci.2025.114561",
+      "institution": "Åbo Akademi University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Cancer Genomics and Diagnostics"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Gatti et al.",
+      "doi": "10.3934/cpaa.2026043",
+      "institution": "University of Modena and Reggio Emilia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Huang et al.",
+      "doi": "10.1038/s41467-021-22481-w",
+      "institution": "Tisch Cancer Institute",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Cancer Genomics and Diagnostics"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Jiménez et al.",
+      "doi": "10.15252/msb.202110588",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Cancer-related Molecular Pathways"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Laurie and Lu",
+      "doi": "10.1038/s41540-023-00317-1",
+      "institution": "Genentech",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Mageed",
+      "doi": "10.22105/cand.2025.512116.1195",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q1",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Maher et al.",
+      "doi": "10.1038/s41597-024-03965-y",
+      "institution": "University College Dublin",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Neuroblastoma Research and Treatments"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Morandell et al.",
+      "doi": "10.1002/pmic.200800204",
+      "institution": "Innsbruck Medical University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "HER2/EGFR in Cancer Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Sang and Zhao",
+      "doi": "10.1016/j.isci.2026.114826",
+      "institution": "Fudan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Cancer Immunotherapy and Biomarkers"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Shah et al.",
+      "doi": "10.1158/0008-5472.can-20-2044",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Prostate Cancer Treatment and Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Tu et al.",
+      "doi": "10.1126/scisignal.adr4063",
+      "institution": "Beth Israel Deaconess Medical Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "PI3K/AKT/mTOR signaling in cancer"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Chamseddine and Rejniak",
+      "doi": "10.1002/wsbm.1461",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Ciarletta et al.",
+      "doi": "10.1007/978-3-319-42679-2",
+      "institution": "Politecnico di Milano",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "De Melo Oliveira et al.",
+      "doi": "10.1016/j.isci.2026.116195",
+      "institution": "Johns Hopkins University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cancer, Hypoxia, and Metabolism"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Enderling",
+      "doi": "10.1016/j.jtbi.2026.112375",
+      "institution": "The University of Texas MD Anderson Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Fan et al.",
+      "doi": "10.1186/s12885-026-15691-2",
+      "institution": "Texas A&M University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cancer Cells and Metastasis"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Hanahan",
+      "doi": "10.1158/2159-8290.cd-21-1059",
+      "institution": "Ludwig Cancer Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cancer Cells and Metastasis"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Hanahan and Weinberg",
+      "doi": "10.1016/j.cell.2011.02.013",
+      "institution": "University of California, San Francisco",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cancer Cells and Metastasis"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Hanahan and Weinberg",
+      "doi": "10.1016/s0092-8674(00)81683-9",
+      "institution": "University of California, San Francisco",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cancer Cells and Metastasis"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Hyrsova et al.",
+      "doi": "10.1080/03602532.2016.1188936",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Drug Transport and Resistance Mechanisms"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Jaehnig et al.",
+      "doi": "10.1016/j.xcrm.2025.102154",
+      "institution": "Baylor College of Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "HER2/EGFR in Cancer Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Karolak and Rejniak",
+      "doi": "10.1007/978-3-319-60511-1_10",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Karolak et al.",
+      "doi": "10.1098/rsif.2017.0703",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Kulesza et al.",
+      "doi": "10.1007/s10928-024-09930-x",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Marzban et al.",
+      "doi": "10.1038/s41540-024-00438-1",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Olumoyin and Rejniak",
+      "doi": "10.48550/arxiv.2510.13431",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Pasetto et al.",
+      "doi": "10.1101/2022.07.10.499460",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Pérez-Velázquez and Rejniak",
+      "doi": "10.3389/fphys.2020.00319",
+      "institution": "Technical University of Munich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Rejniak",
+      "doi": "10.1007/978-3-319-42023-3",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1007/s00204-021-03177-y",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Drug Transport and Resistance Mechanisms"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Suveges et al.",
+      "doi": "10.3389/fams.2021.680029",
+      "institution": "University of Dundee",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Uchida et al.",
+      "doi": "10.1126/scisignal.adu5769",
+      "institution": "University of Pennsylvania",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "PI3K/AKT/mTOR signaling in cancer"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "West et al.",
+      "doi": "10.3389/fimmu.2024.1323319",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Wieland and Hasenauer",
+      "doi": "10.1007/s00285-025-02229-6",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical Biology Tumor Growth"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Creixell et al.",
+      "doi": "10.1016/j.celrep.2026.117717",
+      "institution": "University of California, Los Angeles",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Lung Cancer Treatments and Mutations"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Duback et al.",
+      "doi": "10.1016/j.omta.2026.201803",
+      "institution": "Northeastern University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "CAR-T cell therapy research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Gu et al.",
+      "doi": "10.1093/bioinformatics/btag222",
+      "institution": "Mila - Quebec Artificial Intelligence Institute",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "MicroRNA in disease regulation"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Kohli et al.",
+      "doi": "10.1016/j.celrep.2026.118029",
+      "institution": "Institute of Cancer Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Cancer, Hypoxia, and Metabolism"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Mochmann et al.",
+      "doi": "10.1038/s41417-024-00785-5",
+      "institution": "Pathologisches Institut",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Acute Myeloid Leukemia Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Ni and Rui",
+      "doi": "10.1016/j.omton.2026.201281",
+      "institution": "University of Wisconsin–Madison",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Chronic Lymphocytic Leukemia Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Pittarello and Hervey-Jumper",
+      "doi": "10.1126/scitranslmed.aei7803",
+      "institution": "University of California, San Francisco",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Cancer, Stress, Anesthesia, and Immune Response"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Wu et al.",
+      "doi": "10.1016/j.isci.2026.116809",
+      "institution": "First Affiliated Hospital Zhejiang University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Chronic Lymphocytic Leukemia Research"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Jentsch et al.",
+      "doi": "10.1038/s41598-020-58267-1",
+      "institution": "Technische Universität Darmstadt",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Cancer-related Molecular Pathways"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Konrath et al.",
+      "doi": "10.1371/journal.pcbi.1007901",
+      "institution": "Max Delbrück Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Cancer-related Molecular Pathways"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Roadnight Sheehan et al.",
+      "doi": "10.1371/journal.pcbi.1012570",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Chronic Myeloid Leukemia Treatments"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Sheehan et al.",
+      "doi": "10.1002/pro.70219",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Chronic Myeloid Leukemia Treatments"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Zheng et al.",
+      "doi": "10.1016/j.isci.2026.117768",
+      "institution": "Women's Hospital, School of Medicine, Zhejiang University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Cancer, Hypoxia, and Metabolism"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Birkedal et al.",
+      "doi": "10.1098/rstb.2021.0321",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Bonnardel et al.",
+      "doi": "10.1016/j.immuni.2019.08.017",
+      "institution": "Ghent University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Liver physiology and pathology"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Branovets et al.",
+      "doi": "10.1152/ajpheart.00106.2025",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Laasmaa et al.",
+      "doi": "10.1113/jp284515",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Mashima and Kabasawa",
+      "doi": "10.1007/978-1-4684-4703-3_79",
+      "institution": "Juntendo University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiomyopathy and Myosin Studies"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Shikhaleva et al.",
+      "doi": "10.1109/cic.2015.7408651",
+      "institution": "Institute of Immunology and Physiology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Širinov et al.",
+      "doi": "10.1016/j.bpj.2024.11.3190",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Cardiomyopathy and Myosin Studies"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Melo-Braga et al.",
+      "doi": "10.1016/j.jprot.2026.105607",
+      "institution": "Universidade Federal de Minas Gerais",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Renin-Angiotensin System Studies"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Rombouts et al.",
+      "doi": "10.1038/s41467-025-62918-0",
+      "institution": "Université Libre de Bruxelles",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Physiological and biochemical adaptations"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Andersen et al.",
+      "doi": "10.1007/s00285-023-01942-4",
+      "institution": "Roskilde University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Parathyroid Disorders and Treatments"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Bangsgaard et al.",
+      "doi": "10.3934/mbe.2023207",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Parathyroid Disorders and Treatments"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Buonocunto et al.",
+      "doi": "10.1113/jp284439",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Cai and Heijman",
+      "doi": "10.1097/cd9.0000000000000155",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Atrial Fibrillation Management and Outcomes"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Cai et al.",
+      "doi": "10.1016/j.medj.2025.100896",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Atrial Fibrillation Management and Outcomes"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Colman et al.",
+      "doi": "10.3389/fphys.2022.836622",
+      "institution": "University of Leeds",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Heijman",
+      "doi": "10.1093/cvr/cvag027",
+      "institution": "Medical University of Graz",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Atrial Fibrillation Management and Outcomes"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Heijman et al.",
+      "doi": "10.1093/cvr/cvab138",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Atrial Fibrillation Management and Outcomes"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Heijman et al.",
+      "doi": "10.1161/circresaha.122.321858",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Lakrisenko et al.",
+      "doi": "10.64898/2026.02.12.705506",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pain Mechanisms and Treatments"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Meier et al.",
+      "doi": "10.1113/jp288659",
+      "institution": "Maastricht University Medical Centre",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Rahm et al.",
+      "doi": "10.1161/circep.125.013775",
+      "institution": "University Hospital Heidelberg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Sutanto and Heijman",
+      "doi": "10.3390/cells11071090",
+      "institution": "SUNY Downstate Health Sciences University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Tomek et al.",
+      "doi": "10.1101/2025.03.24.645031",
+      "institution": "University of Oxford",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Trayanova et al.",
+      "doi": "10.1152/physrev.00017.2023",
+      "institution": "Johns Hopkins University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Wu et al.",
+      "doi": "10.1093/cvr/cvu055",
+      "institution": "Montreal Heart Institute",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cardiac electrophysiology and arrhythmias"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Brown et al.",
+      "doi": "10.1126/sciadv.aec7066",
+      "institution": "Virginia Commonwealth University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Adipose Tissue and Metabolism"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Courjaret et al.",
+      "doi": "10.1016/j.isci.2026.116955",
+      "institution": "Weill Cornell Medical College in Qatar",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Ion Channels and Receptors"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Jin et al.",
+      "doi": "10.1126/scisignal.aeh6852",
+      "institution": "The University of Texas MD Anderson Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Pain Mechanisms and Treatments"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Lee et al.",
+      "doi": "10.1016/j.celrep.2026.118051",
+      "institution": "The Hospital for Sick Children",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Ion Transport and Channel Regulation"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Xu et al.",
+      "doi": "10.1016/j.isci.2026.117457",
+      "institution": "Chinese Academy of Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Liver Disease Diagnosis and Treatment"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Snijders et al.",
+      "doi": "10.1002/cnm.70209",
+      "institution": "Laurentius Ziekenhuis",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Hemodynamic Monitoring and Therapy"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Alber et al.",
+      "doi": "10.1038/s41746-019-0193-y",
+      "institution": "University of California, Riverside",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Ansmann",
+      "doi": "10.1063/1.5019320",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Numerical Solvers for Ordinary Differential Equations"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Blank and Deb",
+      "doi": "10.1109/access.2020.2990567",
+      "institution": "Michigan State University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Multi-Objective Optimization Algorithms"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Brunton et al.",
+      "doi": "10.1073/pnas.1517384113",
+      "institution": "University of Washington",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Cranmer",
+      "doi": "10.48550/arxiv.2305.01582",
+      "institution": "Princeton University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Evolutionary Algorithms and Applications"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Ektefaie et al.",
+      "doi": "10.1038/s42256-023-00624-6",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Graph Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Heinonen et al.",
+      "doi": "10.48550/arxiv.1803.04303",
+      "institution": "Helsinki Institute for Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gaussian Processes and Bayesian Inference"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Iwanaga et al.",
+      "doi": "10.18174/sesmo.18155",
+      "institution": "Australian National University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Probabilistic and Robust Engineering Design"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Karniadakis et al.",
+      "doi": "10.1038/s42254-021-00314-5",
+      "institution": "Brown University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Naser and Alavi",
+      "doi": "10.1007/s44150-021-00015-8",
+      "institution": "Clemson University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Machine Learning and Data Classification"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Petzold",
+      "doi": "10.1137/0904010",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2025-Q4",
+      "topic": "Numerical Solvers for Ordinary Differential Equations"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Singh et al.",
+      "doi": "10.1016/j.critrevonc.2025.104984",
+      "institution": "Jaypee Institute of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "AI in cancer detection"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Vendelin et al.",
+      "doi": "10.1371/journal.pcbi.1008475",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Durstewitz et al.",
+      "doi": "10.1038/s41583-023-00740-7",
+      "institution": "Heidelberg University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Neural Networks and Applications"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Emmert-Streib et al.",
+      "doi": "10.1038/s41746-025-02115-x",
+      "institution": "Tampere University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Artificial Intelligence in Healthcare and Education"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Farea et al.",
+      "doi": "10.3390/ai5030074",
+      "institution": "Tampere University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Farea et al.",
+      "doi": "10.3390/math13101664",
+      "institution": "Tampere University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Ishigami and Homma",
+      "doi": "10.1109/isuma.1990.151285",
+      "institution": "Japan Atomic Energy Agency",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Probabilistic and Robust Engineering Design"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Ocaña-Tienda et al.",
+      "doi": "10.1038/s41597-023-02123-0",
+      "institution": "University of Castilla-La Mancha",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Brain Tumor Detection and Classification"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Parra-Rivas et al.",
+      "doi": "10.1016/j.chaos.2025.117247",
+      "institution": "University of Almería",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Nonlinear Dynamics and Pattern Formation"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Bianchi et al.",
+      "doi": "10.1007/978-3-030-22583-4",
+      "institution": "University of Alberta",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical and Theoretical Epidemiology and Ecology Models"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Deutsch and Dormann",
+      "doi": "10.1007/978-1-4899-7980-3",
+      "institution": "Center for Information Services and High Performance Computing",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cellular Automata and Applications"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Deutsch et al.",
+      "doi": "10.1007/978-0-8176-4558-8",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q2",
+      "topic": "Mathematical and Theoretical Epidemiology and Ecology Models"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Hek",
+      "doi": "10.1007/s00285-009-0266-7",
+      "institution": "University of Amsterdam",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Singular Perturbation, Asymptotics and Difference Schemes"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Iakovlev and Lähdesmäki",
+      "doi": "10.48550/arxiv.2406.00368",
+      "institution": "Aalto University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Linka et al.",
+      "doi": "10.1016/j.cma.2022.115346",
+      "institution": "Hamburg University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Liu et al.",
+      "doi": "10.1007/s11071-011-0200-6",
+      "institution": "Beijing University of Posts and Telecommunications",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Mathematical and Computational Methods"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Noble",
+      "doi": "10.1371/journal.pcbi.1000424",
+      "institution": "University of Washington",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Sandve et al.",
+      "doi": "10.1371/journal.pcbi.1003285",
+      "institution": "University of Oslo",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Savage et al.",
+      "doi": "10.1016/j.mcpro.2023.100682",
+      "institution": "Baylor College of Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Biomedical Text Mining and Ontologies"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Spiliotis et al.",
+      "doi": "10.48550/arxiv.2602.13673",
+      "institution": "Democritus University of Thrace",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Topological and Geometric Data Analysis"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Touré et al.",
+      "doi": "10.1093/database/baaa107",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Biomedical Text Mining and Ontologies"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Tronarp et al.",
+      "doi": "10.1007/s11222-019-09900-1",
+      "institution": "Aalto University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Gaussian Processes and Bayesian Inference"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Vanhoefer et al.",
+      "doi": "10.64898/2026.05.09.724053",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Markov Chains and Monte Carlo Methods"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Vercruysse et al.",
+      "doi": "10.20944/preprints202007.0557.v1",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Semantic Web and Ontologies"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Wen et al.",
+      "doi": "10.1038/s41592-025-02797-x",
+      "institution": "Baylor College of Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Machine Learning in Bioinformatics"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Wilson et al.",
+      "doi": "10.1371/journal.pbio.1001745",
+      "institution": "Mozilla Foundation",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Wilson et al.",
+      "doi": "10.1371/journal.pcbi.1005510",
+      "institution": "Software Carpentry",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Zobolas et al.",
+      "doi": "10.1093/bioinformatics/btaa1065",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Biomedical Text Mining and Ontologies"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Campo-Manzanares and Balsa-Canto",
+      "doi": "10.48550/arxiv.2608.13044",
+      "institution": "Consejo Superior de Investigaciones Científicas",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Model Reduction and Neural Networks"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Diez and Feydy",
+      "doi": "10.1126/sciadv.adv2781",
+      "institution": "RIKEN Center for Interdisciplinary Theoretical and Mathematical Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Geometric Analysis and Curvature Flows"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Fadaei et al.",
+      "doi": "10.1038/s41598-026-41142-w",
+      "institution": "Centre Hospitalier Universitaire Vaudois",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Machine Learning in Bioinformatics"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Helmer et al.",
+      "doi": "10.1007/s11192-020-03649-5",
+      "institution": "University of Zurich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "scientometrics and bibliometrics research"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Norton et al.",
+      "doi": "10.1126/sciadv.ady7216",
+      "institution": "University of Maryland, College Park",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Neural Networks and Reservoir Computing"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Porollo et al.",
+      "doi": "10.1093/bioinformatics/btag388",
+      "institution": "University of Cincinnati",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Machine Learning in Bioinformatics"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Shimshoviz et al.",
+      "doi": "10.1093/bioinformatics/btag232",
+      "institution": "Bar-Ilan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Machine Learning in Bioinformatics"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Zhu et al.",
+      "doi": "10.1093/bioinformatics/btag433",
+      "institution": "Guilin University of Electronic Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Machine Learning in Bioinformatics"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Breed et al.",
+      "doi": "10.1145/3772318.3790657",
+      "institution": "Delft University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Innovative Human-Technology Interaction"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Louail et al.",
+      "doi": "10.1007/s11306-026-02538-x",
+      "institution": "Eurac Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Scientific Computing and Data Management"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
+      "author": "Wegel et al.",
+      "doi": "10.48550/arxiv.2503.08849",
+      "institution": "Institute of Science and Technology Austria",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Advanced Multi-Objective Optimization Algorithms"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Birkedal et al.",
+      "doi": "10.1002/1873-3468.14994",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Mitochondrial Function and Pathology"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Bodeit et al.",
+      "doi": "10.1101/2025.03.02.641056",
+      "institution": "Humboldt-Universität zu Berlin",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Camborda et al.",
+      "doi": "10.1093/bioinformatics/btac119",
+      "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Costello and Martin",
+      "doi": "10.1038/s41540-018-0054-3",
+      "institution": "United States Department of Energy",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Feierabend and Töpfer",
+      "doi": "10.1093/femsre/fuaf030",
+      "institution": "University of Cologne",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Garcia and Shaw",
+      "doi": "10.1016/j.molcel.2017.05.032",
+      "institution": "Salk Institute for Biological Studies",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Metabolism, Diabetes, and Cancer"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Graf et al.",
+      "doi": "10.1021/acssynbio.5c00357",
+      "institution": "University of Vienna",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Kim et al.",
+      "doi": "10.1038/emm.2016.16",
+      "institution": "Kyung Hee University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Metabolism, Diabetes, and Cancer"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Klamt et al.",
+      "doi": "10.1093/bib/bbaf188",
+      "institution": "Max Planck Institute for Dynamics of Complex Technical Systems",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Lázaro et al.",
+      "doi": "10.1007/978-3-031-71671-3_11",
+      "institution": "Universidad de Zaragoza",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Machado et al.",
+      "doi": "10.1016/j.jplph.2025.154584",
+      "institution": "University of Cologne",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Pelosse et al.",
+      "doi": "10.1038/s41467-019-08938-z",
+      "institution": "Inserm",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Metabolism, Diabetes, and Cancer"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Predl et al.",
+      "doi": "10.1093/bioinformatics/btae153",
+      "institution": "University of Vienna",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Sahu et al.",
+      "doi": "10.1016/j.csbj.2021.08.004",
+      "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Sajitz-Hermstein et al.",
+      "doi": "10.1093/bioinformatics/btw465",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Shikha et al.",
+      "doi": "10.1016/j.bpj.2024.11.2371",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Mitochondrial Function and Pathology"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Simson et al.",
+      "doi": "10.1016/j.yjmcc.2016.04.012",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Mitochondrial Function and Pathology"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Töpfer",
+      "doi": "10.1042/bst20200059",
+      "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Bekiaris and Klamt",
+      "doi": "10.1126/sciadv.aeb3022",
+      "institution": "Max Planck Institute for Dynamics of Complex Technical Systems",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Buchner et al.",
+      "doi": "10.1093/bioinformatics/btad095",
+      "institution": "Austrian Centre of Industrial Biotechnology (Austria)",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "De Groot et al.",
+      "doi": "10.1007/s00018-019-03380-2",
+      "institution": "Vrije Universiteit Amsterdam",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Matos et al.",
+      "doi": "10.1093/bioadv/vbac066",
+      "institution": "Novo Nordisk Foundation",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Nyman et al.",
+      "doi": "10.1111/j.1742-4658.2012.08488.x",
+      "institution": "Linköping University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Metabolism, Diabetes, and Cancer"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Resendis-Antonio",
+      "doi": "10.1371/journal.pone.0004967",
+      "institution": "Universidad Nacional Autónoma de México",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Metabolism & metabolic engineering",
+      "area_source": "openalex",
+      "author": "Améstica-Toledo et al.",
+      "doi": "10.1016/j.isci.2026.115822",
+      "institution": "Universidad Tecnológica Metropolitana",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Microbial Metabolic Engineering and Bioproduction"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Boigenzahn et al.",
+      "doi": "10.1007/s00239-023-10132-1",
+      "institution": "University of Wisconsin–Madison",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Origins and Evolution of Life"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Jain et al.",
+      "doi": "10.1016/j.archoralbio.2025.106346",
+      "institution": "Jaypee Institute of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Oral microbiology and periodontitis research"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Jørgensen et al.",
+      "doi": "10.1126/science.1176615",
+      "institution": "Mount Sinai Hospital",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Axon Guidance and Neuronal Signaling"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Liu et al.",
+      "doi": "10.1126/sciadv.adw4917",
+      "institution": "The University of Texas Health Science Center at Houston",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Alzheimer's disease research and treatments"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Mersich et al.",
+      "doi": "10.1016/j.isci.2025.114293",
+      "institution": "University of Notre Dame",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genomics, phytochemicals, and oxidative stress"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Noviello et al.",
+      "doi": "10.1038/s41467-023-38909-4",
+      "institution": "Max Planck Institute for Molecular Genetics",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "CRISPR and Genetic Engineering"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Peng et al.",
+      "doi": "10.1016/j.jtbi.2020.110451",
+      "institution": "University of Wisconsin–Madison",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Origins and Evolution of Life"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Robinson et al.",
+      "doi": "10.1038/s41557-022-00956-7",
+      "institution": "Radboud University Nijmegen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Origins and Evolution of Life"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Schäfer et al.",
+      "doi": "10.1126/science.adf5121",
+      "institution": "ETH Zurich",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Plant-Microbe Interactions and Immunity"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Töpfer et al.",
+      "doi": "10.1093/nar/gkx404",
+      "institution": "Weizmann Institute of Science",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Plant biochemistry and biosynthesis"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Van Duppen et al.",
+      "doi": "10.1021/jacs.3c00908",
+      "institution": "Radboud University Nijmegen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Origins and Evolution of Life"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Zhang et al.",
+      "doi": "10.1016/j.cma.2023.116647",
+      "institution": "Brown University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Alzheimer's disease research and treatments"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Arata et al.",
+      "doi": "10.1016/j.isci.2026.114771",
+      "institution": "National Institute for Basic Biology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Developmental Biology and Gene Regulation"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Bennetzen et al.",
+      "doi": "10.1074/mcp.m900616-mcp200",
+      "institution": "University of Southern Denmark",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "DNA Repair Mechanisms"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Lebel et al.",
+      "doi": "10.1126/sciadv.aeb3911",
+      "institution": "Weizmann Institute of Science",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Immune responses and vaccinations"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Wang et al.",
+      "doi": "10.1016/j.isci.2026.114787",
+      "institution": "Henan University of Chinese Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Parkinson's Disease Mechanisms and Treatments"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Liu et al.",
+      "doi": "10.1016/j.isci.2026.115421",
+      "institution": "First Hospital of Jilin University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Effects and risks of endocrine disrupting chemicals"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Luddy et al.",
+      "doi": "10.1016/j.ijrobp.2025.09.034",
+      "institution": "Moffitt Cancer Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Immune Cell Function and Interaction"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Matthäus et al.",
+      "doi": "10.1007/978-3-030-33471-0",
+      "institution": "University of Würzburg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Art, Technology, and Culture"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Asgary et al.",
+      "doi": "10.1093/bioinformatics/btag381",
+      "institution": "Max Planck Institute for Multidisciplinary Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "vaccines and immunoinformatics approaches"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Cwycyshyn et al.",
+      "doi": "10.1016/j.isci.2026.117266",
+      "institution": "University of Michigan",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Pluripotent Stem Cells Research"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Gibert et al.",
+      "doi": "10.1016/j.isci.2026.117461",
+      "institution": "Centre National de la Recherche Scientifique",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "DNA Repair Mechanisms"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Wang et al.",
+      "doi": "10.1016/j.isci.2026.117269",
+      "institution": "Columbia University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Neurogenesis and neuroplasticity mechanisms"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Zhou et al.",
+      "doi": "10.1016/j.celrep.2026.117675",
+      "institution": "Chinese Academy of Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Pluripotent Stem Cells Research"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Abdelmageed Mohamed et al.",
+      "doi": "10.1016/j.omtn.2026.103112",
+      "institution": "Chungbuk National University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "SARS-CoV-2 and COVID-19 Research"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Hussainy et al.",
+      "doi": "10.1038/s41598-022-20106-w",
+      "institution": "University of Cologne",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Olfactory and Sensory Function Studies"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Strawbridge and Fletcher",
+      "doi": "10.1016/j.isci.2026.118244",
+      "institution": "Insigneo",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Pluripotent Stem Cells Research"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Koplev et al.",
+      "doi": "10.1016/j.celrep.2017.08.095",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Ashrafian et al.",
+      "doi": "10.1021/acs.jproteome.2c00168",
+      "institution": "Shahid Beheshti University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Saffron Plant Research Studies"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Klaeger et al.",
+      "doi": "10.1126/science.aan4368",
+      "institution": "German Cancer Research Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Zemnou et al.",
+      "doi": "10.20944/preprints202601.2300.v1",
+      "institution": "Euro-Mediterranean University of Fes",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Duintjer Tebbens et al.",
+      "doi": "10.3390/ijms19061785",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Kahiya et al.",
+      "doi": "10.1007/s11538-026-01619-1",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Lochman et al.",
+      "doi": "10.1371/journal.pcbi.1012886",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1007/s00204-014-1254-2",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1007/s00204-020-02916-x",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1016/j.apsb.2019.09.010",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1016/j.bcp.2024.116500",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.1016/j.jab.2015.04.002",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Smutny et al.",
+      "doi": "10.2174/1389200214666131211153307",
+      "institution": "Charles University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Pharmacogenetics and Drug Metabolism"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Campanile et al.",
+      "doi": "10.1016/j.omtn.2026.103002",
+      "institution": "University of Trento",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "RNA Interference and Gene Delivery"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Chou et al.",
+      "doi": "10.1016/j.omtn.2026.103056",
+      "institution": "University of Massachusetts Lowell",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "RNA Interference and Gene Delivery"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Lichtinger and Covino",
+      "doi": "10.48550/arxiv.2607.15101",
+      "institution": "Goethe University Frankfurt",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Maier et al.",
+      "doi": "10.1093/nar/gkae388",
+      "institution": "Universität Hamburg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Moradi Kashkooli et al.",
+      "doi": "10.1016/j.jconrel.2025.114138",
+      "institution": "St. Michael's Hospital",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Nanoparticle-Based Drug Delivery"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Ngo et al.",
+      "doi": "10.1016/j.isci.2026.116797",
+      "institution": "University of California, Davis",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Belter et al.",
+      "doi": "10.1016/j.omtn.2026.103172",
+      "institution": "Institute of Bioorganic Chemistry, Polish Academy of Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "RNA Interference and Gene Delivery"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Friedman",
+      "doi": "10.1002/wcms.1563",
+      "institution": "Linnaeus University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Ji et al.",
+      "doi": "10.1126/sciadv.aei5257",
+      "institution": "University of Pittsburgh",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Lingė and Matulis",
+      "doi": "10.1016/j.bpr.2026.100296",
+      "institution": "Vilnius University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Enzyme function and inhibition"
+    },
+    {
+      "area": "Pharmacology & drug discovery",
+      "area_source": "openalex",
+      "author": "Wang et al.",
+      "doi": "10.1016/j.isci.2026.118287",
+      "institution": "University of Helsinki",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Computational Drug Discovery Methods"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Derks et al.",
+      "doi": "10.1101/2025.05.22.655515",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2025-Q3",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Braun et al.",
+      "doi": "10.1021/jacsau.4c00154",
+      "institution": "University of Vienna",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Analytical chemistry methods development"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Chauhan and Jain",
+      "doi": "10.1016/j.brainres.2025.149801",
+      "institution": "Jaypee Institute of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genomics and Rare Diseases"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Clausznitzer et al.",
+      "doi": "10.1371/journal.pcbi.1000784",
+      "institution": "Imperial College London",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bacterial Genetics and Biotechnology"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Creixell et al.",
+      "doi": "10.1098/rstb.2012.0076",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Evolution and Genetic Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Gant Kanegusuku et al.",
+      "doi": "10.1128/jb.00363-21",
+      "institution": "Smith College",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bacterial Genetics and Biotechnology"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Gsell et al.",
+      "doi": "10.1016/j.isci.2025.113808",
+      "institution": "Science for Life Laboratory",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Guilliams et al.",
+      "doi": "10.1016/j.cell.2021.12.018",
+      "institution": "Ghent University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Hatje et al.",
+      "doi": "10.1016/j.crmeth.2025.101173",
+      "institution": "F. Hoffmann-La Roche AG",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Hornbeck et al.",
+      "doi": "10.1093/nar/gkr1122",
+      "institution": "Cell Signaling Technology (United States)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Hornbeck et al.",
+      "doi": "10.1093/nar/gku1267",
+      "institution": "Cell Signaling Technology (United States)",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Idkowiak et al.",
+      "doi": "10.1038/s41467-025-63751-1",
+      "institution": "University of Pardubice",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Metabolomics and Mass Spectrometry Studies"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lim et al.",
+      "doi": "10.1371/journal.pone.0208273",
+      "institution": "Nanyang Technological University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Biochemical and Molecular Research"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Matlock et al.",
+      "doi": "10.1093/nar/gku1154",
+      "institution": "Washington University in St. Louis",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Pei et al.",
+      "doi": "10.1093/nar/gkn072",
+      "institution": "Howard Hughes Medical Institute",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genomics and Phylogenetic Studies"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Qi et al.",
+      "doi": "10.1016/j.tig.2024.04.008",
+      "institution": "Westlake University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genetic Associations and Epidemiology"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Robin et al.",
+      "doi": "10.1101/621961",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Saelens et al.",
+      "doi": "10.1038/s41467-024-55447-9",
+      "institution": "SIB Swiss Institute of Bioinformatics",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Wu et al.",
+      "doi": "10.1016/j.devcel.2020.10.025",
+      "institution": "Yale University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Xu et al.",
+      "doi": "10.1093/nar/gkab598",
+      "institution": "Radboud University Nijmegen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Blagoev et al.",
+      "doi": "10.1038/nbt1005",
+      "institution": "University of Southern Denmark",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Cheng et al.",
+      "doi": "10.1016/j.omtn.2026.102884",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q1",
+      "topic": "Epigenetics and DNA Methylation"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Crowl et al.",
+      "doi": "10.1038/s41467-022-32017-5",
+      "institution": "University of Virginia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Domanova et al.",
+      "doi": "10.1371/journal.pone.0157763",
+      "institution": "The University of Sydney",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Fallon et al.",
+      "doi": "10.1126/sciadv.adz5902",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Geffen et al.",
+      "doi": "10.1016/j.cell.2023.07.013",
+      "institution": "Broad Institute",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Gonçalves et al.",
+      "doi": "10.1016/j.ccell.2022.06.010",
+      "institution": "Instituto de Engenharia de Sistemas e Computadores Investigação e Desenvolvimento",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Hao et al.",
+      "doi": "10.1126/scisignal.adx8680",
+      "institution": "National Institutes of Health",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Kubiniok",
+      "doi": "10.71781/11825",
+      "institution": "Université de Montréal",
+      "institution_source": "zotero",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lawrence et al.",
+      "doi": "10.1016/j.celrep.2015.03.050",
+      "institution": "University of Washington",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lucchetti et al.",
+      "doi": "10.1016/j.coisb.2026.100575",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "RNA Research and Splicing"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Oyama et al.",
+      "doi": "10.1074/mcp.m800186-mcp200",
+      "institution": "Institute of Medical Science, The University of Tokyo",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Phuycharoen et al.",
+      "doi": "10.1016/j.isci.2026.114937",
+      "institution": "University of Manchester",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Ruprecht and Lemeer",
+      "doi": "10.1586/14789450.2014.901156",
+      "institution": "Center for Integrated Protein Science Munich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Schuhknecht et al.",
+      "doi": "10.1038/s41587-024-02524-5",
+      "institution": "University of Basel",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Metabolomics and Mass Spectrometry Studies"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Steinbrecht et al.",
+      "doi": "10.1038/s44320-024-00073-2",
+      "institution": "Humboldt-Universität zu Berlin",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "RNA Research and Splicing"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Turewicz et al.",
+      "doi": "10.1038/s41467-025-56335-6",
+      "institution": "Deutsches Diabetes-Zentrum e.V.",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Wang et al.",
+      "doi": "10.1016/j.isci.2026.115445",
+      "institution": "University of North Carolina at Chapel Hill",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Welle et al.",
+      "doi": "10.1074/mcp.m116.063230",
+      "institution": "University of Rochester",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Wu et al.",
+      "doi": "10.3390/cancers13164234",
+      "institution": "Mayo Clinic",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Zecha et al.",
+      "doi": "10.1126/science.ade3925",
+      "institution": "Deutsches Konsortium für Translationale Krebsforschung",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Zhang et al.",
+      "doi": "10.1074/mcp.m500089-mcp200",
+      "institution": "Massachusetts Institute of Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Zheng et al.",
+      "doi": "10.1093/nar/gkaf1033",
+      "institution": "Tongji University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Amanchy",
+      "doi": "10.4172/jpb.1000163",
+      "institution": "Johns Hopkins University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Carey and Papin",
+      "doi": "10.1371/journal.pcbi.1005871",
+      "institution": "University of Virginia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Genetics, Bioinformatics, and Biomedical Research"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Famà et al.",
+      "doi": "10.1080/15476286.2025.2483001",
+      "institution": "University of Milan",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "RNA Research and Splicing"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Jiang et al.",
+      "doi": "10.1021/acsmeasuresciau.3c00068",
+      "institution": "Cedars-Sinai Medical Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Jost et al.",
+      "doi": "10.1016/j.isci.2026.115474",
+      "institution": "University of Bonn",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Leduc et al.",
+      "doi": "10.1101/2025.02.10.637566",
+      "institution": "Northeastern University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lin et al.",
+      "doi": "10.1038/s41467-025-63491-2",
+      "institution": "Baylor College of Medicine",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Mathieson et al.",
+      "doi": "10.1038/s41467-018-03106-1",
+      "institution": "GlaxoSmithKline (Germany)",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Müller-Dott et al.",
+      "doi": "10.1038/s41467-025-59779-y",
+      "institution": "Heidelberg University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Rieckmann et al.",
+      "doi": "10.1038/ni.3693",
+      "institution": "Max Planck Institute of Biochemistry",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Schwanhäusser et al.",
+      "doi": "10.1038/nature10098",
+      "institution": "Max Delbrück Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "RNA and protein synthesis mechanisms"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Tang et al.",
+      "doi": "10.1016/j.isci.2026.115493",
+      "institution": "Sichuan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "RNA and protein synthesis mechanisms"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Wang et al.",
+      "doi": "10.1016/j.cell.2026.04.022",
+      "institution": "Helmholtz Munich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Zuin et al.",
+      "doi": "10.1038/s41586-022-04570-y",
+      "institution": "Friedrich Miescher Institute",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Blumenthal et al.",
+      "doi": "10.1093/bioinformatics/btaa245",
+      "institution": "Technical University of Munich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Genetic Associations and Epidemiology"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Blumenthal et al.",
+      "doi": "10.1093/bioinformatics/btaa990",
+      "institution": "Technical University of Munich",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Genetic Associations and Epidemiology"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Ji et al.",
+      "doi": "10.1016/j.isci.2026.117398",
+      "institution": "Guangzhou Medical University Cancer Hospital",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Joh et al.",
+      "doi": "10.1016/j.isci.2026.116971",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Kedan et al.",
+      "doi": "10.1016/j.celrep.2026.117898",
+      "institution": "Max Delbrück Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Krichel et al.",
+      "doi": "10.1126/sciadv.aeg5294",
+      "institution": "University of Wisconsin–Madison",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lauridsen et al.",
+      "doi": "10.1038/s41467-026-75138-x",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Liu et al.",
+      "doi": "10.1126/sciadv.aeb4205",
+      "institution": "Fudan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Loo et al.",
+      "doi": "10.1038/s41592-026-03150-6",
+      "institution": "The University of Sydney",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Martini et al.",
+      "doi": "10.1186/s13059-025-03876-0",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Single-cell and spatial transcriptomics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Otagaki et al.",
+      "doi": "10.1093/bioinformatics/btag295",
+      "institution": "The University of Tokyo",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "RNA and protein synthesis mechanisms"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Fallacaro et al.",
+      "doi": "10.1126/sciadv.aeh1086",
+      "institution": "Children's Hospital of Philadelphia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Genomics and Chromatin Dynamics"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Lyu et al.",
+      "doi": "10.1038/s42004-026-02207-z",
+      "institution": "Karolinska Institutet",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Advanced Proteomics Techniques and Applications"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
+      "author": "Rawat et al.",
+      "doi": "10.1126/sciadv.aee5257",
+      "institution": "Cleveland Clinic",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "RNA Research and Splicing"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Albeck et al.",
+      "doi": "10.1038/nrm2042",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Bakal et al.",
+      "doi": "10.1126/science.1158739",
+      "institution": "Mount Sinai Hospital",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Browaeys et al.",
+      "doi": "10.1038/s41592-019-0667-5",
+      "institution": "Ghent University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Chauhan and Jain",
+      "doi": "10.1016/j.jad.2025.01.078",
+      "institution": "Jaypee Institute of Information Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Creixell et al.",
+      "doi": "10.1016/j.cell.2015.08.057",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Kinase Regulation and GTPase Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Creixell et al.",
+      "doi": "10.1038/nbt.2345",
+      "institution": "Technical University of Denmark",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Cvijovic et al.",
+      "doi": "10.1007/s00438-014-0843-3",
+      "institution": "Chalmers University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Dikolayev et al.",
+      "doi": "10.3389/fphys.2019.01406",
+      "institution": "University Medical Center Hamburg-Eppendorf",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Phosphodiesterase function and regulation"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Filadi et al.",
+      "doi": "10.1007/978-3-319-55858-5_12",
+      "institution": "University of Padua",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Kinase Regulation and GTPase Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Hauber et al.",
+      "doi": "10.1371/journal.pcbi.1010867",
+      "institution": "University of Freiburg",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Horn et al.",
+      "doi": "10.1038/nmeth.2968",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Janes and Yaffe",
+      "doi": "10.1038/nrm2041",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Janes et al.",
+      "doi": "10.1126/science.1116598",
+      "institution": "Massachusetts Institute of Technology",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Linding et al.",
+      "doi": "10.1093/nar/gkm902",
+      "institution": "Mount Sinai Hospital",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Marquez-Lago and Leier",
+      "doi": "10.1186/1752-0509-5-22",
+      "institution": "ETH Zurich",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Miller et al.",
+      "doi": "10.1126/scisignal.1159433",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Protein Kinase Regulation and GTPase Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Moore et al.",
+      "doi": "10.1016/j.cels.2024.06.003",
+      "institution": "Yale University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Raue et al.",
+      "doi": "10.1371/journal.pone.0074335",
+      "institution": "University of Freiburg",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Seeger et al.",
+      "doi": "10.2174/1389202922666210614131236",
+      "institution": "Humboldt-Universität zu Berlin",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Tchourine et al.",
+      "doi": "10.1039/c4mb00358f",
+      "institution": "New York University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Yazdani et al.",
+      "doi": "10.1371/journal.pcbi.1007575",
+      "institution": "Brown University",
+      "institution_source": "openalex",
+      "quarter": "2025-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Algorta et al.",
+      "doi": "10.1016/j.isci.2026.114641",
+      "institution": "University of British Columbia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Protein Kinase Regulation and GTPase Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Bruggeman et al.",
+      "doi": "10.1049/ip-syb:20060027",
+      "institution": "Vrije Universiteit Amsterdam",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Chen and Li",
+      "doi": "10.1093/nargab/lqac068",
+      "institution": "Fudan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Choi et al.",
+      "doi": "10.1126/sciadv.adz9623",
+      "institution": "University of Washington",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Conradi and Shiu",
+      "doi": "10.1016/j.bpj.2017.11.3787",
+      "institution": "HTW Berlin - University of Applied Sciences",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Eriksson et al.",
+      "doi": "10.1016/j.coisb.2026.100573",
+      "institution": "Chalmers University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Fröhlich et al.",
+      "doi": "10.15252/msb.202210988",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Melanoma and MAPK Pathways"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Härdin et al.",
+      "doi": "10.1111/febs.12664",
+      "institution": "Uppsala University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Julou et al.",
+      "doi": "10.1126/sciadv.adu9279",
+      "institution": "SIB Swiss Institute of Bioinformatics",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Kubiniok et al.",
+      "doi": "10.1074/mcp.m116.065128",
+      "institution": "Institute for Research in Immunology and Cancer",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Melanoma and MAPK Pathways"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Lee et al.",
+      "doi": "10.1126/scisignal.adw5054",
+      "institution": "City Of Hope National Medical Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Protein Tyrosine Phosphatases"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Mantini et al.",
+      "doi": "10.1002/pmic.201900312",
+      "institution": "Amsterdam UMC",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Nordentoft et al.",
+      "doi": "10.1016/j.coisb.2026.100574",
+      "institution": "University of Copenhagen",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Saa and Nielsen",
+      "doi": "10.1371/journal.pcbi.1004195",
+      "institution": "The University of Queensland",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Sauro",
+      "doi": "10.48550/arxiv.2009.01969",
+      "institution": "University of Washington",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Sun",
+      "doi": "10.1038/s41580-025-00934-0",
+      "institution": "Whitehead Institute for Biomedical Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Valensi et al.",
+      "doi": "10.1016/j.isci.2026.115323",
+      "institution": "Pennsylvania State University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q1",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Boehm et al.",
+      "doi": "10.1021/pr5006923",
+      "institution": "German Cancer Research Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Cytokine Signaling Pathways and Interactions"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Hartman et al.",
+      "doi": "10.1038/s41467-023-41146-4",
+      "institution": "Lund University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Niarakis et al.",
+      "doi": "10.1093/bib/bbaa046",
+      "institution": "Laboratoire de recherche européen pour la polyarthrite rhumatoïde",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Sarmah et al.",
+      "doi": "10.1038/s41540-022-00253-6",
+      "institution": "Clemson University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Sweatt et al.",
+      "doi": "10.1038/s44320-024-00064-3",
+      "institution": "University of Virginia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Touré et al.",
+      "doi": "10.1093/bioinformatics/btaa622",
+      "institution": "Norwegian University of Science and Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q2",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Arnaout et al.",
+      "doi": "10.1002/pro.70806",
+      "institution": "Saarland University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Blumenthal et al.",
+      "doi": "10.7554/elife.99951",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Degefu et al.",
+      "doi": "10.1016/j.celrep.2026.117965",
+      "institution": "University of Virginia",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Hoffmann et al.",
+      "doi": "10.1101/2025.11.21.689745",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Li et al.",
+      "doi": "10.1126/sciadv.aef2184",
+      "institution": "Maastricht University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Complex Network Analysis Techniques"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Meyerhöfer et al.",
+      "doi": "10.1093/bioinformatics/btaf349",
+      "institution": "University of California, San Francisco",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Oh et al.",
+      "doi": "10.1016/j.isci.2026.117308",
+      "institution": "National Institutes of Health",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "NF-κB Signaling Pathways"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Woller et al.",
+      "doi": "10.1093/bioinformatics/btag531",
+      "institution": "Eurac Research",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Wu et al.",
+      "doi": "10.64898/2026.07.09.737605",
+      "institution": "Northeastern University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Bioinformatics and Genomic Networks"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Yan et al.",
+      "doi": "10.1016/j.isci.2026.117606",
+      "institution": "Zhongda Hospital Southeast University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q3",
+      "topic": "Ubiquitin and proteasome pathways"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Benary et al.",
+      "doi": "10.1016/j.celrep.2020.03.078",
+      "institution": "Humboldt-Universität zu Berlin",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Besch et al.",
+      "doi": "10.1016/j.isci.2026.117652",
+      "institution": "New York University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Fibroblast Growth Factor Research"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Bohn et al.",
+      "doi": "10.1073/pnas.2210891120",
+      "institution": "Technische Universität Darmstadt",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "TGF-β signaling in diseases"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Davidović et al.",
+      "doi": "10.1371/journal.pcbi.1009950",
+      "institution": "Institut Pasteur",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Folguera-Blasco et al.",
+      "doi": "10.1371/journal.pcbi.1006592",
+      "institution": "Universitat Autònoma de Barcelona",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Friedrich et al.",
+      "doi": "10.15252/msb.20199068",
+      "institution": "Max Delbrück Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Hartmann et al.",
+      "doi": "10.26508/lsa.202402859",
+      "institution": "University of Stuttgart",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "TGF-β signaling in diseases"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Huang et al.",
+      "doi": "10.1016/j.isci.2026.117728",
+      "institution": "Technische Universität Darmstadt",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "TGF-β signaling in diseases"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Kolbe et al.",
+      "doi": "10.1371/journal.pcbi.1010266",
+      "institution": "RWTH Aachen University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Manser and Perez-Carrasco",
+      "doi": "10.1242/dev.202950",
+      "institution": "Imperial College London",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Perez-Carrasco et al.",
+      "doi": "10.1098/rsif.2020.0360",
+      "institution": "University College London",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Rhee et al.",
+      "doi": "10.1038/s41586-026-11088-0",
+      "institution": "Harvard University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Receptor Mechanisms and Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Strasen et al.",
+      "doi": "10.15252/msb.20177733",
+      "institution": "Max Delbrück Center",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "TGF-β signaling in diseases"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Vucak et al.",
+      "doi": "10.1016/j.celrep.2026.118201",
+      "institution": "University of Vienna",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Protein Kinase Regulation and GTPase Signaling"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Woods et al.",
+      "doi": "10.1021/acssynbio.5b00179",
+      "institution": "University College London",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Xue et al.",
+      "doi": "10.1126/sciadv.adz4710",
+      "institution": "Bar-Ilan University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Complex Network Analysis Techniques"
+    }
+  ],
+  "library_version": "2788",
+  "schema_version": 1,
+  "source": "Zotero Web API v3 (personal library) + OpenAlex topics and first-author institutions",
+  "totals": {
+    "assigned": 377,
+    "duplicates_merged": 18,
+    "items": 397,
+    "unassigned": 20,
+    "with_doi": 395,
+    "with_institution": 369
+  }
+}

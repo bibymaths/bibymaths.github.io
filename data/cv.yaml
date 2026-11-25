@@ -1,0 +1,164 @@
+# CV timeline and selected outputs for the CV page (/portfolio/, P3.7b).
+# date_label: a spaced en dash when either end has a space ("Mar 2025 – present"), closed otherwise ("Jan–Mar 2025").
+# Wording: docs/migration/CV-CONTEXT.md §3–§9 (canonical text), copied exactly. Choices for lines marked
+# DECIDE use the §12 defaults and are listed in docs/CV-DECISIONS.md. Never add referees, personal
+# history, job-specific framing, grades, city, languages or unverified links (CV-CONTEXT §1).
+#
+# entries: kind = education | research | community | award | teaching
+#   date_label  shown as written
+#   sort_date   YYYY-MM sort key (start of the period; "-01" when only a year is known; not shown)
+#   detail      lines shown under the title; *text* is shown in italics
+#   link        optional; repositories only after `gh api repos/<owner>/<name> --jq .private` returned false
+entries:
+  # --- Education (§3) ---
+  - id: msc-bioinformatics-fu-berlin
+    kind: education
+    date_label: "2020–2025"
+    sort_date: "2020-01"
+    title: M.Sc. Bioinformatics
+    org: Freie Universität Berlin, Germany
+    detail:
+      - "Thesis: *Mathematical Optimization of Signalling Networks in Triple Negative Breast Cancer Cell Lines*. Research conducted at Humboldt-Universität zu Berlin (Klipp–Linding Lab)."
+      - "Selected coursework: Foundations of Mathematics and Statistics; Advanced Biometrical Methods; Data Science in the Life Sciences; Computational Cancer Research; Medical Genomics."
+    link:
+      label: DOI 10.5281/zenodo.17290716
+      href: https://doi.org/10.5281/zenodo.17290716
+  - id: btech-bioinformatics-juit
+    kind: education
+    date_label: "2013–2017"
+    sort_date: "2013-01"
+    title: B.Tech. Bioinformatics
+    org: Jaypee University of Information Technology (JUIT), Solan, India
+    detail:
+      - "Thesis: *Identification of Potent Biomarkers for Prostate Cancer Through AR, MAPK, and mTOR Signalling Pathway Mining*."
+      - "Selected coursework: Computational Systems Biology; Optimisation Techniques; Probability and Statistics; Biostatistics; Machine Learning for Bioinformatics; Advanced Algorithms for Bioinformatics."
+    link:
+      label: Project repository
+      href: https://github.com/bibymaths/bachelor_thesis
+
+  # --- Research experience (§4, R1–R6) ---
+  - id: r1-independent-research
+    kind: research
+    date_label: "Mar 2025 – present"
+    sort_date: "2025-03"
+    title: Independent Research & Open-Source Scientific Software Development
+    org: Germany / India
+    detail:
+      - "Develop and maintain reproducible numerical and probabilistic tools for biological inverse problems, including mechanistic ODE/PDE models, posterior analysis, network-informed inference and statistical model assessment, with documented public releases, automated tests, simulation examples and computational notebooks."
+  - id: r2-research-intern-hu-berlin
+    kind: research
+    date_label: "Jan–Mar 2025"
+    sort_date: "2025-01"
+    title: Research Intern
+    org: Systems Medicine of the Liver, Institute of Biology, Humboldt-Universität zu Berlin
+    detail:
+      - "Developed a physiologically based, multi-compartment ODE model of tirzepatide using curated, published clinical concentration–time observations. Performed parameter calibration and sensitivity analysis, and archived a reproducible model with SBML and Zenodo resources."
+    link:
+      label: Public model repository
+      href: https://github.com/matthiaskoenig/tirzepatide-model
+  - id: r3-masters-thesis-researcher
+    kind: research
+    date_label: "May 2024 – Apr 2025"
+    sort_date: "2024-05"
+    title: Master's Thesis Researcher
+    org: Klipp–Linding Lab (Theoretical Biophysics), Institute of Biology, Humboldt-Universität zu Berlin
+    detail:
+      - "Formulated constrained inverse problems for kinase contributions to observed phosphorylation time courses in triple-negative breast cancer, combining LC–MS/MS measurements with kinase–substrate network priors. Developed KinOpt and evaluated model fit, numerical feasibility and parameter sensitivity; subsequently extended the work into the PhosKinTime modelling framework."
+    link:
+      label: PhosKinTime
+      href: https://github.com/bibymaths/phoskintime
+  - id: r4-data-science-research-project
+    kind: research
+    date_label: "Apr–Sep 2022"
+    sort_date: "2022-04"
+    title: Data Science Research Project
+    org: Freie Universität Berlin
+    detail:
+      - "Integrated liver-cancer transcriptomic and DNA-methylation measurements for exploratory biomarker, clinical-outcome and statistical-learning analyses as part of a master's specialisation project."
+    link:
+      label: Project repository
+      href: https://github.com/bibymaths/liver_prediction
+  - id: r5-bachelors-thesis-researcher
+    kind: research
+    date_label: "Feb 2016 – Mar 2017"
+    sort_date: "2016-02"
+    title: Bachelor's Thesis Researcher
+    org: Bioinformatics and Systems Biology Laboratory (Dr Tiratha Raj Singh), JUIT
+    detail:
+      - "Harmonised public prostate-cancer gene-expression datasets (GEO/ArrayExpress) and investigated AR/mTOR/MAPK pathway relationships and biological interaction networks; contributed to a peer-reviewed publication."
+    link:
+      label: Project repository
+      href: https://github.com/bibymaths/bachelor_thesis
+  - id: r6-project-researcher-juit
+    kind: research
+    date_label: "Aug 2015 – Mar 2016"
+    sort_date: "2015-08"
+    title: Project Researcher
+    org: JUIT
+    detail:
+      - "Investigated dopamine D3 receptor (DRD3) ligands using structure-based virtual screening, molecular docking and protein–ligand interaction analysis."
+    link:
+      label: Poster materials
+      href: https://github.com/bibymaths/poster_nscb16
+
+  # --- Community (§9) ---
+  - id: biobaes
+    kind: community
+    date_label: "2020–present"
+    sort_date: "2020-01"
+    title: Co-founder, administrator & mentor
+    org: BioBaes
+    detail:
+      - "Open bioinformatics community supporting students and early-career researchers through technical discussions, educational resources and reproducible-workflow guidance."
+    link:
+      label: BioBaes
+      href: /biobaes/
+  - id: iscb-membership
+    kind: community
+    title: Member
+    org: International Society for Computational Biology
+    detail:
+      - "one-year membership"
+
+  # --- Teaching (§9) ---
+  - id: teaching-mathematics-tuition
+    kind: teaching
+    date_label: "Apr–Sep 2019"
+    sort_date: "2019-04"
+    title: Mathematics tuition teacher (high school)
+    detail:
+      - "algebra, trigonometry, coordinate geometry, statistics and probability"
+
+  # --- Awards (§8) ---
+  - id: gate-scholarship-iiit-hyderabad
+    kind: award
+    date_label: "2018–19"
+    sort_date: "2018-01"
+    title: GATE Scholarship
+    org: International Institute of Information Technology Hyderabad
+  - id: gate-qualified-2018
+    kind: award
+    date_label: "2018"
+    sort_date: "2018-01"
+    title: GATE qualified (Biotechnology), All India Rank 681
+  - id: nscsb-2016-poster-prize
+    kind: award
+    date_label: "2016"
+    sort_date: "2016-01"
+    title: Third Prize, Scientific Poster
+    org: NSCSB, JUIT
+
+# Selected outputs (§5: J1, W1–W4), each an id from data/outputs.yaml, shown in this order. The citation
+# comes from outputs.yaml; `citation` here is used only where outputs.yaml has none. `doi` replaces the
+# outputs.yaml DOI on this page (Zenodo concept DOIs, resolved 2026-11-25). Author order as in the source.
+selected_outputs:
+  - id: mishra-2019-prostate
+    # PMC6798856 (publisher JATS): Asati, Mishra and Shukla carry footnote a, "Joint First Authors."
+    note: "Joint first authors: N. Asati, A. Mishra and A. Shukla."
+  - id: phoskintime-software
+    citation: "Mishra, A. PhosKinTime: Framework for Modelling Phosphorylation Dynamics and Signalling Networks. Versioned open-source research software (2026)."
+    doi: 10.5281/zenodo.15334702
+  - id: mishra-2025-masters-thesis
+  - id: mishra-koenig-2025-tirzepatide
+    doi: 10.5281/zenodo.14976788
+  - id: acthermal-tumor-software

@@ -1,0 +1,139 @@
+/*
+ * Design tokens. Components use these variables only (no raw colours).
+ * Starting point for Phase 2: calm, typographic, one accent colour, monospace labels.
+ * Adjust values with the user in P2.1/P2.4; keep the variable names stable.
+ */
+:root {
+  /* core colours: the "Teal" theme (user, 2026-11-26, D-79; from color-hex.com palette 4666, see docs/DECISIONS.md D-77) */
+  /* type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.35rem);
+  --step-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.7rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.2rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.9vw, 3rem);
+  --leading: 1.6;
+  --measure: 68ch;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --content-width: 72rem;
+
+  /* shape */
+  --radius-1: 4px;
+  --radius-2: 10px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* paper (poster frames, P3.5b): the same in both themes, like a printed sheet */
+  --paper: #ffffff;
+  --paper-ink: #1c1d21;
+  --shadow-paper: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.12);
+
+  /* colour — light */
+  --color-bg: #f3f9f9;
+  --color-surface: #fafdfd;
+  --color-text: #004c4c;
+  --color-muted: #497676;
+  --color-border: #9ecfcf;
+  --color-accent: #007d7d;
+  --color-accent-contrast: #ffffff;
+  --color-focus: #589999;
+
+  /* software map status groups (check ≥ 3:1 against --color-bg) */
+  --map-1: #1f5fbf; /* Flagship & active */
+  --map-2: #2f7d4f; /* Released software */
+  --map-3: #b0601a; /* Prototype & model */
+  --map-4: #7a7d86; /* Earlier work */
+
+  /* methods transit map (/software/): one line colour per research tag, ≥ 4.5:1 on bg and surface */
+  --line-ode: #1f5fbf;
+  --line-opt: #b0480c;
+  --line-bay: #7a3fb0;
+  --line-prot: #0b7166;
+  --line-net: #b4233f;
+  --line-hpc: #7d6300;
+  --line-wf: #3d6b2f;
+  --area-9: #a3307a; /* research areas on /about/ (D-57), AA on light surfaces */
+
+  /* output kinds (PAGE-DESIGNS "Global"; text colour, ≥ 5.5:1 on bg and surface) */
+  --kind-article: #1f5fbf;
+  --kind-thesis: #45484f;
+  --kind-model: #8a4313;
+  --kind-software: #215c39;
+
+  /* software pages only (fonts loaded there from @fontsource-variable, D-23) */
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
+  --font-ui: 'Inter Variable', var(--font-sans);
+  --font-code: 'JetBrains Mono Variable', var(--font-mono);
+
+  color-scheme: light dark;
+}
+
+/* dark: explicit choice */
+:root[data-theme='dark'] {
+  --color-bg: #001717;
+  --color-surface: #0b2323;
+  --color-text: #b8dbdb;
+  --color-muted: #749494;
+  --color-border: #003737;
+  --color-accent: #2e9797;
+  --color-accent-contrast: #001717;
+  --color-focus: #66b2b2;
+  --map-1: #7fb0ff;
+  --map-2: #6fcf97;
+  --map-3: #f2a65a;
+  --map-4: #9a9da6;
+  --line-ode: #7fb0ff;
+  --line-opt: #f5a35c;
+  --line-bay: #c9a6f7;
+  --line-prot: #4fd1bd;
+  --line-net: #ff8fa6;
+  --line-hpc: #e3c85a;
+  --line-wf: #9ed686;
+  --area-9: #f38ac4;
+  --kind-article: #7fb0ff;
+  --kind-thesis: #b8bbc3;
+  --kind-model: #f2a65a;
+  --kind-software: #6fcf97;
+}
+
+/* dark: system preference when no explicit choice */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #001717;
+    --color-surface: #0b2323;
+    --color-text: #b8dbdb;
+    --color-muted: #749494;
+    --color-border: #003737;
+    --color-accent: #2e9797;
+    --color-accent-contrast: #001717;
+    --color-focus: #66b2b2;
+    --map-1: #7fb0ff;
+    --map-2: #6fcf97;
+    --map-3: #f2a65a;
+    --map-4: #9a9da6;
+    --line-ode: #7fb0ff;
+    --line-opt: #f5a35c;
+    --line-bay: #c9a6f7;
+    --line-prot: #4fd1bd;
+    --line-net: #ff8fa6;
+    --line-hpc: #e3c85a;
+    --line-wf: #9ed686;
+    --area-9: #f38ac4;
+    --kind-article: #7fb0ff;
+    --kind-thesis: #b8bbc3;
+    --kind-model: #f2a65a;
+    --kind-software: #6fcf97;
+  }
+}

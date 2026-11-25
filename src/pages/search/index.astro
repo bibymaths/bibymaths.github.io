@@ -1,0 +1,88 @@
+---
+/**
+ * /search/ — Pagefind UI (PAGE-DESIGNS "Search", P3.8), port of layouts/search/pagefind.html: H1, the
+ * section description, the UI with Hugo's options (sub-results, no images, 24-word excerpts) and Hugo's
+ * <noscript> text. Styled with the site tokens through Pagefind's CSS variables, so it follows the
+ * light/dark toggle. The header search box submits here as ?q=…, which starts the search.
+ * Pagefind indexes only <main> (BaseLayout's data-pagefind-body); this page itself is not indexed.
+ * The /pagefind/ bundle is written by the postbuild step; `npm run dev` serves it from dist/pagefind/ (astro.config.mjs, devPagefind).
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'sections/search');
+if (!entry) throw new Error('src/content/pages/sections/search.md is missing (the /search/ section entry).');
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} searchable={false}>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <header class="search-head">
+    <h1>{entry.data.title}</h1>
+    {entry.data.description && <p>{entry.data.description}</p>}
+  </header>
+  <div id="pagefind-search" role="search" aria-label="Search public website content"></div>
+  <noscript>
+    <p class="search-empty">Search requires JavaScript. All content remains available through the site navigation.</p>
+  </noscript>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function () {
+      function start() {
+        if (!document.querySelector('#pagefind-search') || typeof window.PagefindUI !== 'function') return;
+        var ui = new window.PagefindUI({ element: '#pagefind-search', showSubResults: true, showImages: false, excerptLength: 24 });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+      else start();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .search-head {
+    margin-block-end: var(--space-6);
+  }
+  .search-head h1 {
+    margin: 0 0 var(--space-3);
+  }
+  .search-head p {
+    max-width: var(--measure);
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .search-empty {
+    color: var(--color-muted);
+  }
+  /* Pagefind UI with the site tokens (its documented CSS variables) */
+  #pagefind-search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--color-accent);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-bg);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-surface);
+    --pagefind-ui-border-width: var(--border-width);
+    --pagefind-ui-border-radius: var(--radius-1);
+    --pagefind-ui-font: var(--font-sans);
+    max-width: 48rem;
+  }
+  #pagefind-search :global(.pagefind-ui__search-input) {
+    font-weight: 400;
+  }
+  #pagefind-search :global(.pagefind-ui__search-input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  /* match highlights: an accent underline on the surface colour instead of the browser's yellow <mark> */
+  #pagefind-search :global(mark) {
+    padding: 0 0.1em;
+    border-radius: 2px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+  #pagefind-search :global(.pagefind-ui__result-link) {
+    color: var(--color-accent);
+  }
+</style>

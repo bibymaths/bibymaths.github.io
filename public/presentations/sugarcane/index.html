@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../_libs/clipboard/clipboard.min.js"></script>
+<script src="../_libs/quarto-html/tabby.min.js"></script>
+<script src="../_libs/quarto-html/popper.min.js"></script>
+<script src="../_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.36">
+
+  <title>Sugarcane</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../_libs/revealjs/dist/theme/quarto-704718df91a3ab745b0d621296a33527.css">
+  <link href="../_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>
+  .reveal .slides section.svg-slide { padding: 0 !important; top: 0 !important; height: 100% !important; }
+  .reveal .slides section.svg-slide > h2, .reveal .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .reveal img.svg-slide__img { display: block; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; object-fit: contain; }
+  .no-js-slides { max-width: 46rem; margin: 2rem auto; padding: 0 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+  </style>
+</head>
+<body class="quarto-light">
+<script src="../_libs/mathjax-config.js"></script>
+<noscript><div class="no-js-slides">
+  <h1>Sugarcane</h1>
+  <p>The slides of this talk as images (44). <a href="/presentations/">All talks</a></p>
+  <ol>
+  <li><a href="/presentations/sugarcane/slides/slide-01.svg">( Saccharum officinarum L .)</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-02.svg">Facts</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-03.svg">Origin</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-04.svg">Area and Distribution</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-05.svg">Source: Directorate of Economics and Statistics, Ministry of Agriculture</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-06.svg">• In India, Pricing Policy And Climatic Conditions play • Uttar Pradesh has the largest acreage :  48% of the area for</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-07.svg">Classificati on</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-08.svg">Species Other names Native Description</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-09.svg">Climatic Requirements</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-10.svg">&gt; 50ᵒ C =&gt; Growth halt &lt; 20ᵒ C =&gt; Slow growth* *Low temperatures reduces tillering Optimum Temperature : 26ᵒ C - 32ᵒ C O</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-11.svg">It requires a long growing season : 10 – 12 months, need certain number of heat units for plant to mature. Ideal parts o</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-12.svg">Under bright sunlight : • Stems are thicker but shorter • Leaves are broader and greener Under low sunshine : • Stems ar</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-13.svg">Soil</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-14.svg">Varietie s</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-15.svg">Source: Sugarcane Breeding Institute, Coimbatore (http://www.sugarcane-breeding.tn.nic.in/) &amp;</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-16.svg">Cropping System</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-17.svg">2. Southern India</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-18.svg">Seed and Sowing</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-19.svg">• Dry leaves are removed by hands • Cane is cut into three budded sets 30- 45 cm long • 35,000 – 40,000 seeds are needed</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-20.svg">3. Time of Planting • 3 times in a year (October, Feb- March and July) • Requires about 25-32ᵒ C for good germination •</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-21.svg">Manures and Fertilizers</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-22.svg">Water Management</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-23.svg">Northern: Avg. 7 irrigations, 5 before and 2 after monsoon Southern: 8-10 irrigations Note: In each irrigation, 3 acre i</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-24.svg">Weed Control</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-25.svg">Autumn Sugarcane</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-26.svg">Chenopodiu m album a.k.a. Bathua</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-27.svg">Lathyrus sativa a.k.a. Matri</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-28.svg">Vicia spp. a.k.a. Ankari</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-29.svg">Angallis arvensis a.k.a. Krishna neel</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-30.svg">Fumaria parviflor a a.k.a. Gajri or Soya</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-31.svg">Solanum nigrum a.k.a. Makoya</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-32.svg">Spring Sugarcane</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-33.svg">Cyperus rutundu s a.k.a. Motha</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-34.svg">Cynodan dactylon a.k.a. Doob</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-35.svg">Sorghum Halepense a.k.a. Ban Chari</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-36.svg">Rainy Sugarcane</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-37.svg">Echinochlo a colonum a.k.a. Sama grass</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-38.svg">Echinochlo a crusgalli a.k.a. Sama grass</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-39.svg">Chemical Methods in Weed Control</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-40.svg">Rate of application : 2 kilograms/hectare in 500- 600 liter of water followed by 1 kilograms/hectare 2, 4-D, after 60 da</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-41.svg">Harvesting</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-42.svg">Yield</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-43.svg">References</a></li>
+  <li><a href="/presentations/sugarcane/slides/slide-44.svg">Thank You !</a></li>
+  </ol>
+</div></noscript>
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="saccharum-officinarum-l-." class="slide level2 svg-slide">
+<h2>( Saccharum officinarum L .)</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-01.svg" alt="Slide 1 of 44: ( Saccharum officinarum L .)">
+<div class="visually-hidden">Sugarcane (Saccharum officinarum L.) Abhinav Mishra 8th Semester Course Instructor : Dr. Anil Kant Thakur Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="facts" class="slide level2 svg-slide">
+<h2>Facts</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-02.svg" alt="Slide 2 of 44: Facts">
+<div class="visually-hidden">Facts • Main source of sugar in India. • Prominent position as a cash crop. • Brazil Ranks first in Sugar Production (2015). Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="origin" class="slide level2 svg-slide">
+<h2>Origin</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-03.svg" alt="Slide 3 of 44: Origin">
+<div class="visually-hidden">Origin • Cultivation =&gt; Vedic Period (1400 – 1000 BC) • ‘Sugar’ is derived from Sanskrit word “Sakkara” or “Sarkara” • Thin Indian Cannes originated in the moist part of north eastern india (similar to Saccharum spontaneum) • Tropical cannes originated in the larger islands of oceania (New Guinea) Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="area-and-distribution" class="slide level2 svg-slide">
+<h2>Area and Distribution</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-04.svg" alt="Slide 4 of 44: Area and Distribution">
+<div class="visually-hidden">Area and Distribution Source : Food And Agricultural Organization of United Nations: Economic And Social Department: The Statistical Division Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="source-directorate-of-economics-and-statistics-ministry-of-agriculture" class="slide level2 svg-slide">
+<h2>Source: Directorate of Economics and Statistics, Ministry of Agriculture</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-05.svg" alt="Slide 5 of 44: Source: Directorate of Economics and Statistics, Ministry of Agriculture">
+<div class="visually-hidden">Source: Directorate of Economics and Statistics, Ministry of Agriculture Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="in-india-pricing-policy-and-climatic-conditions-play-uttar-pradesh-has-the-largest-acreage-48-of-the-area-for" class="slide level2 svg-slide">
+<h2>• In India, Pricing Policy And Climatic Conditions play • Uttar Pradesh has the largest acreage :  48% of the area for</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-06.svg" alt="Slide 6 of 44: • In India, Pricing Policy And Climatic Conditions play • Uttar Pradesh has the largest acreage :  48% of the area for">
+<div class="visually-hidden">• In India, Pricing Policy And Climatic Conditions play a major role in area and production. • Uttar Pradesh has the largest acreage :  48% of the area for the crop in whole India  38.6% of the total annual production Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="classificati-on" class="slide level2 svg-slide">
+<h2>Classificati on</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-07.svg" alt="Slide 7 of 44: Classificati on">
+<div class="visually-hidden">Classification Classificati on Description Kingdom Plantae Plants Sub-kingdom Tracheobionta Vascular plants Super-division Spermatophyta Seed plants Division (Phylum) Magnoliophyta Flower bearing plants Class Liliopsida Monocotyledons Subclass Commelinidae Order Poales Family Poaceae Grass family Genus Saccharum L. Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="species-other-names-native-description" class="slide level2 svg-slide">
+<h2>Species Other names Native Description</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-08.svg" alt="Slide 8 of 44: Species Other names Native Description">
+<div class="visually-hidden">Species S.officinarum S.barberi S.sinenes S.spontaneum S. robustum S.arundinaceumN aanal S.ravennae S.procerum S.edule Other names Native Description Cultivated species. Thick, juicy stalk with high sugar and low fiber. Compressed internodes. Generally resistant to smut, Pondya, Pundia New Guinea susceptible to mosaic and red rot. Occupies first position in the list of contributors, to the genome (hybrid, complex) of modern cultivated sugarcanes cultivars. Includes sugarcane Cultivated species. Short and thin stalks. Long internodes. North-eastern India group ‘Sunnabile’ Early maturity. Low to Medium sugar content. Includes sugarcane Cultivated species. Long, thin stalks. Early maturity. Low to groups ‘Nargori, Mungo North-eastern India Medium sugar content. Prominent nodes. Long and zigzag and Panschi’ like internodes. Wild species of sugarcane, relative of cultivated cane. Highly resistant to abiotic and biotic stresses. Low sugar content. Kans grass, Kash South Asia Occupies second position in the list of contributors, to the genome (hybrid, complex) of modern cultivated sugarcanes cultivars. New Guinea Swollen, solid internodes Italian sugarcane, Ravenna grass, Plume South Asia Hardy sugarcane species Temperate – tropical Asia It is tertiary genetic relative of sugarcane. Can be used as forage and for erosion control. Solid internodes. Partial sterile from cultivated species.</div>
+</section>
+<section id="climatic-requirements" class="slide level2 svg-slide">
+<h2>Climatic Requirements</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-09.svg" alt="Slide 9 of 44: Climatic Requirements">
+<div class="visually-hidden">Climatic Requirements • Sugarcane is a tropical plant • It can grow in sub tropical regions also (North India) Warm humid condition =&gt; Normal growth, unless terminated by flowering Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="ᵒ-c-growth-halt-20ᵒ-c-slow-growth-low-temperatures-reduces-tillering-optimum-temperature-26ᵒ-c---32ᵒ-c-o" class="slide level2 svg-slide">
+<h2>&gt; 50ᵒ C =&gt; Growth halt &lt; 20ᵒ C =&gt; Slow growth* *Low temperatures reduces tillering Optimum Temperature : 26ᵒ C - 32ᵒ C O</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-10.svg" alt="Slide 10 of 44: > 50ᵒ C => Growth halt < 20ᵒ C => Slow growth* *Low temperatures reduces tillering Optimum Temperature : 26ᵒ C - 32ᵒ C O">
+<div class="visually-hidden">&gt; 50ᵒ C =&gt; Growth halt &lt; 20ᵒ C =&gt; Slow growth* *Low temperatures reduces tillering Optimum Temperature : 26ᵒ C - 32ᵒ C Optimum Rainfall : 75-180 cm/annum Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="it-requires-a-long-growing-season-10-12-months-need-certain-number-of-heat-units-for-plant-to-mature.-ideal-parts-o" class="slide level2 svg-slide">
+<h2>It requires a long growing season : 10 – 12 months, need certain number of heat units for plant to mature. Ideal parts o</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-11.svg" alt="Slide 11 of 44: It requires a long growing season : 10 – 12 months, need certain number of heat units for plant to mature. Ideal parts o">
+<div class="visually-hidden">It requires a long growing season : 10 – 12 months, need certain number of heat units for plant to mature. Ideal parts of the country are : • Telangana area of AP • Maharashtra • Parts of Karnataka Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="under-bright-sunlight-stems-are-thicker-but-shorter-leaves-are-broader-and-greener-under-low-sunshine-stems-ar" class="slide level2 svg-slide">
+<h2>Under bright sunlight : • Stems are thicker but shorter • Leaves are broader and greener Under low sunshine : • Stems ar</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-12.svg" alt="Slide 12 of 44: Under bright sunlight : • Stems are thicker but shorter • Leaves are broader and greener Under low sunshine : • Stems ar">
+<div class="visually-hidden">Under bright sunlight : • Stems are thicker but shorter • Leaves are broader and greener Under low sunshine : • Stems are slender and long • Leaves are yellowish and narrower Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="soil" class="slide level2 svg-slide">
+<h2>Soil</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-13.svg" alt="Slide 13 of 44: Soil">
+<div class="visually-hidden">Soil It can be grown on all types of soil, ranging from sandy loam to clay loam. It thrives best on well drained loamy soils. Saline, alkaline and acidic, soils are not suitable for this crop Northern India : Loams and clay loams (Alluviums) Southern India : Brown/Reddish loams, laterites and black cotton soil Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="varietie-s" class="slide level2 svg-slide">
+<h2>Varietie s</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-14.svg" alt="Slide 14 of 44: Varietie s">
+<div class="visually-hidden">Varietie s Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="source-sugarcane-breeding-institute-coimbatore-httpwww.sugarcane-breeding.tn.nic.in" class="slide level2 svg-slide">
+<h2>Source: Sugarcane Breeding Institute, Coimbatore (http://www.sugarcane-breeding.tn.nic.in/) &amp;</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-15.svg" alt="Slide 15 of 44: Source: Sugarcane Breeding Institute, Coimbatore (http://www.sugarcane-breeding.tn.nic.in/) &amp;">
+<div class="visually-hidden">Source: Sugarcane Breeding Institute, Coimbatore (http://www.sugarcane-breeding.tn.nic.in/) &amp; Indian Institute of Sugarcane Research (http://www.iisr.nic.in/) Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="cropping-system" class="slide level2 svg-slide">
+<h2>Cropping System</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-16.svg" alt="Slide 16 of 44: Cropping System">
+<div class="visually-hidden">Cropping System 1. Northern India Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="southern-india" class="slide level2 svg-slide">
+<h2>2. Southern India</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-17.svg" alt="Slide 17 of 44: 2. Southern India">
+<div class="visually-hidden">2. Southern India Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="seed-and-sowing" class="slide level2 svg-slide">
+<h2>Seed and Sowing</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-18.svg" alt="Slide 18 of 44: Seed and Sowing">
+<div class="visually-hidden">Seed and Sowing 1. Seed Selection • Seeds must be free from pests and diseases like red rot, wilt, smut, ratoon stunting etc. • Top one third – half portion of cane has buds of high viability (Best for sowing) • Should be taken from well manured, erect and healthy crop (Age &lt; 10-12 months) • Bottom portion of cane is rich in sugar and takes long time in germination (Jaggery Making) Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="dry-leaves-are-removed-by-hands-cane-is-cut-into-three-budded-sets-30--45-cm-long-35000-40000-seeds-are-needed" class="slide level2 svg-slide">
+<h2>• Dry leaves are removed by hands • Cane is cut into three budded sets 30- 45 cm long • 35,000 – 40,000 seeds are needed</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-19.svg" alt="Slide 19 of 44: • Dry leaves are removed by hands • Cane is cut into three budded sets 30- 45 cm long • 35,000 – 40,000 seeds are needed">
+<div class="visually-hidden">2. Seed Preparation and Treatment • Dry leaves are removed by hands (avoiding damage) • Cane is cut into three budded sets 30- 45 cm long • 35,000 – 40,000 seeds are needed to plant one hectare • To prevent the seed setts being attacked by fungal diseases and also to improve germination:  0.5% of Agallol (3%)  0.25% of Aretan (6%)  Aretan + Lindane (Northern India) Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="time-of-planting-3-times-in-a-year-october-feb--march-and-july-requires-about-25-32ᵒ-c-for-good-germination" class="slide level2 svg-slide">
+<h2>3. Time of Planting • 3 times in a year (October, Feb- March and July) • Requires about 25-32ᵒ C for good germination •</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-20.svg" alt="Slide 20 of 44: 3. Time of Planting • 3 times in a year (October, Feb- March and July) • Requires about 25-32ᵒ C for good germination •">
+<div class="visually-hidden">3. Time of Planting • 3 times in a year (October, Feb- March and July) • Requires about 25-32ᵒ C for good germination • Delay causes reduction in yield due to low temperature  March -&gt; Punjab and Haryana  Feb – March -&gt; UP  Jan – Feb -&gt; Bihar  Dec – Feb -&gt; AP, TN, Maharashtra and Karnataka Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="manures-and-fertilizers" class="slide level2 svg-slide">
+<h2>Manures and Fertilizers</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-21.svg" alt="Slide 21 of 44: Manures and Fertilizers">
+<div class="visually-hidden">Manures and Fertilizers Fertilizer requirement depends upon : Soil • Climate Nitrogen : 120-150 kg/hectare 250-350 kg/hectare Phosphorous : 80 kg/hectare of P2O5 100 kg/hectare of P2O5 Potash : Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="water-management" class="slide level2 svg-slide">
+<h2>Water Management</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-22.svg" alt="Slide 22 of 44: Water Management">
+<div class="visually-hidden">Water Management Life cycle of the crop (phases) : 1. Germination (0 – 60th day) 2. Formative (60th – 130th day) 3. Grand (130th – 150th day) 4. Maturity (250th – 265th day) Total Water Requirement : 200-300 cm Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="northern-avg.-7-irrigations-5-before-and-2-after-monsoon-southern-8-10-irrigations-note-in-each-irrigation-3-acre-i" class="slide level2 svg-slide">
+<h2>Northern: Avg. 7 irrigations, 5 before and 2 after monsoon Southern: 8-10 irrigations Note: In each irrigation, 3 acre i</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-23.svg" alt="Slide 23 of 44: Northern: Avg. 7 irrigations, 5 before and 2 after monsoon Southern: 8-10 irrigations Note: In each irrigation, 3 acre i">
+<div class="visually-hidden">Northern: Avg. 7 irrigations, 5 before and 2 after monsoon Southern: 8-10 irrigations Note: In each irrigation, 3 acre inch of water should be applied Drainage helps in increasing the yield of cane as well as increasing the sucrose content of the cane. Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="weed-control" class="slide level2 svg-slide">
+<h2>Weed Control</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-24.svg" alt="Slide 24 of 44: Weed Control">
+<div class="visually-hidden">Weed Control Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="autumn-sugarcane" class="slide level2 svg-slide">
+<h2>Autumn Sugarcane</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-25.svg" alt="Slide 25 of 44: Autumn Sugarcane">
+<div class="visually-hidden">Autumn Sugarcane Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="chenopodiu-m-album-a.k.a.-bathua" class="slide level2 svg-slide">
+<h2>Chenopodiu m album a.k.a. Bathua</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-26.svg" alt="Slide 26 of 44: Chenopodiu m album a.k.a. Bathua">
+<div class="visually-hidden">Chenopodiu m album a.k.a. Bathua Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="lathyrus-sativa-a.k.a.-matri" class="slide level2 svg-slide">
+<h2>Lathyrus sativa a.k.a. Matri</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-27.svg" alt="Slide 27 of 44: Lathyrus sativa a.k.a. Matri">
+<div class="visually-hidden">Lathyrus sativa a.k.a. Matri Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="vicia-spp.-a.k.a.-ankari" class="slide level2 svg-slide">
+<h2>Vicia spp. a.k.a. Ankari</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-28.svg" alt="Slide 28 of 44: Vicia spp. a.k.a. Ankari">
+<div class="visually-hidden">Vicia spp. a.k.a. Ankari Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="angallis-arvensis-a.k.a.-krishna-neel" class="slide level2 svg-slide">
+<h2>Angallis arvensis a.k.a. Krishna neel</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-29.svg" alt="Slide 29 of 44: Angallis arvensis a.k.a. Krishna neel">
+<div class="visually-hidden">Angallis arvensis a.k.a. Krishna neel Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="fumaria-parviflor-a-a.k.a.-gajri-or-soya" class="slide level2 svg-slide">
+<h2>Fumaria parviflor a a.k.a. Gajri or Soya</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-30.svg" alt="Slide 30 of 44: Fumaria parviflor a a.k.a. Gajri or Soya">
+<div class="visually-hidden">Fumaria parviflor a a.k.a. Gajri or Soya Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="solanum-nigrum-a.k.a.-makoya" class="slide level2 svg-slide">
+<h2>Solanum nigrum a.k.a. Makoya</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-31.svg" alt="Slide 31 of 44: Solanum nigrum a.k.a. Makoya">
+<div class="visually-hidden">Solanum nigrum a.k.a. Makoya Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="spring-sugarcane" class="slide level2 svg-slide">
+<h2>Spring Sugarcane</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-32.svg" alt="Slide 32 of 44: Spring Sugarcane">
+<div class="visually-hidden">Spring Sugarcane Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="cyperus-rutundu-s-a.k.a.-motha" class="slide level2 svg-slide">
+<h2>Cyperus rutundu s a.k.a. Motha</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-33.svg" alt="Slide 33 of 44: Cyperus rutundu s a.k.a. Motha">
+<div class="visually-hidden">Cyperus rutundu s a.k.a. Motha Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="cynodan-dactylon-a.k.a.-doob" class="slide level2 svg-slide">
+<h2>Cynodan dactylon a.k.a. Doob</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-34.svg" alt="Slide 34 of 44: Cynodan dactylon a.k.a. Doob">
+<div class="visually-hidden">Cynodan dactylon a.k.a. Doob Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="sorghum-halepense-a.k.a.-ban-chari" class="slide level2 svg-slide">
+<h2>Sorghum Halepense a.k.a. Ban Chari</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-35.svg" alt="Slide 35 of 44: Sorghum Halepense a.k.a. Ban Chari">
+<div class="visually-hidden">Sorghum Halepense a.k.a. Ban Chari Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="rainy-sugarcane" class="slide level2 svg-slide">
+<h2>Rainy Sugarcane</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-36.svg" alt="Slide 36 of 44: Rainy Sugarcane">
+<div class="visually-hidden">Rainy Sugarcane Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="echinochlo-a-colonum-a.k.a.-sama-grass" class="slide level2 svg-slide">
+<h2>Echinochlo a colonum a.k.a. Sama grass</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-37.svg" alt="Slide 37 of 44: Echinochlo a colonum a.k.a. Sama grass">
+<div class="visually-hidden">Echinochlo a colonum a.k.a. Sama grass Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="echinochlo-a-crusgalli-a.k.a.-sama-grass" class="slide level2 svg-slide">
+<h2>Echinochlo a crusgalli a.k.a. Sama grass</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-38.svg" alt="Slide 38 of 44: Echinochlo a crusgalli a.k.a. Sama grass">
+<div class="visually-hidden">Echinochlo a crusgalli a.k.a. Sama grass Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="chemical-methods-in-weed-control" class="slide level2 svg-slide">
+<h2>Chemical Methods in Weed Control</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-39.svg" alt="Slide 39 of 44: Chemical Methods in Weed Control">
+<div class="visually-hidden">Chemical Methods in Weed Control 2, 4-D specifically kills broadleaf weeds in Autumn Cane Applied 25-30 days after planting or before the weeds attain 3-4 leaf stage Rate of application : 1 kilograms/hectare in 500-600 liter of water Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="rate-of-application-2-kilogramshectare-in-500--600-liter-of-water-followed-by-1-kilogramshectare-2-4-d-after-60-da" class="slide level2 svg-slide">
+<h2>Rate of application : 2 kilograms/hectare in 500- 600 liter of water followed by 1 kilograms/hectare 2, 4-D, after 60 da</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-40.svg" alt="Slide 40 of 44: Rate of application : 2 kilograms/hectare in 500- 600 liter of water followed by 1 kilograms/hectare 2, 4-D, after 60 da">
+<div class="visually-hidden">Atrazine is used for weed control in Spring Cane Applied just after planting Rate of application : 2 kilograms/hectare in 500600 liter of water followed by 1 kilograms/hectare 2, 4-D, after 60 days of planting (MOST EFFECTIVE) Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="harvesting" class="slide level2 svg-slide">
+<h2>Harvesting</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-41.svg" alt="Slide 41 of 44: Harvesting">
+<div class="visually-hidden">Harvesting Early December in northern parts of India But, the content of juice keeps on rising till March end Maturity Recognition is confirmed by : • Withering of lower leaves • Fever green leaves on the top • Hand Sugar Refractometer : Test the sample from middle portion of stalk Reading : 17-18 =&gt; Ready to Harvest Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="yield" class="slide level2 svg-slide">
+<h2>Yield</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-42.svg" alt="Slide 42 of 44: Yield">
+<div class="visually-hidden">Yield Average yield of 11-12 months old planted crop is 400 – 500 quintals/hectare of cane (Northern India) Good crop : 800 – 1000 quintals/hectare Average yield of 18 months old crop is 1000 – 1200 quintals/hectare (Southern India Maharashtra) Industrial Crops and Products | 15B1WBT841 TN and</div>
+</section>
+<section id="references" class="slide level2 svg-slide">
+<h2>References</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-43.svg" alt="Slide 43 of 44: References">
+<div class="visually-hidden">References Singh, C. (2008). Modern Techniques of Raising Field Crops: pp 465 - 489 Oxford &amp; IBH Photographs retrieved from Wikimedia Commons on 4/7/17 Industrial Crops and Products | 15B1WBT841</div>
+</section>
+<section id="thank-you" class="slide level2 svg-slide">
+<h2>Thank You !</h2>
+<img class="svg-slide__img" data-src="/presentations/sugarcane/slides/slide-44.svg" alt="Slide 44 of 44: Thank You !">
+<div class="visually-hidden">Thank You ! Industrial Crops and Products | 15B1WBT841</div>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 960,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

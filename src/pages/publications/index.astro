@@ -1,0 +1,74 @@
+---
+/**
+ * /publications/ — "References" (PAGE-DESIGNS.md, P3.4; Hugo: content/publications/_index.md).
+ * Renders the section entry `pages/sections/publications.mdx`: Hugo's page lede, then
+ * <OutputCatalog /> (the numbered reference list). The head keeps the section title and
+ * description (list page: no `article`, default breadcrumbs). H1 "References" is a draft label (D-U24).
+ */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'sections/publications');
+if (!entry) throw new Error('src/content/pages/sections/publications.mdx is missing (the /publications/ section intro).');
+const { Content } = await render(entry);
+// the line under "References" is the description up to "…and conference outputs" (user, 2026-11-26); the full
+// description stays the page's meta description
+const subheading = entry.data.description?.replace(/\s+by Abhinav Mishra\.?$/, '');
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/publications/index.xml">
+  <div class="references-page">
+    <header class="references-page__header">
+      <p class="eyebrow">Publications &amp; outputs</p>
+      <h1>References</h1>
+      {subheading && <p class="references-page__description">{subheading}</p>}
+    </header>
+
+    <div class="references-page__body">
+      <Content />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .references-page {
+    max-width: 68.75rem;
+  }
+  .references-page__header {
+    margin-block-end: var(--space-6);
+  }
+  .references-page__header .eyebrow {
+    margin: 0 0 var(--space-2);
+  }
+  .references-page__header h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 1.9rem + 3vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .references-page__description {
+    margin: var(--space-3) 0 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  /* intro HTML from the MDX body (kept verbatim from Hugo, so styled from here, as on /projects/) */
+  .references-page__body :global(.page-lede) {
+    margin-block: 0 var(--space-6);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--color-accent);
+  }
+  .references-page__body :global(.page-lede .eyebrow) {
+    margin: 0 0 var(--space-2);
+  }
+  .references-page__body :global(.page-lede .lead) {
+    max-width: var(--measure);
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+</style>

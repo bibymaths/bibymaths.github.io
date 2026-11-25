@@ -82,3 +82,10 @@ outputs:
     title: Support Vector Machines
     file: Support Vector Machines.pdf
     url: /presentations/#talk-support-vector-machines
+  - id: poster-cbc-2026-phoskintime
+    type: Poster
+    title: "From Kinase-Network Optimization to Mechanistic ODE Modelling: PhosKinTime for Temporal Phosphorylation Signalling"
+    url: /conferences/#cbc-2026
+    conference: cbc-2026
+    project: phoskintime
+    # no `file` yet: the poster PDF will be added after the conference

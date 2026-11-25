@@ -1,0 +1,36 @@
+---
+/**
+ * Hugo shortcode `presented-at` (conference): a small line on a write-up, e.g.
+ * "Accepted at CBC 3.0, 9–11 Dec 2026". Wording follows the status (user, 2026-11-25):
+ * Attended → "Presented at"; Accepted or Presenting → "Accepted at"; any other status → nothing, so the
+ * line never claims an acceptance or a talk that has not happened. Links to the conference's pass.
+ */
+import { getEntry } from 'astro:content';
+import { formatDateRange } from '../../lib/format';
+
+interface Props {
+  conference: string;
+}
+
+const event = await getEntry('conferences', Astro.props.conference);
+if (!event) throw new Error(`PresentedAt: unknown conference "${Astro.props.conference}" (data/conferences.yaml)`);
+const e = event.data;
+const verb = e.status === 'Attended' ? 'Presented at' : e.status === 'Accepted' || e.status === 'Presenting' ? 'Accepted at' : null;
+---
+
+{
+  verb && (
+    <p class="presented-at">
+      {verb} <a href={`/conferences/#${event.id}`}>{e.short_name ?? e.name}</a>,{' '}
+      <time datetime={e.start_date}>{formatDateRange(e.start_date, e.end_date)}</time>
+    </p>
+  )
+}
+
+<style>
+  .presented-at {
+    margin: 0 0 var(--space-5);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+</style>

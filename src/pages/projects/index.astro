@@ -1,0 +1,18 @@
+---
+/**
+ * /projects/ was removed at the user's request (2026-11-26, D-72); its project rows and #anchors live on
+ * /software/index/ (same ids: project slugs, private aliases and theme headings). Unlike the redirects in
+ * src/redirects.json (meta refresh only), this page keeps the #anchor, so old links such as
+ * /projects/#phoskintime land on that row. Without JavaScript the meta refresh still goes to /software/index/.
+ */
+const TARGET = '/software/index/';
+const canonical = new URL(TARGET, Astro.site).href;
+---
+
+<!doctype html>
+<title>Redirecting to: {TARGET}</title>
+<script is:inline define:vars={{ TARGET }}>location.replace(TARGET + location.hash);</script>
+<meta http-equiv="refresh" content={`0;url=${TARGET}`} />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={canonical} />
+<body><a href={TARGET}>Redirecting from <code>/projects/</code> to <code>{TARGET}</code></a></body>

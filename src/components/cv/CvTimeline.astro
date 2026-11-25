@@ -1,0 +1,256 @@
+---
+/**
+ * CV timeline (PAGE-DESIGNS "CV: Timeline", P3.7b): every entry of data/cv.yaml, newest first by
+ * sort_date (undated entries last; ties keep the file order). Row: date (mono, right-aligned) · a
+ * vertical line with a dot in the kind colour · kind · title · organisation · detail lines · link.
+ * Filter chips (All + one per kind present, coloured dot, aria-pressed): with JS (`html.js`) a chip
+ * hides the other kinds; without JS the chips are hidden and every entry is visible.
+ */
+import { getCollection } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+import { CV_KINDS, CV_KIND_LABEL, CV_KIND_TOKEN } from '../../lib/taxonomy';
+
+const entries = inDataOrder(await getCollection('cv'), 'cv.yaml', 'entries').sort((a, b) => {
+  const x = a.data.sort_date ?? '';
+  const y = b.data.sort_date ?? '';
+  return x === y ? 0 : x < y ? 1 : -1; // stable: equal keys keep the file order
+});
+const kinds = CV_KINDS.filter((k) => entries.some((e) => e.data.kind === k));
+/** "*text*" → italics; everything else stays text */
+const parts = (line: string) => line.split(/\*([^*]+)\*/).map((text, i) => ({ text, em: i % 2 === 1 }));
+const external = (href: string) => href.startsWith('https://');
+---
+
+<div class="cv-timeline" data-cv-timeline>
+  <div class="cv-chips" role="group" aria-label="Show entries of one kind">
+    <button type="button" data-kind="all" aria-pressed="true">All</button>
+    {
+      kinds.map((k) => (
+        <button type="button" data-kind={k} aria-pressed="false" style={`--dot: var(${CV_KIND_TOKEN[k]})`}>
+          <span class="cv-chips__dot" aria-hidden="true" />
+          {CV_KIND_LABEL[k]}
+        </button>
+      ))
+    }
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-cv-status></p>
+
+  <ol class="cv-rows">
+    {
+      entries.map((e) => (
+        <li class="cv-row" id={e.id} data-kind={e.data.kind} style={`--dot: var(${CV_KIND_TOKEN[e.data.kind]})`}>
+          <p class="cv-row__date">{e.data.date_label ?? ''}</p>
+          <span class="cv-row__rail" aria-hidden="true" />
+          <div class="cv-row__body">
+            <p class="cv-row__kind">
+              <span class="cv-row__kind-text">{CV_KIND_LABEL[e.data.kind]}</span>
+              <button type="button" class="cv-row__kind-button" data-row-kind={e.data.kind} aria-label={`Show only ${CV_KIND_LABEL[e.data.kind]} entries`}>
+                {CV_KIND_LABEL[e.data.kind]}
+              </button>
+            </p>
+            <h3 class="cv-row__title">{e.data.title}</h3>
+            {e.data.org && <p class="cv-row__org">{e.data.org}</p>}
+            {e.data.detail.map((line) => (
+              <p class="cv-row__detail">{parts(line).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</p>
+            ))}
+            {e.data.link && (
+              <p class="cv-row__link">
+                <a href={e.data.link.href} {...(external(e.data.link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  {e.data.link.label}
+                </a>
+              </p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cv-timeline]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-kind]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('.cv-row'));
+    const status = root.querySelector<HTMLElement>('[data-cv-status]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const kind = button.dataset.kind;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        let shown = 0;
+        for (const row of rows) {
+          row.hidden = kind !== 'all' && row.dataset.kind !== kind;
+          if (!row.hidden) shown++;
+        }
+        if (status) status.textContent = `${shown} of ${rows.length} entries shown`;
+        // bring the chosen section into view: its first entry at the top (user, 2026-11-26)
+        const first = rows.find((r) => !r.hidden);
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        first?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+      });
+    }
+    // the coloured kind label of a row filters like its chip; on the active kind it shows all entries again
+    for (const label of root.querySelectorAll<HTMLButtonElement>('button[data-row-kind]')) {
+      label.addEventListener('click', () => {
+        const chip = buttons.find((b) => b.dataset.kind === label.dataset.rowKind);
+        const all = buttons.find((b) => b.dataset.kind === 'all');
+        const target = chip?.getAttribute('aria-pressed') === 'true' ? all : chip;
+        target?.click(); // the chip's click filters and scrolls to the first entry
+      });
+    }
+  }
+</script>
+
+<style>
+  /* row kind label: plain text without JS, a filter button with JS */
+  .cv-row__kind-button {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  :global(html.js) .cv-row__kind-button {
+    display: inline-flex;
+    align-items: center;
+  }
+  :global(html.js) .cv-row__kind-text {
+    display: none;
+  }
+  .cv-row__kind-button:hover {
+    text-decoration-style: solid;
+  }
+  .cv-chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-6);
+  }
+  :global(html.js) .cv-chips {
+    display: flex;
+  }
+  .cv-chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .cv-chips button:hover {
+    border-color: var(--color-accent);
+  }
+  .cv-chips button[aria-pressed='true'] {
+    border-color: var(--color-text);
+    box-shadow: inset 0 0 0 1px var(--color-text);
+  }
+  .cv-chips__dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .cv-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv-row {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'rail date'
+      'rail body';
+    column-gap: var(--space-3);
+    scroll-margin-top: var(--space-4);
+  }
+  @media (min-width: 48rem) {
+    .cv-row {
+      grid-template-columns: 170px 1.5rem minmax(0, 1fr);
+      grid-template-areas: 'date rail body';
+      column-gap: var(--space-4);
+    }
+    .cv-row__date {
+      text-align: right;
+      padding-block-start: var(--space-1);
+    }
+  }
+  .cv-row__date {
+    grid-area: date;
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  /* the vertical line with the 14 px dot in the kind colour */
+  .cv-row__rail {
+    grid-area: rail;
+    position: relative;
+  }
+  .cv-row__rail::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--color-border);
+  }
+  .cv-row__rail::after {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .cv-row__body {
+    grid-area: body;
+    min-width: 0;
+    padding-block-end: var(--space-6);
+  }
+  .cv-row__kind {
+    margin: 0;
+    color: var(--dot);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .cv-row__title {
+    margin: var(--space-1) 0 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .cv-row__org {
+    margin: var(--space-1) 0 0;
+    color: var(--color-muted);
+  }
+  .cv-row__detail {
+    max-width: var(--measure);
+    margin: var(--space-2) 0 0;
+  }
+  .cv-row__link {
+    margin: var(--space-1) 0 0;
+  }
+  .cv-row__link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--step--1);
+  }
+</style>

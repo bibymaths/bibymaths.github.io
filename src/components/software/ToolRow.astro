@@ -1,0 +1,201 @@
+---
+import { realProjectId } from '../../lib/privacy';
+/**
+ * One tool on /software/index/: server-rendered <li id="<id>"> so the page and #anchors work without JS.
+ * Resource links (write-up, docs, "Cite · DOI", GitHub for public repos only, PyPI) are small icon
+ * buttons at the end of the method-tags row, each with a tooltip and a hidden name (user, P3.3b review);
+ * no Methods line. pip install with a copy button that the QuickSearch island shows (hidden without JS).
+ * Public container images on GHCR (D-66): a container icon linking to the package page and a `docker pull` line
+ * with the same copy button; no download count (GitHub's API has none for containers).
+ */
+import type { Tool } from '../../lib/tools';
+import { LINE_TOKEN } from '../../lib/taxonomy';
+import MetricBadges from '../catalog/MetricBadges.astro';
+import { containersOf } from '../../lib/containers';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool: t } = Astro.props;
+interface ToolLink {
+  label: string;
+  href: string;
+  icon: IconName;
+  external: boolean;
+}
+const links = [
+  t.docs && { label: 'Docs', href: t.docs, icon: 'book', external: true },
+  t.doi && { label: 'Cite · DOI', href: `https://doi.org/${t.doi}`, icon: 'link', external: true },
+  t.repo && { label: 'GitHub', href: t.repo, icon: 'code', external: true },
+  t.pypi && { label: 'PyPI', href: `https://pypi.org/project/${t.pypi}/`, icon: 'package', external: true },
+].filter((l): l is ToolLink => Boolean(l));
+/** metrics are keyed by the real project id; a private tool shows its alias (D-42) */
+const metricsId = await realProjectId(t.id);
+const images = containersOf(metricsId);
+links.push(...images.map((c) => ({ label: 'Container image (GHCR)', href: c.url, icon: 'container' as IconName, external: true })));
+---
+
+<li class="tool" id={t.id} data-tool-row={t.id}>
+  <div class="tool__head">
+    <code class="tool__id">{t.id}</code>
+    <h3 class="tool__title">{t.title}</h3>
+    <span class="tool__status">{t.status}</span>
+  </div>
+  <p class="tool__summary">{t.summary}</p>
+  {
+    (t.tags.length > 0 || links.length > 0) && (
+      <div class="tool__meta">
+        {t.tags.length > 0 && (
+          <ul class="tool__tags" aria-label={`Method tags for ${t.title}`}>
+            {t.tags.map((tag) => (
+              <li style={`--c: var(${LINE_TOKEN[tag]})`}>{tag}</li>
+            ))}
+          </ul>
+        )}
+        {links.length > 0 && (
+          <nav class="tool__links" aria-label={`Resources for ${t.title}`}>
+            {links.map((l) => (
+              <a href={l.href} title={l.label} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <Icon name={l.icon} size={18} />
+                <span class="visually-hidden">
+                  {l.label} for {t.title}
+                </span>
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    )
+  }
+  {
+    t.pypi && (
+      <div class="tool__pip">
+        <code>pip install {t.pypi}</code>
+        <button type="button" data-copy={`pip install ${t.pypi}`} hidden>
+          Copy
+        </button>
+      </div>
+    )
+  }
+  {
+    images.map((c) => (
+      <div class="tool__pip">
+        <code>docker pull {c.image}</code>
+        <button type="button" data-copy={`docker pull ${c.image}`} hidden>
+          Copy
+        </button>
+      </div>
+    ))
+  }
+  <MetricBadges projectId={metricsId} title={t.title} />
+</li>
+
+<style>
+  .tool {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: var(--space-6);
+  }
+  .tool:target {
+    box-shadow: inset 4px 0 0 var(--color-accent);
+    padding-inline-start: var(--space-4);
+  }
+  .tool__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+  }
+  .tool__id {
+    font-family: var(--font-code);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .tool__title {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .tool__status {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .tool p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .tool__meta {
+    max-width: var(--measure); /* keep the icons next to the text, not at the far edge */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .tool__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tool__tags li {
+    padding: 0 var(--space-2);
+    border: var(--border-width) solid var(--c);
+    border-radius: var(--radius-pill);
+    color: var(--c);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+  }
+  .tool__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+  }
+  /* minimal icon buttons, 44 px targets */
+  .tool__links a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-1);
+    color: var(--color-muted);
+  }
+  .tool__links a:hover {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    color: var(--color-accent);
+  }
+  .tool__pip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .tool__pip code {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-family: var(--font-code);
+    font-size: 0.8125rem;
+  }
+  .tool__pip button {
+    min-height: 2.75rem;
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+</style>

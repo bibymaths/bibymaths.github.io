@@ -1,0 +1,71 @@
+---
+/**
+ * The posters strip on /presentations/ (PAGE-DESIGNS "Gallery"): one A0-ratio card per poster whose
+ * conference output lives on /posters/ (url /posters/#…), in data order, each linking to its card there.
+ */
+import { getCollection } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+import PosterFrame from './PosterFrame.astro';
+
+const posters = inDataOrder(
+  await getCollection('conferenceOutputs', (o) => o.data.type === 'Poster' && o.data.url.startsWith('/posters/#')),
+  'conference_outputs.yaml',
+  'outputs',
+);
+---
+
+<ul class="strip">
+  {
+    posters.map((p) => (
+      <li>
+        <a href={p.data.url}>
+          <PosterFrame id={p.id} title={p.data.title} width={240} />
+          <span class="strip__title">{p.data.title}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .strip {
+      grid-template-columns: repeat(3, minmax(0, 15rem));
+    }
+  }
+  .strip a {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .strip a :global(.frame) {
+    transition: transform 0.15s ease;
+  }
+  .strip a:hover :global(.frame) {
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip a :global(.frame),
+    .strip a:hover :global(.frame) {
+      transition: none;
+      transform: none;
+    }
+  }
+  .strip__title {
+    font-size: var(--step-0);
+    line-height: 1.35;
+  }
+  .strip a:hover .strip__title {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+</style>

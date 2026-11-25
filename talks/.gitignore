@@ -1,0 +1,6 @@
+# Quarto render output and cache; the published copy is in site/public/presentations/ (build_decks.py)
+/_site/
+/.quarto/
+**/*.quarto_ipynb
+# copies of the theme script that Quarto writes next to each deck source
+/*/mathjax-config.js

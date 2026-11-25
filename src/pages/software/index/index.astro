@@ -1,0 +1,142 @@
+---
+/**
+ * /software/index/ — full package index (P3.3b, D-23). Every row is server-rendered (<li id="<id>">),
+ * so the page and #anchors work without JS; the QuickSearch island only filters. Hugo's /software/
+ * wording (intro, callout, statistics note) is kept here verbatim (user decision).
+ * Phase 4 (P4.3): the research-software map (SOFTWARE-MAP-SPEC.md "Placement") sits right after the header, with
+ * its static table; the Observable Plot reference island until the D-10 choice in P4.4.
+ */
+import { getEntry, render } from 'astro:content';
+import SoftwareLayout from '../../../layouts/SoftwareLayout.astro';
+import QuickSearch from '../../../components/software/QuickSearch.svelte';
+import ToolRow from '../../../components/software/ToolRow.astro';
+import MetricsNote from '../../../components/software/MetricsNote.astro';
+import SoftwareMapSection from '../../../components/map/SoftwareMapSection.astro';
+import { getTools, toolCounts } from '../../../lib/tools';
+import { MAP_LINES, THEMES } from '../../../lib/taxonomy';
+import { anchorize } from '../../../lib/format';
+
+const section = await getEntry('pages', 'sections/software');
+if (!section) throw new Error('src/content/pages/sections/software.md is missing (the /software/ section entry).');
+const { Content } = await render(section);
+const tools = await getTools();
+const counts = toolCounts(tools);
+const groups = THEMES.map((theme) => ({ theme, tools: tools.filter((t) => t.theme === theme) })).filter((g) => g.tools.length);
+const HERO = 'You can find, install and cite from here.';
+import ExploreLink from '../../../components/ui/ExploreLink.astro';
+---
+
+<SoftwareLayout
+  title="Software index"
+  description={HERO}
+  image={section.data.image}
+  breadcrumbs={[
+    { name: section.data.title, path: '/software/' },
+    { name: 'Software index', path: '/software/index/' },
+  ]}
+>
+  <header class="sw-hero">
+    <ExploreLink class="sw-hero__back" href="/software/" direction="back">Back</ExploreLink>
+    <h1>{HERO}</h1>
+    <ul class="sw-hero__counts" aria-label="Counts">
+      <li><strong>{counts.projects}</strong> projects</li>
+      <li><strong>{counts.pypi}</strong> on PyPI</li>
+      <li><strong>{counts.doi}</strong> with DOI</li>
+      <li><strong>{counts.docs}</strong> with docs</li>
+    </ul>
+  </header>
+
+  <SoftwareMapSection />
+
+  <div class="sw-intro prose">
+    <Content />
+    <div class="sw-callout">
+      <strong>Resource links are independent.</strong> Each entry points only to resources that are publicly accessible:
+      source, documentation, package or archived output.
+    </div>
+  </div>
+
+  <div class="sw-filter">
+    <QuickSearch client:idle mode="filter" total={tools.length} tags={MAP_LINES} />
+  </div>
+
+  {
+    groups.map((g) => (
+      <section class="sw-group" data-tool-group aria-labelledby={anchorize(g.theme)}>
+        <h2 id={anchorize(g.theme)}>{g.theme}</h2>
+        <ul class="sw-list">
+          {g.tools.map((t) => (
+            <ToolRow tool={t} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <MetricsNote />
+</SoftwareLayout>
+
+<style>
+  .sw-hero {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+  }
+  .sw-hero :global(.sw-hero__back) {
+    justify-self: start;
+  }
+  .sw-hero h1 {
+    margin: 0;
+    max-width: 20ch;
+    font-size: var(--step-4);
+    line-height: 1.08;
+  }
+  .sw-hero__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+  }
+  .sw-hero__counts strong {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--color-text);
+    margin-inline-end: var(--space-1);
+  }
+  .sw-intro {
+    margin-block-end: var(--space-6);
+  }
+  .sw-intro :global(.lead) {
+    font-size: var(--step-1);
+  }
+  .sw-intro :global(.eyebrow) {
+    margin-block-end: var(--space-2);
+  }
+  .sw-callout {
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-inline-start: 3px solid var(--color-accent);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-size: var(--step--1);
+  }
+  .sw-filter {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-block: var(--space-3);
+    background: var(--color-bg);
+  }
+  .sw-group h2 {
+    margin: var(--space-7) 0 var(--space-2);
+    font-size: var(--step-2);
+  }
+  .sw-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

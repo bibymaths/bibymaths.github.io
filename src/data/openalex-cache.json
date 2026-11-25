@@ -1,0 +1,3162 @@
+{
+  "10.1002/1873-3468.14994": {
+    "topic": "Mitochondrial Function and Pathology",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.3125,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1002/cnm.70209": {
+    "topic": "Hemodynamic Monitoring and Therapy",
+    "subfield": "Surgery",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.30219998955726624,
+    "inst": "Laurentius Ziekenhuis"
+  },
+  "10.1002/pmic.200800204": {
+    "topic": "HER2/EGFR in Cancer Research",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9648000001907349,
+    "inst": "Innsbruck Medical University"
+  },
+  "10.1002/pmic.201900312": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8604000210762024,
+    "inst": "Amsterdam UMC"
+  },
+  "10.1002/pro.3749": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9556000232696533,
+    "inst": "University of Helsinki"
+  },
+  "10.1002/pro.70219": {
+    "topic": "Chronic Myeloid Leukemia Treatments",
+    "subfield": "Hematology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9550999999046326,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.1002/pro.70376": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Université Libre de Bruxelles"
+  },
+  "10.1002/pro.70806": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8695999979972839,
+    "inst": "Saarland University"
+  },
+  "10.1002/wcms.1563": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9336000084877014,
+    "inst": "Linnaeus University"
+  },
+  "10.1002/wsbm.1461": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1007/978-0-8176-4558-8": {
+    "topic": "Mathematical and Theoretical Epidemiology and Ecology Models",
+    "subfield": "Applied Mathematics",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.7538999915122986,
+    "inst": null
+  },
+  "10.1007/978-1-0716-4284-9_2": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.798799991607666,
+    "inst": "Inserm"
+  },
+  "10.1007/978-1-4684-4703-3_79": {
+    "topic": "Cardiomyopathy and Myosin Studies",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.5404999852180481,
+    "inst": "Juntendo University"
+  },
+  "10.1007/978-1-4899-7980-3": {
+    "topic": "Cellular Automata and Applications",
+    "subfield": "Computational Theory and Mathematics",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.5073000192642212,
+    "inst": "Center for Information Services and High Performance Computing"
+  },
+  "10.1007/978-3-030-22583-4": {
+    "topic": "Mathematical and Theoretical Epidemiology and Ecology Models",
+    "subfield": "Applied Mathematics",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.948199987411499,
+    "inst": "University of Alberta"
+  },
+  "10.1007/978-3-030-33471-0": {
+    "topic": "Art, Technology, and Culture",
+    "subfield": "Visual Arts and Performing Arts",
+    "field": "Arts and Humanities",
+    "domain": "Social Sciences",
+    "score": 0.5473999977111816,
+    "inst": "University of Würzburg"
+  },
+  "10.1007/978-3-031-71671-3_11": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Universidad de Zaragoza"
+  },
+  "10.1007/978-3-319-42023-3": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9976000189781189,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1007/978-3-319-42679-2": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.961899995803833,
+    "inst": "Politecnico di Milano"
+  },
+  "10.1007/978-3-319-55858-5_12": {
+    "topic": "Protein Kinase Regulation and GTPase Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.3174000084400177,
+    "inst": "University of Padua"
+  },
+  "10.1007/978-3-319-60511-1_10": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1007/s00018-019-03380-2": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Vrije Universiteit Amsterdam"
+  },
+  "10.1007/s00204-014-1254-2": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9247999787330627,
+    "inst": "Charles University"
+  },
+  "10.1007/s00204-020-02916-x": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9336000084877014,
+    "inst": "Charles University"
+  },
+  "10.1007/s00204-021-03177-y": {
+    "topic": "Drug Transport and Resistance Mechanisms",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.513700008392334,
+    "inst": "Charles University"
+  },
+  "10.1007/s00239-023-10132-1": {
+    "topic": "Origins and Evolution of Life",
+    "subfield": "Astronomy and Astrophysics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "University of Wisconsin–Madison"
+  },
+  "10.1007/s00285-009-0266-7": {
+    "topic": "Singular Perturbation, Asymptotics and Difference Schemes",
+    "subfield": "Numerical Analysis",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.989300012588501,
+    "inst": "University of Amsterdam"
+  },
+  "10.1007/s00285-023-01942-4": {
+    "topic": "Parathyroid Disorders and Treatments",
+    "subfield": "Nephrology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8291000127792358,
+    "inst": "Roskilde University"
+  },
+  "10.1007/s00285-025-02229-6": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "University of Bonn"
+  },
+  "10.1007/s00438-014-0843-3": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9375,
+    "inst": "Chalmers University of Technology"
+  },
+  "10.1007/s10928-024-09930-x": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": null
+  },
+  "10.1007/s11071-011-0200-6": {
+    "topic": "Mathematical and Computational Methods",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.8442000150680542,
+    "inst": "Beijing University of Posts and Telecommunications"
+  },
+  "10.1007/s11192-020-03649-5": {
+    "topic": "scientometrics and bibliometrics research",
+    "subfield": "Library and Information Sciences",
+    "field": "Social Sciences",
+    "domain": "Social Sciences",
+    "score": 0.9990000128746033,
+    "inst": "University of Zurich"
+  },
+  "10.1007/s11222-019-09900-1": {
+    "topic": "Gaussian Processes and Bayesian Inference",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.9839000105857849,
+    "inst": "Aalto University"
+  },
+  "10.1007/s11306-026-02538-x": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.5473999977111816,
+    "inst": "Eurac Research"
+  },
+  "10.1007/s11538-026-01619-1": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9229000210762024,
+    "inst": "Charles University"
+  },
+  "10.1007/s44150-021-00015-8": {
+    "topic": "Machine Learning and Data Classification",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.3529999852180481,
+    "inst": "Clemson University"
+  },
+  "10.1016/j.apsb.2019.09.010": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.7534000277519226,
+    "inst": "Charles University"
+  },
+  "10.1016/j.archoralbio.2025.106346": {
+    "topic": "Oral microbiology and periodontitis research",
+    "subfield": "Periodontics",
+    "field": "Dentistry",
+    "domain": "Health Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Jaypee Institute of Information Technology"
+  },
+  "10.1016/j.bcp.2024.116500": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.8515999913215637,
+    "inst": "Charles University"
+  },
+  "10.1016/j.bpj.2017.11.3787": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9965999722480774,
+    "inst": "HTW Berlin - University of Applied Sciences"
+  },
+  "10.1016/j.bpj.2024.11.2371": {
+    "topic": "Mitochondrial Function and Pathology",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9624000191688538,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1016/j.bpj.2024.11.2373": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9740999937057495,
+    "inst": "Inserm"
+  },
+  "10.1016/j.bpj.2024.11.3190": {
+    "topic": "Cardiomyopathy and Myosin Studies",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9315999746322632,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1016/j.bpj.2025.09.024": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9965999722480774,
+    "inst": "University of Freiburg"
+  },
+  "10.1016/j.bpr.2026.100296": {
+    "topic": "Enzyme function and inhibition",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9922000169754028,
+    "inst": "Vilnius University"
+  },
+  "10.1016/j.brainres.2025.149801": {
+    "topic": "Genomics and Rare Diseases",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8521000146865845,
+    "inst": "Jaypee Institute of Information Technology"
+  },
+  "10.1016/j.ccell.2022.06.010": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9824000000953674,
+    "inst": "Instituto de Engenharia de Sistemas e Computadores Investigação e Desenvolvimento"
+  },
+  "10.1016/j.cell.2011.02.013": {
+    "topic": "Cancer Cells and Metastasis",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9750999808311462,
+    "inst": "University of California, San Francisco"
+  },
+  "10.1016/j.cell.2015.08.056": {
+    "topic": "Cancer Genomics and Diagnostics",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8306000232696533,
+    "inst": "Technical University of Denmark"
+  },
+  "10.1016/j.cell.2015.08.057": {
+    "topic": "Protein Kinase Regulation and GTPase Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9520999789237976,
+    "inst": "Technical University of Denmark"
+  },
+  "10.1016/j.cell.2021.12.018": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9164999723434448,
+    "inst": "Ghent University"
+  },
+  "10.1016/j.cell.2023.07.013": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9785000085830688,
+    "inst": "Broad Institute"
+  },
+  "10.1016/j.cell.2026.04.022": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7476000189781189,
+    "inst": "Helmholtz Munich"
+  },
+  "10.1016/j.celrep.2015.03.050": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.6898999810218811,
+    "inst": "University of Washington"
+  },
+  "10.1016/j.celrep.2017.08.095": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.7860999703407288,
+    "inst": "University of Copenhagen"
+  },
+  "10.1016/j.celrep.2020.03.078": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.3734999895095825,
+    "inst": "Humboldt-Universität zu Berlin"
+  },
+  "10.1016/j.celrep.2020.108657": {
+    "topic": "Cell Image Analysis Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9063000082969666,
+    "inst": "University of Copenhagen"
+  },
+  "10.1016/j.celrep.2026.117267": {
+    "topic": "Cellular Mechanics and Interactions",
+    "subfield": "Cell Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "National University of Singapore"
+  },
+  "10.1016/j.celrep.2026.117675": {
+    "topic": "Pluripotent Stem Cells Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Chinese Academy of Sciences"
+  },
+  "10.1016/j.celrep.2026.117717": {
+    "topic": "Lung Cancer Treatments and Mutations",
+    "subfield": "Pulmonary and Respiratory Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9984999895095825,
+    "inst": "University of California, Los Angeles"
+  },
+  "10.1016/j.celrep.2026.117898": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.989300012588501,
+    "inst": "Max Delbrück Center"
+  },
+  "10.1016/j.celrep.2026.117965": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9315999746322632,
+    "inst": "University of Virginia"
+  },
+  "10.1016/j.celrep.2026.118029": {
+    "topic": "Cancer, Hypoxia, and Metabolism",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5410000085830688,
+    "inst": "Institute of Cancer Research"
+  },
+  "10.1016/j.celrep.2026.118051": {
+    "topic": "Ion Transport and Channel Regulation",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5942000150680542,
+    "inst": "The Hospital for Sick Children"
+  },
+  "10.1016/j.celrep.2026.118201": {
+    "topic": "Protein Kinase Regulation and GTPase Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6615999937057495,
+    "inst": "University of Vienna"
+  },
+  "10.1016/j.cels.2024.06.003": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6377000212669373,
+    "inst": "Yale University"
+  },
+  "10.1016/j.chaos.2025.117247": {
+    "topic": "Nonlinear Dynamics and Pattern Formation",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9843999743461609,
+    "inst": "University of Almería"
+  },
+  "10.1016/j.cma.2022.115346": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Hamburg University of Technology"
+  },
+  "10.1016/j.cma.2023.116647": {
+    "topic": "Alzheimer's disease research and treatments",
+    "subfield": "Cellular and Molecular Neuroscience",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.6244999766349792,
+    "inst": "Brown University"
+  },
+  "10.1016/j.coisb.2026.100573": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8657000064849854,
+    "inst": "Chalmers University of Technology"
+  },
+  "10.1016/j.coisb.2026.100574": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9897000193595886,
+    "inst": "University of Copenhagen"
+  },
+  "10.1016/j.coisb.2026.100575": {
+    "topic": "RNA Research and Splicing",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9653000235557556,
+    "inst": "University of Copenhagen"
+  },
+  "10.1016/j.critrevonc.2025.104984": {
+    "topic": "AI in cancer detection",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.6996999979019165,
+    "inst": "Jaypee Institute of Information Technology"
+  },
+  "10.1016/j.crmeth.2025.101173": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "F. Hoffmann-La Roche AG"
+  },
+  "10.1016/j.csbj.2021.08.004": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9976000189781189,
+    "inst": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+  },
+  "10.1016/j.devcel.2020.10.025": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.961899995803833,
+    "inst": "Yale University"
+  },
+  "10.1016/j.humgen.2025.201447": {
+    "topic": "Cancer-related molecular mechanisms research",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8794000148773193,
+    "inst": "Jaypee Institute of Information Technology"
+  },
+  "10.1016/j.ijrobp.2025.09.034": {
+    "topic": "Immune Cell Function and Interaction",
+    "subfield": "Immunology",
+    "field": "Immunology and Microbiology",
+    "domain": "Life Sciences",
+    "score": 0.4772999882698059,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1016/j.immuni.2019.08.017": {
+    "topic": "Liver physiology and pathology",
+    "subfield": "Hepatology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.6851000189781189,
+    "inst": "Ghent University"
+  },
+  "10.1016/j.isci.2025.113808": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9922000169754028,
+    "inst": "Science for Life Laboratory"
+  },
+  "10.1016/j.isci.2025.114293": {
+    "topic": "Genomics, phytochemicals, and oxidative stress",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.18569999933242798,
+    "inst": "University of Notre Dame"
+  },
+  "10.1016/j.isci.2025.114561": {
+    "topic": "Cancer Genomics and Diagnostics",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Åbo Akademi University"
+  },
+  "10.1016/j.isci.2026.114641": {
+    "topic": "Protein Kinase Regulation and GTPase Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5859000086784363,
+    "inst": "University of British Columbia"
+  },
+  "10.1016/j.isci.2026.114771": {
+    "topic": "Developmental Biology and Gene Regulation",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7250999808311462,
+    "inst": "National Institute for Basic Biology"
+  },
+  "10.1016/j.isci.2026.114787": {
+    "topic": "Parkinson's Disease Mechanisms and Treatments",
+    "subfield": "Clinical Neurology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8574000000953674,
+    "inst": "Henan University of Chinese Medicine"
+  },
+  "10.1016/j.isci.2026.114826": {
+    "topic": "Cancer Immunotherapy and Biomarkers",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9965999722480774,
+    "inst": "Fudan University"
+  },
+  "10.1016/j.isci.2026.114937": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9667999744415283,
+    "inst": "University of Manchester"
+  },
+  "10.1016/j.isci.2026.115323": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Pennsylvania State University"
+  },
+  "10.1016/j.isci.2026.115421": {
+    "topic": "Effects and risks of endocrine disrupting chemicals",
+    "subfield": "Health, Toxicology and Mutagenesis",
+    "field": "Environmental Science",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "First Hospital of Jilin University"
+  },
+  "10.1016/j.isci.2026.115445": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "University of North Carolina at Chapel Hill"
+  },
+  "10.1016/j.isci.2026.115474": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8633000254631042,
+    "inst": "University of Bonn"
+  },
+  "10.1016/j.isci.2026.115493": {
+    "topic": "RNA and protein synthesis mechanisms",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.951200008392334,
+    "inst": "Sichuan University"
+  },
+  "10.1016/j.isci.2026.115822": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Universidad Tecnológica Metropolitana"
+  },
+  "10.1016/j.isci.2026.116089": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9442999958992004,
+    "inst": "National Taiwan University"
+  },
+  "10.1016/j.isci.2026.116195": {
+    "topic": "Cancer, Hypoxia, and Metabolism",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.975600004196167,
+    "inst": "Johns Hopkins University"
+  },
+  "10.1016/j.isci.2026.116797": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9740999937057495,
+    "inst": "University of California, Davis"
+  },
+  "10.1016/j.isci.2026.116809": {
+    "topic": "Chronic Lymphocytic Leukemia Research",
+    "subfield": "Hematology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8529999852180481,
+    "inst": "First Affiliated Hospital Zhejiang University"
+  },
+  "10.1016/j.isci.2026.116955": {
+    "topic": "Ion Channels and Receptors",
+    "subfield": "Sensory Systems",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.9901999831199646,
+    "inst": "Weill Cornell Medical College in Qatar"
+  },
+  "10.1016/j.isci.2026.116971": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9779999852180481,
+    "inst": "Harvard University"
+  },
+  "10.1016/j.isci.2026.117266": {
+    "topic": "Pluripotent Stem Cells Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8604000210762024,
+    "inst": "University of Michigan"
+  },
+  "10.1016/j.isci.2026.117269": {
+    "topic": "Neurogenesis and neuroplasticity mechanisms",
+    "subfield": "Developmental Neuroscience",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.6166999936103821,
+    "inst": "Columbia University"
+  },
+  "10.1016/j.isci.2026.117308": {
+    "topic": "NF-κB Signaling Pathways",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "National Institutes of Health"
+  },
+  "10.1016/j.isci.2026.117398": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "Guangzhou Medical University Cancer Hospital"
+  },
+  "10.1016/j.isci.2026.117435": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8871999979019165,
+    "inst": "Centre National de la Recherche Scientifique"
+  },
+  "10.1016/j.isci.2026.117457": {
+    "topic": "Liver Disease Diagnosis and Treatment",
+    "subfield": "Hepatology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.5756999850273132,
+    "inst": "Chinese Academy of Sciences"
+  },
+  "10.1016/j.isci.2026.117461": {
+    "topic": "DNA Repair Mechanisms",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.98580002784729,
+    "inst": "Centre National de la Recherche Scientifique"
+  },
+  "10.1016/j.isci.2026.117606": {
+    "topic": "Ubiquitin and proteasome pathways",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Zhongda Hospital Southeast University"
+  },
+  "10.1016/j.isci.2026.117652": {
+    "topic": "Fibroblast Growth Factor Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "New York University"
+  },
+  "10.1016/j.isci.2026.117728": {
+    "topic": "TGF-β signaling in diseases",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.989300012588501,
+    "inst": "Technische Universität Darmstadt"
+  },
+  "10.1016/j.isci.2026.117768": {
+    "topic": "Cancer, Hypoxia, and Metabolism",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9560999870300293,
+    "inst": "Women's Hospital, School of Medicine, Zhejiang University"
+  },
+  "10.1016/j.isci.2026.118244": {
+    "topic": "Pluripotent Stem Cells Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9096999764442444,
+    "inst": "Insigneo"
+  },
+  "10.1016/j.isci.2026.118287": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9945999979972839,
+    "inst": "University of Helsinki"
+  },
+  "10.1016/j.jab.2015.04.002": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9750999808311462,
+    "inst": "Charles University"
+  },
+  "10.1016/j.jad.2025.01.078": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6807000041007996,
+    "inst": "Jaypee Institute of Information Technology"
+  },
+  "10.1016/j.jconrel.2025.114138": {
+    "topic": "Nanoparticle-Based Drug Delivery",
+    "subfield": "Biomaterials",
+    "field": "Materials Science",
+    "domain": "Physical Sciences",
+    "score": 0.9829000234603882,
+    "inst": "St. Michael's Hospital"
+  },
+  "10.1016/j.jplph.2025.154584": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9824000000953674,
+    "inst": "University of Cologne"
+  },
+  "10.1016/j.jprot.2026.105607": {
+    "topic": "Renin-Angiotensin System Studies",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.98580002784729,
+    "inst": "Universidade Federal de Minas Gerais"
+  },
+  "10.1016/j.jtbi.2020.110451": {
+    "topic": "Origins and Evolution of Life",
+    "subfield": "Astronomy and Astrophysics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "University of Wisconsin–Madison"
+  },
+  "10.1016/j.jtbi.2026.112375": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "The University of Texas MD Anderson Cancer Center"
+  },
+  "10.1016/j.mcpro.2023.100682": {
+    "topic": "Biomedical Text Mining and Ontologies",
+    "subfield": "Health Informatics",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9818999767303467,
+    "inst": "Baylor College of Medicine"
+  },
+  "10.1016/j.medj.2025.100896": {
+    "topic": "Atrial Fibrillation Management and Outcomes",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Maastricht University"
+  },
+  "10.1016/j.molcel.2017.05.032": {
+    "topic": "Metabolism, Diabetes, and Cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Salk Institute for Biological Studies"
+  },
+  "10.1016/j.omta.2026.201803": {
+    "topic": "CAR-T cell therapy research",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9872999787330627,
+    "inst": "Northeastern University"
+  },
+  "10.1016/j.omtn.2026.102884": {
+    "topic": "Epigenetics and DNA Methylation",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9932000041007996,
+    "inst": null
+  },
+  "10.1016/j.omtn.2026.103002": {
+    "topic": "RNA Interference and Gene Delivery",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9711999893188477,
+    "inst": "University of Trento"
+  },
+  "10.1016/j.omtn.2026.103056": {
+    "topic": "RNA Interference and Gene Delivery",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5756999850273132,
+    "inst": "University of Massachusetts Lowell"
+  },
+  "10.1016/j.omtn.2026.103112": {
+    "topic": "SARS-CoV-2 and COVID-19 Research",
+    "subfield": "Infectious Diseases",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8461999893188477,
+    "inst": "Chungbuk National University"
+  },
+  "10.1016/j.omtn.2026.103172": {
+    "topic": "RNA Interference and Gene Delivery",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9545999765396118,
+    "inst": "Institute of Bioorganic Chemistry, Polish Academy of Sciences"
+  },
+  "10.1016/j.omton.2026.201281": {
+    "topic": "Chronic Lymphocytic Leukemia Research",
+    "subfield": "Hematology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9976000189781189,
+    "inst": "University of Wisconsin–Madison"
+  },
+  "10.1016/j.tig.2024.04.008": {
+    "topic": "Genetic Associations and Epidemiology",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7875999808311462,
+    "inst": "Westlake University"
+  },
+  "10.1016/j.xcrm.2025.102154": {
+    "topic": "HER2/EGFR in Cancer Research",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9940999746322632,
+    "inst": "Baylor College of Medicine"
+  },
+  "10.1016/j.yjmcc.2016.04.012": {
+    "topic": "Mitochondrial Function and Pathology",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9872999787330627,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1016/s0092-8674(00)81683-9": {
+    "topic": "Cancer Cells and Metastasis",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.7294999957084656,
+    "inst": "University of California, San Francisco"
+  },
+  "10.1021/acs.jcim.6c01771": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9550999999046326,
+    "inst": null
+  },
+  "10.1021/acs.jproteome.2c00168": {
+    "topic": "Saffron Plant Research Studies",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9955999851226807,
+    "inst": "Shahid Beheshti University"
+  },
+  "10.1021/acsmeasuresciau.3c00068": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Cedars-Sinai Medical Center"
+  },
+  "10.1021/acssynbio.5b00179": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "University College London"
+  },
+  "10.1021/acssynbio.5c00357": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "University of Vienna"
+  },
+  "10.1021/jacs.3c00908": {
+    "topic": "Origins and Evolution of Life",
+    "subfield": "Astronomy and Astrophysics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Radboud University Nijmegen"
+  },
+  "10.1021/jacsau.4c00154": {
+    "topic": "Analytical chemistry methods development",
+    "subfield": "Analytical Chemistry",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.40380001068115234,
+    "inst": "University of Vienna"
+  },
+  "10.1021/pr5006923": {
+    "topic": "Cytokine Signaling Pathways and Interactions",
+    "subfield": "Immunology",
+    "field": "Immunology and Microbiology",
+    "domain": "Life Sciences",
+    "score": 0.9990000128746033,
+    "inst": "German Cancer Research Center"
+  },
+  "10.1038/emm.2016.16": {
+    "topic": "Metabolism, Diabetes, and Cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Kyung Hee University"
+  },
+  "10.1038/nature10098": {
+    "topic": "RNA and protein synthesis mechanisms",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5371000170707703,
+    "inst": "Max Delbrück Center"
+  },
+  "10.1038/nbt.2345": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7383000254631042,
+    "inst": "Technical University of Denmark"
+  },
+  "10.1038/nbt1005": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9970999956130981,
+    "inst": "University of Southern Denmark"
+  },
+  "10.1038/ni.3693": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9955999851226807,
+    "inst": "Max Planck Institute of Biochemistry"
+  },
+  "10.1038/nmeth.2968": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.736299991607666,
+    "inst": "University of Copenhagen"
+  },
+  "10.1038/nrclinonc.2016.66": {
+    "topic": "Breast Cancer Treatment Studies",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "IRCCS Ospedale San Raffaele"
+  },
+  "10.1038/nrm2041": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6571999788284302,
+    "inst": "Harvard University"
+  },
+  "10.1038/nrm2042": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.4724000096321106,
+    "inst": "Harvard University"
+  },
+  "10.1038/s41417-024-00785-5": {
+    "topic": "Acute Myeloid Leukemia Research",
+    "subfield": "Hematology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.7958999872207642,
+    "inst": "Pathologisches Institut"
+  },
+  "10.1038/s41467-018-03106-1": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9829000234603882,
+    "inst": "GlaxoSmithKline (Germany)"
+  },
+  "10.1038/s41467-019-08938-z": {
+    "topic": "Metabolism, Diabetes, and Cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8417999744415283,
+    "inst": "Inserm"
+  },
+  "10.1038/s41467-021-22481-w": {
+    "topic": "Cancer Genomics and Diagnostics",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.663100004196167,
+    "inst": "Tisch Cancer Institute"
+  },
+  "10.1038/s41467-022-32017-5": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.75,
+    "inst": "University of Virginia"
+  },
+  "10.1038/s41467-023-38909-4": {
+    "topic": "CRISPR and Genetic Engineering",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Max Planck Institute for Molecular Genetics"
+  },
+  "10.1038/s41467-023-41146-4": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7178000211715698,
+    "inst": "Lund University"
+  },
+  "10.1038/s41467-024-53195-4": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8438000082969666,
+    "inst": "University of Basel"
+  },
+  "10.1038/s41467-024-55447-9": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9765999913215637,
+    "inst": "SIB Swiss Institute of Bioinformatics"
+  },
+  "10.1038/s41467-025-56335-6": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.7426999807357788,
+    "inst": "Deutsches Diabetes-Zentrum e.V."
+  },
+  "10.1038/s41467-025-59779-y": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.5356000065803528,
+    "inst": "Heidelberg University"
+  },
+  "10.1038/s41467-025-62918-0": {
+    "topic": "Physiological and biochemical adaptations",
+    "subfield": "Ecology",
+    "field": "Environmental Science",
+    "domain": "Physical Sciences",
+    "score": 0.8554999828338623,
+    "inst": "Université Libre de Bruxelles"
+  },
+  "10.1038/s41467-025-63491-2": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.6675000190734863,
+    "inst": "Baylor College of Medicine"
+  },
+  "10.1038/s41467-025-63751-1": {
+    "topic": "Metabolomics and Mass Spectrometry Studies",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9955999851226807,
+    "inst": "University of Pardubice"
+  },
+  "10.1038/s41467-026-75138-x": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Technical University of Denmark"
+  },
+  "10.1038/s41540-018-0054-3": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9955999851226807,
+    "inst": "United States Department of Energy"
+  },
+  "10.1038/s41540-022-00253-6": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Clemson University"
+  },
+  "10.1038/s41540-023-00317-1": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9990000128746033,
+    "inst": "Genentech"
+  },
+  "10.1038/s41540-024-00414-9": {
+    "topic": "Hippo pathway signaling and YAP/TAZ",
+    "subfield": "Cell Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Maastricht University"
+  },
+  "10.1038/s41540-024-00438-1": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1038/s41540-026-00648-9": {
+    "topic": "Cellular Mechanics and Interactions",
+    "subfield": "Cell Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7304999828338623,
+    "inst": "University of Bonn"
+  },
+  "10.1038/s41557-022-00956-7": {
+    "topic": "Origins and Evolution of Life",
+    "subfield": "Astronomy and Astrophysics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Radboud University Nijmegen"
+  },
+  "10.1038/s41580-025-00934-0": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7720000147819519,
+    "inst": "Whitehead Institute for Biomedical Research"
+  },
+  "10.1038/s41583-023-00740-7": {
+    "topic": "Neural Networks and Applications",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.5371000170707703,
+    "inst": "Heidelberg University"
+  },
+  "10.1038/s41586-022-04570-y": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9990000128746033,
+    "inst": "Friedrich Miescher Institute"
+  },
+  "10.1038/s41586-026-11088-0": {
+    "topic": "Receptor Mechanisms and Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8422999978065491,
+    "inst": "Harvard University"
+  },
+  "10.1038/s41587-024-02524-5": {
+    "topic": "Metabolomics and Mass Spectrometry Studies",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8695999979972839,
+    "inst": "University of Basel"
+  },
+  "10.1038/s41592-019-0667-5": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7368000149726868,
+    "inst": "Ghent University"
+  },
+  "10.1038/s41592-025-02797-x": {
+    "topic": "Machine Learning in Bioinformatics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9771000146865845,
+    "inst": "Baylor College of Medicine"
+  },
+  "10.1038/s41592-026-03150-6": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9541000127792358,
+    "inst": "The University of Sydney"
+  },
+  "10.1038/s41597-023-02123-0": {
+    "topic": "Brain Tumor Detection and Classification",
+    "subfield": "Computer Vision and Pattern Recognition",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.5234000086784363,
+    "inst": "University of Castilla-La Mancha"
+  },
+  "10.1038/s41597-024-03965-y": {
+    "topic": "Neuroblastoma Research and Treatments",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9994999766349792,
+    "inst": "University College Dublin"
+  },
+  "10.1038/s41598-020-58267-1": {
+    "topic": "Cancer-related Molecular Pathways",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9907000064849854,
+    "inst": "Technische Universität Darmstadt"
+  },
+  "10.1038/s41598-022-20106-w": {
+    "topic": "Olfactory and Sensory Function Studies",
+    "subfield": "Sensory Systems",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.8413000106811523,
+    "inst": "University of Cologne"
+  },
+  "10.1038/s41598-026-41142-w": {
+    "topic": "Machine Learning in Bioinformatics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8407999873161316,
+    "inst": "Centre Hospitalier Universitaire Vaudois"
+  },
+  "10.1038/s41746-019-0193-y": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9937000274658203,
+    "inst": "University of California, Riverside"
+  },
+  "10.1038/s41746-025-02115-x": {
+    "topic": "Artificial Intelligence in Healthcare and Education",
+    "subfield": "Health Informatics",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.430400013923645,
+    "inst": "Tampere University"
+  },
+  "10.1038/s42004-026-02207-z": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.43970000743865967,
+    "inst": "Karolinska Institutet"
+  },
+  "10.1038/s42254-021-00314-5": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Brown University"
+  },
+  "10.1038/s42256-023-00624-6": {
+    "topic": "Advanced Graph Neural Networks",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.9965999722480774,
+    "inst": "Harvard University"
+  },
+  "10.1038/s44320-024-00064-3": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6840999722480774,
+    "inst": "University of Virginia"
+  },
+  "10.1038/s44320-024-00073-2": {
+    "topic": "RNA Research and Splicing",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Humboldt-Universität zu Berlin"
+  },
+  "10.1039/c4mb00358f": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9560999870300293,
+    "inst": "New York University"
+  },
+  "10.1042/bst20190347": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7310000061988831,
+    "inst": "University of Bristol"
+  },
+  "10.1042/bst20200059": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8535000085830688,
+    "inst": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+  },
+  "10.1049/ip-syb:20060027": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Vrije Universiteit Amsterdam"
+  },
+  "10.1063/1.5019320": {
+    "topic": "Numerical Solvers for Ordinary Differential Equations",
+    "subfield": "Numerical Analysis",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.8744999766349792,
+    "inst": "University of Bonn"
+  },
+  "10.1073/pnas.1517384113": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9848999977111816,
+    "inst": "University of Washington"
+  },
+  "10.1073/pnas.2210891120": {
+    "topic": "TGF-β signaling in diseases",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Technische Universität Darmstadt"
+  },
+  "10.1074/mcp.m116.063230": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9976000189781189,
+    "inst": "University of Rochester"
+  },
+  "10.1074/mcp.m116.065128": {
+    "topic": "Melanoma and MAPK Pathways",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8657000064849854,
+    "inst": "Institute for Research in Immunology and Cancer"
+  },
+  "10.1074/mcp.m500089-mcp200": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.989300012588501,
+    "inst": "Massachusetts Institute of Technology"
+  },
+  "10.1074/mcp.m800186-mcp200": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.7231000065803528,
+    "inst": "Institute of Medical Science, The University of Tokyo"
+  },
+  "10.1074/mcp.m900616-mcp200": {
+    "topic": "DNA Repair Mechanisms",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5640000104904175,
+    "inst": "University of Southern Denmark"
+  },
+  "10.1080/03602532.2016.1188936": {
+    "topic": "Drug Transport and Resistance Mechanisms",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9940999746322632,
+    "inst": "Charles University"
+  },
+  "10.1080/15476286.2025.2483001": {
+    "topic": "RNA Research and Splicing",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7890999913215637,
+    "inst": "University of Milan"
+  },
+  "10.1093/bib/bbaa046": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9643999934196472,
+    "inst": "Laboratoire de recherche européen pour la polyarthrite rhumatoïde"
+  },
+  "10.1093/bib/bbaf188": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Max Planck Institute for Dynamics of Complex Technical Systems"
+  },
+  "10.1093/bioadv/vbac066": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9814000129699707,
+    "inst": "Novo Nordisk Foundation"
+  },
+  "10.1093/bioinformatics/btaa1065": {
+    "topic": "Biomedical Text Mining and Ontologies",
+    "subfield": "Health Informatics",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9926999807357788,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.1093/bioinformatics/btaa245": {
+    "topic": "Genetic Associations and Epidemiology",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9648000001907349,
+    "inst": "Technical University of Munich"
+  },
+  "10.1093/bioinformatics/btaa622": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5609999895095825,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.1093/bioinformatics/btaa990": {
+    "topic": "Genetic Associations and Epidemiology",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8744999766349792,
+    "inst": "Technical University of Munich"
+  },
+  "10.1093/bioinformatics/btac119": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+  },
+  "10.1093/bioinformatics/btad095": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Austrian Centre of Industrial Biotechnology (Austria)"
+  },
+  "10.1093/bioinformatics/btae153": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9955999851226807,
+    "inst": "University of Vienna"
+  },
+  "10.1093/bioinformatics/btaf349": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9926999807357788,
+    "inst": "University of California, San Francisco"
+  },
+  "10.1093/bioinformatics/btag222": {
+    "topic": "MicroRNA in disease regulation",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7548999786376953,
+    "inst": "Mila - Quebec Artificial Intelligence Institute"
+  },
+  "10.1093/bioinformatics/btag232": {
+    "topic": "Machine Learning in Bioinformatics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6851000189781189,
+    "inst": "Bar-Ilan University"
+  },
+  "10.1093/bioinformatics/btag295": {
+    "topic": "RNA and protein synthesis mechanisms",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "The University of Tokyo"
+  },
+  "10.1093/bioinformatics/btag381": {
+    "topic": "vaccines and immunoinformatics approaches",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9854000210762024,
+    "inst": "Max Planck Institute for Multidisciplinary Sciences"
+  },
+  "10.1093/bioinformatics/btag388": {
+    "topic": "Machine Learning in Bioinformatics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9175000190734863,
+    "inst": "University of Cincinnati"
+  },
+  "10.1093/bioinformatics/btag433": {
+    "topic": "Machine Learning in Bioinformatics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9746000170707703,
+    "inst": "Guilin University of Electronic Technology"
+  },
+  "10.1093/bioinformatics/btag448": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5342000126838684,
+    "inst": "SIB Swiss Institute of Bioinformatics"
+  },
+  "10.1093/bioinformatics/btag487": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.4936999976634979,
+    "inst": "Ludwig Cancer Research"
+  },
+  "10.1093/bioinformatics/btag531": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9976000189781189,
+    "inst": "Eurac Research"
+  },
+  "10.1093/bioinformatics/btw465": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9970999956130981,
+    "inst": null
+  },
+  "10.1093/bioinformatics/btz536": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.95169997215271,
+    "inst": "University of Helsinki"
+  },
+  "10.1093/cvr/cvab138": {
+    "topic": "Atrial Fibrillation Management and Outcomes",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.7139000296592712,
+    "inst": "Maastricht University"
+  },
+  "10.1093/cvr/cvag027": {
+    "topic": "Atrial Fibrillation Management and Outcomes",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9961000084877014,
+    "inst": "Medical University of Graz"
+  },
+  "10.1093/cvr/cvu055": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.98580002784729,
+    "inst": "Montreal Heart Institute"
+  },
+  "10.1093/database/baaa107": {
+    "topic": "Biomedical Text Mining and Ontologies",
+    "subfield": "Health Informatics",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.6836000084877014,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.1093/femsre/fuaf030": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8130000233650208,
+    "inst": "University of Cologne"
+  },
+  "10.1093/nar/gkab598": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6615999937057495,
+    "inst": "Radboud University Nijmegen"
+  },
+  "10.1093/nar/gkae388": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.5922999978065491,
+    "inst": "Universität Hamburg"
+  },
+  "10.1093/nar/gkaf1033": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.36059999465942383,
+    "inst": "Tongji University"
+  },
+  "10.1093/nar/gkm902": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7300000190734863,
+    "inst": "Mount Sinai Hospital"
+  },
+  "10.1093/nar/gkn072": {
+    "topic": "Genomics and Phylogenetic Studies",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5849999785423279,
+    "inst": "Howard Hughes Medical Institute"
+  },
+  "10.1093/nar/gkr1122": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.7056000232696533,
+    "inst": "Cell Signaling Technology (United States)"
+  },
+  "10.1093/nar/gku1154": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9384999871253967,
+    "inst": "Washington University in St. Louis"
+  },
+  "10.1093/nar/gku1267": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9726999998092651,
+    "inst": "Cell Signaling Technology (United States)"
+  },
+  "10.1093/nar/gkx404": {
+    "topic": "Plant biochemistry and biosynthesis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7080000042915344,
+    "inst": "Weizmann Institute of Science"
+  },
+  "10.1093/nargab/lqac068": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "Fudan University"
+  },
+  "10.1097/cd9.0000000000000155": {
+    "topic": "Atrial Fibrillation Management and Outcomes",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 1.0,
+    "inst": "Maastricht University"
+  },
+  "10.1098/rsif.2017.0703": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1098/rsif.2020.0360": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9868000149726868,
+    "inst": "University College London"
+  },
+  "10.1098/rstb.2012.0076": {
+    "topic": "Evolution and Genetic Dynamics",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9315999746322632,
+    "inst": "Technical University of Denmark"
+  },
+  "10.1098/rstb.2021.0321": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8726000189781189,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1101/2022.07.10.499460": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9541000127792358,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.1101/2023.02.20.529280": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2024.01.30.577921": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2024.07.18.604100": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2025.02.10.637566": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9365000128746033,
+    "inst": "Northeastern University"
+  },
+  "10.1101/2025.03.02.641056": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9678000211715698,
+    "inst": "Humboldt-Universität zu Berlin"
+  },
+  "10.1101/2025.03.24.645031": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 1.0,
+    "inst": "University of Oxford"
+  },
+  "10.1101/2025.04.11.648356": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2025.05.08.652944": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2025.05.22.655515": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9848999977111816,
+    "inst": null
+  },
+  "10.1101/2025.07.11.662141": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2025.08.15.670571": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1101/2025.11.21.689745": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9990000128746033,
+    "inst": "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  },
+  "10.1101/621961": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9970999956130981,
+    "inst": "University of Copenhagen"
+  },
+  "10.1109/access.2020.2990567": {
+    "topic": "Advanced Multi-Objective Optimization Algorithms",
+    "subfield": "Computational Theory and Mathematics",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Michigan State University"
+  },
+  "10.1109/cic.2015.7408651": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9340999722480774,
+    "inst": "Institute of Immunology and Physiology"
+  },
+  "10.1109/isuma.1990.151285": {
+    "topic": "Probabilistic and Robust Engineering Design",
+    "subfield": "Computational Mechanics",
+    "field": "Engineering",
+    "domain": "Physical Sciences",
+    "score": 0.9750999808311462,
+    "inst": "Japan Atomic Energy Agency"
+  },
+  "10.1111/febs.12664": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9940999746322632,
+    "inst": "Uppsala University"
+  },
+  "10.1111/j.1742-4658.2012.08488.x": {
+    "topic": "Metabolism, Diabetes, and Cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8809000253677368,
+    "inst": "Linköping University"
+  },
+  "10.1113/jp284439": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Maastricht University"
+  },
+  "10.1113/jp284515": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9945999979972839,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1113/jp288659": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9970999956130981,
+    "inst": "Maastricht University Medical Centre"
+  },
+  "10.1126/sciadv.add0636": {
+    "topic": "Cancer-related Molecular Pathways",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.3361999988555908,
+    "inst": "Institute of Cancer Research"
+  },
+  "10.1126/sciadv.adu9279": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9810000061988831,
+    "inst": "SIB Swiss Institute of Bioinformatics"
+  },
+  "10.1126/sciadv.adv2781": {
+    "topic": "Geometric Analysis and Curvature Flows",
+    "subfield": "Applied Mathematics",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.5404999852180481,
+    "inst": "RIKEN Center for Interdisciplinary Theoretical and Mathematical Sciences"
+  },
+  "10.1126/sciadv.adw4917": {
+    "topic": "Alzheimer's disease research and treatments",
+    "subfield": "Cellular and Molecular Neuroscience",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.7935000061988831,
+    "inst": "The University of Texas Health Science Center at Houston"
+  },
+  "10.1126/sciadv.ady7216": {
+    "topic": "Neural Networks and Reservoir Computing",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.948199987411499,
+    "inst": "University of Maryland, College Park"
+  },
+  "10.1126/sciadv.adz4291": {
+    "topic": "Cellular Mechanics and Interactions",
+    "subfield": "Cell Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9980000257492065,
+    "inst": "First Affiliated Hospital of Xi'an Jiaotong University"
+  },
+  "10.1126/sciadv.adz4710": {
+    "topic": "Complex Network Analysis Techniques",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Bar-Ilan University"
+  },
+  "10.1126/sciadv.adz5902": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9810000061988831,
+    "inst": "University of Bonn"
+  },
+  "10.1126/sciadv.adz9623": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.49320000410079956,
+    "inst": "University of Washington"
+  },
+  "10.1126/sciadv.aeb3022": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Max Planck Institute for Dynamics of Complex Technical Systems"
+  },
+  "10.1126/sciadv.aeb3911": {
+    "topic": "Immune responses and vaccinations",
+    "subfield": "Immunology",
+    "field": "Immunology and Microbiology",
+    "domain": "Life Sciences",
+    "score": 0.5853999853134155,
+    "inst": "Weizmann Institute of Science"
+  },
+  "10.1126/sciadv.aeb4205": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Fudan University"
+  },
+  "10.1126/sciadv.aec7066": {
+    "topic": "Adipose Tissue and Metabolism",
+    "subfield": "Physiology (medical)",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9326000213623047,
+    "inst": "Virginia Commonwealth University"
+  },
+  "10.1126/sciadv.aed6844": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9965999722480774,
+    "inst": "Cornell University"
+  },
+  "10.1126/sciadv.aee5257": {
+    "topic": "RNA Research and Splicing",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9761000275611877,
+    "inst": "Cleveland Clinic"
+  },
+  "10.1126/sciadv.aef2184": {
+    "topic": "Complex Network Analysis Techniques",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9965999722480774,
+    "inst": "Maastricht University"
+  },
+  "10.1126/sciadv.aeg5294": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.8192999958992004,
+    "inst": "University of Wisconsin–Madison"
+  },
+  "10.1126/sciadv.aeh1086": {
+    "topic": "Genomics and Chromatin Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9829000234603882,
+    "inst": "Children's Hospital of Philadelphia"
+  },
+  "10.1126/sciadv.aei5257": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "University of Pittsburgh"
+  },
+  "10.1126/science.1116598": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6137999892234802,
+    "inst": "Massachusetts Institute of Technology"
+  },
+  "10.1126/science.1158739": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6025000214576721,
+    "inst": "Mount Sinai Hospital"
+  },
+  "10.1126/science.1176615": {
+    "topic": "Axon Guidance and Neuronal Signaling",
+    "subfield": "Cellular and Molecular Neuroscience",
+    "field": "Neuroscience",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Mount Sinai Hospital"
+  },
+  "10.1126/science.1233606": {
+    "topic": "thermodynamics and calorimetric analyses",
+    "subfield": "Physical and Theoretical Chemistry",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.3903999924659729,
+    "inst": "Karolinska Institutet"
+  },
+  "10.1126/science.aan4368": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.3747999966144562,
+    "inst": "German Cancer Research Center"
+  },
+  "10.1126/science.ade2574": {
+    "topic": "Protein Structure and Dynamics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9603999853134155,
+    "inst": "New York University"
+  },
+  "10.1126/science.ade3925": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9907000064849854,
+    "inst": "Deutsches Konsortium für Translationale Krebsforschung"
+  },
+  "10.1126/science.adf5121": {
+    "topic": "Plant-Microbe Interactions and Immunity",
+    "subfield": "Plant Science",
+    "field": "Agricultural and Biological Sciences",
+    "domain": "Life Sciences",
+    "score": 0.8695999979972839,
+    "inst": "ETH Zurich"
+  },
+  "10.1126/scisignal.1159433": {
+    "topic": "Protein Kinase Regulation and GTPase Signaling",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.5127000212669373,
+    "inst": "University of Copenhagen"
+  },
+  "10.1126/scisignal.adr4063": {
+    "topic": "PI3K/AKT/mTOR signaling in cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8809000253677368,
+    "inst": "Beth Israel Deaconess Medical Center"
+  },
+  "10.1126/scisignal.adu5769": {
+    "topic": "PI3K/AKT/mTOR signaling in cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.548799991607666,
+    "inst": "University of Pennsylvania"
+  },
+  "10.1126/scisignal.adw5054": {
+    "topic": "Protein Tyrosine Phosphatases",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7310000061988831,
+    "inst": "City Of Hope National Medical Center"
+  },
+  "10.1126/scisignal.adx8680": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.7598000168800354,
+    "inst": "National Institutes of Health"
+  },
+  "10.1126/scisignal.aeh6852": {
+    "topic": "Pain Mechanisms and Treatments",
+    "subfield": "Physiology (medical)",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9994999766349792,
+    "inst": "The University of Texas MD Anderson Cancer Center"
+  },
+  "10.1126/scitranslmed.aei7803": {
+    "topic": "Cancer, Stress, Anesthesia, and Immune Response",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9487000107765198,
+    "inst": "University of California, San Francisco"
+  },
+  "10.1128/jb.00363-21": {
+    "topic": "Bacterial Genetics and Biotechnology",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9990000128746033,
+    "inst": "Smith College"
+  },
+  "10.1137/0904010": {
+    "topic": "Numerical Solvers for Ordinary Differential Equations",
+    "subfield": "Numerical Analysis",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9984999895095825,
+    "inst": null
+  },
+  "10.1145/3772318.3790657": {
+    "topic": "Innovative Human-Technology Interaction",
+    "subfield": "Human-Computer Interaction",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.31150001287460327,
+    "inst": "Delft University of Technology"
+  },
+  "10.1152/ajpheart.00106.2025": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9535999894142151,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1152/physrev.00017.2023": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9990000128746033,
+    "inst": "Johns Hopkins University"
+  },
+  "10.1158/0008-5472.can-20-2044": {
+    "topic": "Prostate Cancer Treatment and Research",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Harvard University"
+  },
+  "10.1158/0008-5472.can-25-0351": {
+    "topic": "Ovarian cancer diagnosis and treatment",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8213000297546387,
+    "inst": "Queen Mary University of London"
+  },
+  "10.1158/1535-7163.mct-23-0303": {
+    "topic": "Cancer Immunotherapy and Biomarkers",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9848999977111816,
+    "inst": "Brigham and Women's Hospital"
+  },
+  "10.1158/2159-8290.cd-21-1059": {
+    "topic": "Cancer Cells and Metastasis",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9843999743461609,
+    "inst": "Ludwig Cancer Research"
+  },
+  "10.1158/2159-8290.cd-23-1173": {
+    "topic": "Microtubule and mitosis dynamics",
+    "subfield": "Cell Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8442000150680542,
+    "inst": "Baylor College of Medicine"
+  },
+  "10.1161/circep.125.013775": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8970000147819519,
+    "inst": "University Hospital Heidelberg"
+  },
+  "10.1161/circresaha.122.321858": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9848999977111816,
+    "inst": "Maastricht University"
+  },
+  "10.1172/jci76094": {
+    "topic": "Cancer Mechanisms and Therapy",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6815999746322632,
+    "inst": "Blueprint Medicines (United States)"
+  },
+  "10.1186/1752-0509-5-22": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9965999722480774,
+    "inst": "ETH Zurich"
+  },
+  "10.1186/s12885-026-15691-2": {
+    "topic": "Cancer Cells and Metastasis",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.4794999957084656,
+    "inst": "Texas A&M University"
+  },
+  "10.1186/s13059-025-03876-0": {
+    "topic": "Single-cell and spatial transcriptomics",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9771000146865845,
+    "inst": "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  },
+  "10.1242/dev.202950": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Imperial College London"
+  },
+  "10.12688/f1000research.130530.1": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.1371/journal.pbio.1001745": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.9276999831199646,
+    "inst": "Mozilla Foundation"
+  },
+  "10.1371/journal.pcbi.1000424": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.7031000256538391,
+    "inst": "University of Washington"
+  },
+  "10.1371/journal.pcbi.1000784": {
+    "topic": "Bacterial Genetics and Biotechnology",
+    "subfield": "Genetics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6782000064849854,
+    "inst": "Imperial College London"
+  },
+  "10.1371/journal.pcbi.1003285": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.9961000084877014,
+    "inst": "University of Oslo"
+  },
+  "10.1371/journal.pcbi.1004195": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8324999809265137,
+    "inst": "The University of Queensland"
+  },
+  "10.1371/journal.pcbi.1005510": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.9926999807357788,
+    "inst": "Software Carpentry"
+  },
+  "10.1371/journal.pcbi.1005871": {
+    "topic": "Genetics, Bioinformatics, and Biomedical Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9824000000953674,
+    "inst": "University of Virginia"
+  },
+  "10.1371/journal.pcbi.1005900": {
+    "topic": "Cell Image Analysis Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9678000211715698,
+    "inst": "University of Copenhagen"
+  },
+  "10.1371/journal.pcbi.1006592": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9937000274658203,
+    "inst": "Universitat Autònoma de Barcelona"
+  },
+  "10.1371/journal.pcbi.1007575": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8285999894142151,
+    "inst": "Brown University"
+  },
+  "10.1371/journal.pcbi.1007901": {
+    "topic": "Cancer-related Molecular Pathways",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8955000042915344,
+    "inst": "Max Delbrück Center"
+  },
+  "10.1371/journal.pcbi.1008475": {
+    "topic": "Scientific Computing and Data Management",
+    "subfield": "Information Systems and Management",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.8314999938011169,
+    "inst": "Tallinn University of Technology"
+  },
+  "10.1371/journal.pcbi.1009950": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9976000189781189,
+    "inst": "Institut Pasteur"
+  },
+  "10.1371/journal.pcbi.1010266": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9526000022888184,
+    "inst": "RWTH Aachen University"
+  },
+  "10.1371/journal.pcbi.1010867": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9599999785423279,
+    "inst": "University of Freiburg"
+  },
+  "10.1371/journal.pcbi.1012570": {
+    "topic": "Chronic Myeloid Leukemia Treatments",
+    "subfield": "Hematology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9223999977111816,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.1371/journal.pcbi.1012886": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.8076000213623047,
+    "inst": "Charles University"
+  },
+  "10.1371/journal.pone.0004967": {
+    "topic": "Microbial Metabolic Engineering and Bioproduction",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7949000000953674,
+    "inst": "Universidad Nacional Autónoma de México"
+  },
+  "10.1371/journal.pone.0074335": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9940999746322632,
+    "inst": "University of Freiburg"
+  },
+  "10.1371/journal.pone.0157763": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.8823000192642212,
+    "inst": "The University of Sydney"
+  },
+  "10.1371/journal.pone.0208273": {
+    "topic": "Biochemical and Molecular Research",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6958000063896179,
+    "inst": "Nanyang Technological University"
+  },
+  "10.1515/jib-2018-0080": {
+    "topic": "Prostate Cancer Treatment and Research",
+    "subfield": "Cancer Research",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9541000127792358,
+    "inst": "Jaypee University of Information Technology"
+  },
+  "10.15252/msb.20177733": {
+    "topic": "TGF-β signaling in diseases",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.7113999724388123,
+    "inst": "Max Delbrück Center"
+  },
+  "10.15252/msb.20199068": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.961899995803833,
+    "inst": "Max Delbrück Center"
+  },
+  "10.15252/msb.202110588": {
+    "topic": "Cancer-related Molecular Pathways",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9018999934196472,
+    "inst": "Harvard University"
+  },
+  "10.15252/msb.202210988": {
+    "topic": "Melanoma and MAPK Pathways",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9818999767303467,
+    "inst": "Harvard University"
+  },
+  "10.1586/14789450.2014.901156": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Center for Integrated Protein Science Munich"
+  },
+  "10.17632/m93sk9n767.1": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.18129/b9.bioc.cardinal": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.18174/sesmo.18155": {
+    "topic": "Probabilistic and Robust Engineering Design",
+    "subfield": "Computational Mechanics",
+    "field": "Engineering",
+    "domain": "Physical Sciences",
+    "score": 0.5166000127792358,
+    "inst": "Australian National University"
+  },
+  "10.20944/preprints202007.0557.v1": {
+    "topic": "Semantic Web and Ontologies",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.6416000127792358,
+    "inst": "Norwegian University of Science and Technology"
+  },
+  "10.20944/preprints202601.2300.v1": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 1.0,
+    "inst": "Euro-Mediterranean University of Fes"
+  },
+  "10.2174/1389200214666131211153307": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.524399995803833,
+    "inst": "Charles University"
+  },
+  "10.2174/1389202922666210614131236": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.6348000168800354,
+    "inst": "Humboldt-Universität zu Berlin"
+  },
+  "10.22105/cand.2025.512116.1195": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9990000128746033,
+    "inst": null
+  },
+  "10.26508/lsa.202402859": {
+    "topic": "TGF-β signaling in diseases",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9897000193595886,
+    "inst": "University of Stuttgart"
+  },
+  "10.3389/fams.2021.680029": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9965999722480774,
+    "inst": "University of Dundee"
+  },
+  "10.3389/fimmu.2024.1323319": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9984999895095825,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.3389/fphys.2019.01406": {
+    "topic": "Phosphodiesterase function and regulation",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9413999915122986,
+    "inst": "University Medical Center Hamburg-Eppendorf"
+  },
+  "10.3389/fphys.2020.00319": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9520999789237976,
+    "inst": "Technical University of Munich"
+  },
+  "10.3389/fphys.2022.836622": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9980000257492065,
+    "inst": "University of Leeds"
+  },
+  "10.3390/ai5030074": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Tampere University"
+  },
+  "10.3390/cancers13164234": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.4652999937534332,
+    "inst": "Mayo Clinic"
+  },
+  "10.3390/cells11071090": {
+    "topic": "Cardiac electrophysiology and arrhythmias",
+    "subfield": "Cardiology and Cardiovascular Medicine",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9994999766349792,
+    "inst": "SUNY Downstate Health Sciences University"
+  },
+  "10.3390/ijms19061785": {
+    "topic": "Pharmacogenetics and Drug Metabolism",
+    "subfield": "Pharmacology",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9603999853134155,
+    "inst": "Charles University"
+  },
+  "10.3390/math13101664": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "Tampere University"
+  },
+  "10.3791/63124": {
+    "topic": "Advanced Fluorescence Microscopy Techniques",
+    "subfield": "Biophysics",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9984999895095825,
+    "inst": "TU Wien"
+  },
+  "10.3934/cpaa.2026043": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 1.0,
+    "inst": "University of Modena and Reggio Emilia"
+  },
+  "10.3934/mbe.2023207": {
+    "topic": "Parathyroid Disorders and Treatments",
+    "subfield": "Nephrology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9434000253677368,
+    "inst": "Technical University of Denmark"
+  },
+  "10.4172/jpb.1000163": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.8422999978065491,
+    "inst": "Johns Hopkins University"
+  },
+  "10.48550/arxiv.1803.04303": {
+    "topic": "Gaussian Processes and Bayesian Inference",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.9970999956130981,
+    "inst": "Helsinki Institute for Information Technology"
+  },
+  "10.48550/arxiv.1807.08338": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.48550/arxiv.2009.01969": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9628999829292297,
+    "inst": "University of Washington"
+  },
+  "10.48550/arxiv.2305.01582": {
+    "topic": "Evolutionary Algorithms and Applications",
+    "subfield": "Artificial Intelligence",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.9848999977111816,
+    "inst": "Princeton University"
+  },
+  "10.48550/arxiv.2406.00368": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.9634000062942505,
+    "inst": "Aalto University"
+  },
+  "10.48550/arxiv.2503.08849": {
+    "topic": "Advanced Multi-Objective Optimization Algorithms",
+    "subfield": "Computational Theory and Mathematics",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.913100004196167,
+    "inst": "Institute of Science and Technology Austria"
+  },
+  "10.48550/arxiv.2509.06735": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.48550/arxiv.2510.13431": {
+    "topic": "Mathematical Biology Tumor Growth",
+    "subfield": "Modeling and Simulation",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.5390999913215637,
+    "inst": "Moffitt Cancer Center"
+  },
+  "10.48550/arxiv.2512.08074": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.48550/arxiv.2601.03307": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.48550/arxiv.2602.13673": {
+    "topic": "Topological and Geometric Data Analysis",
+    "subfield": "Computational Theory and Mathematics",
+    "field": "Computer Science",
+    "domain": "Physical Sciences",
+    "score": 0.9711999893188477,
+    "inst": "Democritus University of Thrace"
+  },
+  "10.48550/arxiv.2607.15101": {
+    "topic": "Computational Drug Discovery Methods",
+    "subfield": "Drug Discovery",
+    "field": "Pharmacology, Toxicology and Pharmaceutics",
+    "domain": "Life Sciences",
+    "score": 0.9003999829292297,
+    "inst": "Goethe University Frankfurt"
+  },
+  "10.48550/arxiv.2608.13044": {
+    "topic": "Model Reduction and Neural Networks",
+    "subfield": "Statistical and Nonlinear Physics",
+    "field": "Physics and Astronomy",
+    "domain": "Physical Sciences",
+    "score": 0.7484999895095825,
+    "inst": "Consejo Superior de Investigaciones Científicas"
+  },
+  "10.5061/dryad.nvx0k6dzz": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.5281/zenodo.17290716": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.5281/zenodo.17559063": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.6084/m9.figshare.c.6194104": {
+    "topic": null,
+    "subfield": null,
+    "field": null,
+    "domain": null,
+    "score": null,
+    "inst": null
+  },
+  "10.64898/2026.02.12.705506": {
+    "topic": "Pain Mechanisms and Treatments",
+    "subfield": "Physiology (medical)",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.9419000148773193,
+    "inst": "University of Bonn"
+  },
+  "10.64898/2026.05.09.724053": {
+    "topic": "Markov Chains and Monte Carlo Methods",
+    "subfield": "Statistics and Probability",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.9028000235557556,
+    "inst": "University of Bonn"
+  },
+  "10.64898/2026.07.09.737605": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9955999851226807,
+    "inst": "Northeastern University"
+  },
+  "10.71781/11825": {
+    "topic": "Advanced Proteomics Techniques and Applications",
+    "subfield": "Spectroscopy",
+    "field": "Chemistry",
+    "domain": "Physical Sciences",
+    "score": 0.9980000257492065,
+    "inst": "Université de Montréal"
+  },
+  "10.7554/elife.99951": {
+    "topic": "Bioinformatics and Genomic Networks",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9717000126838684,
+    "inst": "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  }
+}

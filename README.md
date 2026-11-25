@@ -1,258 +1,90 @@
 # Abhinav Mishra — academic website
 
-This repository is the source of a Hugo and PaperMod academic website. Structured public entities live in small YAML files; project dossiers and long-form writing remain Hugo content.
+Source of https://bibymaths.github.io/: a static [Astro](https://astro.build/) site with Svelte islands,
+deployed to GitHub Pages. Facts live in small YAML files under `data/`; prose lives in `src/content/`.
+Design decisions and their history: `docs/DECISIONS.md`.
 
-## Local development
+## Run it locally
+
+Node version: `.nvmrc`. Python 3 with the packages in `scripts/requirements.txt`, and `rsvg-convert`
+(librsvg) for the social cards.
 
 ```bash
-git submodule update --init --recursive
-hugo server --buildDrafts
+npm ci
+npm run dev        # local server
+npm run build      # social cards → astro check → build → Pagefind → privacy scan
+npm run preview    # serve dist/
 ```
 
-The production workflow validates structured content, generates social cards, builds Hugo, creates a Pagefind index, scans the public build for privacy leakage, checks links, and deploys through GitHub Pages.
+`npm run build` fails on schema errors (`src/content.config.ts`), on cross-file errors
+(`src/lib/integrity.ts`, e.g. an unknown project id) and on privacy findings
+(`scripts/check_public_build.py`).
 
-## Add a flagship project dossier
+## Layout
 
-1. Add `id`, `research_tags`, and `detail_url` to the existing approved entry in `data/projects.yaml`.
-2. Create `content/research/<stable-slug>/index.md` with `id`, `project_id`, `description`, `schema_type`, and a social-card path.
-3. Write concise Markdown sections for Overview, Scientific question, Model and method, Inputs, Outputs, My contribution, Provenance, Scope and limitations, and Resources.
-4. Use `{{</* project-resources id="project-id" */>}}` so repository visibility is enforced centrally, and `{{</* related-writing project="project-id" */>}}` for reverse Blog links.
+```
+data/          projects, outputs, conferences, conference_outputs, research_network, cv, social_cards, zotero (YAML)
+               metrics.json: distribution statistics, refreshed by scripts/update_metrics.py on every deploy
+src/content/   pages/, publications/, blog/ (Markdown and MDX)
+src/data/      generated snapshots, never edited by hand
+src/redirects.json   legacy URLs that must keep working
+public/        files served as is: CV PDF, gallery photos, talk decks, posters, blog media
+talks/         Quarto sources of the talk decks
+scripts/       Python build and maintenance scripts
+config/private-repositories.txt   protected repository names: never edit, never copy the names elsewhere
+```
 
-Do not create a dossier until contribution and provenance can be supported by public material. Do not copy a README wholesale.
+## Add a project
+
+Append an entry to `data/projects.yaml` (or use the Claude Code command `/add-project`). A project with
+`repo_visibility: private` never gets a `repo` field, a GitHub link, GitHub statistics, a DOI or a Zenodo link
+(its Zenodo download count is shown without a link, D-58). Use only these
+research tags: `ODE/PDE`, `Bayesian`, `Optimization`, `Proteomics`, `Networks`, `HPC`, `Workflow`.
 
 ## Add a publication or scholarly output
 
-Add a stable entry to `data/outputs.yaml` with the appropriate `type` and `schema_type`. DOI, PDF, Code, Data and Documentation are independent optional fields. Add `citation` and `bibtex` only when the bibliographic record is complete enough to be accurate.
+Add a stable entry to `data/outputs.yaml`. DOI, PDF, code, data and documentation are independent
+optional fields. Add `citation` and `bibtex` only when the bibliographic record is complete.
+A page under `src/content/publications/<id>/` with a matching id gives the output its own URL.
 
-For a shareable canonical page, create `content/publications/<stable-slug>/index.md` with matching `id` and `output_id`. The output renderer exposes only actions whose URLs exist and supplies an accessible Cite/BibTeX disclosure with a copy button.
+## Add a blog post
 
-## Add a Blog post
+Create `src/content/blog/<slug>/index.mdx` (or use `/add-post`) and keep `draft: true` while writing.
+Link a post to existing entries with `related_projects` and `related_publications` (ids from `data/`).
+For commentary on third-party research, fill `source` and keep your commentary visibly separate from
+the cited authors' claims.
 
-```bash
-hugo new content blog/my-post/index.md
-```
+## Add a conference, talk or poster
 
-`archetypes/blog.md` provides title, description, tags, categories, type, source metadata and relationship arrays. Keep `draft: true` while writing. For third-party research, retain `{{</* blog-source */>}}`, populate the source fields, and distinguish commentary from the cited authors' claims.
+Append the event to `data/conferences.yaml` with a stable `id`, dates, location, `section`
+(`upcoming`, `submitted` or `attended`), status and official URL. A talk or poster in
+`data/conference_outputs.yaml` references the event once with `conference: <id>`.
 
-Link a post to existing entities with stable IDs:
+A talk is a Quarto deck: `python3 talks/new_talk.py <slug> "<title>"`, then follow `talks/README.md`
+(`python3 talks/build_decks.py` renders the decks into `public/presentations/`).
 
-```yaml
-related_projects:
-  - phoskintime
-related_publications:
-  - mishra-2019-prostate
-```
+## Generated data
 
-`{{</* related-research */>}}` renders forward links; project and publication pages calculate reverse links automatically. Blog HTML and RSS are generated by Hugo.
+| File | Made by | When |
+|---|---|---|
+| `src/data/github-snapshot.json` | `npm run snapshot` (`scripts/fetch_github_snapshot.py`) | monthly workflow, or by hand |
+| `src/data/zotero-snapshot.json`, `openalex-cache.json` | `scripts/fetch_zotero_snapshot.py` (needs `ZOTERO_API_KEY`) | monthly workflow |
+| `src/data/ghcr-snapshot.json` | `scripts/fetch_ghcr_snapshot.py` | by hand |
+| `src/data/gallery-places.json` | `scripts/gallery_places.py` | by hand, after adding photos |
+| `data/metrics.json`, `generated/stats.tex` | `scripts/update_metrics.py` | every deploy |
+| `public/files/Abhinav_Mishra_CV_03_04_2026.pdf` | `scripts/cv_pdf.py` (RenderCV) from `data/cv.yaml` | by hand, then commit |
+| `public/posters/*.svg` and the stub PDFs | `scripts/poster_svgs.py` | by hand |
+| `public/images/social/` | `scripts/social_cards.py` | every build (not committed) |
 
-## Add a conference and related talk/poster
+## Deploys
 
-Append an approved public event to `data/conferences.yaml` with a stable `id`, dates, location, section, status, relevance note and official URL. Supported sections are `upcoming`, `submitted`, and `attended`.
+`.github/workflows/deploy.yml` builds and deploys on every push to `main` and once a month, right after the
+monthly snapshot workflow (`.github/workflows/github-snapshot.yml`, 1st of the month) succeeds. It collects the
+distribution statistics, builds the site, scans the repository with Gitleaks and checks links before
+publishing. Repository secrets used: `CV_FORBIDDEN` (privacy scan of the CV), `ZOTERO_API_KEY`, and
+optionally `GHCR_READ_TOKEN`.
 
-A structured talk or poster in `data/conference_outputs.yaml` can reference the event once:
+## License
 
-```yaml
-id: stable-output-id
-conference: cbc-2026
-type: Poster
-title: Public title
-url: /posters/example/
-```
-
-The conference page calculates “Presented at this conference” links. A talk/poster page can use `{{</* presented-at conference="cbc-2026" */>}}` to resolve the event name, date and location without duplicating them.
-
-## Research tags and filtering
-
-Use only the controlled vocabulary:
-
-```yaml
-research_tags:
-  - ODE/PDE
-  - Bayesian
-  - Optimization
-  - Proteomics
-  - Networks
-  - HPC
-  - Workflow
-```
-
-Themes remain the main catalogue structure. The filter is a JavaScript enhancement; all projects remain visible without JavaScript.
-
-## Repository visibility
-
-```yaml
-repo_visibility: private
-```
-
-A private-source project must not contain a `repo` field. The project templates render GitHub only when visibility is `public`; documentation, DOI and publications remain independent.
-
-## Research network
-
-Edit `data/research_network.yaml` only with publicly confirmed people and relationships. Approved local images are optional; initials are the fallback. Do not infer supervision, affiliation or collaboration from repository activity.
-
-## Search, privacy and links
-
-Pagefind indexes only the generated `public/` HTML after Hugo completes, so drafts and repository internals are excluded. `scripts/check_public_build.py` then scans the deployable artifact for protected repository links, authenticated Git URLs, GitHub API repository URLs, credential-like tokens, localhost URLs and development filesystem paths. Protected repository names are kept in the repository-side `config/private-repositories.txt` and are not copied into the site.
-
-Run local structured-data checks with:
-
-```bash
-ruby scripts/check_projects.rb
-ruby scripts/check_site_data.rb
-ruby scripts/check_relationships.rb
-```
-
-Lychee checks generated internal and external links in CI. Narrow exceptions for services known to block automated clients are documented in `.lychee.toml`; retry and timeout settings reduce transient failures. Gitleaks provides established repository secret scanning.
-
-## Social cards
-
-`data/social_cards.yaml` defines important static cards. `scripts/generate_social_cards.rb` also discovers published Blog posts and conference entries. CI renders the generated SVG templates to 1200×630 PNG files before Hugo builds. Page front matter selects a card; all other pages use the site-level fallback.
-
-## Automated research software metrics
-
-The existing `data/projects.yaml` remains the project registry; `data/outputs.yaml`
-provides additional explicit software/model DOI relationships. Neither is rewritten.
-`python scripts/update_metrics.py` generates validated `data/metrics.json`, the identical
-public `/metrics/software.json`, `generated/stats.tex`, and a local-only
-`generated/discovery-candidates.json`. The catalogue renders approved metrics during
-Hugo's build, without browser API calls or a second catalogue.
-
-```bash
-python3 -m pip install -r scripts/requirements-metrics.txt
-python3 -m unittest discover -s tests -v
-python3 scripts/update_metrics.py --github
-python3 scripts/validate_metrics.py
-# Optional: retain the available daily PyPI history, capped at 180 days.
-python3 scripts/update_metrics.py --history
-# Optional live integration check; nonzero if a requested platform is unavailable.
-python3 scripts/update_metrics.py --github --live-smoke --output-root /tmp/metrics-smoke
-```
-
-**Measurements and identity.** PyPI names come exclusively from the curated registry,
-are normalized using PyPI name rules, and are checked against PyPI's JSON metadata.
-PyPI Stats' `recent?period=month` supplies its authoritative **last 30 days** count,
-excluding known mirrors. The API does not report exact window boundary dates, so
-`period.bounds` explicitly records `not_reported_by_api`; collection time is not
-misrepresented as the window end. This is neither an all-time count nor an author
-search. Optional `overall?mirrors=false` history uses only `without_mirrors` records,
-keeps available dates (missing days are not invented zeros), and never adds overlapping
-categories or historical records to the recent aggregate.
-
-Zenodo discovery searches creators/contributors for ORCID `0009-0005-3179-7408`,
-with anonymous pagination (25 records/page), and also resolves explicitly curated
-Zenodo DOIs. Concept DOI resolution falls back to exact DOI/concept DOI search.
-Records match through exact curated DOIs (including software/model entries in
-`outputs.yaml`) or explicit `isSupplementTo`, `isIdenticalTo`, or `isVersionOf`
-relationships to curated **public** repository URLs. Title similarity is never evidence.
-One concept is counted once, including when multiple version DOIs refer to it.
-In Zenodo's legacy API, counterintuitively, `version_*` statistics cover **all versions**;
-unprefixed statistics cover a **single record**. Both are stored with explicit scope;
-only all-version unique downloads enter the summary. Explicit nested all-version
-statistics are supported too. Unique counts are Zenodo's event statistics, not a count
-of distinct people across artifacts. Approved software, models, datasets and workflows
-can be distribution artifacts; publications/theses remain scholarly outputs and are
-listed only in discovery reconciliation, never folded into software totals.
-
-GHCR discovery lists public `container` packages in `bibymaths`'s namespace and
-paginates their versions/tags. Only an exact association with a curated public
-repository permits publication. Unassociated packages remain candidates. Package
-counts are image inventory, **not pulls**; GitHub exposes no general GHCR pull counter.
-Optional GitHub enrichment checks repository visibility before collecting stars,
-forks, public non-draft releases, latest stable release and separately named
-release-asset downloads (including non-draft prereleases). These are not PyPI
-downloads or container pulls. GitHub enrichment is available in JSON, without adding
-extra promotional statistics to project cards.
-
-**Availability, provenance and privacy.** Each source records API/canonical URLs,
-collection and attempt timestamps, measurement scope, and an explicit state:
-`current`, `stale`, `missing` (404 with no prior observation), or `unavailable`.
-Unsupported statistics are absent from the schema. Real zero counts remain zero.
-Transient failures retain previously validated observations and their original timestamps,
-mark them stale, and never turn failures into zero. Observations older than 14 days
-are stale. PyPI does not expose window end dates, so independently verifying its
-upstream reporting lag is not possible from the recent endpoint.
-Stale values remain labelled on cards but are excluded from summary totals.
-Summary objects disclose included/eligible project coverage and use `null` when no
-current observations exist; partial totals are explicitly marked `partial`.
-PyPI windows are provider-defined and may lag collection time; exact bounds are unavailable.
-Validated PyPI observations are reused for the same UTC day, following the provider's
-daily-update caching guidance; reuse preserves the original observation timestamp.
-There is no cross-platform download total. The note's last-success date describes
-the latest individual observation, not universal freshness.
-
-The strict schema in `scripts/metrics/schema.json` and semantic validator check
-identities, nonnegative integer counts, deduplication, periods, summary derivation,
-public repository associations, safe URLs, and protected names. Restricted Zenodo
-artifacts and private GitHub repositories/packages are excluded. API response bodies,
-credentials, and unmatched discovery reports are not copied into the public snapshot.
-Candidates carry exact matching evidence, proposed project IDs, output references,
-and reasons for rejection. Review them before adding genuine identifiers or links to
-the **existing** curated registries; a new name alone never authorizes publication.
-Missing/contradictory schema fields fail closed. HTTP uses verified TLS, timeouts,
-bounded retries/backoff, rate-limit handling and capped pagination; credentials are
-sent only to the GitHub API and redirects are not followed.
-Confirmed access/type exclusions are checked using minimal identity metadata before
-requiring titles, publication dates, or statistics. Missing display fields cannot
-turn a confirmed rejection into stale fallback. All errors for a concept are retained
-so exclusion precedence does not depend on API response order. The state builder and
-validator also reject available observations carrying a publication-exclusion error.
-
-**Actions and persistence.** The existing Pages workflow retains push/manual triggers
-and runs every Sunday at **03:17 UTC** (`17 3 * * 0`). It tests/collects/validates metrics
-before the existing data checks, Hugo/Signal builds, Pagefind, privacy and link checks,
-and Pages deployment. It deploys directly, without generated-file commits or competing
-workflows. Collection needs no write permissions. `GITHUB_TOKEN` supplies optional
-public repository enrichment. GHCR is attempted anonymously; if the Packages API
-requires authentication, optionally add a **classic PAT with only `read:packages`**
-as the repository Actions secret `GHCR_READ_TOKEN`. Do not add private-repository or
-write scopes just to collect public inventory. No Zenodo/PyPI token is required.
-Required HTTPS hosts are `pypi.org`, `pypistats.org`, `zenodo.org`, `api.github.com`,
-and `bibymaths.github.io` (the deployed fallback). A rate limit or missing optional
-Packages token yields unavailable/stale data, not a failing website build.
-
-Each run first validates the deployed public snapshot, the restored Actions-cache
-snapshot, and any local dataset, then uses the newest valid `generated_at`. Observation
-timestamps still determine freshness; a recently generated file does not refresh old
-measurements. The deployment provides durable fallback beyond cache eviction; the
-cache provides another copy when the deployed site is unreachable. Both are untrusted
-until validated against the current registry. A first run or simultaneous loss of all
-snapshots/API access has no recoverable values and reports unavailable data. A schema
-or registry change may invalidate old snapshots; such snapshots are rejected rather
-than silently accepted. Per-project Zenodo updates conservatively retain the previous
-complete set if any verified concept, including a newly discovered one, cannot be
-refreshed. Without a prior complete set, that project's Zenodo metrics are unavailable.
-Confirmed restricted, closed, or embargoed records revoke the project's Zenodo
-observation rather than retaining it as stale; no rejected record or associated
-counts are published through fallback. The same exclusion applies when any version
-of a previously published concept is confirmed to be a publication or another
-unsupported resource type, even if its repository relationship has disappeared.
-Previously published versions are refreshed by their record IDs when absent from
-discovery, including after ORCID/search metadata changes. A changed project association
-quarantines both the prior and proposed project rather than reassigning the concept
-while leaving a duplicate stale observation. A fresh eligible observation can restore
-publication after a rejection; a subsequent outage cannot restore the rejected counts.
-Cache artifacts do not prove a
-successful deployment. Only the Pages deploy job publishes the generated website.
-
-**LaTeX CV.** No canonical LaTeX CV source exists here; the fixed downloadable CV PDF
-and application-specific CVs are unchanged. Use `\input{generated/stats.tex}` in your
-canonical CV repository after copying the export (or downloading the
-`research-metrics-cv` Actions artifact, retained for 90 days). The artifact also
-contains the canonical JSON. `\PyPIDownloadsThirtyDays` sums current verified 30-day
-PyPI observations; `\ZenodoUniqueDownloads` sums current unique downloads over
-nonoverlapping approved Zenodo concepts; `\PublicGHCRPackages` counts mapped public
-container images. Each has a corresponding `...Coverage` macro, e.g.
-`\PyPIDownloadsThirtyDaysCoverage` (`included/eligible`). Render that coverage when
-using a partial total. `\MetricsAsOfDate` is the **oldest** contributing observation
-across these totals, or `N/A`; `\MetricsGeneratedAt` is generation time. Unknown
-counts render as `N/A`, and integers use consistent comma grouping. Exported text is
-LaTeX-escaped and needs no extra LaTeX package. This generation does not rebuild a CV
-PDF. Numbers describe distribution activity, not verified users, citations or impact.
-
-API contracts: [PyPI JSON API](https://docs.pypi.org/api/json/),
-[PyPI Stats API](https://pypistats.org/api/),
-[Zenodo REST API](https://developers.zenodo.org/#records),
-[Zenodo counter implementation](https://github.com/zenodo/zenodo/blob/master/zenodo/modules/stats/utils.py),
-[GitHub Packages API](https://docs.github.com/en/rest/packages/packages), and
-[GitHub Releases API](https://docs.github.com/en/rest/releases/releases).
-The documented GitHub REST API version is pinned to `2022-11-28` in requests.
+Content (text, images, photographs, talks, posters, CV): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/),
+see `LICENSE-CONTENT.md`. Source code: MIT, see `LICENSE`. Third-party material keeps its own license.

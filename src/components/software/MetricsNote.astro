@@ -1,0 +1,27 @@
+---
+/**
+ * Statistics note, wording verbatim from Hugo's layouts/partials/metrics-note.html (shown on /software/
+ * in Hugo; on /software/index/ since P3.3b, D-23). The link target /metrics/software.json is produced by
+ * the live site's CI (D-U7, D-U12).
+ */
+import { metricsObservation } from '../../lib/metrics';
+
+const { latest, stale } = metricsObservation();
+---
+
+<!-- one sentence per line, as in the Hugo partial (keeps sentence boundaries for text parity) -->
+<p class="metrics-note">
+  Distribution statistics use PyPI Stats (latest available 30 days, excluding mirrors), Zenodo (unique downloads across all versions per archived artifact), and GHCR (public image inventory; pull counts unavailable).{'\n'}
+  {latest ? <>Last successful observation: <time datetime={latest}>{latest.slice(0, 10)}</time>.</> : 'No successful observations are available yet.'}{'\n'}
+  {stale && <>Some observations are stale and retain their original collection dates.{'\n'}</>}
+  Missing statistics are omitted. Periods and platforms differ; counts are not directly comparable and do not measure active users or citations.{'\n'}
+  <a href="/metrics/software.json">Data and per-source timestamps</a>.
+</p>
+
+<style>
+  .metrics-note {
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+</style>

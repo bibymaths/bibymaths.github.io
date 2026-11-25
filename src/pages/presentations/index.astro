@@ -1,0 +1,69 @@
+---
+/**
+ * /presentations/ — "Gallery" (PAGE-DESIGNS "Talks", P3.5b). Thin route: the pages entry
+ * (src/content/pages/presentations/index.md) gives the head (its intro line was removed, user 2026-11-26); the components
+ * render the posters strip (→ /posters/#…), the presentations (#talk-… anchors) and the reports.
+ * H1 "Gallery" is a draft label (D-U24); the page title stays Hugo's "Talks & Presentations".
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PosterStrip from '../../components/gallery/PosterStrip.astro';
+import TalkList from '../../components/gallery/TalkList.astro';
+import ReportList from '../../components/gallery/ReportList.astro';
+import { pageByPath, pageHead } from '../../lib/pages';
+
+const entry = await pageByPath('/presentations/');
+const head = await pageHead(entry);
+---
+
+<BaseLayout {...head}>
+  <header class="gallery-head">
+    <p class="eyebrow">Talks &amp; presentations</p>
+    <h1>Gallery</h1>
+  </header>
+
+  <section class="gallery-section" aria-labelledby="posters-heading">
+    <h2 id="posters-heading">Posters</h2>
+    <PosterStrip />
+  </section>
+
+  <div class="gallery-columns">
+    <section aria-labelledby="presentations-heading">
+      <h2 id="presentations-heading">Presentations</h2>
+      <TalkList />
+    </section>
+    <section aria-labelledby="reports-heading">
+      <h2 id="reports-heading">Reports</h2>
+      <ReportList />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery-head {
+    margin-block-end: var(--space-7);
+  }
+  .gallery-head .eyebrow {
+    margin: 0;
+  }
+  .gallery-head h1 {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--step-2);
+  }
+  .gallery-section {
+    margin-block-end: var(--space-7);
+  }
+  .gallery-columns {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .gallery-columns {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-7) var(--space-8);
+      align-items: start;
+    }
+  }
+</style>

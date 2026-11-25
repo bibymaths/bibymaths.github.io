@@ -1,0 +1,48 @@
+---
+/**
+ * Hugo shortcode `github` (url): a link to a public GitHub repository.
+ * Renders nothing when the URL points to a protected or private repository (privacy rule 2).
+ * Hugo showed an img.shields.io badge; this is a plain link with the site's code icon (no third-party image).
+ */
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import { isHiddenRepo } from '../../lib/privacy';
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+const privateIds = (await getCollection('projects', (p) => p.data.repo_visibility === 'private')).flatMap((p) => [
+  p.id,
+  p.data.slug,
+]);
+const hidden = isHiddenRepo(url, privateIds);
+if (hidden) console.warn(`[RepoLink] ${Astro.url.pathname}: link to a protected/private repository not rendered`);
+---
+
+{
+  !hidden && (
+    <a class="repo-link" href={url} target="_blank" rel="noopener noreferrer">
+      <Icon name="code" />
+      GitHub
+    </a>
+  )
+}
+
+<style>
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .repo-link:hover {
+    border-color: var(--color-accent);
+  }
+</style>

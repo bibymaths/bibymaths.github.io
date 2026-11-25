@@ -1,0 +1,45 @@
+---
+/**
+ * Hugo shortcode `video` (layouts/_shortcodes/video.html): src (relative to Hugo's assets/, published at
+ * the same path), caption, width. Native controls, preload="metadata", playsinline, no autoplay.
+ */
+import { resolvePublicFile } from '../../lib/paths';
+
+interface Props {
+  src: string;
+  caption?: string;
+  width?: string;
+}
+
+const { caption, width = '700px' } = Astro.props;
+const src = `/${Astro.props.src.replace(/^\/+/, '')}`;
+if (!resolvePublicFile(src)) throw new Error(`[Video] ${Astro.url.pathname}: video ${src} not found in public/ (or Hugo assets/ via sync_static.py).`);
+---
+
+<figure class="video" style={`--video-width: ${width}`}>
+  <video controls preload="metadata" playsinline>
+    <source src={src} type="video/mp4" />
+    Your browser does not support the video element.
+  </video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .video {
+    width: var(--video-width);
+    max-width: 100%;
+    margin: var(--space-6) 0;
+  }
+  .video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-1);
+  }
+  .video figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+</style>

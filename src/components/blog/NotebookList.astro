@@ -1,0 +1,207 @@
+---
+/**
+ * /blog/ list body, PAGE-DESIGNS "Blog: Lab notebook" (within D-24: site fonts, colour tokens, the
+ * light/dark toggle). All published posts, including the legacy /posts/… entries, newest first,
+ * grouped by year: the year on the left, rows on the right. Row: date ("05 Oct") · title with
+ * "category · #tags" below · reading time (ceil(words / 220) min, at build).
+ *
+ * Filter: a real <input type="search"> with a <label>. With JS (`html.js`), typing hides the rows whose
+ * title, description and tags do not contain every typed word ("#tag" matches a tag); a year group
+ * with no visible row is hidden, and a live region reports the count. Without JS the field is hidden
+ * and every row is visible.
+ */
+import { getCollection } from 'astro:content';
+import { postPath, readingMinutes } from '../../lib/blog';
+import { formatDayMonth } from '../../lib/format';
+import { termSlug } from '../../lib/feeds';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const rows = posts.map((p) => {
+  const tags = p.data.tags.map(termSlug);
+  return {
+    href: postPath(p),
+    title: p.data.title,
+    year: p.data.date.getUTCFullYear(),
+    iso: p.data.date.toISOString().slice(0, 10),
+    day: formatDayMonth(p.data.date),
+    category: p.data.categories[0] ?? p.data.kind,
+    tags,
+    minutes: readingMinutes(p),
+    haystack: [p.data.title, p.data.description ?? '', ...p.data.tags, ...tags.map((t) => `#${t}`)].join(' ').toLowerCase(),
+  };
+});
+const years = new Map<number, typeof rows>();
+for (const r of rows) years.set(r.year, [...(years.get(r.year) ?? []), r]);
+---
+
+<div class="notebook" data-notebook>
+  <div class="notebook__filter">
+    <label for="notebook-filter"><span aria-hidden="true">grep</span><span class="visually-hidden">Filter posts by word or #tag</span></label>
+    <input id="notebook-filter" type="search" placeholder="filter posts by word or #tag" autocomplete="off" spellcheck="false" data-notebook-filter />
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-notebook-status></p>
+
+  {
+    [...years].map(([year, list]) => (
+      <section class="year" aria-labelledby={`year-${year}`} data-year>
+        <h2 class="year__label" id={`year-${year}`}>{year}</h2>
+        <ol class="year__rows">
+          {list.map((r) => (
+            <li class="row" data-haystack={r.haystack}>
+              <time class="row__date" datetime={r.iso}>{r.day}</time>
+              <div class="row__main">
+                <a class="row__title" href={r.href}>{r.title}</a>
+                <p class="row__meta">
+                  {r.category && <span>{r.category}</span>}
+                  {r.category && r.tags.length > 0 && <span> · </span>}
+                  {r.tags.map((t, i) => <span>{i > 0 && ' '}#{t}</span>)}
+                </p>
+              </div>
+              <span class="row__time">{r.minutes} min</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  <p class="notebook__empty" hidden data-notebook-empty>No post matches this filter.</p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-notebook]');
+  const input = root?.querySelector<HTMLInputElement>('[data-notebook-filter]');
+  const status = root?.querySelector<HTMLElement>('[data-notebook-status]');
+  const empty = root?.querySelector<HTMLElement>('[data-notebook-empty]');
+  if (root && input) {
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-haystack]'));
+    const apply = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const row of rows) {
+        const hit = words.every((w) => (row.dataset.haystack ?? '').includes(w));
+        row.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (const year of root.querySelectorAll<HTMLElement>('[data-year]')) {
+        year.hidden = !year.querySelector('[data-haystack]:not([hidden])');
+      }
+      if (empty) empty.hidden = shown > 0;
+      if (status) status.textContent = words.length ? `${shown} of ${rows.length} posts shown` : '';
+    };
+    input.addEventListener('input', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .notebook__filter {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 36rem;
+    margin-block-end: var(--space-7);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+  }
+  :global(html.js) .notebook__filter {
+    display: flex;
+  }
+  .notebook__filter:focus-within {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .notebook__filter label {
+    color: var(--kind-software);
+    font-size: var(--step--1);
+  }
+  .notebook__filter input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--step--1);
+  }
+  .notebook__filter input:focus {
+    outline: none;
+  }
+
+  .year {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  @media (min-width: 48rem) {
+    .year {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+  .year__label {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .year__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-3);
+  }
+  .row + .row {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .row__date,
+  .row__time,
+  .row__meta {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .row__time {
+    white-space: nowrap;
+  }
+  .row__title {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-text);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .row__title:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .row__meta {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 30rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .row__date {
+      grid-column: 1 / -1;
+    }
+  }
+  .notebook__empty {
+    color: var(--color-muted);
+  }
+</style>

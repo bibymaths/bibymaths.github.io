@@ -1,0 +1,66 @@
+---
+/**
+ * /posters/ — the poster gallery (PAGE-DESIGNS "Talks … /posters/", P3.5b). Thin route: the pages
+ * entry (src/content/pages/posters/index.mdx) gives the head and the posters (verbatim text inside
+ * <PosterCard>); the reports list follows the gallery. H1 stays Hugo's title "Posters & Reports".
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReportList from '../../components/gallery/ReportList.astro';
+import { pageByPath, pageHead } from '../../lib/pages';
+
+const entry = await pageByPath('/posters/');
+const head = await pageHead(entry);
+const { Content } = await render(entry);
+---
+
+<BaseLayout {...head}>
+  <header class="posters-head">
+    <p class="eyebrow"><a href="/presentations/">Talks &amp; presentations</a></p>
+    <h1>{head.title}</h1>
+    <p class="posters-head__lede">{head.description}</p>
+  </header>
+
+  <div class="posters-grid">
+    <Content />
+  </div>
+
+  <section class="posters-reports" aria-labelledby="reports-heading">
+    <h2 id="reports-heading">Reports</h2>
+    <ReportList withIds />
+  </section>
+</BaseLayout>
+
+<style>
+  .posters-head {
+    margin-block-end: var(--space-7);
+  }
+  .posters-head .eyebrow {
+    margin: 0;
+  }
+  .posters-head .eyebrow a {
+    color: inherit;
+  }
+  .posters-head h1 {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .posters-head__lede {
+    max-width: var(--measure);
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--step-1);
+  }
+  .posters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+  .posters-reports {
+    max-width: 48rem;
+    margin-block-start: var(--space-8);
+  }
+  .posters-reports h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--step-2);
+  }
+</style>

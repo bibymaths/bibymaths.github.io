@@ -77,3 +77,14 @@
   docs: https://bibymaths.github.io/phoskintime/
   project: phoskintime
   pypi: https://pypi.org/project/phoskintime/
+- id: acthermal-tumor-software
+  type: Research software
+  schema_type: SoftwareSourceCode
+  title: "acthermal-tumor: Reproducible implementation of a non-isothermal Allen–Cahn tumour growth model"
+  authors:
+  - Abhinav Mishra
+  year: 2026
+  code: https://github.com/bibymaths/acthermal_tumor
+  project: acthermal-tumor
+  pypi: https://pypi.org/project/acthermal-tumor/
+  citation: "Mishra, A. acthermal-tumor: Reproducible implementation of a non-isothermal Allen–Cahn tumour growth model. Research software, Python/JAX; PyPI and GitHub (2026)."

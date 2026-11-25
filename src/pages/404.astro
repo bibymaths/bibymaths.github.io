@@ -1,0 +1,28 @@
+---
+/**
+ * /404.html — the page GitHub Pages serves for unknown paths (P3.11). Same text as Hugo/PaperMod's
+ * 404 (a large "404", title "404 Page not found"); the header menu and search box lead on.
+ * Not in the search index.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 Page not found" searchable={false} path="/404.html">
+  <div class="not-found">
+    <h1>404</h1>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    place-items: center;
+    min-height: 40vh;
+  }
+  .not-found h1 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 18vw, 9rem);
+    color: var(--color-muted);
+  }
+</style>

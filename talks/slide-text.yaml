@@ -1,0 +1,35 @@
+# Text alternatives for slides whose source PDF page has no text layer (image-only pages), used by
+# talks/build_decks.py as the slide's heading and alt text when pdftotext finds nothing (P5.fix-1).
+# Each line describes only what the slide shows. Keys: deck slug → slide number (1-based) → text.
+eda-machine-learning:
+  6: "Pairs plot of cp, ca, thal and thalach by goal (healthy, unhealthy): density curves, scatter plots and correlations"
+  7: "Effect of categorical variables: bar charts of chest pain type, exercise-induced angina, fasting blood sugar, peak exercise ST segment, resting ECG, sex and thalassemia, by heart disease (no, yes)"
+  8: "Boxplots for numeric variables: age, max heart rate achieved, number of major vessels, resting blood pressure, serum cholesterol and ST depression, by heart disease (no, yes)"
+  9: "Heat map of Pearson correlations between age, resting blood pressure, serum cholesterol, max heart rate, ST depression, number of major vessels and thalassemia"
+  17: "Performance chart: sensitivity, specificity and accuracy of kNN, boosted logistic regression, random forest and logistic regression, with each model's optimal informedness"
+  18: "ROC curves of logistic regression (AUC-ROC 0.89), random forest (0.9), boosted logistic regression (0.88) and kNN (0.89)"
+  20: "Formulas for precision gain (precG) and recall gain (recG)"
+  21: "Precision-recall-gain curves of logistic regression (AUC-PRG 0.48), random forest (0.51), boosted logistic regression (0.44) and kNN (0.45)"
+  22: "Calibration plot: true probability in each bin against predicted probability for logistic regression, random forest, boosted logistic regression and kNN"
+  25: "Heat map of Kendall correlations between age, resting blood pressure, serum cholesterol, max heart rate, ST depression, number of major vessels and thalassemia"
+genomic-circuits:
+  6: "Diagram: sensors (chemicals, light, heat, metal ions) feed programmable logic circuits (a full adder built from half adders, orthogonal AND, XOR, NOR and NAND gate libraries) that drive actuators (gfp, rfp, lacZYA, vioABCDE) for reporters, biologics, biomaterials and therapeutics"
+  7: "Genetic AND gate: inputs P1 and P2 express hrpR and hrpS, which together activate the hrpL promoter driving gfp, with its truth table"
+  8: "Plot of gene expression against input: an analog (linear, green) and a digital (sigmoidal, black) response"
+  9: "Diagram: a signal input acts through hrpR and hrpS on the hrpL promoter (RNAP, sigma-54) to give a signal output; a gain-tuning dial (low to high, βT) acts through hrpS and hrpV"
+  16: "Diagram of the layers of gene regulation: transcription (anti-sigma factors, inducers and repressors, zinc fingers, TALEs, dCas9), translation (riboswitches, toehold switches, STARs, siRNA, amber stop codon) and protein level (proteases, degradation, scaffolds, kinases, chaperones, compartments)"
+  24: "Design flow for a 1-bit full subtractor circuit: function input (truth table, Boolean expressions), optimization and logic synthesis, technology mapping with orthogonal gate libraries and simulation, and ranked gene circuit candidates by toxicity and dynamic range"
+liver-prediction:
+  5: "PCA plot of the samples, primary solid tumor and solid tissue normal (PC1 12.88 % of variation, PC2 8.82 %)"
+  6: "MA plot: log fold change against mean of normalized counts"
+  7: "Two MA plots: log fold change against mean of normalized counts, significant genes in blue"
+  8: "MA plot: log fold change against mean of normalized counts, significant genes in blue, with threshold lines"
+  9: "Three MA plots, titled apeglm, normal and ashr: log fold change against mean of normalized counts"
+  10: "Four volcano plots (-log10 p-value against log2 fold change) for p < 0.01 or p < 0.05 and log fold change > 2 or > 3"
+prokaryotic-genetic-circuits:
+  9: "Table comparing electronic logic and genetic logic: signals, distribution, organization, logic type, noise, signal-to-noise ratio and switching speed"
+sars-cov-2-assembly:
+  8: "Workflow diagram: QC of the fastq data (fastqc, multiQC), reference genome from NCBI, mapping, sort and index, mapped reads in IGV, coverage and quality plots, bamclipper, variant calling (freebayes), filtering and masking (vcfR, vcftools), bcftools consensus, pangolin lineage annotation, president consensus QC, mafft alignment and iqtree phylogeny"
+  46: "Read quality of PE1, PE2 and PE3: average quality per cycle of forward and reverse reads, and quality distributions"
+  47: "Quality per cycle (25–75th percentile, median, mean) of forward and reverse reads of PE1, PE2 and PE3"
+  52: "Variant plots for Illumina-PE2 along the genome: read depth, mapping quality, Phred-scaled quality, variants per site and nucleotide content"

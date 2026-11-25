@@ -1,0 +1,92 @@
+/*
+ * Long-form text (Markdown/MDX bodies). Wrap rendered content in `.prose`.
+ * Tokens only; no raw colours.
+ */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.prose :is(h2, h3, h4) {
+  margin-block: var(--space-7) var(--space-3);
+}
+.prose h4 {
+  font-size: var(--step-1);
+}
+
+.prose :is(p, ul, ol, blockquote, pre, table, figure) {
+  margin-block: 0 var(--space-4);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+.prose li + li {
+  margin-block-start: var(--space-1);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.prose :is(code, kbd, samp) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-surface);
+}
+.prose pre {
+  padding: var(--space-4);
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-2);
+  line-height: 1.5;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+.prose :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.prose th {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.prose img {
+  border-radius: var(--radius-1);
+}
+.prose figcaption {
+  margin-block-start: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
+
+.prose hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+  margin-block: var(--space-7);
+}
+
+/* long bare URLs (e.g. a GitHub link written out in a post) wrap instead of widening the page on phones */
+.prose a {
+  overflow-wrap: anywhere;
+}

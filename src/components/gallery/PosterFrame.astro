@@ -1,0 +1,70 @@
+---
+/**
+ * The A0-ratio frame of a poster (PAGE-DESIGNS "Gallery"): white, soft shadow. Shows the committed
+ * first-page thumbnail (D-U25), contained so landscape posters keep their shape; without one, a
+ * typographic tile (a colour bar and the title). The image is decorative (alt=""): the title is
+ * always next to the frame as text.
+ */
+import { Image } from 'astro:assets';
+import { posterThumbnail } from '../../lib/gallery';
+
+interface Props {
+  /** conference output id of the poster */
+  id: string;
+  title: string;
+  /** rendered width in CSS px at the largest layout (for srcset) */
+  width?: number;
+}
+
+const { id, title, width = 320 } = Astro.props;
+const thumb = posterThumbnail(id);
+---
+
+<div class="frame">
+  {
+    thumb ? (
+      <Image src={thumb} alt="" widths={[width, width * 2]} sizes={`(min-width: 48rem) ${width}px, 90vw`} loading="lazy" />
+    ) : (
+      <div class="frame__tile" aria-hidden="true">
+        <span class="frame__bar" />
+        <span class="frame__title">{title}</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 841 / 1189;
+    padding: var(--space-2);
+    border-radius: var(--radius-1);
+    background: var(--paper);
+    box-shadow: var(--shadow-paper);
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .frame__tile {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    width: 100%;
+    height: 100%;
+    padding: var(--space-4);
+    color: var(--paper-ink);
+  }
+  .frame__bar {
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+  .frame__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/**
+ * Home page. Ported from layouts/index.html (P2.3), then reduced at the user's request in P2.4
+ * (D-19): the hero only, with one row of links for profiles, contact and the CV. The research
+ * sections and project cards live on their own pages (/projects/, /software/, …).
+ * P3.H (D-24): plus the "Latest" feed from PAGE-DESIGNS "Home".
+ * User, 2026-11-26 (D-78): the "Computational Systems Biologist" label and the sentence under the name are removed.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import LatestFeed from '../components/home/LatestFeed.astro';
+
+const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
+---
+
+<BaseLayout title={SITE.title}>
+  <section class="hero" aria-labelledby="home-title">
+    <h1 id="home-title">Abhinav Mishra</h1>
+    <nav class="hero__links" aria-label="Professional profiles and contact">
+      <a href={social('GitHub')} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={social('LinkedIn')} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={social('Email')}>Email</a>
+      <a href={SITE.cvPath}>CV <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+
+  <LatestFeed />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-6);
+  }
+  /* the one loud element: the name, in the serif face */
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 1.6rem + 5vw, 5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    max-width: 60ch;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+</style>

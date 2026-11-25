@@ -1,6 +1,0 @@
-{{- $page := .Page -}}{{- $projects := $page.Params.related_projects | default (slice) -}}{{- $outputs := $page.Params.related_publications | default (slice) -}}
-{{- if or $projects $outputs }}
-<section class="related-entities"><h2>Related research</h2><ul>
-{{ range $projects }}{{ $id := . }}{{ with index (where site.Data.projects "id" $id) 0 }}<li><strong>Project:</strong> {{ if .detail_url }}<a href="{{ .detail_url }}">{{ .title }}</a>{{ else }}<a href="/projects/#{{ .slug }}">{{ .title }}</a>{{ end }}</li>{{ end }}{{ end }}
-{{ range $outputs }}{{ $id := . }}{{ with index (where site.Data.outputs "id" $id) 0 }}<li><strong>Output:</strong> {{ if .canonical }}<a href="{{ .canonical }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</li>{{ end }}{{ end }}
-</ul></section>{{ end -}}
