@@ -42,3 +42,8 @@ __pycache__/
 
 # CV forbidden strings for the privacy scan: local only (CI reads the CV_FORBIDDEN secret), D-44
 config/cv-forbidden.local.txt
+
+# Private CV source material (application CVs, referees, protected names): never commit (D-40, gate-3 review)
+docs/migration/CV-CONTEXT.md
+# Generated on every `npm run parity` run (CI uploads its own copy as an artifact)
+migration/reports/url-parity.md
