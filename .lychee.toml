@@ -11,6 +11,16 @@ method = "get"
 user_agent = "Mozilla/5.0 (compatible; bibymaths-link-checker/1.0)"
 
 exclude = [
+  # DOIs: publishers (Wiley, ACS, PNAS, OUP, …) answer link checkers with 403/503 although the DOIs work in a
+  # browser; the deploy of 2026-11-25 failed on 135 such links from the Zotero data on /about/ (D-83). The site's own
+  # publication DOIs are validated by the data rules at build time.
+  "^https://doi\\.org/",
+  # The site's own pages, by top-level section: before a deploy they exist only in dist/, not yet on the live site,
+  # so checking them over the network fails (e.g. new redirect targets, D-83). The offline internal-link check (ci.yml)
+  # and scripts/check_machine_outputs.py check them against dist/. The projects' documentation sites on the same
+  # domain (bibymaths.github.io/<Project>/) are not in this list and stay checked. Add a new top-level section here.
+  "^https://bibymaths\\.github\\.io/(?:[?#].*)?$",
+  "^https://bibymaths\\.github\\.io/(?:404|about|api|_astro|bibtex|biobaes|blog|calendar|categories|conferences|favicon|feeds|files|gallery|images|index|llms|llms-full|metrics|pagefind|photo|portfolio|posters|posts|presentations|projects|publications|research|search|signal|sitemap|sitemap-0|sitemap-index|software|tags)(?:[/.?#].*)?$",
   "^https://www.linkedin.com/",
   "^https://www.researchgate.net/",
   "^https://x.com/",

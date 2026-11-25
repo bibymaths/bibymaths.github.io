@@ -1196,3 +1196,17 @@ The user's list before merging PR #4, with the answers to the follow-up question
   source or owner organization"), so it pushes with a write-enabled deploy key (secret SNAPSHOT_DEPLOY_KEY; the key
   was generated in memory, stored only as the secret and deleted locally), its token is read-only, and its commit
   carries [skip ci] so the deploy runs once (after the workflow), not twice.
+
+## D-83 Deploy link check: skip DOIs and the site's own pages — fix after the first deploy (2026-11-26)
+- The first deploy after merging PR #4 (run 45723123163) failed at "Check links" (the build passed; nothing was
+  published, so GitHub Pages kept the Hugo site). 143 errors, none a broken link of the new site: 135 doi.org links
+  in the Zotero data on /about/ (133 × 403, 2 × 503: publishers block link checkers) and 8 × 404 for
+  https://bibymaths.github.io/software/index/(#…), the absolute targets of the /projects/ and /research/ redirects,
+  fetched from the live site, which is still the Hugo build. Cause: at cutover the Hugo-era --remap list was dropped
+  on the assumption that links are checked against dist/; absolute links to the site's own domain are not.
+- User: "Yes, go ahead". .lychee.toml excludes ^https://doi.org/ and the site's own pages by top-level section (the
+  root, and about, api, blog, … software, tags: the top-level names in dist/). The offline internal-link check
+  (ci.yml) and scripts/check_machine_outputs.py check those against dist/. The projects' documentation sites on the
+  same domain are not in the list and stay checked (13 of 14; SequenceMSAligner was already excluded). Checked: all 33
+  absolute own-site URLs in dist/ are excluded, the doc sites are not, other hosts are untouched. A new top-level
+  section of the site must be added to the list.
