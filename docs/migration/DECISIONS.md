@@ -126,6 +126,7 @@ only, so the pre-check runs at startup and in every build, not on each hot reloa
 - Colour tokens are unchanged from the kit. All text pairs pass WCAG AA in both themes (ratios in the
   P2.1 log).
 All of this is open to change in the visual review (P2.4).
+Superseded in part by D-19 (2026-11-25): no site name in the header; the "Search" menu item is replaced by the search box in the menu row; a home icon starts the row (D-U13).
 
 ## D-17 `<head>` parity rules — accepted (2026-11-25, P2.2; scope chosen by the user)
 BaseLayout reproduces the Hugo head field for field (see `HEAD-PARITY.md`). JSON-LD is built in
@@ -179,4 +180,4 @@ Done as:
   and collection date in hidden text and the tooltip. A badge is omitted when the source is unavailable
   or the count is 0. The card footer is omitted when there are neither links nor badges.
 - The research-dossier icon is an arrow, so it differs from the documentation book.
-
+D-U13 (user, 2026-11-25): a small home icon link (house, 36 px round outline like the theme toggle, colours from theme tokens, accent ring on the home page) starts the header row, left of "Research" (desktop) or "Menu" (phones).

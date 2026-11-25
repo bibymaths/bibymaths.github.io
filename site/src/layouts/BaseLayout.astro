@@ -111,6 +111,9 @@ const structuredData = [
 
     <header class="site-header">
       <div class="container site-header__inner">
+        <a class="site-home" href="/" title="Home" aria-current={isHome ? 'page' : undefined}>
+          <Icon name="home" size={18} /><span class="visually-hidden">Home</span>
+        </a>
         <nav class="site-nav" aria-label="Main">
           <ul>{NAV.map((item) => <li><a href={item.href} aria-current={isActive(item.href, current) ? 'page' : undefined}>{item.label}</a></li>)}</ul>
         </nav>
@@ -156,6 +159,26 @@ const structuredData = [
     gap: var(--space-3) var(--space-5);
     min-height: 4rem;
     padding-block: var(--space-3);
+  }
+
+  /* home icon: same round outline as the theme toggle, colours from the theme tokens */
+  .site-home {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline-end: calc(-1 * var(--space-2));
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-muted);
+  }
+  .site-home:hover,
+  .site-home[aria-current='page'] {
+    color: var(--color-text);
+  }
+  .site-home[aria-current='page'] {
+    border-color: var(--color-accent);
   }
 
   .site-nav ul,
@@ -247,6 +270,16 @@ const structuredData = [
   }
 
   @media (max-width: 60rem) {
+    /* phones: tighter row so the search box keeps room for its placeholder */
+    .site-header__inner {
+      gap: var(--space-2);
+    }
+    .site-home {
+      margin-inline-end: 0;
+    }
+    .site-search input {
+      padding-inline: var(--space-3) 0;
+    }
     .site-nav {
       display: none;
     }
