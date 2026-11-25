@@ -687,3 +687,16 @@ The user's words are quoted; the line after each quote is how it is carried out.
   line contains a protected name (any case/separator form), the old CV log quotes or the D-42 hashes; CV strings of
   6+ characters occur only as the chance substring inside the Svelte attribute `fontFamily` (not personal data).
 - `migration/urls/parity-enforced` created: CI now fails on URL-parity gaps and broken internal links.
+
+## D-48 P4.1 snapshot and new projects — user decisions (2026-11-25)
+
+- Snapshot committed (`npm run snapshot`, 22 curated public repos, 0 errors); candidates reviewed by the user.
+- Added to data/projects.yaml (additive; Hugo validators pass): KinOpt, curvefit-stats, NeuralOpt, noisecov
+  (order 23–26). Summaries and methods were drafted from the user's repository descriptions/READMEs and approved by
+  the user ("Yes, to both"). `started: 2024-05` for KinOpt confirmed by the user (developed during the master's
+  thesis, May 2024 – Apr 2025; repo created 2026-05). No `started` for the others. noisecov has no research tag
+  (none in the vocabulary fits), so it is not drawn on the /software/ transit map (like perl-snippets).
+- Not added: IFA-2022, bibymaths (profile README), poster_nscb16, python_snippets, Clinical-Trials-Stats-R, CasTuner,
+  arata2026, tumor-multiome.
+- tirzepatide-pbpk keeps `repo: https://github.com/bibymaths/tirzepatide-model` (the user's fork); the map will show the
+  fork's numbers. User: "keep the fork".

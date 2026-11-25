@@ -1,7 +1,7 @@
 {
   "commits_window_days": 365,
   "errors": {},
-  "generated_at": "2026-11-25T08:12:57Z",
+  "generated_at": "2026-11-25T08:22:19Z",
   "repos": {
     "acthermal-tumor": {
       "archived": false,
@@ -80,6 +80,22 @@
       "stars": 0,
       "url": "https://github.com/bibymaths/cna-resistdynamics"
     },
+    "curvefit-stats": {
+      "archived": false,
+      "commits_recent": 22,
+      "commits_total": 22,
+      "created_at": "2026-10-12T23:09:55Z",
+      "forks": 0,
+      "language": "Python",
+      "latest_release": {
+        "published_at": "2026-10-13T23:29:28Z",
+        "tag": "v0.1.1"
+      },
+      "name_with_owner": "bibymaths/curvefit-stats",
+      "pushed_at": "2026-10-13T23:46:20Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/curvefit-stats"
+    },
     "fast-dp-plotter": {
       "archived": false,
       "commits_recent": 90,
@@ -96,6 +112,19 @@
       "stars": 0,
       "url": "https://github.com/bibymaths/fastdpplot"
     },
+    "kinopt": {
+      "archived": false,
+      "commits_recent": 25,
+      "commits_total": 60,
+      "created_at": "2026-05-19T10:06:54Z",
+      "forks": 0,
+      "language": "Jupyter Notebook",
+      "latest_release": null,
+      "name_with_owner": "bibymaths/KinOpt",
+      "pushed_at": "2026-11-15T18:29:22Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/KinOpt"
+    },
     "liver-prediction": {
       "archived": true,
       "commits_recent": 0,
@@ -108,6 +137,19 @@
       "pushed_at": "2025-03-20T22:41:48Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/liver_prediction"
+    },
+    "neuralopt": {
+      "archived": false,
+      "commits_recent": 67,
+      "commits_total": 67,
+      "created_at": "2026-11-14T18:48:38Z",
+      "forks": 0,
+      "language": "Python",
+      "latest_release": null,
+      "name_with_owner": "bibymaths/neuralopt",
+      "pushed_at": "2026-11-23T01:31:51Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/neuralopt"
     },
     "nf-codonanalyzer": {
       "archived": false,
@@ -156,6 +198,19 @@
       "pushed_at": "2026-05-03T15:32:13Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/nf-illumina2lineage"
+    },
+    "noisecov": {
+      "archived": false,
+      "commits_recent": 9,
+      "commits_total": 9,
+      "created_at": "2026-11-20T12:38:42Z",
+      "forks": 0,
+      "language": "Python",
+      "latest_release": null,
+      "name_with_owner": "bibymaths/noisecov",
+      "pushed_at": "2026-11-22T02:50:55Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/noisecov"
     },
     "ode2sbml": {
       "archived": false,

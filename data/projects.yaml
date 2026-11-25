@@ -315,3 +315,58 @@
   order: 22
   id: perl-snippets
   research_tags: []
+- title: KinOpt
+  slug: kinopt
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Research Software
+  summary: Optimization-based estimation of cumulative kinase effects on substrate phosphorylation, including the effects of kinase autophosphorylation on its own activity.
+  methods: constrained optimization · phosphorylation time series · kinase–substrate networks
+  repo_visibility: public
+  repo: https://github.com/bibymaths/KinOpt
+  docs: https://bibymaths.github.io/KinOpt/
+  started: 2024-05
+  order: 23
+  id: kinopt
+  research_tags:
+  - Optimization
+  - Proteomics
+  - Networks
+- title: curvefit-stats
+  slug: curvefit-stats
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Software
+  summary: Statistical inference and uncertainty quantification for SciPy-style nonlinear curve fits, with shared-parameter fitting and errors-in-variables regression.
+  methods: nonlinear least squares · profile likelihood · bootstrap · errors-in-variables
+  repo_visibility: public
+  repo: https://github.com/bibymaths/curvefit-stats
+  docs: https://bibymaths.github.io/curvefit-stats/
+  pypi: curvefit-stats
+  order: 24
+  id: curvefit-stats
+  research_tags:
+  - Optimization
+- title: NeuralOpt
+  slug: neuralopt
+  theme: Scientific Computing & Research Infrastructure
+  status: Research Prototype
+  summary: JAX research package for learned optimization, with replayable interval certification.
+  methods: JAX · learned optimizers · interval branch-and-bound
+  repo_visibility: public
+  repo: https://github.com/bibymaths/neuralopt
+  docs: https://bibymaths.github.io/neuralopt/
+  pypi: neuralopt
+  order: 25
+  id: neuralopt
+  research_tags:
+  - Optimization
+- title: noisecov
+  slug: noisecov
+  theme: Proteomics & Multi-Omics Inference
+  status: Research Prototype
+  summary: Covariance estimation that separates known per-measurement uncertainty from latent biological variation.
+  methods: heteroscedastic Gaussian model · measurement-error correction · AnnData
+  repo_visibility: public
+  repo: https://github.com/bibymaths/noisecov
+  order: 26
+  id: noisecov
+  research_tags: []

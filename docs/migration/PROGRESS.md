@@ -48,7 +48,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.11 Parity sweep (URLs, privacy, links, 404); parity-enforced created (D-41–D-47)
 
 ## Phase 4 — Research-software map
-- [ ] P4.1 GitHub snapshot committed, candidates reviewed (USER)
+- [x] P4.1 GitHub snapshot committed, candidates reviewed (USER) — 4 projects added (D-48)
 - [ ] P4.2 software.ts merge and validation
 - [ ] P4.3 Observable Plot reference map + static table on /software/
 - [ ] P4.4 SveltePlot map + comparison, user picks (USER)
@@ -114,7 +114,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U32 (done by the user 2026-11-25: rewrite ran; origin part intact, 0 CV strings in origin..HEAD, final tree differs from the pre-rewrite HEAD only in DECISIONS.md) (D-45) Run the approved rewrite of the unpushed commits (the agent's call was blocked by the permission prompt); then delete backup/before-cv-history-rewrite.
 - [x] D-U33 (supplied by the user 2026-11-25: all 26, in gallery-places.user.json) (D-43) Places for the 26 gallery photos without GPS metadata, supplied by the user (one-by-one page in the session scratchpad).
 - [x] D-U34 (decided 2026-11-25, D-47: rewrite again; run by the user, verified) (3rd P3.11 privacy audit) Unpushed history still holds protected repo #1 in its title form (commits cba68b4, 98ca40e) and forbidden string #8 (9c878d0); the current tree is clean. Second rewrite of the unpushed range (as D-45), or accept? (The title is already public in pushed files on main and in pushed origin/astro-migration history.)
-- [ ] D-U35 (P4.1) Candidate repos from the snapshot (public, non-fork, not in data/projects.yaml): IFA-2022 (archived), bibymaths (profile README), poster_nscb16 (archived), python_snippets (archived), Clinical-Trials-Stats-R (archived), CasTuner (archived), arata2026 (archived), KinOpt, curvefit-stats, neuralopt, tumor-multiome, noisecov. Which to add with /add-project (none by default)? Optional `started: YYYY-MM` for projects whose repo was created long after the work began. Note: tirzepatide-pbpk's `repo` is the fork bibymaths/tirzepatide-model (upstream matthiaskoenig/tirzepatide-model), so its numbers are the fork's.
+- [x] D-U35 (decided 2026-11-25, D-48: add KinOpt, curvefit-stats, neuralopt, noisecov; KinOpt started 2024-05; keep the fork) (P4.1) Candidate repos from the snapshot (public, non-fork, not in data/projects.yaml): IFA-2022 (archived), bibymaths (profile README), poster_nscb16 (archived), python_snippets (archived), Clinical-Trials-Stats-R (archived), CasTuner (archived), arata2026 (archived), KinOpt, curvefit-stats, neuralopt, tumor-multiome, noisecov. Which to add with /add-project (none by default)? Optional `started: YYYY-MM` for projects whose repo was created long after the work began. Note: tirzepatide-pbpk's `repo` is the fork bibymaths/tirzepatide-model (upstream matthiaskoenig/tirzepatide-model), so its numbers are the fork's.
+- [ ] D-U36 (P4.1) With 25 tagged projects the /software/ transit map is wider than 1280 px: the "Earlier Work" columns are reached by scrolling inside the map box (44 px stop columns, P3.3b design; the page does not overflow). Keep it, or change the layout (visual decision)?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -508,3 +509,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run snapshot` (site/) → exit 0, "18 repos fetched, 0 errors", 12 candidates printed (not written into the site);
   snapshot check (python): 18 repos, 0 private project ids, 0 protected names in any case/separator form, keys sorted (= json.dumps sort_keys), generated_at 2026-11-25T08:12:57Z;
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan clean (snapshot not rendered yet; P4.3).
+2026-11-25 · P4.1 done · data/projects.yaml (+4 projects, additive), site/src/data/github-snapshot.json, docs/migration/{DECISIONS (D-48),PROGRESS}.md ·
+  repos checked first: `gh api repos/bibymaths/{KinOpt,curvefit-stats,neuralopt,noisecov}` → private=false, fork=false, not archived; none in config/private-repositories.txt; PyPI curvefit-stats 0.1.1 and neuralopt 0.7.0 link to the user's repos; docs sites 200 (noisecov: none);
+  `git diff data/projects.yaml` → 55 insertions, 0 deletions; `ruby scripts/check_projects.rb`, `check_site_data.rb`, `check_relationships.rb` → OK;
+  `npm run snapshot` (site/) → "22 repos fetched, 0 errors" (new: kinopt ★0/60 commits, curvefit-stats ★0/22, neuralopt ★0/67, noisecov ★0/9);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan clean; the 4 projects on /projects/, /software/index/ and tools.json, 3 on the transit map (noisecov has no tag);
+  `npm run parity` → missing 0; headless Chrome /software/ 1280 and 360 px → no page overflow (map scrolls inside its box, D-U36).
