@@ -1,0 +1,55 @@
+# Installed at cutover as .github/workflows/github-snapshot.yml.
+# Weekly refresh of src/data/github-snapshot.json (stars, commits, last push) for curated public
+# projects, and of the Zotero research areas (src/data/zotero-snapshot.json, P4.7, D-57). Commits only
+# when data changed; the deploy workflow then rebuilds the site.
+name: Refresh GitHub snapshot
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC (08:47 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python3 -m pip install -r scripts/requirements.txt
+
+      - name: Fetch snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # --allow-missing: a renamed/deleted repo is recorded under "errors" instead of blocking the refresh
+        run: python3 scripts/fetch_github_snapshot.py --allow-missing
+
+      # Zotero research areas (P4.7, D-57). The key is read from the environment only and never printed or written;
+      # on an unchanged library the script exits without writing (If-Modified-Since-Version).
+      - name: Fetch Zotero research areas
+        env:
+          ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+        run: python3 scripts/fetch_zotero_snapshot.py
+
+      - name: Commit if changed
+        run: |
+          FILES="src/data/github-snapshot.json src/data/zotero-snapshot.json src/data/openalex-cache.json"
+          if git diff --quiet -- $FILES; then
+            echo "Snapshots unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $FILES
+          git commit -m "data: refresh GitHub and Zotero snapshots"
+          git push
