@@ -67,8 +67,9 @@ const imageUrl = new URL(image, Astro.site).href;
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
-    <!-- Apply the stored theme before first paint (no flash). -->
+    <!-- Before first paint: mark JS as available and apply the stored theme (no flash, no shift). -->
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         const stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
@@ -81,17 +82,22 @@ const imageUrl = new URL(image, Astro.site).href;
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="site-title" href="/" aria-label={`${SITE.title} — home`}>{SITE.title}</a>
+        <form class="site-search" role="search" action="/search/" method="get">
+          <label class="visually-hidden" for="site-search-q">Search the site</label>
+          <input id="site-search-q" type="search" name="q" placeholder="Search" autocomplete="off" />
+          <button type="submit" class="label">Search</button>
+        </form>
+        <ThemeToggle />
         <details class="site-nav-mobile">
-          <summary>Menu</summary>
+          <summary class="label">Menu</summary>
           <nav aria-label="Main (mobile)">
             <ul>{NAV.map((item) => <li><a href={item.href} aria-current={isActive(item.href, current) ? 'page' : undefined}>{item.label}</a></li>)}</ul>
           </nav>
         </details>
-        <nav class="site-nav" aria-label="Main">
-          <ul>{NAV.map((item) => <li><a href={item.href} aria-current={isActive(item.href, current) ? 'page' : undefined}>{item.label}</a></li>)}</ul>
-        </nav>
-        <ThemeToggle />
       </div>
+      <nav class="site-nav container" aria-label="Main">
+        <ul>{NAV.map((item) => <li><a href={item.href} aria-current={isActive(item.href, current) ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
     </header>
 
     <main id="main" class="container" data-pagefind-body={searchable ? '' : undefined}>
@@ -110,43 +116,108 @@ const imageUrl = new URL(image, Astro.site).href;
 
 <style>
   .site-header {
+    position: relative;
     border-bottom: var(--border-width) solid var(--color-border);
     background: var(--color-bg);
   }
   .site-header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
-    min-height: 4rem;
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-4);
   }
   .site-title {
     font-weight: 700;
+    font-size: var(--step-1);
     color: var(--color-text);
     text-decoration: none;
-    margin-inline-end: auto;
   }
+
+  /* search-first: the box sits next to the name, before the menu */
+  .site-search {
+    display: flex;
+    flex: 1 1 16rem;
+    min-width: 0;
+    max-width: 30rem;
+    margin-inline-end: auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+  }
+  .site-search:focus-within {
+    border-color: var(--color-accent);
+  }
+  .site-search input {
+    flex: 1 1 0;
+    width: 0; /* drop the input's intrinsic ~20ch width so the form can shrink */
+    min-width: 0;
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+  }
+  .site-search input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  .site-search button {
+    padding-inline: var(--space-4);
+    border: 0;
+    border-inline-start: var(--border-width) solid var(--color-border);
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
   .site-nav ul,
   .site-nav-mobile ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    gap: var(--space-4);
     flex-wrap: wrap;
+  }
+  .site-nav ul {
+    gap: var(--space-1) var(--space-5);
+    padding-block: 0 var(--space-3);
   }
   .site-nav a,
   .site-nav-mobile a {
     color: var(--color-muted);
     text-decoration: none;
   }
+  .site-nav a:hover,
+  .site-nav-mobile a:hover {
+    color: var(--color-text);
+  }
   .site-nav a[aria-current='page'],
   .site-nav-mobile a[aria-current='page'] {
     color: var(--color-text);
     text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
   }
+
   .site-nav-mobile {
     display: none;
   }
+  .site-nav-mobile summary {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .site-nav-mobile[open] summary {
+    color: var(--color-text);
+  }
+
   @media (max-width: 52rem) {
     .site-nav {
       display: none;
@@ -154,10 +225,20 @@ const imageUrl = new URL(image, Astro.site).href;
     .site-nav-mobile {
       display: block;
     }
+    .site-title {
+      margin-inline-end: auto;
+    }
+    .site-search {
+      order: 3;
+      flex-basis: 100%;
+      max-width: none;
+    }
     .site-nav-mobile ul {
       flex-direction: column;
+      gap: var(--space-3);
       position: absolute;
       inset-inline: 0;
+      top: 100%;
       padding: var(--space-4) var(--space-5);
       background: var(--color-surface);
       border-bottom: var(--border-width) solid var(--color-border);

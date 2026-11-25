@@ -111,3 +111,18 @@ returns, so `astro sync`/`astro build` exit 0 with an empty collection. A duplic
 the file first and throws, so the build stops with the message. No dependency; Hugo data unchanged.
 Limit: in `astro dev`, a file edited while the server runs is re-read by the inner `file()` loader
 only, so the pre-check runs at startup and in every build, not on each hot reload.
+
+## D-16 Site shell: search-first header and JS-gated theme toggle — accepted for P2.4 review (2026-11-25)
+- The header carries a plain search form (`<form role="search" action="/search/" method="get">`, field
+  `q`) next to the site name, before the menu, as the plan's "search-first header like rubygems.org".
+  It works without JS. P3.8 must make `/search/` read `?q=` and run the Pagefind query. The menu
+  keeps all 9 Hugo entries, "Search" included.
+- The menu sits on its own row on desktop. Below 52rem it is a `<details>` disclosure (no JS) and the
+  desktop menu is `display: none`, so there are no duplicate tab stops.
+- The theme toggle is shown only when `html.js` is set. The inline head script sets that class and the
+  stored theme before first paint, so the button never appears late. The previous kit version unhid
+  the button from a deferred script.
+- `prose.css` styles Markdown bodies inside `.prose` and is imported by `global.css`.
+- Colour tokens are unchanged from the kit. All text pairs pass WCAG AA in both themes (ratios in the
+  P2.1 log).
+All of this is open to change in the visual review (P2.4).

@@ -20,7 +20,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
 
 ## Phase 2 — Design system and site shell
-- [ ] P2.1 Tokens, base layout, navigation
+- [x] P2.1 Tokens, base layout, navigation
 - [ ] P2.2 Head/SEO parity
 - [ ] P2.3 Home page
 - [ ] P2.4 Visual approval (USER)
@@ -70,6 +70,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [ ] D-U7 Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
 - [x] D-U8 (decided 2026-11-25: keep P1.2 open, do P1.3 now, close P1.2 with a full validation_parity.py run right after P1.4) Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
 - [x] D-U9 (decided 2026-11-25: yes to all three — (a) mask the name, done; (b) D-14 approved; (c) @astrojs/markdown-satteri approved) Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
+- [ ] D-U10 Footer wording (for P2.4): Hugo's footer reads "2026 © Abhinav Mishra · Impressum · Powered by Hugo & PaperMod" with a ▲ go-to-top button. The new footer has the copyright, Impressum and "Back to top ↑", with no "Powered by" line. Keep it that way, or add a line such as "Built with Astro"? The theme-toggle glyph ◐ also renders small in some system fonts.
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -188,3 +189,13 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-25 · D-U9 · docs/migration/URL-PARITY.md:37 (protected repository name replaced by a neutral phrase), docs/migration/DECISIONS.md (D-03, D-14 user approval), docs/migration/PROGRESS.md ·
   user: "yes to the three questions";
   `git ls-files | xargs grep -lF -f <protected names>` → after the change only data/metrics.json and data/projects.yaml (shared Hugo data on main, read-only before cutover; not touched) besides config/private-repositories.txt; the name stays in git history (no history rewrite, per rule 7).
+2026-11-25 · P2.1 · site/src/styles/prose.css (new), site/src/styles/global.css (imports prose.css), site/src/layouts/BaseLayout.astro (search-first header, menu row, `<details>` mobile menu, `js` class before first paint), site/src/components/ui/ThemeToggle.astro (shown via `html.js`, no late unhide), docs/migration/DECISIONS.md (D-16) ·
+  menu order: `grep -A4 menu.main hugo.toml` → Research, Software, Publications, Conferences, Blog, Talks, About, CV, Search (weights 1–9) = src/lib/nav.ts;
+  AA contrast (python WCAG 2.x script over tokens.css; system-dark block == explicit dark block, 12 tokens):
+    light: text/bg 15.44, text/surface 16.84, muted/bg 6.03, muted/surface 6.58, accent/bg 5.58, accent/surface 6.09, accent-contrast/accent 6.09 (all ≥ 4.5); focus/bg 4.75, focus/surface 5.18 (non-text, ≥ 3).
+    dark: text/bg 14.64, text/surface 13.38, muted/bg 7.50, muted/surface 6.85, accent/bg 8.31, accent/surface 7.60, accent-contrast/accent 8.40 (all ≥ 4.5); focus/bg 10.83, focus/surface 9.90 (≥ 3).
+  keyboard-only (headless Chrome over DevTools protocol, built site served from dist/, /about/, 1280 px and 360 px) → 26 PASS, 0 FAIL: first Tab = skip link; skip link + Enter then Tab lands inside <main>; search box, Search button, theme toggle, all 9 menu links and the footer (Impressum, Back to top) reachable; every focused element visible with a 3 px outline; Enter on the toggle switches theme and stores it; at 360 px the Menu summary opens with Enter, the next Tab reaches "Research", the desktop menu is display:none;
+  layout shift: CLS = 0 at 1280 and 360 px with stored theme none / light / dark (PerformanceObserver layout-shift, buffered);
+  widths 360/768/1280 (CDP device emulation): the first run found the search form overflowing at 360 px (form 24–377 px, viewport widened to 377) → fixed (form min-width 0, input width 0 + flex) → form 24–336 px, document width = viewport; open mobile menu fits (ul 0–360, first item 24–336);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 26 files, no leakage patterns found.
+  Check scripts (kbd-check.mjs, shot.mjs, menu.mjs, contrast.py) live in the session scratchpad and are not committed.

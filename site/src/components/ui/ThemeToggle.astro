@@ -1,15 +1,18 @@
 ---
-/** Light/dark toggle. Without JS the button is hidden and the system preference applies. */
+/**
+ * Light/dark toggle. Without JS the button is not shown and the system preference applies.
+ * Visibility depends on the `js` class that BaseLayout's inline head script sets before first
+ * paint, so the button never appears late and the header does not shift.
+ */
 ---
 
-<button class="theme-toggle" type="button" aria-label="Toggle dark mode" hidden>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode">
   <span aria-hidden="true">◐</span>
 </button>
 
 <script>
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
   if (button) {
-    button.hidden = false;
     const root = document.documentElement;
     const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
     const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark());
@@ -29,7 +32,11 @@
 </script>
 
 <style>
+  :global(html:not(.js)) .theme-toggle {
+    display: none;
+  }
   .theme-toggle {
+    flex: none;
     border: var(--border-width) solid var(--color-border);
     background: transparent;
     color: var(--color-text);
