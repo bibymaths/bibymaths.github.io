@@ -21,7 +21,6 @@ import {
 // ---------- shared field types ----------
 
 const httpsUrl = z
-  .string()
   .url()
   .refine((u) => u.startsWith('https://'), { message: 'must use HTTPS (https://…)' });
 const doi = z.string().regex(/^10\.\d{4,9}\/\S+$/, { message: 'doi must look like 10.xxxx/… (no https://doi.org/ prefix)' });

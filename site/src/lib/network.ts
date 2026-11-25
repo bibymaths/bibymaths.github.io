@@ -18,7 +18,7 @@ const Person = z
     affiliation_at_time: z.string().optional(),
     current_affiliation: z.string().optional(),
     image: z.string().optional(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
   })
   .strict();
 

@@ -14,7 +14,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P0.5 CI on the branch (USER pushes) — green: https://github.com/bibymaths/bibymaths.github.io/actions/runs/45520923100
 
 ## Phase 1 — Content model and raw import
-- [ ] P1.1 Data collections from data/*.yaml
+- [x] P1.1 Data collections from data/*.yaml
 - [ ] P1.2 Validation parity with the Ruby checks
 - [ ] P1.3 Raw content import
 - [ ] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
@@ -110,3 +110,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   validation_parity.py and `npm run parity` → not applicable before Phase 1 / Phase 3; lychee not installed locally (runs in CI, green in run 45520923100);
   phase-reviewer → Overall PASS, every P0.1–P0.5 criterion and gate 0 PASS.
   Reviewer notes for the user (not gate failures): (1) docs/migration/URL-PARITY.md:37 contains a name from config/private-repositories.txt (from the kit commit c93598d); (2) D-14 integrity deferral was not user-approved, P1.4 restores it; (3) unplanned dependency @astrojs/markdown-satteri (required peer, D-03) has no logged user sign-off.
+2026-11-25 · P1.1 · site/src/content.config.ts, site/src/lib/network.ts, site/src/lib/software.ts (Zod 4: `z.string().url()` → `z.url()`, clears the 3 hints deferred from P0.4); taxonomy.ts unchanged ·
+  enum check (python over data/projects.yaml): theme 5 values, status 9 values, research_tags 7 values, repo_visibility public/private → every value present in data is in taxonomy.ts and every taxonomy value occurs in data; conference enums kept as in the Ruby rules (data/conferences.yaml has `conferences: []`);
+  `node -e` with zod 4.6.7: `z.string().url()` and `z.url()` agree on https/http/mailto/invalid samples (no behaviour change);
+  `npx astro sync` (site/) → exit 0, "Synced content"; data store (node_modules/.astro/data-store.json) → projects 22, outputs 4, conferenceOutputs 17 (= entry counts in the YAML files), conferences 0;
+  loadNetwork() run once with node type stripping → people 1, relationships 1, problems [];
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 17 files, no leakage patterns found; remaining warnings are the known ones (missing content dirs until P1.3, empty conferences.yaml);
+  `git diff main -- data/ | wc -l` → 0.
+  Not done: negative tests on scratch copies of data/ (the permission prompt was declined); the schemas' rejection paths are untested in this task.

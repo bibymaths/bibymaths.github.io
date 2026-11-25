@@ -17,7 +17,7 @@ import {
 
 const SnapshotRepo = z.object({
   name_with_owner: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   created_at: z.string(),
   pushed_at: z.string().nullable(),
   stars: z.number().int().nonnegative(),
