@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 3 — Pages and shortcodes
+Current phase: 4 — Research-software map
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -493,3 +493,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   privacy auditor: 3rd run site/dist clean; its two history findings resolved by the rewrite (verified above) ✔;
   `python3 migration/tools/validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP.
   Still open before cutover (not part of P3.11): D-U24 draft labels.
+2026-11-25 · Phase gate 3 PASSED · docs/migration/PROGRESS.md (current phase → 4) ·
+  `npx astro check` (site/) → 0 errors, 0 warnings, 0 hints;
+  `npm run build` (site/) → exit 0, Pagefind 22 pages, privacy scan: 117 files, no leakage, no protected names, 9 forbidden strings absent from portfolio/index.html;
+  `python3 ../migration/tools/validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP;
+  `npm run parity` → present 119 · redirected 42 · dropped (approved) 43 · missing 0 · broken redirects 0;
+  lychee (not installed locally; podman lycheeverse/lychee 0.24.2, CI arguments, D-41) → 1253 total, 937 OK, 0 errors;
+  phase-reviewer → Overall PASS (every P3.H, P3.1, P3.2, P3.3b, P3.4–P3.11 criterion and gate 3; also no-JS on 21 pages, no overflow in 126 cases, keyboard walk on 16 pages, text parity on 23 pages);
+  privacy-auditor → CLEAN (dist incl. decompressed Pagefind, tracked files, 51 unpushed commits); url-parity-auditor → PASS (204/204 accounted, 42 stubs correct, feeds and /sitemap.xml present, 0 broken /projects/# anchors).
+  Reviewer notes for later (not gate failures): (1) latest.ts and OutputCatalog.astro rely on getCollection id order instead of inDataOrder (correct today by chance); (2) unrecorded dropped heading anchors on /portfolio/ (#education, #research-experience, #open-science--community, #awards--honours), /about/ (old H2 id, now the H1) and /conferences/ (#attended-conferences only when non-empty), none linked anywhere; (3) docs/migration/CV-CONTEXT.md is untracked but not gitignored; (4) commit 1c597c9 message lacks the migration(P…) format; (5) D-U24 and D-U7 still open (D-U24 blocks cutover). Auditor notes: tag/category feed links point at redirect stubs (as Hugo's did); Pagefind's bundled WASM contains its own CI build paths.
