@@ -2,10 +2,13 @@
   "extends": "astro/tsconfigs/strict",
   "include": [
     ".astro/types.d.ts",
-    "**/*"
+    "src/**/*",
+    "astro.config.mjs",
+    "svelte.config.js"
   ],
   "exclude": [
     "dist",
-    "public"
+    "public",
+    "node_modules"
   ]
 }

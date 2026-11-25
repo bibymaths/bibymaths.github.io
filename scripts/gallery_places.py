@@ -17,7 +17,7 @@ import struct
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = SITE_ROOT.parent
+REPO_ROOT = SITE_ROOT  # the Astro root is the repository root since cutover
 OUT = SITE_ROOT / "src" / "data" / "gallery-places.json"
 
 

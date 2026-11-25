@@ -31,7 +31,7 @@ from pathlib import Path
 import yaml
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = SITE_ROOT.parent
+REPO_ROOT = SITE_ROOT  # the Astro root is the repository root since cutover
 CONFIG = REPO_ROOT / "data" / "zotero.yaml"
 OUT = SITE_ROOT / "src" / "data" / "zotero-snapshot.json"
 CACHE = SITE_ROOT / "src" / "data" / "openalex-cache.json"

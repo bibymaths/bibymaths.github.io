@@ -22,7 +22,7 @@ import textwrap
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-REPO = SITE.parent
+REPO = SITE  # the Astro root is the repository root since cutover
 sys.path.insert(0, str(REPO / "talks"))
 from build_decks import complete_svg, convert_page, shrink_images  # noqa: E402
 
