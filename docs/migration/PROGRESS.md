@@ -15,7 +15,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 
 ## Phase 1 — Content model and raw import
 - [x] P1.1 Data collections from data/*.yaml
-- [ ] P1.2 Validation parity with the Ruby checks
+- [ ] P1.2 Validation parity with the Ruby checks — partial: 17 PASS · 12 FAIL · 1 SKIP; the 12 build-stage cases need `assertIntegrity()` (P1.4), R27 needs blog content (P1.3); see log and D-U8
 - [ ] P1.3 Raw content import
 - [ ] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
 
@@ -68,6 +68,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [ ] D-U5 Optional extras (Phase 5): which, if any
 - [ ] D-U6 Private projects on the map: hidden (default), or label-only unlinked circles
 - [ ] D-U7 Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
+- [ ] D-U8 Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
+- [ ] D-U9 Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -118,3 +120,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 17 files, no leakage patterns found; remaining warnings are the known ones (missing content dirs until P1.3, empty conferences.yaml);
   `git diff main -- data/ | wc -l` → 0.
   Not done: negative tests on scratch copies of data/ (the permission prompt was declined); the schemas' rejection paths are untested in this task.
+2026-11-25 · P1.2 (partial, left open) · site/src/content.config.ts (yamlDataFile loader wrapper), docs/migration/DECISIONS.md (D-15) ·
+  first `python3 migration/tools/validation_parity.py` → baseline-clean PASS; 16 PASS · 13 FAIL · 1 SKIP;
+  sync-stage FAIL duplicate-project-id (R19): `astro sync` in the kept workspace logged `[ERROR] [file-loader] Error reading data from ../data/projects.yaml` and exited 0, because astro 7.4.13 `dist/content/loaders/file.js` catches parser errors and returns → fixed with yamlDataFile() (D-15);
+  `validation_parity.py --only duplicate-project-id visibility-enum conference-travel-field` → 3 PASS (duplicate-project-id: failed with 'duplicate id');
+  full rerun → 17 PASS · 12 FAIL · 1 SKIP (of 30). All 17 sync-stage cases PASS (R1–R13, R19, N1–N3).
+  FAIL (build succeeded): network-duplicate-id, network-missing-center-image, network-missing-person-image, network-unknown-target, network-missing-label, duplicate-slug, duplicate-detail-url, missing-detail-page, duplicate-canonical, output-unknown-project, conference-output-unknown-conference, conference-output-missing-file. Cause: these rules live in integrity.ts / network.ts, and `grep -rn assertIntegrity site/src` shows the only call is commented out in BaseLayout.astro:12–13 (D-14, restored in P1.4).
+  SKIP: blog-unknown-related-project (no blog content until P1.3).
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 17 files, no leakage patterns found.
+  Leftover: /tmp/vp-duplicate-project-id-0urnja24 (from a `--keep` debug run; deleting it was declined at the permission prompt).

@@ -100,3 +100,12 @@ whose write-ups are imported only in P1.3. The rule was not weakened. Instead th
 call are removed from `site/src/layouts/BaseLayout.astro`, with a comment that shows the two lines
 to restore. P1.4 restores them and the build must pass with the check active.
 
+
+## D-15 data/*.yaml loader fails the build on a bad file — accepted (2026-11-25)
+Astro 7.4.13's `file()` loader catches any parser error, logs `Error reading data from …` and
+returns, so `astro sync`/`astro build` exit 0 with an empty collection. A duplicate or missing
+`id` (R19) or a YAML syntax error in `data/projects.yaml` would therefore pass silently.
+`content.config.ts` now wraps `file()` in `yamlDataFile()`, which runs the same `yamlList` check on
+the file first and throws, so the build stops with the message. No dependency; Hugo data unchanged.
+Limit: in `astro dev`, a file edited while the server runs is re-read by the inner `file()` loader
+only, so the pre-check runs at startup and in every build, not on each hot reload.

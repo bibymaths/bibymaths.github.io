@@ -4,11 +4,13 @@
  * src/lib/integrity.ts. See docs/migration/CONTENT-MODEL.md for the full model and the
  * mapping from the old Ruby validators.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { file, glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse as parseYaml } from 'yaml';
-import { dataFileForLoader } from './lib/paths';
+import { DATA_DIR, dataFileForLoader } from './lib/paths';
 import {
   CONFERENCE_SECTIONS,
   CONFERENCE_STATUSES,
@@ -53,10 +55,27 @@ function yamlList(fileName: string, listKey?: string) {
   };
 }
 
+/**
+ * file() loader for a data/*.yaml list that fails the build on a bad file. Astro's file()
+ * loader catches parser errors, logs "Error reading data" and leaves the collection empty
+ * with exit code 0, so the file is checked here first, where a throw stops the build.
+ */
+function yamlDataFile(fileName: string, listKey?: string): Loader {
+  const parser = yamlList(fileName, listKey);
+  const inner = file(dataFileForLoader(fileName), { parser });
+  return {
+    name: `yaml-data:${fileName}`,
+    load: async (context) => {
+      parser(fs.readFileSync(path.join(DATA_DIR, fileName), 'utf8'));
+      await inner.load(context);
+    },
+  };
+}
+
 // ---------- data collections (data/*.yaml, shared with Hugo until cutover) ----------
 
 const projects = defineCollection({
-  loader: file(dataFileForLoader('projects.yaml'), { parser: yamlList('projects.yaml') }),
+  loader: yamlDataFile('projects.yaml'),
   schema: z
     .object({
       id: z.string().min(1),
@@ -98,7 +117,7 @@ const projects = defineCollection({
 });
 
 const outputs = defineCollection({
-  loader: file(dataFileForLoader('outputs.yaml'), { parser: yamlList('outputs.yaml') }),
+  loader: yamlDataFile('outputs.yaml'),
   schema: z
     .object({
       id: z.string().min(1),
@@ -123,7 +142,7 @@ const outputs = defineCollection({
 });
 
 const conferences = defineCollection({
-  loader: file(dataFileForLoader('conferences.yaml'), { parser: yamlList('conferences.yaml', 'conferences') }),
+  loader: yamlDataFile('conferences.yaml', 'conferences'),
   schema: z
     .object({
       id: z.string().min(1),
@@ -167,9 +186,7 @@ const conferences = defineCollection({
 });
 
 const conferenceOutputs = defineCollection({
-  loader: file(dataFileForLoader('conference_outputs.yaml'), {
-    parser: yamlList('conference_outputs.yaml', 'outputs'),
-  }),
+  loader: yamlDataFile('conference_outputs.yaml', 'outputs'),
   schema: z
     .object({
       id: z.string().min(1),
