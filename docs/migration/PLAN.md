@@ -185,6 +185,14 @@ Spec: `SOFTWARE-MAP-SPEC.md`. Skill: `software-map`.
 - **P4.4** `SoftwareMap.svelte` with svelteplot; side-by-side comparison; user picks (D-10).
 - **P4.5** Acceptance checklist in the spec, each item with evidence.
 - **P4.6** (optional, `USER` decides) compact map teaser on the home page.
+- **P4.7** Zotero research-areas bubble chart on `/about/` (x = year added, y = items, bubble per
+  area × year), with a pinned item popover and an always-present table fallback. Data comes from a
+  committed snapshot (`site/src/data/zotero-snapshot.json`, no titles/keys/URLs). Areas come from
+  `area/…` tags, and untagged items get a tuned title classifier. Institutions come from Zotero or
+  OpenAlex (first author). Spec, wording kept: `ZOTERO-SPEC.md`. **Start after P4.3** unless the
+  user says "start now". The user approves the area labels and DRAFT lexicon. Stop after the spec's
+  "VERIFY, THEN STOP" list, and commit the snapshot only after the user says "publish".
+  **Accept:** every item of the spec's VERIFY list has evidence in the log, and the user's "publish".
 
 **Phase gate 4:** P4.1–P4.5 done; spec checklist all ticked.
 

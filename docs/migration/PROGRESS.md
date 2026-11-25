@@ -45,6 +45,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [ ] P4.4 SveltePlot map + comparison, user picks (USER)
 - [ ] P4.5 Spec acceptance checklist
 - [ ] P4.6 Home-page teaser (optional, USER decides)
+- [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
 - [ ] P5.1 Quarto revealjs talks (only if USER says yes)
@@ -265,4 +266,5 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run parity` → "present 72 · redirected 1 · dropped (approved) 1 · missing 130"; first run refused the drop until D-21 existed (the citation check works);
   headless Chrome (CDP), / and /projects/ at 1280 and 360 px, light and dark: footer bottom = page bottom (on / = window bottom 800 px; on /projects/ after the content), 12 px text, centred (offset 0 px), no overflow; at 360 px it wraps to two centred lines; keyboard suite → ALL PASS (footer "Back to top" reachable).
   Told the user: the Impressum text cites § 5 TMG/DDG, which can require an Impressum on German sites; their decision.
+2026-11-25 · P4.7 added (not started) · docs/migration/ZOTERO-SPEC.md (new: the user's request, wording kept, contact email as a reference to data/zotero.yaml), docs/migration/PLAN.md (P4.7 entry), docs/migration/PROGRESS.md · user request; start after P4.3 unless "start now"; three points to settle at start are listed at the end of the spec (rule 2 people/affiliations, rule 3 number source, email in a tracked file).
 
