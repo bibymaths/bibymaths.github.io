@@ -790,3 +790,8 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Without JS, svelteplot's server-rendered SVG put every circle at the left edge (no dodge or time scale on the server):
   misleading. The chart is now drawn only after the component mounts; without JS the table carries the data and there
   is no gap (placeholder min-height 0).
+
+## D-56 P4.6 home-page map teaser — skipped (user, 2026-11-25)
+
+- Offered: a compact map teaser on the home page (a static, no-JS strip or the interactive map), recommended to skip in
+  line with the slim home page (D-19, D-24). User: "skip". The full map stays on /software/index/.

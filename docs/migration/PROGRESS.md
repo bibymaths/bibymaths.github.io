@@ -54,7 +54,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.4 SveltePlot map + comparison, user picks (USER) — svelteplot chosen (D-10)
 - [x] P4.4b Lines-of-code streamgraph view on the software map (user request, D-53)
 - [x] P4.5 Spec acceptance checklist (10/10, D-55)
-- [ ] P4.6 Home-page teaser (optional, USER decides)
+- [x] P4.6 Home-page teaser (optional, USER decides) — skipped by the user (D-56)
 - [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
@@ -563,3 +563,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   first no-JS run found svelteplot's server-rendered chart with all circles at the left edge → client-only drawing;
   privacy: map section 0 private ids/slugs/aliases/titles, 0 protected names; `gh api graphql` phoskintime/KinOpt/acthermal_tumor = snapshot (stars, commits, pushedAt);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; lychee → 970 OK, 0 errors.
+2026-11-25 · P4.6 · docs/migration/{DECISIONS (D-56),PROGRESS}.md · user: "skip" (no teaser; nothing built).
