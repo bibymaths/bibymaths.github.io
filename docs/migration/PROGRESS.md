@@ -51,7 +51,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.1 GitHub snapshot committed, candidates reviewed (USER) — 4 projects added (D-48)
 - [x] P4.2 software.ts merge and validation (D-49)
 - [x] P4.3 Observable Plot reference map + static table on /software/index/ (spec placement, D-23/D-51)
-- [ ] P4.4 SveltePlot map + comparison, user picks (USER)
+- [x] P4.4 SveltePlot map + comparison, user picks (USER) — svelteplot chosen (D-10)
 - [ ] P4.5 Spec acceptance checklist
 - [ ] P4.6 Home-page teaser (optional, USER decides)
 - [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
@@ -534,3 +534,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   no-JS × 1280/768/360: table 22 rows, no SVG, placeholder min-height 0 (with JS 470 px, no layout shift), page ok;
   table vs snapshot (PhosKinTime, KinOpt, acthermal-tumor): stars, commits 12 mo and last push equal;
   `npm run parity` → missing 0; lychee (podman) → 969 OK, 0 errors; `head_parity.py /software/` → 0 MISSING/DIFF.
+2026-11-25 · P4.4 · site/src/components/map/SoftwareMap.svelte (new, svelteplot), site/src/components/map/SoftwareMapSection.astro (uses SoftwareMap), docs/migration/{DECISIONS (D-10 settled),PROGRESS}.md · temporary /software/map-compare/ (noindex, not in sitemap) built, then deleted ·
+  svelteplot API read from node_modules/svelteplot 0.14.2 (dist/*.d.ts and sources) before coding; first render failed ("missing channel value: y") → DotX; y axis hidden, row labels right-aligned (fy.axisOptions.textAnchor); HTMLTooltip found no dodged points → mouse-event tooltip; links named by href (22/22 equal to the Plot names);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  comparison (headless Chrome, light/dark × 1280/768/360): both 1152/720 px = box, 600 px in a 312 px box on phones, page never overflows; B: 22 links, 3 dashed archived rings, legend; island JS gzip A 117 KiB, B 98 KiB;
+  user: "B. Confirm for mobile view if the plot is not cutting, at least it can be scrolled left-right or up-down" → 360/390/412 px (touch emulation): points 22/22, labels 10/10 and legend inside the scrollable area, vertical clip 0; raw touch swipe scrolls the map box (232 px for 200 px, same as a control box; synthesizeScrollGesture moved neither, a headless limit); two swipes → scrolled 288/288 (360 px), 20 points and "2027" visible;
+  `npm run parity` → missing 0; lychee (podman) → 971 OK, 0 errors; sitemap has no map-compare URL.

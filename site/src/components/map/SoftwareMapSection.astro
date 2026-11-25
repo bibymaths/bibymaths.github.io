@@ -1,11 +1,12 @@
 ---
 /**
  * Drop-in section for /software/ (P4.3): heading, the map island, data-as-of caption and the
- * static table. Swap SoftwareMapPlot for SoftwareMap (svelteplot) after the D-10 decision.
+ * static table. svelteplot version (SoftwareMap.svelte), chosen by the user in P4.4 (D-10);
+ * SoftwareMapPlot.svelte (Observable Plot) stays in the repository as the fallback.
  */
 import { getSoftwareMapData } from '../../lib/software';
 import { formatDate } from '../../lib/format';
-import SoftwareMapPlot from './SoftwareMapPlot.svelte';
+import SoftwareMap from './SoftwareMap.svelte';
 import SoftwareList from './SoftwareList.astro';
 
 const data = await getSoftwareMapData();
@@ -17,7 +18,7 @@ const data = await getSoftwareMapData();
   {
     data.points.length > 0 ? (
       <>
-        <SoftwareMapPlot client:visible points={data.points} rows={data.rows} generatedAt={data.generatedAt} />
+        <SoftwareMap client:visible points={data.points} rows={data.rows} generatedAt={data.generatedAt} />
         <p class="map-caption">
           {data.generatedAt
             ? `GitHub data as of ${formatDate(data.generatedAt)}. Commit counts cover each repository's default branch.`

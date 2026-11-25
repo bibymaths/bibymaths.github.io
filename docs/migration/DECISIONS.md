@@ -76,10 +76,25 @@ add with `/add-project`. This replaces the earlier idea of auto-including repos 
 because that would publish repos the user never approved. The snapshot is committed, so builds
 never depend on the GitHub API.
 
-## D-10 SveltePlot vs Observable Plot for the map — to decide at P4.4
+## D-10 SveltePlot vs Observable Plot for the map — decided at P4.4: svelteplot (user, 2026-11-25)
 SveltePlot is the intended primary (user preference; Svelte-native). It is young (one main
 author), so the Observable Plot reference implementation stays in the repo as a fallback with
 the same data contract. Record the comparison and the choice here.
+
+Comparison (temporary /software/map-compare/, same data and encodings; deleted after the pick):
+- Layout at 1280/768/360 px, light and dark: identical behaviour (chart = box width; 600 px minimum with the box
+  scrolling on phones; page never overflows). Look nearly identical.
+- svelteplot advantages: per-point dashed ring for archived projects (the spec's preference; Plot cannot);
+  98 KiB vs 117 KiB gzip of island JavaScript.
+- svelteplot 0.14.2 gaps, worked around in SoftwareMap.svelte: `Dot` requires a y channel → `DotX`; `HTMLTooltip`
+  cannot find dodged points → tooltip from the Dot's own mouse events; every linked mark is labelled "link" and
+  `title` is not rendered → a MutationObserver names each SVG link from the point with the same href (22/22, the
+  same names as the Plot version). These rely on svelteplot's markup: re-check after a svelteplot update.
+- Recommendation given: Observable Plot (no workarounds). User: "B" (svelteplot). Live on /software/index/ via
+  SoftwareMapSection; SoftwareMapPlot.svelte kept as the fallback.
+- Mobile confirmed at the user's request: at 360/390/412 px (touch emulation) all 22 points, 10 labels and the
+  legend lie in the scrollable area, no vertical clipping; a finger swipe scrolls the box (232 px for a 200 px
+  swipe, the same as a control box) and two swipes reach the right end with "2027" visible.
 
 ## D-11 Search: Pagefind as postbuild — accepted
 Same tool as today. It indexes `[data-pagefind-body]` (the `<main>` of content pages) only.
