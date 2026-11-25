@@ -438,3 +438,28 @@ The user's words are quoted; the line after each quote is how it is carried out.
   (same checks, reads deploy.yml). `tests/test_metrics_hugo.py` is removed, because it needs Hugo's layouts.
   In CUTOVER.md step 4, `site/scripts/*` now moves into the existing root `scripts/`. The old
   `git mv site/scripts .` would have failed, because `scripts/` already exists.
+
+## D-31 P3.5b /presentations/ and /posters/ "Gallery" — accepted (2026-11-25)
+- Both pages have their own routes (`src/pages/{presentations,posters}/index.astro`), which are skipped by the
+  generic `[...path].astro` (`DEDICATED_PAGE_PATHS` in `src/lib/pages.ts`). `pageHead()` gives every
+  `pages` entry the same `<head>` props it had before (head parity unchanged).
+- /presentations/: eyebrow "Talks & presentations", H1 "Gallery" (draft, D-U24), intro verbatim; a posters
+  strip (3 A0-ratio cards → /posters/#poster-…, from conference_outputs.yaml, type Poster with a /posters/ url);
+  "Presentations" (the 14 Presentation outputs; `<li id="talk-…">`; title opens the PDF, "PDF ↓" downloads it)
+  and "Reports". Hugo's embedded PDF previews are dropped (PAGE-DESIGNS). "Posters" is a new heading (D-U24).
+- /posters/: H1 stays Hugo's "Posters & Reports" with its description; the three posters are `<PosterCard>`s in
+  `posters/index.mdx` (text verbatim; card id = Hugo's `<span id>`; heading ids unchanged, e.g.
+  #1-poster-molecular-docking-for-schizophrenia). Card: frame, venue in mono (from the poster's own text),
+  heading, text, "Poster PDF", "GitHub ↗" (privacy guard), "Report" when a report belongs to the poster. The
+  frame is also a mouse link to the PDF (tabindex -1, aria-hidden). Below: the reports list.
+- Reports (`src/lib/gallery.ts`): the three report PDFs from Hugo's /posters/ page, linked root-relative
+  (/files/…; Hugo used the absolute https://bibymaths.github.io/files/… URL, same files). Titles: the PDFs' own
+  title metadata ("Report: Implementing a search", "Report: Data Science") and Hugo's heading "Report: Complex
+  Systems in Bioinformatics" (anchor kept). The first two titles are new on the site (D-U24).
+- Thumbnails (D-U25): `pdftoppm -png -f 1 -l 1 -singlefile -scale-to 720` from the poster PDFs, committed as
+  `src/assets/posters/<output id>.png` (≈ 740 KB in total), served through astro:assets (`alt=""`, the title is
+  next to the frame). PDFs unchanged. Without a thumbnail, the frame shows the typographic tile.
+- New tokens `--paper`, `--paper-ink`, `--shadow-paper` (the frame is white paper in both themes).
+- `src/lib/data-order.ts`: getCollection() returns data entries sorted by id, so lists that must follow the YAML
+  order (as Hugo's `range` did) sort with `inDataOrder()`. Without it, "Simulations of Prokaryotic…" came before
+  "SARS-CoV-2…".

@@ -36,7 +36,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; approved by the user after review round 1)
 - [x] P3.4 Publications "References" + /publications/<id>/
 - [x] P3.5a Conferences "Boarding passes" (built with the CBC 3.0 entry, D-27; the empty state is in the code but not live, since the data now has an entry)
-- [ ] P3.5b Talks & posters "Gallery"
+- [x] P3.5b Talks & posters "Gallery" (thumbnails per D-U25)
 - [ ] P3.6 Blog list "Lab notebook", feeds
 - [ ] P3.6b Blog post "Article" layout (D-U22 decided, D-28: existing site look; show before commit)
 - [ ] P3.7a About "Editorial"
@@ -102,7 +102,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /blog/ prompt line "~/blog $ ls -lt";
   - /blog/ H1 "Lab notebook";
   - /presentations/ H1 "Gallery";
-  - /publications/ entry link "Details" (D-U27).
+  - /publications/ entry link "Details" (D-U27);
+  - /presentations/ section heading "Posters" and the report titles "Report: Implementing a search", "Report: Data Science" (from the PDFs' title metadata; P3.5b, D-31).
 - [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
 - [x] D-U26 (decided 2026-11-25, D-28: yes, add them back) /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
 - [x] D-U27 (decided 2026-11-25, D-28: add a separate internal link) /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
@@ -367,3 +368,14 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   post-cutover test on a scratch copy (deploy.yml + new test) → `unittest` 2 tests OK; current `python3 -m unittest discover -s tests` → 79 tests OK;
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan: 48 files, no leakage patterns found; `cmp dist/metrics/software.json ../data/metrics.json` → identical;
   `npm run parity` → present 81 · redirected 4 · dropped 1 · missing 118; /metrics/software.json required (added.txt) and present.
+2026-11-25 · P3.5b · site/src/pages/presentations/index.astro, site/src/pages/posters/index.astro (new routes), site/src/pages/[...path].astro (skips them; head props via `pageHead`), site/src/lib/pages.ts (new), site/src/lib/gallery.ts (new: REPORTS, thumbnails), site/src/lib/data-order.ts (new), site/src/components/gallery/{PosterFrame,PosterCard,PosterStrip,TalkList,ReportList}.astro (new), site/src/content/pages/posters/index.md → .mdx (shortcodes → <PosterCard>; text unchanged), site/src/assets/posters/*.png (3 thumbnails), site/src/styles/tokens.css (paper tokens), docs/migration/DECISIONS.md (D-31) ·
+  thumbnails: `pdftoppm -png -f 1 -l 1 -singlefile -scale-to 720 static/images/posters/<file>.pdf site/src/assets/posters/<id>` → 3 PNGs (146 KB, 201 KB, 396 KB); PDFs untouched (`git status static/` clean);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 48 files, no leakage patterns found;
+  anchors (python over dist): all 18 conference_outputs.url targets found exactly once; every Hugo id on both pages still present (incl. #1-…/#2-…/#3-poster-… headings and #report-complex-systems-in-bioinformatics);
+  PDFs: 6 links on /posters/, 17 on /presentations/, all exist in dist and are byte-identical to static/ (filecmp); every PDF Hugo linked on the two pages is still linked;
+  `text_parity.py` /posters/ → 0.930: only in old = Hugo chrome (breadcrumb "Home", date/author line); only in new = eyebrow, the venue lines, "Reports" + two report titles; poster headings and texts verbatim;
+  `text_parity.py` /presentations/ → 0.580: Hugo's H1 "Talks & Presentations" → eyebrow + draft H1 "Gallery"; the "Preview not available. / Open PDF / 📥 Download" lines are gone (previews dropped per PAGE-DESIGNS); the 14 titles are present, in Hugo's order, each followed by "PDF ↓"; new: strip titles, the section headings, the 3 reports;
+  `head_parity.py /presentations/ /posters/` → 0 MISSING/DIFF (og:locale intentional, RSS link added, as before);
+  `npm run parity` → present 81 · redirected 4 · dropped 1 · missing 118 (unchanged; both pages were already present);
+  headless Chrome (gallery-check.mjs) → ALL PASS (29): JS and no-JS × 360/768/1280 × light/dark on both pages (3 thumbnails decoded, 14 talks with download links, 3 reports, no link under 44 px, no overflow); 4 anchor URLs land on their element; keyboard reaches 8 card links with a focus ring, frames skipped; screenshots checked (presentations 1280 light, posters 1280 dark);
+  found during the task: getCollection() orders data entries by id → `inDataOrder()`; titles and "PDF ↓" ran together in text → separated. Note for later: OutputCatalog's "data order within a year" also relies on getCollection() order (same order today by coincidence).

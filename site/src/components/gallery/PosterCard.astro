@@ -1,0 +1,115 @@
+---
+/**
+ * One poster on /posters/ (PAGE-DESIGNS "Gallery"; replaces Hugo's `<span id>` + output-conference +
+ * github/poster/report shortcodes of content/posters/index.md). The card carries the poster's id, so
+ * every /posters/#poster-… link from conference_outputs.yaml still lands on it.
+ * Order: A0 frame (thumbnail), venue in mono, the heading and text from the MDX (verbatim, as children),
+ * "Presented at" when the output has a conference, then the links: "Poster PDF", "GitHub ↗" (never for
+ * a protected or private repository, rule 2) and "Report" when a report belongs to the poster.
+ * The frame is also a link to the PDF for the mouse; it is out of the tab order and hidden from
+ * assistive technology, because "Poster PDF" is the same link.
+ */
+import { getEntry } from 'astro:content';
+import PosterFrame from './PosterFrame.astro';
+import PresentedAt from '../content/PresentedAt.astro';
+import Icon from '../ui/Icon.astro';
+import { REPORTS } from '../../lib/gallery';
+import { isHiddenRepo } from '../../lib/privacy';
+import { privateProjectIds } from '../../lib/outputs';
+
+interface Props {
+  /** conference output id in data/conference_outputs.yaml */
+  id: string;
+  /** venue line, from the poster's own text */
+  venue: string;
+  /** poster PDF, same URL as on Hugo */
+  pdf: string;
+  github?: string;
+}
+
+const { id, venue, pdf, github } = Astro.props;
+const output = await getEntry('conferenceOutputs', id);
+if (!output) throw new Error(`[PosterCard] ${Astro.url.pathname}: no conference output "${id}" in data/conference_outputs.yaml.`);
+const repo = github && !isHiddenRepo(github, await privateProjectIds()) ? github : undefined;
+const reports = REPORTS.filter((r) => r.poster === id);
+---
+
+<article class="poster" id={id}>
+  <a class="poster__frame" href={pdf} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <PosterFrame id={id} title={output.data.title} width={360} />
+  </a>
+  <p class="poster__venue">{venue}</p>
+  <div class="poster__text">
+    <slot />
+  </div>
+  {output.data.conference && <PresentedAt conference={output.data.conference} />}
+  <nav class="poster__links" aria-label={`Links for ${output.data.title}`}>
+    <a href={pdf} target="_blank" rel="noopener noreferrer"><Icon name="article" />Poster PDF</a>
+    {repo && <a href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" />GitHub ↗</a>}
+    {reports.map((r) => <a href={r.url} target="_blank" rel="noopener noreferrer"><Icon name="report" />Report</a>)}
+  </nav>
+</article>
+
+<style>
+  .poster {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    scroll-margin-top: var(--space-4);
+  }
+  .poster__frame {
+    display: block;
+    max-width: 22.5rem;
+    margin-block-end: var(--space-2);
+    transition: transform 0.15s ease;
+  }
+  .poster__frame:hover {
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poster__frame {
+      transition: none;
+    }
+    .poster__frame:hover {
+      transform: none;
+    }
+  }
+  .poster:target .poster__venue {
+    color: var(--color-accent);
+  }
+  .poster__venue {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+  }
+  .poster__text :global(h2) {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .poster__text :global(p) {
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .poster__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin-block-start: auto;
+  }
+  .poster__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .poster__links a:hover {
+    text-decoration: underline;
+  }
+</style>

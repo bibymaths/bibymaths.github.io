@@ -1,0 +1,91 @@
+---
+/**
+ * The presentations on /presentations/ (port of layouts/_default/presentations.html, PAGE-DESIGNS
+ * "Gallery"): every conference output of type Presentation, in data order. Each `<li id="talk-…">`
+ * keeps the anchor that conference_outputs.url points to. The title opens the PDF (Hugo's "Open PDF");
+ * "PDF ↓" downloads it (Hugo's "Download"). The PDFs keep their URLs (/presentations/<file>).
+ * Hugo's embedded PDF preview is not kept (PAGE-DESIGNS). "Presented at" appears when an output has
+ * a conference, as in Hugo.
+ */
+import { getCollection } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+import PresentedAt from '../content/PresentedAt.astro';
+
+const talks = inDataOrder(
+  await getCollection('conferenceOutputs', (o) => o.data.type === 'Presentation'),
+  'conference_outputs.yaml',
+  'outputs',
+);
+const missing = talks.filter((t) => !t.data.file).map((t) => t.id);
+if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations without "file": ${missing.join(', ')}`);
+---
+
+<ol class="talks">
+  {
+    talks.map((t) => {
+      const href = encodeURI(`/presentations/${t.data.file}`);
+      return (
+        <li id={t.id}>
+          <a class="talks__title" href={href}>{t.data.title}</a>{' '}
+          <a class="talks__pdf" href={href} download aria-label={`Download PDF: ${t.data.title}`}>
+            PDF ↓
+          </a>
+          {t.data.conference && <PresentedAt conference={t.data.conference} />}
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .talks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .talks li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: var(--space-4);
+  }
+  .talks li:last-child {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .talks li:target {
+    background: var(--color-surface);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  .talks li > :global(.presented-at) {
+    grid-column: 1 / -1;
+    margin: 0 0 var(--space-3) var(--space-2);
+  }
+  .talks__title {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-2);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .talks__title:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .talks__pdf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .talks__pdf:hover {
+    color: var(--color-accent);
+  }
+</style>

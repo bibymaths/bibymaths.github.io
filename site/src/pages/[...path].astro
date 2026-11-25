@@ -4,14 +4,17 @@
  * presentations, earlier work …). Each entry declares its exact URL in `path:`.
  * Section intros (`pages/sections/*`) are rendered by their own routes in src/pages/<section>/,
  * so they are skipped here. Replace a page's generic rendering with a dedicated route when it
- * needs data components (Phase 3).
+ * needs data components (Phase 3); those are listed in DEDICATED_PAGE_PATHS (src/lib/pages.ts).
  */
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { plainSummary } from '../lib/format';
+import { DEDICATED_PAGE_PATHS, pageHead } from '../lib/pages';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages', (p) => !p.id.startsWith('sections/') && !p.data.draft);
+  const pages = await getCollection(
+    'pages',
+    (p) => !p.id.startsWith('sections/') && !p.data.draft && !DEDICATED_PAGE_PATHS.has(p.data.path),
+  );
   return pages.map((entry) => ({
     params: { path: entry.data.path.replace(/^\/+|\/+$/g, '') || undefined },
     props: { entry },
@@ -20,34 +23,18 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { path, title } = entry.data;
-
-// As Hugo: no description → automatic summary of the body; a page inside a section
-// (e.g. /projects/earlier-work/) gets article:section and a parent breadcrumb.
-const description = entry.data.description ?? plainSummary(entry.body ?? '');
-const segments = path.split('/').filter(Boolean);
-const sectionPath = segments.length > 1 ? `/${segments[0]}/` : undefined;
-const parent = sectionPath
-  ? (await getCollection('pages', (p) => p.id.startsWith('sections/') && p.data.path === sectionPath))[0]
-  : undefined;
-const breadcrumbs = [...(parent ? [{ name: parent.data.title, path: parent.data.path }] : []), { name: title, path }];
+const head = await pageHead(entry);
 ---
 
 <BaseLayout
-  title={title}
-  description={description}
-  image={entry.data.image}
-  breadcrumbs={breadcrumbs}
-  article={{
-    section: sectionPath ? segments[0] : undefined,
-    published: entry.data.date,
-    modified: entry.data.updated,
-    tags: entry.data.tags,
-    keywords: entry.data.tags,
-  }}
+  title={head.title}
+  description={head.description}
+  image={head.image}
+  breadcrumbs={head.breadcrumbs}
+  article={head.article}
 >
   <article class="prose">
-    <h1>{title}</h1>
+    <h1>{head.title}</h1>
     <Content />
   </article>
 </BaseLayout>

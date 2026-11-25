@@ -34,6 +34,11 @@
   --radius-pill: 999px;
   --border-width: 1px;
 
+  /* paper (poster frames, P3.5b): the same in both themes, like a printed sheet */
+  --paper: #ffffff;
+  --paper-ink: #1c1d21;
+  --shadow-paper: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.12);
+
   /* colour — light */
   --color-bg: #f6f5f1;
   --color-surface: #ffffff;
