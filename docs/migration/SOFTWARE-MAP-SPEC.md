@@ -110,8 +110,11 @@ visible, with a collapsible "Table view" `<details open>`.
   https://github.com/bibymaths/acthermal_tumor (repo, no write-up or docs)
 - [x] Tooltip shows all listed fields; missing values are omitted, not shown as 0 — e.g. KinOpt and noisecov (no release,
   no DOI): no Release/DOI line; PhosKinTime shows every field incl. release v0.5.0 and DOI
-- [x] Legend matches fill colours in both themes; contrast of circles against background ≥ 3:1 — all 4 fills are in the
-  legend; contrast light 5.58 / 4.62 / 4.25 / 3.77, dark 8.31 / 9.61 / 9.02 / 6.74
+- [x] Legend matches fill colours in both themes; contrast of circles against background ≥ 3:1 — re-verified on the
+  drawn pixels after P4.fix-1 (the first evidence checked the `fill` property only, while svelteplot rendered the opacity as
+  1/0): 22/22 circles use a legend colour, centre pixels within 11/255 of that colour blended at the circle's opacity; drawn
+  fills vs background: active (0.9) light 3.61–4.61:1, dark 6.90–7.93:1; faded (0.35, no commits in 12 months) 1.49 / 1.90:1
+  by design, outlined by a 2.5 px ring at 6.03 / 7.50:1 (the boundary carries the ≥ 3:1, WCAG 1.4.11); thin rings 15.44 / 14.64:1
 - [x] 360 px width: map scrolls inside its box, page does not; table readable — chart 600 px in a 312 px box, page ok,
   table scrolls in its own box at 13.3 px (touch swipe checked in P4.4)
 - [x] JS disabled: table and data-as-of caption present; no empty gap larger than the min-height — 22 rows, "GitHub data

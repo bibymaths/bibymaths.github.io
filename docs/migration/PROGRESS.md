@@ -57,7 +57,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.6 Home-page teaser (optional, USER decides) — skipped by the user (D-56)
 - [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57)
 - [x] P4.fix-1 Opacity encoding on the software map: svelteplot 0.14.2 maps `fillOpacity` through its opacity scale (constants.js `fillOpacity: 'opacity'`), so 0.9/0.35 render as 1/0 and the 3 archived/earlier-work points are hollow; use a scale-free channel (e.g. `{ value: fn, scale: null }`) and verify the computed fill-opacity (gate-4 review)
-- [ ] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
+- [x] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
 - [ ] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
@@ -562,7 +562,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   tooltips (headless Chrome): projects "Code: Python 1.8 MB · Jupyter Notebook 205 kB · Dockerfile 390 B"; stream "PyNetPhorest · Nov 2025 | +9,434,270 | −8,187,844 | Net +1,246,426";
   `npm run parity` → missing 0; lychee → 0 errors.
 2026-11-25 · P4.5 · site/src/components/map/{SoftwareMap.svelte (figure name/description, client-only drawing),SoftwareList.astro,LinesList.astro (caption ids)}, docs/migration/{SOFTWARE-MAP-SPEC (checklist ticked with evidence),DECISIONS (D-55),PROGRESS}.md ·
-  headless Chrome (p45.mjs, scratchpad) on /software/index/: 22 circles with snapshot stars in their names; tooltips of 4 projects equal the snapshot, missing release/DOI omitted; click PhosKinTime → /research/phoskintime/; fills = legend, contrast light ≥ 3.77, dark ≥ 6.74; 360 px chart 600 px in a 312 px box, page ok; no-JS: table 22 rows, as-of caption, min-height 0, no SVG; figure role/name/description, table caption + 8 col / 22 row headers, 22 named links;
+  headless Chrome (p45.mjs, scratchpad) on /software/index/: 22 circles with snapshot stars in their names; tooltips of 4 projects equal the snapshot, missing release/DOI omitted; click PhosKinTime → /research/phoskintime/; fills = legend, contrast light ≥ 3.77, dark ≥ 6.74 [checked the `fill` property, not the drawn opacity; corrected by P4.fix-2]; 360 px chart 600 px in a 312 px box, page ok; no-JS: table 22 rows, as-of caption, min-height 0, no SVG; figure role/name/description, table caption + 8 col / 22 row headers, 22 named links;
   first no-JS run found svelteplot's server-rendered chart with all circles at the left edge → client-only drawing;
   privacy: map section 0 private ids/slugs/aliases/titles, 0 protected names; `gh api graphql` phoskintime/KinOpt/acthermal_tumor = snapshot (stars, commits, pushedAt);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; lychee → 970 OK, 0 errors.
@@ -590,3 +590,6 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
   headless Chrome (opacity.mjs) /software/index/, light and dark: 22/22 points' computed fill-opacity equals the rule from their own table row (commits 12 mo > 0 → 0.9, else 0.35); 3 at 0.35 (Liver Prediction, Prostate Cancer Biomarker Discovery, Perl bioinformatics snippets); 0 without fill; every fill is a legend colour (screenshot checked).
   Not in this task: P4.fix-2 (re-verify checklist item 5 and correct the evidence), P4.fix-3 (streamgraph opacity).
+2026-11-25 · P4.fix-2 · docs/migration/SOFTWARE-MAP-SPEC.md (checklist item 5 evidence), docs/migration/PROGRESS.md (P4.5 log line marked) ·
+  headless Chrome (pixels.mjs, --force-color-profile=srgb) /software/index/ light and dark after P4.fix-1: 22/22 circles' fill is a legend colour; screenshot centre pixel vs legend colour blended at the circle's opacity over the page background: max deviation 11/255 (light), 9/255 (dark);
+  contrast of drawn fills vs background: light 4.61 (blue, 1), 3.86 (green, 13), 3.61 (orange, 5) at 0.9; dark 6.90 / 7.93 / 7.53; faded grey at 0.35: 1.49 light, 1.90 dark (the "faded" encoding), each with a 2.5 px muted ring at 6.03 / 7.50; thin rings 15.44 / 14.64 → item 5 holds, with the ring carrying the ≥ 3:1 for faded circles (WCAG 1.4.11 boundary), recorded as such.
