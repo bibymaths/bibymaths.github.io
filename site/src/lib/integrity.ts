@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { loadNetwork } from './network';
 import { resolvePublicFile } from './paths';
 import { privateAliases } from './privacy';
+import { loadSnapshot } from './software';
 import { anchorize } from './format';
 import { THEMES } from './taxonomy';
 
@@ -131,6 +132,30 @@ async function run(): Promise<void> {
   for (const p of projects) {
     if (p.data.repo_visibility === 'private' && p.data.show_on_map && !p.data.started) {
       warnings.push(`projects.yaml: ${p.id}: show_on_map needs "started: YYYY-MM" for a private project; it will not be drawn`);
+    }
+  }
+
+  // P4.2 snapshot coverage: every curated public GitHub project has an entry; entries match a public project
+  const snapshot = loadSnapshot();
+  if (!snapshot) {
+    warnings.push('src/data/github-snapshot.json is missing: the software map has no GitHub numbers (run npm run snapshot)');
+  } else {
+    const byId = new Map(projects.map((p) => [p.id, p]));
+    for (const p of projects) {
+      const repo = p.data.repo_visibility === 'public' ? p.data.repo : undefined;
+      if (!repo || !/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(repo)) continue;
+      const entry = snapshot.repos[p.id];
+      if (!entry) {
+        const err = snapshot.errors[p.id];
+        warnings.push(`projects.yaml: ${p.id}: public repository not in src/data/github-snapshot.json${err ? ` (snapshot error: ${err})` : ''}; run npm run snapshot`);
+      } else if (repo.replace(/\/$/, '').toLowerCase() !== entry.url.replace(/\/$/, '').toLowerCase()) {
+        warnings.push(`projects.yaml: ${p.id}: repo is ${repo} but the snapshot has ${entry.url}; run npm run snapshot`);
+      }
+    }
+    for (const id of Object.keys(snapshot.repos)) {
+      const p = byId.get(id);
+      if (p?.data.repo_visibility === 'private') problems.push(`src/data/github-snapshot.json: entry "${id}" belongs to a private project; delete it and run npm run snapshot`);
+      else if (!p) warnings.push(`src/data/github-snapshot.json: entry "${id}" matches no project in projects.yaml (stale; run npm run snapshot)`);
     }
   }
 

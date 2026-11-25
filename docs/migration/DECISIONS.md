@@ -700,3 +700,12 @@ The user's words are quoted; the line after each quote is how it is carried out.
   arata2026, tumor-multiome.
 - tirzepatide-pbpk keeps `repo: https://github.com/bibymaths/tirzepatide-model` (the user's fork); the map will show the
   fork's numbers. User: "keep the fork".
+
+## D-49 P4.2 software-map data (2026-11-25)
+
+- `src/lib/software.ts` (kit template, kept): Zod-validated snapshot + projects → `SoftwarePoint[]`. Changes: a private
+  project appears only as its alias `private-<n>` — in `excluded` and, if it is ever drawn (`show_on_map` + `started`),
+  as the point id (D-42); titles go through `publicTitle` (D-46).
+- `src/lib/integrity.ts` snapshot coverage: warning when a public GitHub project has no snapshot entry (with the
+  snapshot error if recorded) or its entry points at another repository; warning for a stale entry without a project;
+  build failure for an entry that belongs to a private project.

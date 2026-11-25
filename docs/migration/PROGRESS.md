@@ -49,7 +49,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 
 ## Phase 4 — Research-software map
 - [x] P4.1 GitHub snapshot committed, candidates reviewed (USER) — 4 projects added (D-48)
-- [ ] P4.2 software.ts merge and validation
+- [x] P4.2 software.ts merge and validation (D-49)
 - [ ] P4.3 Observable Plot reference map + static table on /software/
 - [ ] P4.4 SveltePlot map + comparison, user picks (USER)
 - [ ] P4.5 Spec acceptance checklist
@@ -515,3 +515,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run snapshot` (site/) → "22 repos fetched, 0 errors" (new: kinopt ★0/60 commits, curvefit-stats ★0/22, neuralopt ★0/67, noisecov ★0/9);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan clean; the 4 projects on /projects/, /software/index/ and tools.json, 3 on the transit map (noisecov has no tag);
   `npm run parity` → missing 0; headless Chrome /software/ 1280 and 360 px → no page overflow (map scrolls inside its box, D-U36).
+2026-11-25 · P4.2 · site/src/lib/software.ts (private aliases in excluded/point ids), site/src/lib/integrity.ts (snapshot coverage), docs/migration/{DECISIONS (D-49),PROGRESS}.md ·
+  merge check (temporary endpoint dumping getSoftwareMapData(), deleted before commit): 22 points, 4 private projects excluded (as private-1…4); 0 mismatches against src/data/github-snapshot.json (stars, commits total/12 mo, last push, language, latest release) and projects.yaml (date = started or GitHub created month, dateSource, href = detail_url → docs → repo → DOI); 0 private points; generatedAt 2026-11-25T08:22:19Z, window 365 days;
+  privacy: the first dump (raw private ids in `excluded`) failed the privacy scan ("protected repo #1/#2") → aliases added → scan clean;
+  negative tests (snapshot edited, then `git checkout`): kinopt removed → "[integrity] projects.yaml: kinopt: public repository not in src/data/github-snapshot.json"; stale "ghost-project" → warning; entry on a private project id → "Site integrity check failed (1 problem) … belongs to a private project", exit 1; stars "many" → "github-snapshot.json does not match the expected shape: repos.phoskintime…", exit 1;
+  `npm run build` (site/) after restore → exit 0, 0 errors / 0 warnings, no [integrity] warnings, privacy scan clean.

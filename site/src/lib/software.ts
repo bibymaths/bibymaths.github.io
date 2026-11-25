@@ -5,7 +5,7 @@
  * No network access here — ever.
  */
 import { getCollection } from 'astro:content';
-import { publicTitle } from './privacy';
+import { privateAliases, publicTitle } from './privacy';
 import { z } from 'astro/zod';
 import {
   STATUS_GROUP_OF,
@@ -93,11 +93,12 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
   const points: SoftwarePoint[] = [];
   const excluded: { id: string; reason: string }[] = [];
+  const aliases = await privateAliases(); // a private project appears here only as "private-<n>" (D-42)
 
   for (const { id, data: p } of projects) {
     const isPrivate = p.repo_visibility === 'private';
     if (isPrivate && !(p.show_on_map && p.started)) {
-      excluded.push({ id, reason: 'private (set show_on_map and started to draw an unlinked point)' });
+      excluded.push({ id: aliases.get(id) ?? id, reason: 'private (set show_on_map and started to draw an unlinked point)' });
       continue;
     }
     const gh = !isPrivate && p.repo ? snapshot?.repos[id] : undefined;
@@ -119,7 +120,7 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
       : p.detail_url ?? p.docs ?? p.repo ?? (p.doi ? `https://doi.org/${p.doi}` : null);
 
     points.push({
-      id,
+      id: isPrivate ? (aliases.get(id) ?? id) : id, // never a private id on the map (D-42)
       title: publicTitle(p.title, p.theme, isPrivate), // D-46
       theme: p.theme,
       row: THEME_SHORT[p.theme],
