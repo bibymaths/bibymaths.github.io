@@ -83,6 +83,10 @@ const external = (href: string) => href.startsWith('https://');
           if (!row.hidden) shown++;
         }
         if (status) status.textContent = `${shown} of ${rows.length} entries shown`;
+        // bring the chosen section into view: its first entry at the top (user, 2026-11-26)
+        const first = rows.find((r) => !r.hidden);
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        first?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
       });
     }
     // the coloured kind label of a row filters like its chip; on the active kind it shows all entries again
@@ -91,8 +95,7 @@ const external = (href: string) => href.startsWith('https://');
         const chip = buttons.find((b) => b.dataset.kind === label.dataset.rowKind);
         const all = buttons.find((b) => b.dataset.kind === 'all');
         const target = chip?.getAttribute('aria-pressed') === 'true' ? all : chip;
-        target?.click();
-        target?.scrollIntoView({ block: 'nearest' });
+        target?.click(); // the chip's click filters and scrolls to the first entry
       });
     }
   }

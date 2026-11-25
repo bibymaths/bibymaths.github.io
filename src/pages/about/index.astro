@@ -50,10 +50,10 @@ const links = [
     <article class="about__main">
       <p class="eyebrow">About</p>
       <h1>{entry.data.headline ?? entry.data.title}</h1>
+      <ResearchAreas />
       <div class="about__body prose">
         <Content />
       </div>
-      <ResearchAreas />
     </article>
   </div>
 </BaseLayout>

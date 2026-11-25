@@ -23,6 +23,7 @@ const tools = await getTools();
 const counts = toolCounts(tools);
 const groups = THEMES.map((theme) => ({ theme, tools: tools.filter((t) => t.theme === theme) })).filter((g) => g.tools.length);
 const HERO = 'You can find, install and cite from here.';
+import ExploreLink from '../../../components/ui/ExploreLink.astro';
 ---
 
 <SoftwareLayout
@@ -35,7 +36,7 @@ const HERO = 'You can find, install and cite from here.';
   ]}
 >
   <header class="sw-hero">
-    <a class="sw-hero__back" href="/software/">← Back to the methods map</a>
+    <ExploreLink class="sw-hero__back" href="/software/" direction="back">Back</ExploreLink>
     <h1>{HERO}</h1>
     <ul class="sw-hero__counts" aria-label="Counts">
       <li><strong>{counts.projects}</strong> projects</li>
@@ -81,11 +82,8 @@ const HERO = 'You can find, install and cite from here.';
     gap: var(--space-3);
     margin-block-end: var(--space-6);
   }
-  .sw-hero__back {
-    display: inline-flex;
-    align-items: center;
+  .sw-hero :global(.sw-hero__back) {
     justify-self: start;
-    min-height: 2.75rem;
   }
   .sw-hero h1 {
     margin: 0;

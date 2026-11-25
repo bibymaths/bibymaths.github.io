@@ -1,18 +1,21 @@
 ---
 /**
  * /portfolio/ — CV "Timeline" (PAGE-DESIGNS "CV", P3.7b). Thin route.
- * Head, title, intro sentence and competencies: the section entry
+ * Head, title and intro sentence: the section entry
  * src/content/pages/sections/portfolio.md (Hugo content/portfolio/_index.md), verbatim.
  * Timeline: data/cv.yaml (wording from docs/migration/CV-CONTEXT.md §3–§9; choices in docs/CV-DECISIONS.md).
  * "Research profile" and "Selected outputs" are not shown on this page (user, D-64: covered by /about/ and
- * /publications/); the CV PDF (site/scripts/cv_pdf.py) still has them. The portrait and profile links are those of Hugo's
- * `portfolio-photo` shortcode, as text links.
+ * /publications/); the CV PDF (scripts/cv_pdf.py) still has them. The portrait and profile links are those of Hugo's
+ * `portfolio-photo` shortcode, as text links. User, 2026-11-26: the profile links sit in one line under the intro
+ * sentence, the portrait spans the height of the intro up to that line, and "Technical competencies" is replaced by a
+ * dotted map of the places in the CV (src/lib/cv.ts, components/cv/DottedMap.svelte).
  */
 import { Image } from 'astro:assets';
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CvTimeline from '../../components/cv/CvTimeline.astro';
-import { competencies } from '../../lib/cv';
+import DottedMap from '../../components/cv/DottedMap.svelte';
+import { placesFromCv } from '../../lib/cv';
 import { formatDate } from '../../lib/format';
 import { SITE } from '../../lib/site';
 import photo from '../../assets/photo.png';
@@ -22,7 +25,9 @@ if (!entry) throw new Error('src/content/pages/sections/portfolio.md is missing 
 const body = entry.body ?? '';
 const intro = body.match(/<div class="cv-callout">.*?<p>(.*?)<\/p>/)?.[1];
 if (!intro) throw new Error('src/content/pages/sections/portfolio.md: the cv-callout intro sentence is missing.');
-const groups = competencies(body);
+const places = placesFromCv((await getCollection('cv')).map((e) => e.data.org ?? '').filter(Boolean));
+/** Europe to South Asia: all three places with room for their labels */
+const MAP_REGION = { lat: { min: 5, max: 62 }, lng: { min: -12, max: 100 } };
 
 /** the links of Hugo's portfolio-photo shortcode, same order and URLs */
 const profileLinks = [
@@ -38,7 +43,12 @@ const profileLinks = [
   <div class="cv">
     <header class="cv__header">
       <div class="cv__portrait">
-        <Image src={photo} alt="Abhinav Mishra" widths={[160, 320]} sizes="160px" class="cv__photo" loading="eager" />
+        <Image src={photo} alt="Abhinav Mishra" widths={[200, 400]} sizes="200px" class="cv__photo" loading="eager" />
+      </div>
+      <div class="cv__intro">
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>{entry.data.title}</h1>
+        <p class="cv__lead">{intro}</p>
         <ul class="cv__profiles" aria-label="Profiles">
           {
             profileLinks.map((l) => (
@@ -51,11 +61,6 @@ const profileLinks = [
           }
         </ul>
       </div>
-      <div class="cv__intro">
-        <p class="eyebrow">Curriculum vitae</p>
-        <h1>{entry.data.title}</h1>
-        <p class="cv__lead">{intro}</p>
-      </div>
       <div class="cv__pdf">
         <a class="cv__download" href={SITE.cvPath}>Download CV (PDF)</a>
         <p class="cv__updated">Updated <time datetime={SITE.cvUpdated}>{formatDate(SITE.cvUpdated)}</time></p>
@@ -67,22 +72,22 @@ const profileLinks = [
       <CvTimeline />
     </section>
 
-    <section class="cv__section" aria-labelledby="technical-competencies">
-      <h2 id="technical-competencies">Technical competencies</h2>
-      <div class="cv__skills">
-        {
-          groups.map((g) => (
-            <section class="cv__skill">
-              <h3>{g.title}</h3>
-              <ul class="cv__chips">
-                {g.items.map((i) => (
-                  <li>{i}</li>
-                ))}
-              </ul>
-            </section>
-          ))
-        }
-      </div>
+    <section class="cv__section" aria-labelledby="cv-places">
+      <h2 id="cv-places">Locations</h2>
+      <figure class="cv__map">
+        <DottedMap places={places} region={MAP_REGION} title="Map of Berlin, Solan and Hyderabad" />
+        <figcaption>
+          <ul class="cv__places">
+            {
+              places.map((p) => (
+                <li>
+                  <strong>{p.where}</strong> · {p.institutions.join(', ')}
+                </li>
+              ))
+            }
+          </ul>
+        </figcaption>
+      </figure>
     </section>
   </div>
 </BaseLayout>
@@ -98,26 +103,39 @@ const profileLinks = [
     gap: var(--space-5);
     align-items: start;
   }
-  @media (min-width: 60rem) {
-    .cv__header {
-      grid-template-columns: 160px minmax(0, 1fr) auto;
-      gap: var(--space-6);
-    }
-    .cv__pdf {
-      text-align: right;
-    }
-  }
   .cv__portrait :global(.cv__photo) {
     display: block;
     width: 160px;
     height: auto;
     border-radius: 20px;
   }
+  @media (min-width: 60rem) {
+    .cv__header {
+      grid-template-columns: 200px minmax(0, 1fr) auto;
+      gap: var(--space-6);
+    }
+    .cv__pdf {
+      text-align: right;
+    }
+    /* the portrait runs from the top of the intro down to the line of profile links */
+    .cv__portrait {
+      align-self: stretch;
+      position: relative;
+    }
+    .cv__portrait :global(.cv__photo) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+  }
   .cv__profiles {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--space-3);
-    margin: var(--space-2) 0 0;
+    gap: 0 var(--space-4);
+    margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -163,43 +181,24 @@ const profileLinks = [
     margin: 0 0 var(--space-4);
   }
 
-  .cv__skills {
-    display: grid;
-    gap: var(--space-5);
-  }
-  @media (min-width: 48rem) {
-    .cv__skills {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 76rem) {
-    .cv__skills {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .cv__skill {
+  .cv__map {
+    margin: 0;
     padding: var(--space-4);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-2);
     background: var(--color-surface);
   }
-  .cv__skill h3 {
-    margin: 0 0 var(--space-3);
-    font-size: var(--step-0);
-  }
-  .cv__chips {
+  .cv__places {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
-  }
-  .cv__chips li {
-    padding: var(--space-1) var(--space-3);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
+    color: var(--color-muted);
     font-size: var(--step--1);
+  }
+  .cv__places strong {
+    color: var(--color-text);
   }
 </style>

@@ -10,7 +10,8 @@ import { TAXONOMIES, feedItems, feedResponse, taxonomyTerms, type Taxonomy } fro
 
 /** Sections whose feed Hugo published (migration/urls/hugo.txt). `posts` and `research` (removed, D-65) have no intro
  * page; /research/index.xml stays as an empty feed under Hugo's channel title, since a feed cannot be redirected. */
-const NAMES: Record<string, string> = { posts: 'Posts', research: 'Research dossiers' };
+// projects: the /projects/ page was removed (D-72); its feed keeps Hugo's channel title and lists /projects/earlier-work/
+const NAMES: Record<string, string> = { posts: 'Posts', research: 'Research dossiers', projects: 'Research' };
 const SECTIONS = ['blog', 'posts', 'projects', 'research', 'publications', 'conferences', 'software', 'portfolio'];
 
 export const getStaticPaths = (async () => {

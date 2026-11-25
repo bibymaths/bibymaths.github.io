@@ -7,6 +7,7 @@ import { getLatest } from '../../lib/latest';
 import { KIND_TOKEN } from '../../lib/taxonomy';
 
 const items = await getLatest(5);
+import ExploreLink from '../ui/ExploreLink.astro';
 ---
 
 {
@@ -31,9 +32,7 @@ const items = await getLatest(5);
           </li>
         ))}
       </ol>
-      <a class="latest__all" href="/publications/">
-        All publications &amp; outputs <span aria-hidden="true">→</span>
-      </a>
+      <ExploreLink class="latest__all" href="/publications/">All publications &amp; outputs</ExploreLink>
     </section>
   )
 }
@@ -93,12 +92,8 @@ const items = await getLatest(5);
     white-space: nowrap;
     text-overflow: ellipsis; /* one line, as specified */
   }
-  .latest__all {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: 2.75rem;
-    margin-top: var(--space-2);
+  .latest :global(.latest__all) {
+    margin-top: var(--space-3);
   }
   /* phones: date and kind on one line above the title */
   @media (max-width: 40rem) {

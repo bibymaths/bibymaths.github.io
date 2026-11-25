@@ -1,29 +1,54 @@
 /**
- * The part of the CV page that stays in its section entry (src/content/pages/sections/portfolio.md, the
- * Hugo content/portfolio/_index.md): the five "Technical competencies" groups, verbatim (PAGE-DESIGNS "CV").
- * The timeline comes from data/cv.yaml. The helper throws with the fix when the markdown no longer has the
- * expected shape. ("Research profile" is no longer on the page, D-64; site/scripts/cv_pdf.py reads it itself.)
+ * Places on the /portfolio/ map (user, 2026-11-26: "put the dotted map there with my locations"; the user chose
+ * Berlin, Solan and Hyderabad from the places in data/cv.yaml). Coordinates are the city centres. Each place lists
+ * institutions that must appear in an `org` of data/cv.yaml; `placesFromCv` throws if one does not, so the map
+ * never names an institution the CV data does not.
+ * (The "Technical competencies" grid was removed from the page the same day; the section markdown keeps its text
+ * because scripts/cv_pdf.py reads it for the PDF.)
  */
 
-const FILE = 'src/content/pages/sections/portfolio.md';
-
-export interface CompetencyGroup {
-  title: string;
-  items: string[];
+export interface CvPlace {
+  /** marker label */
+  label: string;
+  /** shown in the caption */
+  where: string;
+  lat: number;
+  lng: number;
+  institutions: string[];
 }
 
-const decode = (s: string) =>
-  s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const PLACES: CvPlace[] = [
+  {
+    label: 'Berlin',
+    where: 'Berlin, Germany',
+    lat: 52.52,
+    lng: 13.405,
+    institutions: ['Freie Universität Berlin', 'Humboldt-Universität zu Berlin'],
+  },
+  {
+    label: 'Solan',
+    where: 'Solan, India',
+    lat: 30.9045,
+    lng: 77.0967,
+    institutions: ['Jaypee University of Information Technology (JUIT)'],
+  },
+  {
+    label: 'Hyderabad',
+    where: 'Hyderabad, India',
+    lat: 17.385,
+    lng: 78.4867,
+    institutions: ['International Institute of Information Technology Hyderabad'],
+  },
+];
 
-/** The `<section><h3>…</h3><p>a · b · c</p></section>` groups of the competency grid, in file order. */
-export function competencies(body: string): CompetencyGroup[] {
-  const groups = [...body.matchAll(/<section><h3>(.*?)<\/h3><p>(.*?)<\/p><\/section>/g)].map((m) => ({
-    title: decode(m[1]),
-    items: decode(m[2])
-      .split(' · ')
-      .map((s) => s.trim())
-      .filter(Boolean),
-  }));
-  if (groups.length === 0) throw new Error(`${FILE}: no competency groups (<section><h3>…</h3><p>…</p></section>) found.`);
-  return groups;
+/** The map's places, each institution checked against the `org` fields of data/cv.yaml. */
+export function placesFromCv(orgs: string[]): CvPlace[] {
+  for (const p of PLACES) {
+    for (const inst of p.institutions) {
+      if (!orgs.some((o) => o.includes(inst))) {
+        throw new Error(`src/lib/cv.ts: "${inst}" (map place ${p.label}) is not in any org of data/cv.yaml; fix the name or remove it.`);
+      }
+    }
+  }
+  return PLACES;
 }

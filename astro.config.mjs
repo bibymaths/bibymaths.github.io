@@ -39,7 +39,37 @@ const publicFolderIndex = {
   },
 };
 
-/** Legacy URL → new URL. Also read by migration/tools/url_parity.py. */
+/**
+ * Dev server only: serve the Pagefind search index from dist/pagefind/ at /pagefind/ (user, 2026-11-26: search did
+ * not work in `npm run dev`). The index is written by `npm run build` (postbuild); `predev` (scripts/dev_search.mjs)
+ * makes sure it exists. In dev, search therefore covers the pages as of the last build. No effect on the build.
+ */
+/** @type {Record<string, string>} */
+const PAGEFIND_TYPES = {
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.wasm': 'application/wasm',
+};
+const devPagefind = {
+  name: 'dev-pagefind',
+  enforce: 'pre',
+  /** @param {import('vite').ViteDevServer} server */
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const path = decodeURI((req.url ?? '').split('?')[0]);
+      if (!path.startsWith('/pagefind/') || path.includes('..')) return next();
+      const file = new URL(`./dist${path}`, import.meta.url);
+      if (!existsSync(file)) return next();
+      const ext = path.slice(path.lastIndexOf('.'));
+      res.setHeader('Content-Type', PAGEFIND_TYPES[ext] ?? 'application/octet-stream');
+      res.setHeader('Cache-Control', 'no-store');
+      res.end(readFileSync(file));
+    });
+  },
+};
+
+/** Legacy URL → new URL. */
 const redirects = JSON.parse(readFileSync(new URL('./src/redirects.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
@@ -57,7 +87,7 @@ export default defineConfig({
     }),
     sitemapAtHugoPath, // after sitemap()
   ],
-  vite: { plugins: [publicFolderIndex] },
+  vite: { plugins: [publicFolderIndex, devPagefind] },
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },

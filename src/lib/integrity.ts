@@ -107,16 +107,17 @@ async function run(): Promise<void> {
   // R14–R18 research network
   problems.push(...loadNetwork().problems);
 
-  // Links to /projects/#<anchor> in content must hit a card (public slug or private alias, D-42) or a theme heading
+  // Links to /software/index/#<anchor> (or the old /projects/#<anchor>, which redirects there keeping the anchor, D-72)
+  // in content must hit a project row (public slug or private alias, D-42) or a theme heading
   const aliases = await privateAliases();
   const projectAnchors = new Set([
     ...projects.map((p) => aliases.get(p.id) ?? p.data.slug),
     ...THEMES.map((t) => anchorize(t)),
   ]);
   for (const e of [...pages, ...publications, ...blog]) {
-    for (const m of (e.body ?? '').matchAll(/\/projects\/#([A-Za-z0-9_-]+)/g)) {
+    for (const m of (e.body ?? '').matchAll(/\/(?:projects|software\/index)\/#([A-Za-z0-9_-]+)/g)) {
       if (!projectAnchors.has(m[1]))
-        problems.push(`content ${e.id}: link /projects/#${m[1]} has no target (a private project's anchor is its alias, e.g. ${[...aliases.values()][0] ?? 'private-1'})`);
+        problems.push(`content ${e.id}: link to #${m[1]} on /software/index/ has no target (a private project's anchor is its alias, e.g. ${[...aliases.values()][0] ?? 'private-1'})`);
     }
   }
 

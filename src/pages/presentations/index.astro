@@ -1,11 +1,10 @@
 ---
 /**
  * /presentations/ — "Gallery" (PAGE-DESIGNS "Talks", P3.5b). Thin route: the pages entry
- * (src/content/pages/presentations/index.md) gives the head and the intro (verbatim); the components
+ * (src/content/pages/presentations/index.md) gives the head (its intro line was removed, user 2026-11-26); the components
  * render the posters strip (→ /posters/#…), the presentations (#talk-… anchors) and the reports.
  * H1 "Gallery" is a draft label (D-U24); the page title stays Hugo's "Talks & Presentations".
  */
-import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PosterStrip from '../../components/gallery/PosterStrip.astro';
 import TalkList from '../../components/gallery/TalkList.astro';
@@ -14,14 +13,12 @@ import { pageByPath, pageHead } from '../../lib/pages';
 
 const entry = await pageByPath('/presentations/');
 const head = await pageHead(entry);
-const { Content } = await render(entry);
 ---
 
 <BaseLayout {...head}>
   <header class="gallery-head">
     <p class="eyebrow">Talks &amp; presentations</p>
     <h1>Gallery</h1>
-    <div class="gallery-head__intro"><Content /></div>
   </header>
 
   <section class="gallery-section" aria-labelledby="posters-heading">
@@ -50,12 +47,6 @@ const { Content } = await render(entry);
   }
   .gallery-head h1 {
     margin: var(--space-2) 0 var(--space-3);
-  }
-  .gallery-head__intro :global(p) {
-    max-width: var(--measure);
-    margin: 0;
-    color: var(--color-muted);
-    font-size: var(--step-1);
   }
   h2 {
     margin: 0 0 var(--space-4);

@@ -43,7 +43,7 @@ export function formatBytes(n: number): string {
  * Heading id as Hugo's `anchorize` built it (GitHub style): lower case, every whitespace
  * character becomes "-", everything except letters, digits, "-" and "_" is dropped.
  * "Dynamic Signalling & Regulatory Systems" → "dynamic-signalling--regulatory-systems".
- * Keep it this way: links to /projects/#<id> from the old site depend on these ids.
+ * Keep it this way: links to /projects/#<id> from the old site (now redirected to /software/index/#<id>, D-72) depend on these ids.
  */
 export function anchorize(text: string): string {
   return text

@@ -11,6 +11,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const entry = await getEntry('pages', 'sections/publications');
 if (!entry) throw new Error('src/content/pages/sections/publications.mdx is missing (the /publications/ section intro).');
 const { Content } = await render(entry);
+// the line under "References" is the description up to "…and conference outputs" (user, 2026-11-26); the full
+// description stays the page's meta description
+const subheading = entry.data.description?.replace(/\s+by Abhinav Mishra\.?$/, '');
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/publications/index.xml">
@@ -18,7 +21,7 @@ const { Content } = await render(entry);
     <header class="references-page__header">
       <p class="eyebrow">Publications &amp; outputs</p>
       <h1>References</h1>
-      {entry.data.description && <p class="references-page__description">{entry.data.description}</p>}
+      {subheading && <p class="references-page__description">{subheading}</p>}
     </header>
 
     <div class="references-page__body">

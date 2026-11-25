@@ -3,7 +3,6 @@
  * the header search box takes its place next to CV (user request, P2.4). /search/ still exists.
  */
 export const NAV = [
-  { label: 'Research', href: '/projects/' },
   { label: 'Software', href: '/software/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Conferences', href: '/conferences/' },

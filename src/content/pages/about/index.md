@@ -8,7 +8,7 @@ hugo_source: content/about.md
 ---
 I am a computational systems biologist interested in how molecular networks change over time and in response to perturbation. My work focuses on signalling dynamics, cancer systems biology, multi-omics measurements and pharmacological processes.
 
-Mathematical modelling is central to that work. I translate a biological question into an explicit quantitative representation, implement its ODE or PDE dynamics, and use numerical optimization, Bayesian inference and sensitivity analysis to connect model behaviour with measurements. Projects such as [PhosKinTime](/projects/#phoskintime), [PhosCrosstalk](/projects/#private-1) and the [tirzepatide PBPK model](/projects/#tirzepatide-pbpk) show different parts of that trajectory.
+Mathematical modelling is central to that work. I translate a biological question into an explicit quantitative representation, implement its ODE or PDE dynamics, and use numerical optimization, Bayesian inference and sensitivity analysis to connect model behaviour with measurements. Projects such as [PhosKinTime](/software/index/#phoskintime), [PhosCrosstalk](/software/index/#private-1) and the [tirzepatide PBPK model](/software/index/#tirzepatide-pbpk) show different parts of that trajectory.
 
 ## Reproducibility is part of the method
 
@@ -25,4 +25,4 @@ I also keep a personal [photography gallery](/gallery/) and can be contacted thr
 
 ## Collaboration
 
-I am particularly interested in collaborations involving longitudinal multi-omics, mechanistic disease models, signalling-network inference and reproducible scientific computing—especially where explicit models can connect molecular measurements to dynamic treatment response. If those questions overlap with your work, you can reach me by [email](mailto:mishraabhinav36@gmail.com), [LinkedIn](https://www.linkedin.com/in/bibymaths), or through my public [GitHub profile](https://github.com/bibymaths).
+I am particularly interested in collaborations involving longitudinal multi-omics, mechanistic disease models, signalling-network inference and reproducible scientific computing—especially where explicit models can connect molecular measurements to dynamic treatment response. If those questions overlap with your work, please reach out to me.

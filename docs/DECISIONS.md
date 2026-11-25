@@ -1041,3 +1041,44 @@ The user's words are quoted; the line after each quote is how it is carried out.
   after the snapshot workflow succeeds, so the site and the distribution statistics refresh once a month, and on every
   push to `main` (needed to publish changes) and by hand. Dependabot was already monthly.
 - tests/test_metrics_workflow.py asserts this; README.md and CLAUDE.md say monthly.
+
+## D-72 Pre-merge fixes — user requests (2026-11-26)
+The user's list before merging PR #4, with the answers to the follow-up questions:
+1. CV chips (All, Education, …): "Scroll to that section": a chip filters as before and scrolls the first entry of its
+   kind to the top (smooth unless reduced motion); the row kind labels do the same through their chip.
+2. "Remove /projects/": the page, its section entry and its components (ProjectCatalog, ProjectCard, ResearchFilter)
+   are removed and the "Research" menu item goes. User: redirect to "/software/index/", which has the same project
+   rows and #anchors. src/pages/projects/index.astro is now a redirect page that keeps the #anchor (Astro's
+   redirects.json pages drop it), so /projects/#phoskintime lands on that row; /projects/page/1/, /research/ and the two
+   research write-ups now redirect to /software/index/(#…) directly. Links built in code (latest feed, publication pages)
+   and the three links in the about text point to /software/index/#…; integrity.ts checks both link forms.
+   /projects/earlier-work/ and the /projects/index.xml feed keep their URLs (not asked to remove).
+3. /publications/: the "Research record" block is removed; the line under "References" is the page description up to
+   "…and conference outputs" (the full description stays the meta description).
+4. /presentations/: the intro line under "Gallery" is removed (it also said the talks were PDFs, no longer true).
+5. /about/ Collaboration: kept up to "If those questions overlap with your work,", then "please reach out to me."
+   (the user's wording; the email, LinkedIn and GitHub links after it are removed).
+6. /about/: "What I read" (the research-areas chart) moved above the body text.
+7. /portfolio/: profile links in one line under the intro sentence; the portrait spans the intro's height down to that
+   line; "Technical competencies" removed from the page (scripts/cv_pdf.py still reads it for the PDF) and replaced by
+   a "Locations" dotted map. User: "svg-dotted-map like Magic UI", after checking its license; places "Berlin, Germany,
+   Solan, India, Hyderabad, India". See D-73.
+8. Uiverse button nathAd17/heavy-warthog-57 (MIT, Copyright (c) 2023 Uiverse.io; github.com/uiverse-io/galaxy) as
+   src/components/ui/ExploreLink.astro, its Tailwind classes rewritten as plain CSS with the site's colour tokens: "Open
+   the full index" (/software/), "All publications & outputs" (home) and "Back" (/software/index/, mirrored arrow).
+9. Search in `npm run dev`: the Pagefind index exists only in dist/ after a build, which the dev server did not serve.
+   astro.config.mjs (devPagefind) now serves /pagefind/ from dist/pagefind/ in dev, and `predev`
+   (scripts/dev_search.mjs) indexes dist/ if it is built but not indexed, or says to run `npm run build` once.
+
+## D-73 Dependency svg-dotted-map for the CV map — user decision (2026-11-26)
+- Magic UI's DottedMap (magicui.design, MIT) depends on svg-dotted-map. Its npm metadata declares no license, so it was
+  checked first: the repository github.com/thejessewinton/svg-dotted-map has an MIT LICENSE ("Copyright (c) 2025 Jesse
+  Winton"; the project is now called piri on its main branch), and the installed package ships the same MIT LICENSE.
+  No dependencies of its own. Installed with npm; package-lock.json resolves it to 2.0.1.
+- src/components/cv/DottedMap.svelte ports Magic UI's component (stagger, two SMIL pulse rings) and renders at build
+  time only, so no JavaScript reaches the browser. Differences: the land dots are one <path> of round-capped zero-length
+  segments (about a quarter of the HTML of one <circle> per dot); every number in the SVG is a whole number (geometry
+  drawn at 10×, times in ms) because the CV privacy scan rejects short decimal strings on /portfolio/ and decimal
+  coordinates contained them by chance; mapSamples 4000 at 96 × 48 (5000–6000 skip every 8th–9th dot in a row).
+- Places: src/lib/cv.ts (city-centre coordinates); each institution named in the caption must occur in an `org` of
+  data/cv.yaml, or the build fails.

@@ -1,0 +1,110 @@
+---
+/**
+ * Pill link with a round arrow badge and a fill that sweeps in on hover. Adapted from the Uiverse.io button
+ * "heavy-warthog-57" by nathAd17 (MIT License, Copyright (c) 2023 Uiverse.io; github.com/uiverse-io/galaxy,
+ * Buttons/nathAd17_heavy-warthog-57.html). The original is written in Tailwind utility classes; this is the same
+ * design in plain CSS with the site's colour tokens (bg-gray-50 → --color-surface, emerald-500 → --color-accent,
+ * gray-700/800 → --color-border/--color-text), as a link instead of a submit button (user, 2026-11-26).
+ * direction "back" mirrors the arrow (it points left and turns to -90° on hover).
+ */
+interface Props {
+  href: string;
+  direction?: 'forward' | 'back';
+  class?: string;
+}
+const { href, direction = 'forward', class: className } = Astro.props;
+---
+
+<a class:list={['explore', direction === 'back' && 'explore--back', className]} href={href}>
+  <span class="explore__label"><slot /></span>
+  <svg class="explore__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 19" aria-hidden="true" focusable="false">
+    <path
+      d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
+    ></path>
+  </svg>
+</a>
+
+<style>
+  .explore {
+    --explore-arrow-rest: 45deg;
+    --explore-arrow-hover: 90deg;
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1),
+      0 8px 10px -6px rgb(0 0 0 / 0.1);
+    color: var(--color-text);
+    font-family: var(--font-ui, var(--font-sans));
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 300ms ease;
+  }
+  .explore--back {
+    --explore-arrow-rest: -45deg;
+    --explore-arrow-hover: -90deg;
+    flex-direction: row-reverse;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  }
+  /* the sweep: a circle that starts outside on the left and grows over the pill */
+  .explore::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: -100%;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    transform: translateY(-50%);
+    transition: all 700ms ease;
+  }
+  .explore:hover,
+  .explore:focus-visible {
+    color: var(--color-accent-contrast);
+    text-decoration: none;
+  }
+  .explore:hover::before,
+  .explore:focus-visible::before {
+    left: 0;
+    transform: translateY(-50%) scale(1.5);
+  }
+  .explore__arrow {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-text);
+    border-radius: 50%;
+    transform: rotate(var(--explore-arrow-rest));
+    transition: all 300ms linear;
+  }
+  .explore__arrow path {
+    fill: var(--color-text);
+  }
+  .explore:hover .explore__arrow,
+  .explore:focus-visible .explore__arrow {
+    border-color: transparent;
+    background: var(--color-surface);
+    transform: rotate(var(--explore-arrow-hover));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .explore,
+    .explore::before,
+    .explore__arrow {
+      transition: none;
+    }
+  }
+</style>

@@ -13,6 +13,7 @@ import { MAP_LINES } from '../../lib/taxonomy';
 const section = await getEntry('pages', 'sections/software');
 if (!section) throw new Error('src/content/pages/sections/software.md is missing (the /software/ section entry).');
 const tools = await getTools();
+import ExploreLink from '../../components/ui/ExploreLink.astro';
 ---
 
 <SoftwareLayout title={section.data.title} description={section.data.description} image={section.data.image} rss="/software/index.xml">
@@ -24,7 +25,7 @@ const tools = await getTools();
 
   <TransitMap tools={tools} />
 
-  <p class="sw-more"><a href="/software/index/">Open the full index →</a></p>
+  <p class="sw-more"><ExploreLink href="/software/index/">Open the full index</ExploreLink></p>
 </SoftwareLayout>
 
 <style>
@@ -41,10 +42,5 @@ const tools = await getTools();
     max-width: var(--measure);
     color: var(--color-muted);
     font-size: var(--step-1);
-  }
-  .sw-more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
   }
 </style>

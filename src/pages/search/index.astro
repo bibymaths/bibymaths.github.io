@@ -5,7 +5,7 @@
  * <noscript> text. Styled with the site tokens through Pagefind's CSS variables, so it follows the
  * light/dark toggle. The header search box submits here as ?q=…, which starts the search.
  * Pagefind indexes only <main> (BaseLayout's data-pagefind-body); this page itself is not indexed.
- * The /pagefind/ bundle is written by the postbuild step, so the UI works on the built site, not in `npm run dev`.
+ * The /pagefind/ bundle is written by the postbuild step; `npm run dev` serves it from dist/pagefind/ (astro.config.mjs, devPagefind).
  */
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
