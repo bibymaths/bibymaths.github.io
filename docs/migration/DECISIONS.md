@@ -726,3 +726,16 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Fixes found while building: hidden tooltips were `visibility: hidden` and still widened the scroll area (~115 px) →
   `display: none` until hover/focus, and the last four columns open their tooltip leftwards; the last theme label grows
   leftwards; theme labels wrap within the width up to the next label on their row; region label "Methods map".
+
+## D-51 P4.3 research-software map on /software/index/ (2026-11-25)
+
+- Placement per SOFTWARE-MAP-SPEC "Placement" (moved there by D-23): `SoftwareMapSection` right after the
+  /software/index/ header, before the Hugo intro; /software/ keeps the transit map. Observable Plot reference island
+  (`client:visible`) until the D-10 choice in P4.4.
+- Kit components kept; changes: `SoftwareList` gains the spec's Domain column; `SoftwareMapPlot` resets the margins of
+  Plot's `<figure>` wrapper (the browser's default 40 px pushed the chart past the box) and overrides Plot's
+  `max-width: 100%` on the SVG (it shrank the 600 px minimum drawing to 232 px on phones instead of scrolling); the
+  placeholder's min-height applies only with JS (`html.js`), so without JS there is no empty gap above the table.
+- Kit wording now visible on the site, added to the draft labels (D-U24): eyebrow "Research software map", heading
+  "Projects by domain and time", caption tail "Circle size: stars. Faded: no commits in the last 12 months. Click a
+  circle to open the project.", summary "Table view".

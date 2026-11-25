@@ -3,13 +3,15 @@
  * /software/index/ — full package index (P3.3b, D-23). Every row is server-rendered (<li id="<id>">),
  * so the page and #anchors work without JS; the QuickSearch island only filters. Hugo's /software/
  * wording (intro, callout, statistics note) is kept here verbatim (user decision).
- * Phase 4: the stars-over-time map (SOFTWARE-MAP-SPEC.md) goes at the top of this page (D-23).
+ * Phase 4 (P4.3): the research-software map (SOFTWARE-MAP-SPEC.md "Placement") sits right after the header, with
+ * its static table; the Observable Plot reference island until the D-10 choice in P4.4.
  */
 import { getEntry, render } from 'astro:content';
 import SoftwareLayout from '../../../layouts/SoftwareLayout.astro';
 import QuickSearch from '../../../components/software/QuickSearch.svelte';
 import ToolRow from '../../../components/software/ToolRow.astro';
 import MetricsNote from '../../../components/software/MetricsNote.astro';
+import SoftwareMapSection from '../../../components/map/SoftwareMapSection.astro';
 import { getTools, toolCounts } from '../../../lib/tools';
 import { MAP_LINES, THEMES } from '../../../lib/taxonomy';
 import { anchorize } from '../../../lib/format';
@@ -42,6 +44,8 @@ const HERO = 'You can find, install and cite from here.';
       <li><strong>{counts.docs}</strong> with docs</li>
     </ul>
   </header>
+
+  <SoftwareMapSection />
 
   <div class="sw-intro prose">
     <Content />

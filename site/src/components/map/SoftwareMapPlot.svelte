@@ -139,8 +139,20 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
+  /* the min-height only reserves room for the chart drawn by JS (no layout shift); without JS
+     (no html.js, set before first paint) there is no chart, so no empty gap above the table */
+  :global(html:not(.js)) .map-canvas {
+    min-height: 0 !important;
+  }
   .map-canvas :global(svg) {
     overflow: visible;
+    /* Plot's own style shrinks the SVG to max-width: 100%; keep the 600 px minimum drawing width and let
+       .map-frame scroll instead (SOFTWARE-MAP-SPEC "Behaviour") */
+    max-width: none;
+  }
+  /* Plot wraps chart + legend in a <figure>: drop the browser's default 40 px side margins */
+  .map-canvas :global(figure) {
+    margin: 0;
   }
   .map-canvas :global(a:focus-visible circle) {
     outline: 3px solid var(--color-focus);

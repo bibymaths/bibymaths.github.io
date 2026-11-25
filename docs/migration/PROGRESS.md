@@ -50,7 +50,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 ## Phase 4 — Research-software map
 - [x] P4.1 GitHub snapshot committed, candidates reviewed (USER) — 4 projects added (D-48)
 - [x] P4.2 software.ts merge and validation (D-49)
-- [ ] P4.3 Observable Plot reference map + static table on /software/
+- [x] P4.3 Observable Plot reference map + static table on /software/index/ (spec placement, D-23/D-51)
 - [ ] P4.4 SveltePlot map + comparison, user picks (USER)
 - [ ] P4.5 Spec acceptance checklist
 - [ ] P4.6 Home-page teaser (optional, USER decides)
@@ -104,6 +104,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /presentations/ H1 "Gallery";
   - /publications/ entry link "Details" (D-U27);
   - /presentations/ section heading "Posters" (P3.5b, D-31); the three report names (D-32).
+  - /software/index/ map section (kit wording, D-51): eyebrow "Research software map", heading "Projects by domain and time", caption tail "Circle size: stars. Faded: no commits in the last 12 months. Click a circle to open the project.", summary "Table view".
 - [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
 - [x] D-U26 (decided 2026-11-25, D-28: yes, add them back) /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
 - [x] D-U27 (decided 2026-11-25, D-28: add a separate internal link) /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
@@ -116,6 +117,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U34 (decided 2026-11-25, D-47: rewrite again; run by the user, verified) (3rd P3.11 privacy audit) Unpushed history still holds protected repo #1 in its title form (commits cba68b4, 98ca40e) and forbidden string #8 (9c878d0); the current tree is clean. Second rewrite of the unpushed range (as D-45), or accept? (The title is already public in pushed files on main and in pushed origin/astro-migration history.)
 - [x] D-U35 (decided 2026-11-25, D-48: add KinOpt, curvefit-stats, neuralopt, noisecov; KinOpt started 2024-05; keep the fork) (P4.1) Candidate repos from the snapshot (public, non-fork, not in data/projects.yaml): IFA-2022 (archived), bibymaths (profile README), poster_nscb16 (archived), python_snippets (archived), Clinical-Trials-Stats-R (archived), CasTuner (archived), arata2026 (archived), KinOpt, curvefit-stats, neuralopt, tumor-multiome, noisecov. Which to add with /add-project (none by default)? Optional `started: YYYY-MM` for projects whose repo was created long after the work began. Note: tirzepatide-pbpk's `repo` is the fork bibymaths/tirzepatide-model (upstream matthiaskoenig/tirzepatide-model), so its numbers are the fork's.
 - [x] D-U36 (decided 2026-11-25, D-50: compact layout "1 + 2", approved after the comparison) (P4.1) With 25 tagged projects the /software/ transit map is wider than 1280 px: the "Earlier Work" columns are reached by scrolling inside the map box (44 px stop columns, P3.3b design; the page does not overflow). Keep it, or change the layout (visual decision)?
+- [ ] D-U37 (P4.3, optional) Map dates: tirzepatide-pbpk is placed at Sep 2025 (creation of your fork) and PhosKinTime at Mar 2025 (repo creation), while your CV dates the internship Jan–Mar 2025 and the thesis work May 2024 – Apr 2025. Give `started: YYYY-MM` values if you want them placed by when the work began (never guessed).
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -525,3 +527,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome /software/ (light, dark, no-JS) → page never overflows; map at 1280 px: 43 px columns, no sideways scroll; 768 px: 26 px, no scroll; 360 px: phone layout (current map scrolled at all three);
   keyboard (CDP Tab walk): 360 px → 23/23 project links reached, all with visible focus, names "<title> — <methods>"; 1280 px → 41 stops + the region reached, visible focus;
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan clean; `npm run parity` → missing 0; lychee (podman) → 966 OK, 0 errors; sitemap has no map-compare URL.
+2026-11-25 · P4.3 · site/src/pages/software/index/index.astro (SoftwareMapSection after the header), site/src/components/map/SoftwareList.astro (Domain column), site/src/components/map/SoftwareMapPlot.svelte (figure margin, SVG max-width, no-JS min-height), docs/migration/{DECISIONS (D-51),PROGRESS}.md ·
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, no [integrity] warnings, privacy scan clean;
+  HTML: table caption "Research software, by domain and start date", 22 rows (0 private), caption "GitHub data as of 25 Nov 2026. Commit counts cover each repository's default branch. …", island client:visible;
+  headless Chrome (map-check.mjs) light/dark × 1280/768/360: 22 circles, 22 links (e.g. /research/phoskintime/, https://bibymaths.github.io/KinOpt/, https://github.com/bibymaths/acthermal_tumor), legend; chart 1152/720 px = box width (no box scroll), 360 px: chart 600 px in a 312 px box (box scrolls 288 px), page never overflows; first run found a 40 px figure margin and a 232 px squeezed chart → fixed;
+  no-JS × 1280/768/360: table 22 rows, no SVG, placeholder min-height 0 (with JS 470 px, no layout shift), page ok;
+  table vs snapshot (PhosKinTime, KinOpt, acthermal-tumor): stars, commits 12 mo and last push equal;
+  `npm run parity` → missing 0; lychee (podman) → 969 OK, 0 errors; `head_parity.py /software/` → 0 MISSING/DIFF.

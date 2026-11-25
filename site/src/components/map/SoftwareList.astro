@@ -1,6 +1,8 @@
 ---
 /**
  * Static, accessible equivalent of the software map. Always in the HTML (works without JS).
+ * Columns per SOFTWARE-MAP-SPEC.md: Project, Domain, Started, Stars, Commits (12 mo), Last push, Status;
+ * grouped by row (domain), sorted by date.
  */
 import type { SoftwareMapData } from '../../lib/software';
 import { formatCount, formatMonth } from '../../lib/format';
@@ -24,6 +26,7 @@ const groups = data.rows
     <thead>
       <tr>
         <th scope="col">Project</th>
+        <th scope="col">Domain</th>
         <th scope="col">Started</th>
         <th scope="col" class="num">Stars</th>
         <th scope="col" class="num">Commits (12 mo)</th>
@@ -35,11 +38,12 @@ const groups = data.rows
       groups.map((g) => (
         <tbody>
           <tr>
-            <th scope="rowgroup" colspan="6" class="label">{g.row}</th>
+            <th scope="rowgroup" colspan="7" class="label">{g.row}</th>
           </tr>
           {g.points.map((p) => (
             <tr>
               <th scope="row">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</th>
+              <td>{p.theme}</td>
               <td>
                 {formatMonth(p.date)}
                 {p.dateSource === 'github-created' && <span class="note"> (repo created)</span>}
