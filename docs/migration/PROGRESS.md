@@ -1,0 +1,72 @@
+# Migration progress
+
+Current phase: 0 — Groundwork
+Base commit on main: (fill in at P0.1)
+Hugo version used for the baseline: (fill in at P0.2)
+
+Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at the bottom.
+
+## Phase 0 — Groundwork
+- [ ] P0.1 Branch and baseline record
+- [ ] P0.2 Hugo baseline build and URL inventory
+- [ ] P0.3 Scaffold Astro in site/
+- [ ] P0.4 Install the kit's site template
+- [ ] P0.5 CI on the branch (USER pushes)
+
+## Phase 1 — Content model and raw import
+- [ ] P1.1 Data collections from data/*.yaml
+- [ ] P1.2 Validation parity with the Ruby checks
+- [ ] P1.3 Raw content import
+- [ ] P1.4 Cross-collection integrity
+
+## Phase 2 — Design system and site shell
+- [ ] P2.1 Tokens, base layout, navigation
+- [ ] P2.2 Head/SEO parity
+- [ ] P2.3 Home page
+- [ ] P2.4 Visual approval (USER)
+
+## Phase 3 — Pages and shortcodes
+- [ ] P3.1 /projects/ catalogue and earlier work
+- [ ] P3.2 /research/<id>/ write-ups
+- [ ] P3.3 /software/ catalogue
+- [ ] P3.4 Publications list and output pages
+- [ ] P3.5 Conferences, presentations, posters
+- [ ] P3.6 Blog, posts, RSS
+- [ ] P3.7 About, portfolio, gallery, BioBaes, Impressum
+- [ ] P3.8 Search (Pagefind)
+- [ ] P3.9 Social cards
+- [ ] P3.10 Research network
+- [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
+
+## Phase 4 — Research-software map
+- [ ] P4.1 GitHub snapshot committed, candidates reviewed (USER)
+- [ ] P4.2 software.ts merge and validation
+- [ ] P4.3 Observable Plot reference map + static table on /software/
+- [ ] P4.4 SveltePlot map + comparison, user picks (USER)
+- [ ] P4.5 Spec acceptance checklist
+- [ ] P4.6 Home-page teaser (optional, USER decides)
+
+## Phase 5 — Optional extras
+- [ ] P5.1 Quarto revealjs talks (only if USER says yes)
+- [ ] P5.2 RenderCV CV (only if USER says yes)
+- [ ] P5.3 Docs section (only if USER says yes)
+
+## Phase 6 — Repository slimming and leftovers
+- [ ] P6.1 Large-file report and options
+- [ ] P6.2 /signal options
+- [ ] P6.3 Remaining content questions
+
+## Phase 7 — Cutover
+- [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
+
+## Pending user decisions
+Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blocks cutover" where true.
+- [ ] D-U1 /signal sub-site: keep archived copy, port as one page, or retire with redirect (blocks cutover)
+- [ ] D-U2 Large files (≈180 MB in static/): keep in git, Git LFS, Zenodo, or Release assets (blocks cutover)
+- [ ] D-U3 Keep the X (x.com/shadytoyou) link in the header/footer?
+- [ ] D-U4 Hugo tag/category pages: rebuild them, or redirect to /blog/
+- [ ] D-U5 Optional extras (Phase 5): which, if any
+- [ ] D-U6 Private projects on the map: hidden (default), or label-only unlinked circles
+
+## Session log
+<!-- YYYY-MM-DD · task · files · evidence -->

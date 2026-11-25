@@ -1,0 +1,80 @@
+# Installed at cutover as .github/workflows/deploy.yml (Astro site at the repository root).
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # redeploy after the weekly snapshot commit (commits made with GITHUB_TOKEN do not trigger `push`)
+  workflow_run:
+    workflows: ["Refresh GitHub snapshot"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Gitleaks scans the history
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          python3 -m pip install -r scripts/requirements.txt
+
+      - run: npm ci
+
+      - name: Build (cards, astro check, build, Pagefind, privacy scan)
+        run: npm run build
+
+      - name: Scan repository with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config .lychee.toml
+            --root-dir '${{ github.workspace }}/dist'
+            --index-files index.html
+            --no-progress
+            'dist/**/*.html'
+          fail: true
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
