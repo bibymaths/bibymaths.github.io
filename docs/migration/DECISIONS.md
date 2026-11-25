@@ -979,7 +979,8 @@ The user's words are quoted; the line after each quote is how it is carried out.
 
 ## D-67 P5.3 talk and poster PDFs replaced — user decisions per URL group (2026-11-25)
 - Constraint shown to the user: GitHub Pages cannot redirect a `.pdf` URL (a meta-refresh page is HTML; an HTML file
-  named `….pdf` is served as a broken PDF). Options per group: keep, one-page stub PDF, or drop. The facts per URL
+  named `….pdf` is served as a broken PDF). Options per group, in the order the question showed them: 1 one-page stub
+  PDF (recommended), 2 drop (URL gives 404), 3 keep the original PDFs — so "2nd option" below means drop. The facts per URL
   (size, pages, where Hugo linked it, its replacement) were listed first: each was linked only from /presentations/ or
   /posters/.
 - 14 talk PDFs (/presentations/<name>.pdf): user "2nd option & each presentation talk opens in another window of the
@@ -997,3 +998,11 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - The originals stay in git history (no rewrite; D-U2). At cutover they are removed from Hugo's static/ instead of moved
   (CUTOVER.md step 2), and rule R26 / validation case conference-output-missing-file (talk `file` must exist) is changed
   then to accept a deck, since the talk PDFs will not exist.
+
+## D-68 Text alternatives for image-only talk slides — user approval (2026-11-25)
+- Phase gate 5 failed on P5.2's "each slide needs a text alternative": 27 of 443 slides come from PDF pages with no text
+  layer and had only "Slide N of M". User: "draft the 27 slide descriptions", then "approved, commit".
+- talks/slide-text.yaml holds the 27 descriptions (deck slug → slide number → text), each describing only what the slide
+  shows (chart type, variables, printed labels and numbers). talks/build_decks.py uses an entry as the slide's heading and
+  alt text when pdftotext finds no title (and refuses an entry for a slide that has text); `--check` fails while any slide
+  has only "Slide N of M". talks/README.md says so.

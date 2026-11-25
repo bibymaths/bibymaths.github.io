@@ -33,7 +33,7 @@ format:
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-05.svg">Files : BED ✓ fastQ ✓</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-06.svg">Goal</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-07.svg">Methods</a></li>
-          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-08.svg">Slide 8</a></li>
+          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-08.svg">Workflow diagram: QC of the fastq data (fastqc, multiQC), reference genome from NCBI, mapping, sort and index, mapped reads in IGV, coverage and quality plots, bamclipper, variant calling (freebayes), filtering and masking (vcfR, vcftools), bcftools consensus, pangolin lineage annotation, president consensus QC, mafft alignment and iqtree phylogeny</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-09.svg">Tools &amp; Steps</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-10.svg">Preliminary</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-11.svg">fastQC - quality control</a></li>
@@ -71,13 +71,13 @@ format:
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-43.svg">.vcf PE1 PE2 PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-44.svg">mask.vcf PE1 PE2 PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-45.svg">mask.vcf PE1 PE2 PE3</a></li>
-          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-46.svg">Slide 46</a></li>
-          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-47.svg">Slide 47</a></li>
+          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-46.svg">Read quality of PE1, PE2 and PE3: average quality per cycle of forward and reverse reads, and quality distributions</a></li>
+          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-47.svg">Quality per cycle (25–75th percentile, median, mean) of forward and reverse reads of PE1, PE2 and PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-48.svg">PE1 PE2 PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-49.svg">PE1 PE2 PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-50.svg">PE1 PE2 PE3</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-51.svg">PE1 PE2 PE3</a></li>
-          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-52.svg">Slide 52</a></li>
+          <li><a href="/presentations/sars-cov-2-assembly/slides/slide-52.svg">Variant plots for Illumina-PE2 along the genome: read depth, mapping quality, Phred-scaled quality, variants per site and nucleotide content</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-53.svg">.g ile + annotated INFO for vcf</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-54.svg">lineage B.1 0.02 % ambiguous content (2 in 100 base pairs !)</a></li>
           <li><a href="/presentations/sars-cov-2-assembly/slides/slide-55.svg">lineage B.1 0.02 % ambiguous content (2 in 100 base pairs !)</a></li>
@@ -146,10 +146,10 @@ format:
 <div class="visually-hidden">Methods (pipelines go cl nk !) a</div>
 ```
 
-## Slide 8 {.svg-slide}
+## Workflow diagram: QC of the fastq data \(fastqc, multiQC\), reference genome from NCBI, mapping, sort and index, mapped reads in IGV, coverage and quality plots, bamclipper, variant calling \(freebayes\), filtering and masking \(vcfR, vcftools\), bcftools consensus, pangolin lineage annotation, president consensus QC, mafft alignment and iqtree phylogeny {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-08.svg" alt="Slide 8 of 67">
+<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-08.svg" alt="Slide 8 of 67: Workflow diagram: QC of the fastq data (fastqc, multiQC), reference genome from NCBI, mapping, sort and index, mapped reads in IGV, coverage and quality plots, bamclipper, variant calling (freebayes), filtering and masking (vcfR, vcftools), bcftools consensus, pangolin lineage annotation, president consensus QC, mafft alignment and iqtree phylogeny">
 ```
 
 ## Tools & Steps {.svg-slide}
@@ -407,16 +407,16 @@ format:
 <div class="visually-hidden">mask.vcf PE1 PE2 PE1 quality =&gt; normalised PE3</div>
 ```
 
-## Slide 46 {.svg-slide}
+## Read quality of PE1, PE2 and PE3: average quality per cycle of forward and reverse reads, and quality distributions {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-46.svg" alt="Slide 46 of 67">
+<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-46.svg" alt="Slide 46 of 67: Read quality of PE1, PE2 and PE3: average quality per cycle of forward and reverse reads, and quality distributions">
 ```
 
-## Slide 47 {.svg-slide}
+## Quality per cycle \(25–75th percentile, median, mean\) of forward and reverse reads of PE1, PE2 and PE3 {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-47.svg" alt="Slide 47 of 67">
+<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-47.svg" alt="Slide 47 of 67: Quality per cycle (25–75th percentile, median, mean) of forward and reverse reads of PE1, PE2 and PE3">
 ```
 
 ## PE1 PE2 PE3 {.svg-slide}
@@ -446,10 +446,10 @@ format:
 <div class="visually-hidden">PE1 PE2 PE3 Remember the variant call ? Unknown ? Monomorphic ? (hail mary attempt !!!) vcfR ✓</div>
 ```
 
-## Slide 52 {.svg-slide}
+## Variant plots for Illumina\-PE2 along the genome: read depth, mapping quality, Phred\-scaled quality, variants per site and nucleotide content {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-52.svg" alt="Slide 52 of 67">
+<img class="svg-slide__img" data-src="/presentations/sars-cov-2-assembly/slides/slide-52.svg" alt="Slide 52 of 67: Variant plots for Illumina-PE2 along the genome: read depth, mapping quality, Phred-scaled quality, variants per site and nucleotide content">
 ```
 
 ## \.g ile \+ annotated INFO for vcf {.svg-slide}

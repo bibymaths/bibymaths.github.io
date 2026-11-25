@@ -248,8 +248,19 @@ def convert(t: dict, force: bool) -> dict:
             stats["mutool"] += 1
         stats["shrunk"] += shrink_images(target)
         stats["converted"] += 1
-    write_qmd(t, n, w, h, [page_text(t["pdf"], i) for i in range(1, n + 1)])
+    texts = [page_text(t["pdf"], i) for i in range(1, n + 1)]
+    for i, alt in slide_text().get(t["slug"], {}).items():
+        if texts[i - 1][0]:
+            raise SystemExit(f"talks/slide-text.yaml: {t['slug']} slide {i} has text in the PDF; remove its entry")
+        texts[i - 1] = (alt, texts[i - 1][1])
+    write_qmd(t, n, w, h, texts)
     return stats
+
+
+def slide_text() -> dict[str, dict[int, str]]:
+    """Hand-written text alternatives for image-only slides (talks/slide-text.yaml, P5.fix-1)."""
+    f = TALKS / "slide-text.yaml"
+    return {slug: {int(k): str(v) for k, v in pages.items()} for slug, pages in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).items()} if f.is_file() else {}
 
 
 def render_and_copy() -> None:
@@ -302,6 +313,10 @@ def check(selected: list[dict]) -> list[str]:
         sections = len(re.findall(r'<section[^>]*class="[^"]*svg-slide', page.read_text(encoding="utf-8")))
         if sections != n:
             problems.append(f"{t['slug']}: {sections} slide sections in the deck, PDF has {n} pages")
+        # every slide needs a text alternative: extracted title or an entry in talks/slide-text.yaml (P5.fix-1)
+        bare = re.findall(r'alt="Slide (\d+) of \d+"', page.read_text(encoding="utf-8"))
+        if bare:
+            problems.append(f"{t['slug']}: slides without a text alternative (add them to talks/slide-text.yaml): {', '.join(bare)}")
     return problems
 
 

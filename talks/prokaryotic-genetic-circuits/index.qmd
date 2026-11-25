@@ -34,7 +34,7 @@ format:
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-06.svg">Regulatory circuits</a></li>
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-07.svg">Regulatory feedback</a></li>
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-08.svg">What defines the logic that how well the cell functions at any instant?</a></li>
-          <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-09.svg">Slide 9</a></li>
+          <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-09.svg">Table comparing electronic logic and genetic logic: signals, distribution, organization, logic type, noise, signal-to-noise ratio and switching speed</a></li>
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-10.svg">Genetic Cascade</a></li>
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-11.svg">Regulatory mechanisms</a></li>
           <li><a href="/presentations/prokaryotic-genetic-circuits/slides/slide-12.svg">Integrating environmental signals</a></li>
@@ -127,10 +127,10 @@ format:
 <div class="visually-hidden">What defines the logic that how well the cell functions at any instant? Complement of distinct molecules in the cell State of DNA | Methylation or Demethylation</div>
 ```
 
-## Slide 9 {.svg-slide}
+## Table comparing electronic logic and genetic logic: signals, distribution, organization, logic type, noise, signal\-to\-noise ratio and switching speed {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/prokaryotic-genetic-circuits/slides/slide-09.svg" alt="Slide 9 of 41">
+<img class="svg-slide__img" data-src="/presentations/prokaryotic-genetic-circuits/slides/slide-09.svg" alt="Slide 9 of 41: Table comparing electronic logic and genetic logic: signals, distribution, organization, logic type, noise, signal-to-noise ratio and switching speed">
 ```
 
 ## Genetic Cascade {.svg-slide}

@@ -31,17 +31,17 @@ format:
           <li><a href="/presentations/genomic-circuits/slides/slide-03.svg">Key concepts Standardization Modularity Characterization Orthogonality Genetic Circuits Design Test Build Learn</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-04.svg">FOCUS</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-05.svg">DBTL</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-06.svg">Slide 6</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-07.svg">Slide 7</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-08.svg">Slide 8</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-09.svg">Slide 9</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-06.svg">Diagram: sensors (chemicals, light, heat, metal ions) feed programmable logic circuits (a full adder built from half adders, orthogonal AND, XOR, NOR and NAND gate libraries) that drive actuators (gfp, rfp, lacZYA, vioABCDE) for reporters, biologics, biomaterials and therapeutics</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-07.svg">Genetic AND gate: inputs P1 and P2 express hrpR and hrpS, which together activate the hrpL promoter driving gfp, with its truth table</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-08.svg">Plot of gene expression against input: an analog (linear, green) and a digital (sigmoidal, black) response</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-09.svg">Diagram: a signal input acts through hrpR and hrpS on the hrpL promoter (RNAP, sigma-54) to give a signal output; a gain-tuning dial (low to high, βT) acts through hrpS and hrpV</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-10.svg">Basic 3- state version</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-11.svg">CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) and CRISPR associated protein (Cas) system stores DNA</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-12.svg">- Spatially distributing gene circuits across multiple cells - Replacing the intracellular ‘wires’ with synthetic interc</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-13.svg">DESIGN</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-14.svg">Tuning ‘knobs’</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-15.svg">Improvement</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-16.svg">Slide 16</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-16.svg">Diagram of the layers of gene regulation: transcription (anti-sigma factors, inducers and repressors, zinc fingers, TALEs, dCas9), translation (riboswitches, toehold switches, STARs, siRNA, amber stop codon) and protein level (proteases, degradation, scaffolds, kinases, chaperones, compartments)</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-17.svg">BUILD</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-18.svg">DNA assembly protocols</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-19.svg">TEST</a></li>
@@ -49,7 +49,7 @@ format:
           <li><a href="/presentations/genomic-circuits/slides/slide-21.svg">LEARN</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-22.svg">Cello</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-23.svg">GENE CIRCUIT DESIGN AUTOMATION FLOW</a></li>
-          <li><a href="/presentations/genomic-circuits/slides/slide-24.svg">Slide 24</a></li>
+          <li><a href="/presentations/genomic-circuits/slides/slide-24.svg">Design flow for a 1-bit full subtractor circuit: function input (truth table, Boolean expressions), optimization and logic synthesis, technology mapping with orthogonal gate libraries and simulation, and ranked gene circuit candidates by toxicity and dynamic range</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-25.svg">Challenges in Automated Software Design</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-26.svg">Advanced paradigms in cellular computing</a></li>
           <li><a href="/presentations/genomic-circuits/slides/slide-27.svg">Concluding Remarks</a></li>
@@ -93,28 +93,28 @@ format:
 <div class="visually-hidden">DBTL 1.Design – arrangement of reusable components to produce biological programs 2.Build – large scale DNA assembly 3.Test – High-throughput characterization and debugging tools 4.Learn – Modelling and circuit design automation</div>
 ```
 
-## Slide 6 {.svg-slide}
+## Diagram: sensors \(chemicals, light, heat, metal ions\) feed programmable logic circuits \(a full adder built from half adders, orthogonal AND, XOR, NOR and NAND gate libraries\) that drive actuators \(gfp, rfp, lacZYA, vioABCDE\) for reporters, biologics, biomaterials and therapeutics {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-06.svg" alt="Slide 6 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-06.svg" alt="Slide 6 of 28: Diagram: sensors (chemicals, light, heat, metal ions) feed programmable logic circuits (a full adder built from half adders, orthogonal AND, XOR, NOR and NAND gate libraries) that drive actuators (gfp, rfp, lacZYA, vioABCDE) for reporters, biologics, biomaterials and therapeutics">
 ```
 
-## Slide 7 {.svg-slide}
+## Genetic AND gate: inputs P1 and P2 express hrpR and hrpS, which together activate the hrpL promoter driving gfp, with its truth table {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-07.svg" alt="Slide 7 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-07.svg" alt="Slide 7 of 28: Genetic AND gate: inputs P1 and P2 express hrpR and hrpS, which together activate the hrpL promoter driving gfp, with its truth table">
 ```
 
-## Slide 8 {.svg-slide}
+## Plot of gene expression against input: an analog \(linear, green\) and a digital \(sigmoidal, black\) response {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-08.svg" alt="Slide 8 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-08.svg" alt="Slide 8 of 28: Plot of gene expression against input: an analog (linear, green) and a digital (sigmoidal, black) response">
 ```
 
-## Slide 9 {.svg-slide}
+## Diagram: a signal input acts through hrpR and hrpS on the hrpL promoter \(RNAP, sigma\-54\) to give a signal output; a gain\-tuning dial \(low to high, βT\) acts through hrpS and hrpV {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-09.svg" alt="Slide 9 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-09.svg" alt="Slide 9 of 28: Diagram: a signal input acts through hrpR and hrpS on the hrpL promoter (RNAP, sigma-54) to give a signal output; a gain-tuning dial (low to high, βT) acts through hrpS and hrpV">
 ```
 
 ## Basic 3\- state version {.svg-slide}
@@ -158,10 +158,10 @@ format:
 <div class="visually-hidden">Improvement Positive feedback loops and signal cascades have improved the ON/OFF ratio. “Leaky” gene expression Cooperativity has been oligomerization domains improved using</div>
 ```
 
-## Slide 16 {.svg-slide}
+## Diagram of the layers of gene regulation: transcription \(anti\-sigma factors, inducers and repressors, zinc fingers, TALEs, dCas9\), translation \(riboswitches, toehold switches, STARs, siRNA, amber stop codon\) and protein level \(proteases, degradation, scaffolds, kinases, chaperones, compartments\) {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-16.svg" alt="Slide 16 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-16.svg" alt="Slide 16 of 28: Diagram of the layers of gene regulation: transcription (anti-sigma factors, inducers and repressors, zinc fingers, TALEs, dCas9), translation (riboswitches, toehold switches, STARs, siRNA, amber stop codon) and protein level (proteases, degradation, scaffolds, kinases, chaperones, compartments)">
 ```
 
 ## BUILD {.svg-slide}
@@ -213,10 +213,10 @@ format:
 <div class="visually-hidden">GENE CIRCUIT DESIGN AUTOMATION FLOW Expression 7 logic gates (5 layers) Gate level format Mapping open iGEM parts registry Assembly SynBioLGDB Modelling Ranking Assembly Constructs</div>
 ```
 
-## Slide 24 {.svg-slide}
+## Design flow for a 1\-bit full subtractor circuit: function input \(truth table, Boolean expressions\), optimization and logic synthesis, technology mapping with orthogonal gate libraries and simulation, and ranked gene circuit candidates by toxicity and dynamic range {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-24.svg" alt="Slide 24 of 28">
+<img class="svg-slide__img" data-src="/presentations/genomic-circuits/slides/slide-24.svg" alt="Slide 24 of 28: Design flow for a 1-bit full subtractor circuit: function input (truth table, Boolean expressions), optimization and logic synthesis, technology mapping with orthogonal gate libraries and simulation, and ranked gene circuit candidates by toxicity and dynamic range">
 ```
 
 ## Challenges in Automated Software Design {.svg-slide}

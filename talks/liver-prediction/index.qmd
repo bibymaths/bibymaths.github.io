@@ -30,12 +30,12 @@ format:
           <li><a href="/presentations/liver-prediction/slides/slide-02.svg">Introduction</a></li>
           <li><a href="/presentations/liver-prediction/slides/slide-03.svg">Data Type</a></li>
           <li><a href="/presentations/liver-prediction/slides/slide-04.svg">Differential Gene Expression Analysis using DESeq2</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-05.svg">Slide 5</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-06.svg">Slide 6</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-07.svg">Slide 7</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-08.svg">Slide 8</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-09.svg">Slide 9</a></li>
-          <li><a href="/presentations/liver-prediction/slides/slide-10.svg">Slide 10</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-05.svg">PCA plot of the samples, primary solid tumor and solid tissue normal (PC1 12.88 % of variation, PC2 8.82 %)</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-06.svg">MA plot: log fold change against mean of normalized counts</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-07.svg">Two MA plots: log fold change against mean of normalized counts, significant genes in blue</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-08.svg">MA plot: log fold change against mean of normalized counts, significant genes in blue, with threshold lines</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-09.svg">Three MA plots, titled apeglm, normal and ashr: log fold change against mean of normalized counts</a></li>
+          <li><a href="/presentations/liver-prediction/slides/slide-10.svg">Four volcano plots (-log10 p-value against log2 fold change) for p &lt; 0.01 or p &lt; 0.05 and log fold change &gt; 2 or &gt; 3</a></li>
           <li><a href="/presentations/liver-prediction/slides/slide-11.svg">Methylation Data and Preprocessing</a></li>
           <li><a href="/presentations/liver-prediction/slides/slide-12.svg">Quality Control and EDA</a></li>
           <li><a href="/presentations/liver-prediction/slides/slide-13.svg">Differential methylation analyses</a></li>
@@ -86,40 +86,40 @@ format:
 <div class="visually-hidden">Differential Gene Expression Analysis using DESeq2 Querying the data in GDC Data Portal Downloading the expression data Data transformation, quality control and normalization Hierarchical Clustering Differential Gene Expression Analysis Plot Gene Count: top 6 genes by p-value ID Conversion: ENSEMBL to HGNC Up/Down Regulated Genes Diagnostic Plots Shrinkage detection, and MA plots with outlier detection Volcano plots by p-adjusted value and logFC Accessing results for top “x” upregulated or downregulated genes</div>
 ```
 
-## Slide 5 {.svg-slide}
+## PCA plot of the samples, primary solid tumor and solid tissue normal \(PC1 12\.88 % of variation, PC2 8\.82 %\) {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-05.svg" alt="Slide 5 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-05.svg" alt="Slide 5 of 28: PCA plot of the samples, primary solid tumor and solid tissue normal (PC1 12.88 % of variation, PC2 8.82 %)">
 ```
 
-## Slide 6 {.svg-slide}
+## MA plot: log fold change against mean of normalized counts {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-06.svg" alt="Slide 6 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-06.svg" alt="Slide 6 of 28: MA plot: log fold change against mean of normalized counts">
 ```
 
-## Slide 7 {.svg-slide}
+## Two MA plots: log fold change against mean of normalized counts, significant genes in blue {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-07.svg" alt="Slide 7 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-07.svg" alt="Slide 7 of 28: Two MA plots: log fold change against mean of normalized counts, significant genes in blue">
 ```
 
-## Slide 8 {.svg-slide}
+## MA plot: log fold change against mean of normalized counts, significant genes in blue, with threshold lines {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-08.svg" alt="Slide 8 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-08.svg" alt="Slide 8 of 28: MA plot: log fold change against mean of normalized counts, significant genes in blue, with threshold lines">
 ```
 
-## Slide 9 {.svg-slide}
+## Three MA plots, titled apeglm, normal and ashr: log fold change against mean of normalized counts {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-09.svg" alt="Slide 9 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-09.svg" alt="Slide 9 of 28: Three MA plots, titled apeglm, normal and ashr: log fold change against mean of normalized counts">
 ```
 
-## Slide 10 {.svg-slide}
+## Four volcano plots \(\-log10 p\-value against log2 fold change\) for p \< 0\.01 or p \< 0\.05 and log fold change \> 2 or \> 3 {.svg-slide}
 
 ```{=html}
-<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-10.svg" alt="Slide 10 of 28">
+<img class="svg-slide__img" data-src="/presentations/liver-prediction/slides/slide-10.svg" alt="Slide 10 of 28: Four volcano plots (-log10 p-value against log2 fold change) for p &lt; 0.01 or p &lt; 0.05 and log fold change &gt; 2 or &gt; 3">
 ```
 
 ## Methylation Data and Preprocessing {.svg-slide}
