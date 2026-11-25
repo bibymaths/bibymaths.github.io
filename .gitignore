@@ -26,3 +26,15 @@ __pycache__/
 /generated/previous-metrics.json
 # Generated public JSON is copied from validated data/metrics.json by the collector
 /static/metrics/
+
+# Astro migration
+/migration/baseline/
+/site/node_modules/
+/site/dist/
+/site/.astro/
+/site/public/files/
+/site/public/images/
+/site/public/presentations/
+# signal sub-site build output (user-approved addition at P0.1)
+/signal/public/
+/signal/resources/

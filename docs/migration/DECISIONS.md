@@ -74,3 +74,8 @@ Same tool as today. It indexes `[data-pagefind-body]` (the `<main>` of content p
 ## D-12 Hosting: GitHub Pages via Actions — accepted
 No change of host. The deploy workflow is installed at cutover; until then `astro-ci.yml` only
 builds and checks.
+
+## D-13 Ignore signal sub-site build output — accepted (2026-11-25)
+At P0.1 the user approved two lines beyond the plan's `.gitignore` block: `/signal/public/` and
+`/signal/resources/`. They are Hugo build output of the `signal/` sub-site, which the root-anchored
+`/public/` and `/resources/` patterns do not match.

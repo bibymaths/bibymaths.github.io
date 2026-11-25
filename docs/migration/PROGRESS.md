@@ -1,13 +1,13 @@
 # Migration progress
 
 Current phase: 0 — Groundwork
-Base commit on main: (fill in at P0.1)
+Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: (fill in at P0.2)
 
 Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at the bottom.
 
 ## Phase 0 — Groundwork
-- [ ] P0.1 Branch and baseline record
+- [x] P0.1 Branch and baseline record
 - [ ] P0.2 Hugo baseline build and URL inventory
 - [ ] P0.3 Scaffold Astro in site/
 - [ ] P0.4 Install the kit's site template
@@ -70,3 +70,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
+2026-11-25 · P0.1 · .gitignore, docs/migration/PROGRESS.md, docs/migration/DECISIONS.md (D-13) ·
+  `git branch --show-current` → astro-migration;
+  `git rev-parse main` → 0355b4f20543915a9a8582a76047aebde4728362 (recorded above);
+  `git check-ignore -v` on migration/baseline, site/{node_modules,dist,.astro,public/files,public/images,public/presentations} → all matched by .gitignore:31–37;
+  user-approved extra: /signal/public/ and /signal/resources/ ignored (.gitignore:39–40, D-13).
+  Left untouched: untracked layouts/partials/home/custom.html (Hugo path, not part of this task).
