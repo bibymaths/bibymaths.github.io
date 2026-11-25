@@ -99,6 +99,7 @@ because `data/projects.yaml` links to `/research/phoskintime/` and `/research/ti
 whose write-ups are imported only in P1.3. The rule was not weakened. Instead the import and the
 call are removed from `site/src/layouts/BaseLayout.astro`, with a comment that shows the two lines
 to restore. P1.4 restores them and the build must pass with the check active.
+Resolved 2026-11-25 in P1.4: BaseLayout is identical to the kit template again and the build passes with the check active.
 
 
 ## D-15 data/*.yaml loader fails the build on a bad file — accepted (2026-11-25)
@@ -109,4 +110,3 @@ returns, so `astro sync`/`astro build` exit 0 with an empty collection. A duplic
 the file first and throws, so the build stops with the message. No dependency; Hugo data unchanged.
 Limit: in `astro dev`, a file edited while the server runs is re-read by the inner `file()` loader
 only, so the pre-check runs at startup and in every build, not on each hot reload.
-Resolved 2026-11-25 in P1.4: BaseLayout is identical to the kit template again and the build passes with the check active.
