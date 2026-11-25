@@ -35,7 +35,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.3 /software/ catalogue — superseded by P3.3b (user, D-23)
 - [x] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; approved by the user after review round 1)
 - [x] P3.4 Publications "References" + /publications/<id>/
-- [ ] P3.5a Conferences "Boarding passes"
+- [x] P3.5a Conferences "Boarding passes" (built with the CBC 3.0 entry, D-27; the empty state is in the code but not live, since the data now has an entry)
 - [ ] P3.5b Talks & posters "Gallery"
 - [ ] P3.6 Blog list "Lab notebook", feeds
 - [ ] P3.6b Blog post "Article" layout — blocked on D-U22 (ask before building)
@@ -342,4 +342,14 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run parity` → present 80 · redirected 3 · dropped 1 · missing 120 (was 76/124: the 4 pages now present); /publications/index.xml → P3.6;
   `validation_parity.py` → 30 PASS · 0 FAIL · 0 SKIP;
   agent's headless Chrome → 76/76: toggle with aria-pressed (mouse and keyboard), copy of the shown format verbatim, "Copy BibTeX" on all 3 detail pages, targets ≥ 44 px, no JS → citations and BibTeX readable and no buttons, no overflow at 360/768/1280 × light/dark, all 4 /publications/#<id> anchors land on their entry.
+2026-11-25 · CBC 3.0 + P3.5a (shown to the user, then committed on the user's "commit") · data/conferences.yaml, data/conference_outputs.yaml (user's values verbatim), site/src/content.config.ts (venue, short_name, project), site/src/lib/integrity.ts (N4), migration/tools/validation_parity.py (case N4), docs/migration/CONTENT-MODEL.md (fields, N4 row), site/src/lib/format.ts (formatDateRange), site/src/components/ui/Icon.astro (calendar), site/src/components/catalog/{ConferencePass,ConferenceCatalog}.astro, site/src/components/content/PresentedAt.astro, site/src/pages/conferences/index.astro, site/src/content/pages/sections/conferences.md → .mdx, site/src/content/research/phoskintime/index.mdx (+ <PresentedAt conference="cbc-2026" />), site/src/redirects.json (/conferences/page/1/), docs/migration/DECISIONS.md (D-27) ·
+  user choices (AskUserQuestion): /posters/ keeps its 3 posters and skips CBC until a PDF exists; PresentedAt follows the status; notes not shown;
+  Hugo compatibility: `ruby scripts/check_site_data.rb` → "Validated 1 public conference entries …"; `ruby scripts/check_relationships.rb` → "… 22 projects, 4 outputs, and 1 conferences."; `hugo --destination <scratch>` → exit 0, CBC card rendered;
+  `python3 migration/tools/validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP (new: conference-output-unknown-project PASS);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 47 files, no leakage patterns found; the "No items found in conferences.yaml" warning is gone;
+  `text_parity.py` /conferences/ → 0.622: Hugo's baseline had no entries, so its empty-state lines and the empty "Archive / Attended" group are only in old; only in new: the draft H1 and the CBC pass (all values from the data); /research/phoskintime/ → 0.985: new line "Accepted at CBC 3.0, 9–11 Dec 2026", plus the known Hugo chrome;
+  `head_parity.py /conferences/ /research/phoskintime/` → same except og:locale (intentional) and the RSS link (section feed → P3.6);
+  `npm run parity` → present 81 · redirected 4 · dropped 1 · missing 118 (was 120: /conferences/ present, /conferences/page/1/ redirected); no new gaps; overall 0 missing only after P3.6–P3.11 (blog, tags, /signal/, feeds);
+  headless Chrome (conf-check.mjs) → ALL PASS: JS and no-JS × 360/768/1280 × light/dark: pass #cbc-2026 complete, no empty state, "Poster PDF after the conference" not a link, Official site → https://ibdc.dbt.gov.in/cbc/, notes hidden, no overflow; /conferences/#cbc-2026 lands on the pass; write-up line → /conferences/#cbc-2026; keyboard reaches "Official site" with a focus ring;
+  fixed during the task: venue and the "Poster PDF after the conference" note ran into the preceding text (separators added).
 

@@ -1,0 +1,54 @@
+---
+/**
+ * /conferences/ — "Boarding passes" (PAGE-DESIGNS "Conferences", within D-24). Thin route: renders the
+ * section entry (intro verbatim + <ConferenceCatalog />). H1 "Boarding passes" is a draft label (D-U24).
+ */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'sections/conferences');
+if (!entry) throw new Error('src/content/pages/sections/conferences.mdx is missing (the /conferences/ section entry).');
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+  <header class="conf-head">
+    <p class="eyebrow">Conferences</p>
+    <h1>Boarding passes</h1>
+    {entry.data.description && <p class="conf-head__lede">{entry.data.description}</p>}
+  </header>
+  <div class="conf-body">
+    <Content />
+  </div>
+</BaseLayout>
+
+<style>
+  .conf-head {
+    margin-block-end: var(--space-6);
+  }
+  .conf-head h1 {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .conf-head .eyebrow {
+    margin: 0;
+  }
+  .conf-head__lede {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step-1);
+  }
+  .conf-body :global(.page-lede) {
+    max-width: var(--measure);
+  }
+  .conf-body :global(.page-lede .eyebrow) {
+    margin-bottom: var(--space-2);
+  }
+  .conf-body :global(.page-lede .lead) {
+    margin-top: 0;
+    font-size: var(--step-1);
+  }
+  .conf-body :global(> p) {
+    max-width: var(--measure);
+  }
+</style>

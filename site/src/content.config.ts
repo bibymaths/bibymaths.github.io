@@ -158,6 +158,9 @@ const conferences = defineCollection({
       section: z.enum(CONFERENCE_SECTIONS),
       notes: z.string().min(1),
       conference_url: httpsUrl.optional(),
+      // additive optional fields (CBC 3.0 entry, 2026-11-25; Hugo's conference-card already reads both)
+      venue: z.string().min(1).optional(),
+      short_name: z.string().min(1).optional(),
     })
     .catchall(z.unknown())
     .superRefine((e, ctx) => {
@@ -168,6 +171,7 @@ const conferences = defineCollection({
       }
       const known = new Set([
         'id', 'name', 'start_date', 'end_date', 'city', 'country', 'status', 'section', 'notes', 'conference_url',
+        'venue', 'short_name',
         ...PRIVATE_TRAVEL_FIELDS,
       ]);
       for (const key of Object.keys(e)) {
@@ -198,6 +202,7 @@ const conferenceOutputs = defineCollection({
       url: z.string().regex(/^\/[^\s]*$/, { message: 'url must be a site path' }),
       file: z.string().min(1).optional(),
       conference: z.string().min(1).optional(),
+      project: z.string().min(1).optional(), // must name an existing project (integrity.ts)
     })
     .strict(),
 });

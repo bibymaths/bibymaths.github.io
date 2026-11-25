@@ -32,13 +32,15 @@ authors[], year, journal?, volume?, issue?, doi?, code?, docs?, pypi?, project? 
 canonical? (`/publications/<id>/`, unique), citation?, bibtex?.
 `citation` and `bibtex` are added only when the bibliographic record is complete. Never generate them.
 
-### `conferences` ← `data/conferences.yaml` (`conferences:` list; currently empty)
-id, name, start_date, end_date?, city, country, status (enum), section (`upcoming` \| `submitted` \|
-`attended`), notes, conference_url? (https). Travel and booking fields are forbidden.
+### `conferences` ← `data/conferences.yaml` (`conferences:` list)
+id, name, short_name?, start_date, end_date?, venue?, city, country, status (enum), section (`upcoming` \|
+`submitted` \| `attended`), notes, conference_url? (https). Travel and booking fields are forbidden.
+`short_name` and `venue` were added on 2026-11-25 (optional; Hugo's conference-card already reads them).
 
 ### `conferenceOutputs` ← `data/conference_outputs.yaml` (`outputs:` list)
 id, type (`Poster` \| `Presentation` \| …), title, url (site path with optional `#anchor`),
-file? (must exist in `static/presentations/` → `public/presentations/`), conference? (→ conferences).
+file? (must exist in `static/presentations/` → `public/presentations/`; an output without a file is valid),
+conference? (→ conferences), project? (→ projects; added 2026-11-25, rule N4).
 
 ### research network ← `data/research_network.yaml` (validated in `src/lib/network.ts`)
 center {id, name, role, image_asset}, people [{id, name, title?, affiliation?,
@@ -96,6 +98,7 @@ build fail with a message containing the "expect" text.
 | N1 | theme in THEMES (new) | Zod enum | `bad-theme` |
 | N2 | unknown keys rejected (typo guard, new) | Zod `.strict()` | `unknown-project-key` |
 | N3 | DOI format (new) | Zod regex | `bad-doi` |
+| N4 | conference output `project` exists (new, 2026-11-25) | `integrity.ts` | `conference-output-unknown-project` |
 
 The Python privacy scan of the built site (`site/scripts/check_public_build.py`) is unchanged in
 behaviour and runs in postbuild.

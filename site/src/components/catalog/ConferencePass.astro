@@ -1,0 +1,222 @@
+---
+/**
+ * One conference as a "boarding pass" (PAGE-DESIGNS "Conferences", within D-24).
+ * Main part: status, name, DATES, CITY (+ venue), PRESENTING (conference outputs with this conference id).
+ * Stub: section label, short name, "Official site ↗". No event codes, no travel fields, no notes (user).
+ * A poster without `file` shows "Poster PDF after the conference" (muted, no link); with `file`, a
+ * "Poster PDF" link to /presentations/<file>.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { formatDateRange } from '../../lib/format';
+
+interface Props {
+  event: CollectionEntry<'conferences'>;
+  outputs: CollectionEntry<'conferenceOutputs'>[];
+}
+
+const { event, outputs } = Astro.props;
+const e = event.data;
+const SECTION_LABEL = { upcoming: 'Upcoming', submitted: 'Submitted', attended: 'Attended' } as const;
+const statusToken: Record<string, string> = {
+  Registered: '--color-accent',
+  Accepted: '--color-accent',
+  Presenting: '--color-accent',
+  'Abstract submitted': '--kind-model',
+  Attended: '--kind-thesis',
+  'Planning to attend': '--color-muted',
+};
+const selfUrl = `/conferences/#${event.id}`;
+const fileHref = (file: string) => `/presentations/${encodeURIComponent(file)}`;
+---
+
+<article class="pass" id={event.id} aria-labelledby={`${event.id}-name`}>
+  <div class="pass__main">
+    <p class="pass__status" style={`--c: var(${statusToken[e.status] ?? '--color-muted'})`}>{e.status}</p>
+    <h3 class="pass__name" id={`${event.id}-name`}>{e.name}</h3>
+    <dl class="pass__fields">
+      <div>
+        <dt>Dates</dt>
+        <dd><time datetime={e.start_date}>{formatDateRange(e.start_date, e.end_date)}</time></dd>
+      </div>
+      <div>
+        <dt>City</dt>
+        <dd>
+          {e.city}, {e.country}
+          {e.venue && <>{' '}<span class="pass__venue">{e.venue}</span></>}
+        </dd>
+      </div>
+      <div class="pass__presenting">
+        <dt>Presenting</dt>
+        <dd>
+          {
+            outputs.length === 0 ? (
+              '—'
+            ) : (
+              <ul>
+                {outputs.map((o) => (
+                  <li>
+                    {o.data.url && o.data.url !== selfUrl ? <a href={o.data.url}>{o.data.title}</a> : <span>{o.data.title}</span>}{' '}
+                    {o.data.file ? (
+                      <a class="pass__pdf" href={fileHref(o.data.file)}>
+                        {o.data.type === 'Poster' ? 'Poster PDF' : 'PDF'}
+                      </a>
+                    ) : (
+                      o.data.type === 'Poster' && <span class="pass__pending">Poster PDF after the conference</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <div class="pass__stub">
+    <p class="pass__section">{SECTION_LABEL[e.section]}</p>
+    {e.short_name && <p class="pass__short">{e.short_name}</p>}
+    {
+      e.conference_url && (
+        <a class="pass__site" href={e.conference_url} target="_blank" rel="noopener noreferrer">
+          Official site <span aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+    scroll-margin-top: var(--space-6);
+  }
+  .pass:target {
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+  .pass__main {
+    padding: var(--space-5) var(--space-6);
+  }
+  .pass__status,
+  .pass__section,
+  .pass__fields dt {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pass__status {
+    color: var(--c);
+    font-weight: 600;
+  }
+  .pass__name {
+    margin: var(--space-2) 0 var(--space-4);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+  .pass__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-4) var(--space-5);
+    margin: 0;
+  }
+  .pass__presenting {
+    grid-column: 1 / -1;
+  }
+  .pass__fields dt {
+    color: var(--color-muted);
+  }
+  .pass__fields dd {
+    margin: var(--space-1) 0 0;
+  }
+  .pass__venue {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  .pass__presenting ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pass__presenting li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+  }
+  .pass__pdf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--step--1);
+  }
+  .pass__pending {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  /* stub, behind a dashed tear line with notches */
+  .pass__stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-inline-start: 2px dashed var(--color-border);
+  }
+  .pass__stub::before,
+  .pass__stub::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+  .pass__stub::before {
+    top: -9px;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .pass__stub::after {
+    bottom: -9px;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .pass__section {
+    color: var(--color-muted);
+  }
+  .pass__short {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .pass__site {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    margin-top: auto;
+  }
+  @media (max-width: 40rem) {
+    .pass {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pass__main {
+      padding: var(--space-4);
+    }
+    .pass__stub {
+      padding: var(--space-4);
+      border-inline-start: 0;
+      border-top: 2px dashed var(--color-border);
+    }
+    .pass__stub::before,
+    .pass__stub::after {
+      display: none;
+    }
+  }
+</style>

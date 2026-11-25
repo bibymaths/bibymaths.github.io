@@ -75,3 +75,20 @@ export function hugoSummary(body: string, words = 70): Summary {
 export function plainSummary(body: string, words = 70): string {
   return hugoSummary(body, words).text.replace(/\s+/g, ' ');
 }
+
+const SHORT_MONTHS = MONTHS;
+/**
+ * Conference date range from ISO dates, short month names (same rules as Hugo's conference-date.html):
+ * "9 Dec 2026", "9–11 Dec 2026", "30 Nov – 2 Dec 2026", "30 Dec 2026 – 2 Jan 2027".
+ */
+export function formatDateRange(start: string, end?: string): string {
+  const a = new Date(`${start}T00:00:00Z`);
+  const b = new Date(`${end ?? start}T00:00:00Z`);
+  const d = (x: Date) => x.getUTCDate();
+  const m = (x: Date) => SHORT_MONTHS[x.getUTCMonth()];
+  const y = (x: Date) => x.getUTCFullYear();
+  if (a.getTime() === b.getTime()) return `${d(a)} ${m(a)} ${y(a)}`;
+  if (y(a) === y(b) && a.getUTCMonth() === b.getUTCMonth()) return `${d(a)}–${d(b)} ${m(b)} ${y(b)}`;
+  if (y(a) === y(b)) return `${d(a)} ${m(a)} – ${d(b)} ${m(b)} ${y(b)}`;
+  return `${d(a)} ${m(a)} ${y(a)} – ${d(b)} ${m(b)} ${y(b)}`;
+}

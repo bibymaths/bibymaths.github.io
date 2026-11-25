@@ -132,6 +132,7 @@ CASES: list[Case] = [
     Case("duplicate-canonical", "R23", "build", edit("outputs.yaml", lambda d: d[1].__setitem__("canonical", d[0]["canonical"])), "canonical"),
     Case("output-unknown-project", "R24", "build", edit("outputs.yaml", lambda d: d[0].__setitem__("project", "no-such-project")), "no-such-project"),
     Case("conference-output-unknown-conference", "R25", "build", edit("conference_outputs.yaml", lambda d: d["outputs"][0].__setitem__("conference", "no-such-conference")), "no-such-conference"),
+    Case("conference-output-unknown-project", "N4", "build", edit("conference_outputs.yaml", lambda d: first(d["outputs"], lambda o: o.get("project")).__setitem__("project", "no-such-project-x")), "no-such-project-x"),
     Case("conference-output-missing-file", "R26", "build", edit("conference_outputs.yaml", lambda d: first(d["outputs"], lambda o: o.get("file")).__setitem__("file", "does-not-exist.pdf")), "does-not-exist.pdf"),
     Case("blog-unknown-related-project", "R27", "build", blog_front_matter(lambda f: f.__setitem__("related_projects", ["no-such-project"])), "no-such-project"),
 ]

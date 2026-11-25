@@ -5,6 +5,8 @@ image: /images/social/conferences.png
 path: /conferences/
 hugo_source: content/conferences/_index.md
 ---
+import ConferenceCatalog from '../../../components/catalog/ConferenceCatalog.astro';
+
 <div class="page-lede">
 <p class="eyebrow">Scientific meetings</p>
 <p class="lead">A public record of planned and past conferences, workshops and scientific meetings.</p>
@@ -12,4 +14,4 @@ hugo_source: content/conferences/_index.md
 
 Entries distinguish plans, registrations, submissions, acceptances, presentations and past attendance. Only confirmed information intended for public display is included.
 
-{{< conference-catalog >}}
+<ConferenceCatalog />

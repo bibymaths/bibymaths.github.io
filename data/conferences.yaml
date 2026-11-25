@@ -3,4 +3,16 @@
 # section: upcoming | submitted | attended
 # Supported status labels: Planning to attend, Registered, Abstract submitted,
 # Accepted, Presenting, Attended.
-conferences: []
+conferences:
+  - id: cbc-2026
+    name: "CBC 3.0 – Computational Biology Conference"
+    short_name: "CBC 3.0"
+    start_date: "2026-12-09"
+    end_date: "2026-12-11"
+    venue: "Indian Biological Data Centre (IBDC), Regional Centre for Biotechnology (RCB), Faridabad, Haryana"
+    city: Faridabad
+    country: India
+    status: Accepted
+    section: upcoming
+    notes: "Accepted poster presentation; poster session date and time to be announced."
+    conference_url: https://ibdc.dbt.gov.in/cbc/

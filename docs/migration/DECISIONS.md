@@ -337,3 +337,29 @@ thumbnails (D-U25).
   used in the data today). `outputKindOf()` in taxonomy.ts throws on an unknown type.
 - The detail pages show the description twice (description line + first body paragraph), verbatim as Hugo.
 
+## D-27 CBC 3.0 entry and the /conferences/ page — user request (2026-11-25)
+- Data, exactly as the user gave it (additive): `data/conferences.yaml` cbc-2026; `data/conference_outputs.yaml`
+  poster-cbc-2026-phoskintime (no `file` yet). New optional fields `venue` and `short_name` (conferences;
+  Hugo's conference-card already reads both) and `project` (conference outputs). New rule N4: a conference
+  output's `project` must exist (integrity.ts; validation_parity case `conference-output-unknown-project`).
+  Hugo stays compatible: `ruby scripts/check_site_data.rb` and `check_relationships.rb` pass, and
+  `hugo` builds and renders the card.
+- /conferences/ is PAGE-DESIGNS "Boarding passes" (this is P3.5a), within D-24:
+  - group headings and eyebrows are Hugo's ("Upcoming / Planned", …); only non-empty groups are shown;
+    dates ascending;
+  - the pass has id = conference id; status colour (accent / --kind-model / --kind-thesis / muted);
+    DATES "9–11 Dec 2026" (short months, as asked); CITY plus the venue below; PRESENTING lists the outputs;
+  - a poster without `file` shows "Poster PDF after the conference" (muted, no link); with `file`, a
+    "Poster PDF" link to /presentations/<file>;
+  - stub: section label, short_name, "Official site ↗";
+  - notes are not shown (user choice);
+  - the empty state appears only when there are no conferences; its explanation line is Hugo's
+    empty-state sentence. The draft-label H1 is "Boarding passes" (D-U24).
+- /posters/ (P3.5b, not built yet) keeps its three existing posters and anchors. A conference poster without
+  a PDF (CBC) is not added there until a PDF exists (user choice).
+- `<PresentedAt conference>` (port of Hugo's presented-at) follows the status (user choice): "Presented at"
+  for Attended, "Accepted at" for Accepted or Presenting, nothing otherwise. It links to the pass. It is
+  placed at the top of the PhosKinTime write-up: "Accepted at CBC 3.0, 9–11 Dec 2026".
+- Home "Latest" is unchanged (no conference entries).
+- `/conferences/page/1/` → `/conferences/` (pagination alias).
+

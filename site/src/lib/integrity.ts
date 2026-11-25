@@ -66,6 +66,10 @@ async function run(): Promise<void> {
     if (co.data.conference && !conferenceIds.has(co.data.conference)) {
       problems.push(`conference_outputs.yaml: ${co.id}: unknown conference "${co.data.conference}"`);
     }
+    // N4: a conference output's project must exist
+    if (co.data.project && !projectIds.has(co.data.project)) {
+      problems.push(`conference_outputs.yaml: ${co.id}: unknown project "${co.data.project}"`);
+    }
     if (co.data.file && !resolvePublicFile(`/presentations/${co.data.file}`)) {
       problems.push(`conference_outputs.yaml: ${co.id}: presentation file "${co.data.file}" does not exist in presentations/`);
     }
