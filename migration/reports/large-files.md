@@ -51,10 +51,10 @@ History also holds 4 old `.pptx` files (9.7, 8.6, 8.0 and 2.4 MiB) that are no l
 
 A further option that does not move anything: **re-encode the gallery photos in place** (same file names, so the same
 URLs), e.g. to at most 2560 px on the long side at JPEG quality 85. Estimated working-tree saving: most of the 95 MiB
-(not measured; would be measured before any change). History keeps the originals. This changes how the photos look at
-full size, so it needs the user's approval (pending decision D-U38). Keeping the originals is the default.
+(not measured). History keeps the originals. This changes how the photos look at full size. **Decided (D-U38, D-69,
+2026-11-26): "Keep the originals"**, so the photos are not re-encoded.
 
 ## Recommendation
 
-Keep D-U2 as decided: nothing to move. The cutover steps already remove about 155 MiB from the working tree. The only
-open question is optional: D-U38 (re-encode the gallery photos at the same URLs, or keep the originals).
+Keep D-U2 as decided: nothing to move. The cutover steps already remove about 155 MiB from the working tree. No
+question is open: the only optional one, D-U38 (re-encode the gallery photos), was decided "Keep the originals" (D-69).
