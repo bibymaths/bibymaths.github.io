@@ -646,3 +646,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run parity` → present 116 · redirected 45 · dropped 43 · missing 0 · broken redirects 0;
   `validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP (missing-detail-page: "detail page", duplicate-detail-url: "detail_url");
   headless Chrome: the three redirects land on /projects/, /projects/#phoskintime and /projects/#tirzepatide-pbpk with the card in view.
+2026-11-25 · GHCR container images on /software/index/ (user request, D-66) · site/scripts/fetch_ghcr_snapshot.py (new), site/src/data/ghcr-snapshot.json (new), site/src/lib/containers.ts (new), site/src/components/software/ToolRow.astro (container icon + docker pull), site/src/lib/integrity.ts (package → public project), docs/migration/DECISIONS.md (D-66) ·
+  `gh api /users/bibymaths/packages/container/cetsax` → no download-count field (keys: created_at, html_url, id, name, owner, package_type, repository, updated_at, url, version_count, visibility);
+  `python3 site/scripts/fetch_ghcr_snapshot.py` → "5 public container packages for public projects; 0 skipped";
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  headless Chrome (ghcr.mjs) /software/index/ at 1280 and 360 px: container icons on cna-resistdynamics, cetsax, nf-codonanalyzer, pynetworkin, bio-sea-pearl, each linking to github.com/users/bibymaths/packages/container/package/<name>, 44 px targets, named "Container image (GHCR) for <title>"; copy buttons shown; Copy on cetsax → clipboard "docker pull ghcr.io/bibymaths/cetsax"; no overflow.

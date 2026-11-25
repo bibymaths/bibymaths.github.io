@@ -931,3 +931,17 @@ The user's words are quoted; the line after each quote is how it is carried out.
   docs > repo > DOI, the spec's fallback order).
 - data/projects.yaml keeps `detail_url` for Hugo until cutover (data stays Hugo-compatible). Integrity R22 now requires
   each detail_url to have a redirect in src/redirects.json (validation case missing-detail-page still fails the build).
+
+## D-66 Container images from GitHub's package registry on /software/index/ — user decision (2026-11-25)
+- User: "Use the container images from Github package registry to display as a similar icons and download count if
+  available for software/index/ for which containers exist." Asked about counts: "Icon + link, no count" — GitHub's
+  REST API returns no download count for container packages (fields: name, visibility, repository, version_count,
+  dates); only the package web page shows one.
+- `site/scripts/fetch_ghcr_snapshot.py` (token as in fetch_github_snapshot.py; needs read:packages) lists the public
+  container packages and keeps those linked to a public repository that is the `repo` of a public project in
+  data/projects.yaml (protected names skipped) → `site/src/data/ghcr-snapshot.json` (committed; no numbers). Today: 5
+  (bio-sea-pearl, cetsax, cna-resistdynamics, codonanalyzer → nf-codonanalyzer, pynetworkin). Kept separate from
+  github-snapshot.json so a refresh does not change the map's numbers.
+- /software/index/ rows of those projects: a container icon (like the other resource icons) linking to the package page,
+  and a `docker pull ghcr.io/bibymaths/<name>` line with the same copy button as `pip install`. integrity.ts fails the
+  build if a package names an unknown or private project.

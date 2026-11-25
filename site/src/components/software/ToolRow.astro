@@ -5,10 +5,13 @@ import { realProjectId } from '../../lib/privacy';
  * Resource links (write-up, docs, "Cite · DOI", GitHub for public repos only, PyPI) are small icon
  * buttons at the end of the method-tags row, each with a tooltip and a hidden name (user, P3.3b review);
  * no Methods line. pip install with a copy button that the QuickSearch island shows (hidden without JS).
+ * Public container images on GHCR (D-66): a container icon linking to the package page and a `docker pull` line
+ * with the same copy button; no download count (GitHub's API has none for containers).
  */
 import type { Tool } from '../../lib/tools';
 import { LINE_TOKEN } from '../../lib/taxonomy';
 import MetricBadges from '../catalog/MetricBadges.astro';
+import { containersOf } from '../../lib/containers';
 import Icon, { type IconName } from '../ui/Icon.astro';
 
 interface Props {
@@ -30,6 +33,8 @@ const links = [
 ].filter((l): l is ToolLink => Boolean(l));
 /** metrics are keyed by the real project id; a private tool shows its alias (D-42) */
 const metricsId = await realProjectId(t.id);
+const images = containersOf(metricsId);
+links.push(...images.map((c) => ({ label: 'Container image (GHCR)', href: c.url, icon: 'container' as IconName, external: true })));
 ---
 
 <li class="tool" id={t.id} data-tool-row={t.id}>
@@ -73,6 +78,16 @@ const metricsId = await realProjectId(t.id);
         </button>
       </div>
     )
+  }
+  {
+    images.map((c) => (
+      <div class="tool__pip">
+        <code>docker pull {c.image}</code>
+        <button type="button" data-copy={`docker pull ${c.image}`} hidden>
+          Copy
+        </button>
+      </div>
+    ))
   }
   <MetricBadges projectId={metricsId} title={t.title} />
 </li>

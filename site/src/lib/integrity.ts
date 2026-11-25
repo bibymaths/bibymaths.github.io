@@ -8,6 +8,7 @@ import { loadNetwork } from './network';
 import { resolvePublicFile } from './paths';
 import { privateAliases } from './privacy';
 import { loadSnapshot } from './software';
+import { containers } from './containers';
 import { anchorize } from './format';
 import { THEMES } from './taxonomy';
 import REDIRECTS from '../redirects.json';
@@ -114,6 +115,13 @@ async function run(): Promise<void> {
       if (!projectAnchors.has(m[1]))
         problems.push(`content ${e.id}: link /projects/#${m[1]} has no target (a private project's anchor is its alias, e.g. ${[...aliases.values()][0] ?? 'private-1'})`);
     }
+  }
+
+  // D-66: container packages only for existing public projects
+  for (const c of containers()) {
+    const p = projects.find((x) => x.id === c.project);
+    if (!p) problems.push(`ghcr-snapshot.json: ${c.name}: unknown project "${c.project}"`);
+    else if (p.data.repo_visibility !== 'public') problems.push(`ghcr-snapshot.json: ${c.name}: project "${c.project}" is private`);
   }
 
   // CV (data/cv.yaml): every selected output exists in outputs.yaml and has a citation somewhere
