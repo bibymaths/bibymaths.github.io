@@ -7,6 +7,10 @@ schema_type: SoftwareSourceCode
 image: /images/social/phoskintime.png
 hugo_source: content/research/phoskintime/index.md
 ---
+import ResearchWorkflow from '../../../components/content/ResearchWorkflow.astro';
+import ProjectResources from '../../../components/content/ProjectResources.astro';
+import RelatedWriting from '../../../components/content/RelatedWriting.astro';
+
 ## Overview
 
 PhosKinTime is a mechanistic framework for reconstructing phosphorylation dynamics from time-resolved molecular measurements and kinase–substrate network information.
@@ -19,7 +23,16 @@ How can time-resolved phosphoproteomic measurements and prior kinase–substrate
 
 The framework represents phosphorylation kinetics with ordinary differential equations. Parameter estimation combines global differential-evolution search with constrained sequential least-squares optimization, followed by sensitivity analysis and model diagnostics.
 
-{{< research-workflow steps="Time-resolved phosphoproteomics|Kinase–substrate priors|ODE model formulation|Constrained parameter estimation|Sensitivity and diagnostics|Network interpretation" >}}
+<ResearchWorkflow
+  steps={[
+    "Time-resolved phosphoproteomics",
+    "Kinase–substrate priors",
+    "ODE model formulation",
+    "Constrained parameter estimation",
+    "Sensitivity and diagnostics",
+    "Network interpretation",
+  ]}
+/>
 
 ## Inputs
 
@@ -45,5 +58,5 @@ The work originated in my master’s thesis in Theoretical Biophysics at Humbold
 
 The public materials establish a mechanistic modelling and optimization framework; they do not establish clinical use or generalization beyond the molecular datasets and network priors supplied to a particular analysis. Inference therefore remains conditional on measurement coverage, prior-network quality and model assumptions.
 
-{{< project-resources id="phoskintime" >}}
-{{< related-writing project="phoskintime" >}}
+<ProjectResources id="phoskintime" />
+<RelatedWriting project="phoskintime" />

@@ -1,0 +1,39 @@
+---
+/**
+ * Hugo shortcode `related-writing` (project): blog posts whose `related_projects` include the
+ * project id (reverse links). Renders nothing when there are none, as Hugo did.
+ * Order: newest first, then title (Hugo's default page order for dated pages).
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+  /** project id in data/projects.yaml */
+  project: string;
+}
+
+const { project } = Astro.props;
+// Hugo's shortcode looked at the blog section only, so legacy /posts/<slug>/ entries are left out.
+const posts = (
+  await getCollection(
+    'blog',
+    (p) => !p.data.draft && !p.data.path?.startsWith('/posts/') && p.data.related_projects.includes(project),
+  )
+).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title),
+);
+---
+
+{
+  posts.length > 0 && (
+    <section class="related-entities">
+      <h2>Related writing</h2>
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <a href={post.data.path ?? `/blog/${post.id}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

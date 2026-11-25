@@ -219,3 +219,20 @@ bottom center, keeping it small."
   full-height flex column (`min-height: 100dvh`) and `main` grows, so the footer sits at the bottom of the
   window on short pages and after the content on long ones.
 
+## D-22 P3.2 porting choices — accepted (2026-11-25)
+- `/research/<id>/` route `src/pages/research/[id].astro`; the JSON-LD for `schema_type` comes from
+  `schemaTypeJsonLd` in `src/lib/seo.ts` (name, description, url, author), matching the baseline object.
+- `ProjectResources`: Hugo's links, order and labels, each with a site icon before the unchanged text
+  label. GitHub only for public, non-protected repos. An unknown project id fails the build (Hugo
+  rendered nothing).
+- `RelatedWriting`: non-draft blog entries whose `related_projects` include the id, newest first.
+  Legacy `/posts/<slug>/` entries are excluded, as Hugo's shortcode looked at the blog section only.
+- `ResearchWorkflow`: numbered steps in accent rings inside a bordered figure. Figcaption and aria-label
+  are verbatim.
+- `/research/` lists the dossiers as cards (title link, whole card clickable) with Hugo's automatic
+  summary text (`hugoSummary` in `src/lib/format.ts`: 70 words, then to the sentence end, Hugo's line
+  breaks, trailing " ..."). Note: Hugo ≥ 0.134 ends the summary at the end of the paragraph that
+  contains the 70th word. Both rules give the same text for every page so far; recheck when a new
+  summary appears.
+- `/research/page/1/` → `/research/` in `src/redirects.json` (pagination alias).
+

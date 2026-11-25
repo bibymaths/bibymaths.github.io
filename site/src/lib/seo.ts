@@ -81,3 +81,19 @@ export function blogPostingJsonLd(opts: {
     },
   };
 }
+
+/**
+ * The page's own schema.org object from front-matter `schema_type` (research dossiers:
+ * SoftwareSourceCode), as layouts/partials/extend_head.html emitted it: name, description,
+ * canonical url and the site author.
+ */
+export function schemaTypeJsonLd(opts: { type: string; name: string; description: string; path: string }): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': opts.type,
+    name: opts.name,
+    description: opts.description,
+    url: abs(opts.path),
+    author: { '@type': 'Person', name: SITE.author },
+  };
+}

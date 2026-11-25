@@ -32,26 +32,46 @@ export function anchorize(text: string): string {
     .replace(/\s/gu, '-');
 }
 
+export interface Summary {
+  /** plain text; blocks end with "\n" as in Hugo's `.Summary | plainify` (a heading runs into its paragraph) */
+  text: string;
+  /** true when the body continues after the summary (Hugo `.Truncated`; list pages then add "...") */
+  truncated: boolean;
+}
+
 /**
- * Plain-text summary of a Markdown/MDX body, as Hugo's automatic `.Summary` (used for the
- * description when a page has none): markup removed, the first `words` words, extended to the
- * end of that sentence.
+ * Hugo's automatic summary of a Markdown/MDX body: markup removed, the first `words` words,
+ * extended to the end of that sentence. The text keeps Hugo's line breaks between blocks, so a
+ * list page can render it exactly as PaperMod did (`{text}...` when truncated).
  */
-export function plainSummary(body: string, words = 70): string {
-  const text = body
+export function hugoSummary(body: string, words = 70): Summary {
+  const plain = body
     .replace(/^\s*(import|export)\s.*$/gm, '') // MDX imports/exports
     .replace(/\{\{[<%][\s\S]*?[>%]\}\}/g, '') // Hugo shortcodes left in raw imports
     .replace(/<[^>]+>/g, ' ') // HTML/JSX tags
-    .replace(/^#{1,6}\s+/gm, '') // heading markers
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1') // images → alt
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → text
-    .replace(/[*_`]/g, '') // emphasis and code markers
-    .replace(/\s+/g, ' ')
-    .trim();
-  const tokens = text.split(' ');
-  if (tokens.length <= words) return text;
-  const head = tokens.slice(0, words).join(' ');
-  const rest = tokens.slice(words).join(' ');
-  const end = rest.search(/[.!?](\s|$)/);
-  return end === -1 ? text : `${head} ${rest.slice(0, end + 1)}`;
+    .replace(/[*_`]/g, ''); // emphasis and code markers
+  // Blocks are separated by blank lines; a heading runs into the next block, as in Hugo's output.
+  const blocks = plain
+    .split(/\n\s*\n/)
+    .map((b) => ({ heading: /^\s*#{1,6}\s/.test(b), text: b.replace(/^\s*#{1,6}\s+/gm, '').replace(/\s+/g, ' ').trim() }))
+    .filter((b) => b.text);
+  const full = blocks.map((b) => b.text + (b.heading ? ' ' : '\n')).join('').trim();
+
+  // word boundaries in the full text; cut after `words` words, at the next sentence end
+  const tokens = [...full.matchAll(/\S+/g)];
+  if (tokens.length <= words) return { text: full, truncated: false };
+  const from = tokens[words].index; // start of word words+1
+  const end = full.slice(from).search(/[.!?](\s|$)/);
+  if (end === -1) return { text: full, truncated: false };
+  const text = full.slice(0, from + end + 1);
+  return { text, truncated: text.length < full.length };
+}
+
+/**
+ * Plain-text summary on one line (used for the description when a page has none, as Hugo did).
+ */
+export function plainSummary(body: string, words = 70): string {
+  return hugoSummary(body, words).text.replace(/\s+/g, ' ');
 }

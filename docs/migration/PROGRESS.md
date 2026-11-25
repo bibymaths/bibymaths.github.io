@@ -27,7 +27,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 
 ## Phase 3 — Pages and shortcodes
 - [x] P3.1 /projects/ catalogue and earlier work
-- [ ] P3.2 /research/<id>/ write-ups
+- [x] P3.2 /research/<id>/ write-ups
 - [ ] P3.3 /software/ catalogue
 - [ ] P3.4 Publications list and output pages
 - [ ] P3.5 Conferences, presentations, posters
@@ -269,3 +269,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   Told the user: the Impressum text cites § 5 TMG/DDG, which can require an Impressum on German sites; their decision.
 2026-11-25 · P4.7 added (not started) · docs/migration/ZOTERO-SPEC.md (new: the user's request, wording kept, contact email as a reference to data/zotero.yaml), docs/migration/PLAN.md (P4.7 entry), docs/migration/PROGRESS.md · user request; start after P4.3 unless "start now"; three points to settle at start are listed at the end of the spec (rule 2 people/affiliations, rule 3 number source, email in a tracked file).
 2026-11-25 · P4.7 gate · docs/migration/PLAN.md (Phase gate 4 now includes P4.7), docs/migration/PROGRESS.md (D-U15 for the three P4.7 start questions) · user: "yes, it should be part of the gate."
+2026-11-25 · P3.2 · ported by the content-porter agent, checked by me: site/src/pages/research/[id].astro, site/src/pages/research/index.astro, site/src/components/content/{ProjectResources,RelatedWriting,ResearchWorkflow}.astro, site/src/content/research/{phoskintime,tirzepatide-pbpk}/index.md → .mdx (3 imports + 3 components; prose byte-identical), site/src/lib/format.ts (`hugoSummary`; `plainSummary` output unchanged), site/src/lib/seo.ts (`schemaTypeJsonLd`), site/src/redirects.json (/research/page/1/); my change: RelatedWriting excludes /posts/ entries as Hugo did; docs/migration/DECISIONS.md (D-22) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, integrity passed, privacy scan: 32 files, no leakage patterns found;
+  `text_parity.py` → /research/ 0.989, /research/phoskintime/ 0.991, /research/tirzepatide-pbpk/ 0.989; only-in-old lines are Hugo chrome (breadcrumb, author line "Abhinav Mishra", list-entry footer); nothing only in new; list summaries match Hugo word for word;
+  `head_parity.py /research/ /research/phoskintime/ /research/tirzepatide-pbpk/ /projects/earlier-work/` → all same (incl. JSON-LD BreadcrumbList, BlogPosting, SoftwareSourceCode) except og:locale (intentional) and RSS link (added on single pages; /research/ section feed → P3.6, D-20);
+  HEAD-PARITY.md P3.2 spec met: article:section research, no dates, breadcrumbs [Research dossiers, title], SoftwareSourceCode JSON-LD;
+  Resources links (skipped by text_parity) compared by the agent: same labels/hrefs/aria-labels as Hugo; private/protected repos: 0 links in dist/research;
+  `npm run parity` → the 3 pages present, /research/page/1/ redirected; still missing here: /research/index.xml (P3.6);
+  agent's headless Chrome: no overflow in 18 cases (3 pages × 360/768/1280 × light/dark); every link reachable by Tab with outline at 1280 (15/15, 16/16, 14/14); screenshot checked by me (phoskintime 1280 dark).
+
