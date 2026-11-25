@@ -1,7 +1,7 @@
 /**
  * Data for the research-software map: merges data/projects.yaml with the committed GitHub
  * snapshot (src/data/github-snapshot.json, written by scripts/fetch_github_snapshot.py).
- * Contract and inclusion rules: docs/migration/SOFTWARE-MAP-SPEC.md.
+ * Contract and inclusion rules: docs/SOFTWARE-MAP-SPEC.md.
  * No network access here — ever.
  */
 import { getCollection } from 'astro:content';

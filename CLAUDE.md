@@ -47,5 +47,4 @@ npm run snapshot   # refresh GitHub stats locally (needs gh auth)
 - Refresh map data: `/refresh-snapshot`
 - Before any release-like change: dispatch `privacy-auditor`
 
-Conventions: skills `astro-site-conventions`, `content-porting` (for importing old material),
-`software-map`.
+Conventions: skills `astro-site-conventions` and `software-map`.

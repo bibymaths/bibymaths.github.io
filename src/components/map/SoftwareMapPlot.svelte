@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Research-software map — REFERENCE implementation with Observable Plot.
-   * Spec: docs/migration/SOFTWARE-MAP-SPEC.md. Data: src/lib/software.ts.
+   * Spec: docs/SOFTWARE-MAP-SPEC.md. Data: src/lib/software.ts.
    * Phase 4 builds SoftwareMap.svelte with svelteplot against the same props and compares (D-10).
    * Rendered on the client only (island); SoftwareList.astro carries the same data as HTML.
    */

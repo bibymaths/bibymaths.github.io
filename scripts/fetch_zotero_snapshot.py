@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zotero research-areas snapshot for /about/ (P4.7; spec docs/migration/ZOTERO-SPEC.md, changed by D-57).
+"""Zotero research-areas snapshot for /about/ (P4.7; spec docs/ZOTERO-SPEC.md, changed by D-57).
 
 Areas come from OpenAlex topics (user decision D-57), not from Zotero tags or a title classifier:
 each item's DOI is looked up on OpenAlex; its primary topic is mapped to a display label by `area_labels` in

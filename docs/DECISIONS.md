@@ -1015,3 +1015,21 @@ The user's words are quoted; the line after each quote is how it is carried out.
   builds with it): phoskintime "2024-05" (Master's thesis, May 2024 – Apr 2025 in data/cv.yaml) and tirzepatide-pbpk
   "2025-01" (research internship, Jan–Mar 2025). The map now uses dateSource "started" for both.
 - D-U38 gallery photos: "Keep the originals". No change.
+
+## D-70 Cutover step 8: migration scaffolding removed — user decisions (2026-11-26)
+- Removed as CUTOVER.md step 8 says: `migration/` (tools, URL inventories, templates, cutover checklist),
+  `docs/migration/` and `MIGRATION-KIT.md`, and the `parity` script in package.json. Their history stays in git
+  (PROGRESS.md held the full session log and every gate result; last version at the step-8 parent commit).
+- User: "Move the 3 specs to docs/" — CONTENT-MODEL.md (read by /add-project), SOFTWARE-MAP-SPEC.md (software-map
+  skill) and ZOTERO-SPEC.md (scripts/fetch_zotero_snapshot.py, data/zotero.yaml) moved to docs/ and their references
+  updated, because tools that stay use them. PLAN, PROGRESS, PAGE-DESIGNS, HEAD-PARITY and URL-PARITY are deleted.
+- User: "Remove it" — the content-porting skill (it only worked with the deleted migration tools) is removed, although
+  CUTOVER.md listed it as kept; CLAUDE.md no longer names it.
+- Left on disk, untracked and still gitignored: migration/baseline/ (192 MB Hugo build used for parity checks) and
+  docs/migration/CV-CONTEXT.md (private CV source, never committed, D-40). The user may delete them.
+- Cutover summary (P7.1–P7.8): main had no new commits; static files, gallery and blog media moved into public/
+  (talk and poster PDFs removed per D-67); Hugo, the /signal source and the Hugo workflow removed; the Astro site moved
+  from site/ to the repository root; deploy and snapshot workflows installed (plus the CV_FORBIDDEN secret on the build
+  and a weekly Zotero step); README, CLAUDE.md and the Claude Code configuration replaced. Final verification before
+  this step: npm ci, build (0/0/0, privacy scan clean), parity 0 missing, 77 tests OK, privacy-auditor CLEAN, preview
+  spot checks all pass.

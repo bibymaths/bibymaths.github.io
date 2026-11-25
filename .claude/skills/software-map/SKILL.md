@@ -5,7 +5,7 @@ description: Build, change or debug the research-software map (domains × time, 
 
 # Software map
 
-The full specification is `docs/migration/SOFTWARE-MAP-SPEC.md`. Read it first. This skill is
+The full specification is `docs/SOFTWARE-MAP-SPEC.md`. Read it first. This skill is
 the working procedure.
 
 ## Data flow

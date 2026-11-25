@@ -1,7 +1,7 @@
 /**
  * Content collections: the single place where per-entry data rules live.
  * Cross-file rules (references, uniqueness across fields, file existence) live in
- * src/lib/integrity.ts. See docs/migration/CONTENT-MODEL.md for the full model and the
+ * src/lib/integrity.ts. See docs/CONTENT-MODEL.md for the full model and the
  * mapping from the old Ruby validators.
  */
 import fs from 'node:fs';

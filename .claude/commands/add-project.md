@@ -5,7 +5,7 @@ argument-hint: "<github repo URL or project name>"
 
 Add a project: `$ARGUMENTS`
 
-1. Read `docs/migration/CONTENT-MODEL.md` (section "projects") and `data/projects.yaml`.
+1. Read `docs/CONTENT-MODEL.md` (section "projects") and `data/projects.yaml`.
 2. Gather the fields. Ask the user, in one message, for anything you cannot take from a source
    the user controls:
    - `title`, `theme` (one of the themes in `src/lib/taxonomy.ts`), `status`, a one-sentence

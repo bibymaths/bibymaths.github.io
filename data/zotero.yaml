@@ -1,4 +1,4 @@
-# Zotero research-areas chart on /about/ (P4.7). Spec: docs/migration/ZOTERO-SPEC.md, changed by D-57:
+# Zotero research-areas chart on /about/ (P4.7). Spec: docs/ZOTERO-SPEC.md, changed by D-57:
 # areas come from OpenAlex topics (subfield → label below), x = quarter added. Read by
 # site/scripts/fetch_zotero_snapshot.py. The API key is never stored here (env ZOTERO_API_KEY only).
 user_id: 14011169
