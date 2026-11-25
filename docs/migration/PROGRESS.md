@@ -76,7 +76,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P6.fix-3 migration/reports/large-files.md: "History also holds 5 old `.pptx` files (8–9.7 MB each)" is wrong — `git log --all --format= --raw --no-abbrev | grep -i pptx` finds 4 blobs (9.7, 8.6, 8.0, 2.4 MiB). Correct to 4 files, 2.4–9.7 MiB.
 - [x] P6.fix-4 migration/reports/large-files.md units: folder sizes, "about 155 MB", "264.7 MB packed", "211 MB" and "41.2 MB" are MiB values labelled MB; label them MiB (or convert), and state that "23 over 2 MB" counts decimal MB (20 are over 2 MiB).
 - [x] P6.fix-5 migration/reports/large-files.md still calls D-U38 a "pending decision" and "the only open question" (options paragraph and Recommendation); D-69 decided "Keep the originals" — state the decision.
-- [ ] P6.fix-6 migration/reports/large-files.md "Options per group": add rows (or say which row they follow) for `site/public/posters/` (6.7 MiB), `static/files/` (5.0 MiB, reports and CV) and the rest of `assets/blog/` (only its video has a row). Optional precision in the same pass: KiB total is now 369,936; site/dist is 210.1 MiB by `du -sk` (211M is `du -sh` rounding).
+- [x] P6.fix-6 migration/reports/large-files.md "Options per group": add rows (or say which row they follow) for `site/public/posters/` (6.7 MiB), `static/files/` (5.0 MiB, reports and CV) and the rest of `assets/blog/` (only its video has a row). Optional precision in the same pass: KiB total is now 369,936; site/dist is 210.1 MiB by `du -sk` (211M is `du -sh` rounding).
 
 ## Phase 7 — Cutover
 - [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
@@ -717,4 +717,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-26 · Phase gate 6 (third run): FAILED (not advanced) · `npx astro check` 0/0/0; `npm run build` exit 0, privacy scan 634 files clean; `validation_parity.py` 31 PASS; `npm run parity` missing 0, broken 0; lychee not installed locally (runs in CI); url-parity-auditor PASS; privacy-auditor CLEAN; phase-reviewer FAIL — large-file report: stale "pending" D-U38 text (P6.fix-5), missing option rows for three groups (P6.fix-6). All figures fixed in P6.fix-1 to fix-4 verified correct.
 2026-11-26 · P6.fix-5 large-file report D-U38 text · migration/reports/large-files.md (options paragraph and Recommendation now state D-U38 decided "Keep the originals", D-69) ·
   whole report re-read for other stale statements: none besides these two (numbers and missing option rows are P6.fix-6); `grep -n "pending\|open question" migration/reports/large-files.md` → no match;
+  report only: `npm run build` → exit 0, privacy scan clean.
+2026-11-26 · P6.fix-6 large-file report option rows · migration/reports/large-files.md (options for blog media as a whole, poster SVGs, static/files and everything else, each with URL impact; static/files row names the favicon and logos; KiB total 369,936; site/dist 210.1 MiB) ·
+  URL facts: all 9 `/files/…` and all 7 `/blog/2026/funding-network-analysis/…` URLs are in hugo.txt and in dist; `/posters/*.svg` in hugo.txt and added.txt → 0;
+  `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | awk …` → 369936 KiB = 361.3 MiB; `du -sk site/dist` → 215152 KiB = 210.1 MiB;
+  every group in the folder table now has an options row (gallery, decks, old PDFs/signal/themes, blog media, poster SVGs, static/files, everything else);
   report only: `npm run build` → exit 0, privacy scan clean.
