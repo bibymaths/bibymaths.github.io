@@ -34,8 +34,9 @@ Apply the user's decisions exactly as recorded in DECISIONS.md:
   deck exists, and remove `Path("presentations")` and `Path("images/posters")` from SKIP in sync_static.py (moot then).
   and remove those lines from `.gitignore`. Also `git mv assets/blog site/public/blog`: the blog figures
   and video that Hugo published from assets/ at /blog/2026/… (synced by sync_static.py until then, P3.6). Other choices: follow the recorded plan.
-- D-U1: "archived copy": commit the built `migration/baseline/signal/` as `site/public/signal/`.
-  "port": the page must already exist. "retire": add redirects for every `/signal/…` URL.
+- D-U1 decided "retire" (D-28, checked in P6.2): nothing to do here. The 9 /signal/ page URLs already redirect to /
+  (site/src/redirects.json) and the other 41 are approved drops; the `signal/` source and the workflow that builds it
+  are deleted in step 3.
 
 ## 3. Remove Hugo
 

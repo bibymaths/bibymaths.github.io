@@ -69,7 +69,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 
 ## Phase 6 — Repository slimming and leftovers
 - [x] P6.1 Large-file report and options — migration/reports/large-files.md; D-U2 stands, nothing moved
-- [ ] P6.2 /signal options
+- [x] P6.2 /signal options — decided "retire" (D-U1, D-28); checked in place
 - [ ] P6.3 Remaining content questions
 
 ## Phase 7 — Cutover
@@ -686,3 +686,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `git count-objects -vH` → 264.7 MB packed history (unchanged by any option; no rewrite); `du -sh site/dist` → 211 MB (Pages limit 1 GB);
   options per group (keep / LFS / Zenodo / Release assets) with URL impact in the report; new optional decision D-U38 (gallery re-encode at the same URLs);
   `npm run build` → exit 0, privacy scan clean.
+2026-11-25 · P6.2 /signal · decision already made (D-U1 "Remove /signal.", D-28), so no options to present; checked that it is fully in place · migration/cutover/CUTOVER.md (the three-option line replaced by the decision) ·
+  50 /signal URLs in hugo.txt: 9 pages redirect to / (redirects.json), 41 approved drops (D-28), 0 unaccounted (script over hugo.txt, redirects.json, approved-drops.txt);
+  `grep -o url= site/dist/signal/index.html` → url=/ ; CUTOVER.md step 3 deletes `signal` and `.github/workflows/hugo.yaml` (the only workflow building it);
+  `npm run build` → exit 0, privacy scan clean; `npm run parity` → missing 0, broken 0.
