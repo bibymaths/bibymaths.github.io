@@ -38,9 +38,9 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.5a Conferences "Boarding passes" (built with the CBC 3.0 entry, D-27; the empty state is in the code but not live, since the data now has an entry)
 - [ ] P3.5b Talks & posters "Gallery"
 - [ ] P3.6 Blog list "Lab notebook", feeds
-- [ ] P3.6b Blog post "Article" layout — blocked on D-U22 (ask before building)
+- [ ] P3.6b Blog post "Article" layout (D-U22 decided, D-28: existing site look; show before commit)
 - [ ] P3.7a About "Editorial"
-- [ ] P3.7b CV "Timeline" (data/cv.yaml)
+- [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
 - [ ] P3.7c Gallery, BioBaes (kept as ported)
 - [ ] P3.8 Search (Pagefind)
 - [ ] P3.9 Social cards
@@ -71,12 +71,12 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 
 ## Pending user decisions
 Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blocks cutover" where true.
-- [ ] D-U1 /signal sub-site: keep archived copy, port as one page, or retire with redirect (blocks cutover)
-- [ ] D-U2 Large files (≈180 MB in static/): keep in git, Git LFS, Zenodo, or Release assets (blocks cutover)
-- [ ] D-U3 Keep the X (x.com/shadytoyou) link in the header/footer?
-- [ ] D-U4 Hugo tag/category pages: rebuild them, or redirect to /blog/
+- [x] D-U1 (decided 2026-11-25, D-28: retire; pages redirect to /, the rest approved drops; done in P6.2/P7) /signal sub-site: keep archived copy, port as one page, or retire with redirect (blocks cutover)
+- [x] D-U2 (decided 2026-11-25, D-28: keep in git; LFS is not zero-effort) Large files (≈180 MB in static/): keep in git, Git LFS, Zenodo, or Release assets (blocks cutover)
+- [x] D-U3 (decided 2026-11-25, D-28: keep) Keep the X (x.com/shadytoyou) link in the header/footer?
+- [x] D-U4 (decided 2026-11-25, D-28: pages redirect to /blog/, feeds generated at their paths; done in P3.6) Hugo tag/category pages: rebuild them, or redirect to /blog/
 - [ ] D-U5 Optional extras (Phase 5): which, if any
-- [ ] D-U6 Private projects on the map: hidden (default), or label-only unlinked circles
+- [x] D-U6 (decided 2026-11-25, D-28: hidden) Private projects on the map: hidden (default), or label-only unlinked circles
 - [ ] D-U7 Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
 - [x] D-U8 (decided 2026-11-25: keep P1.2 open, do P1.3 now, close P1.2 with a full validation_parity.py run right after P1.4) Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
 - [x] D-U9 (decided 2026-11-25: yes to all three — (a) mask the name, done; (b) D-14 approved; (c) @astrojs/markdown-satteri approved) Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
@@ -92,8 +92,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U19 (decided 2026-11-25, D-24: every page keeps the light/dark toggle; colour tokens stay) Dark pages: PAGE-DESIGNS makes the Software map and the Blog list dark pages, with new light-page colours (ground #F3F4F1, ink #15171A, muted #4A4E55, line #D9DAD4). The site has a light/dark toggle (approved in P2.4). Should those two pages always be dark regardless of the toggle, or follow the toggle with dark as their look? Replace the P2.1 colour tokens with the PAGE-DESIGNS values (AA re-checked) — yes/no?
 - [x] D-U20 (decided 2026-11-25, D-24: fonts stay as they are; no Newsreader) Fonts: PAGE-DESIGNS wants four self-hosted families site-wide: Space Grotesk, Inter, JetBrains Mono and **Newsreader** (new). The first three are already installed as @fontsource-variable 5.3.0, used on the software pages only (D-23). OK to install Newsreader (@fontsource-variable/newsreader or @fontsource/newsreader) and load all four on every page? Keep the variable packages, or switch to static @fontsource/* weights as the spec names?
 - [x] D-U21 (decided 2026-11-25, D-24: committed /projects/ catalogue and its anchors stay) /projects/ redesign (PAGE-DESIGNS "Dossier spreads") replaces the committed P3.1 catalogue, including the D-19 project cards on that page. Hugo's theme anchors (e.g. /projects/#dynamic-signalling--regulatory-systems) would disappear; fragments cannot be redirected. Accept losing them, or keep a theme anchor per table section?
-- [ ] D-U22 Blog post "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C): confirm before P3.6b is built (requested by PAGE-DESIGNS and by the user).
-- [ ] D-U23 data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
+- [x] D-U22 (decided 2026-11-25, D-28: build it in the site's existing look; show before commit) Blog post "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C): confirm before P3.6b is built (requested by PAGE-DESIGNS and by the user).
+- [ ] D-U23 (deferred, D-28: the user gives the full CV details after the whole website is approved; P3.7b waits) data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
 - [ ] D-U24 Draft labels in PAGE-DESIGNS.md, which need the user's OK before cutover (blocks cutover):
   - /projects/ H1 "Two deep dives, N more projects";
   - /publications/ H1 "References";
@@ -101,10 +101,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /conferences/ empty-state heading "Upcoming meetings appear here once participation is confirmed.";
   - /blog/ prompt line "~/blog $ ls -lt";
   - /blog/ H1 "Lab notebook";
-  - /presentations/ H1 "Gallery".
-- [ ] D-U25 Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
-- [ ] D-U26 /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
-- [ ] D-U27 /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
+  - /presentations/ H1 "Gallery";
+  - /publications/ entry link "Details" (D-U27).
+- [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
+- [x] D-U26 (decided 2026-11-25, D-28: yes, add them back) /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
+- [x] D-U27 (decided 2026-11-25, D-28: add a separate internal link) /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -353,3 +354,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome (conf-check.mjs) → ALL PASS: JS and no-JS × 360/768/1280 × light/dark: pass #cbc-2026 complete, no empty state, "Poster PDF after the conference" not a link, Official site → https://ibdc.dbt.gov.in/cbc/, notes hidden, no overflow; /conferences/#cbc-2026 lands on the pass; write-up line → /conferences/#cbc-2026; keyboard reaches "Official site" with a focus ring;
   fixed during the task: venue and the "Poster PDF after the conference" note ran into the preceding text (separators added).
 
+2026-11-25 · Decisions D-U1–D-U27 answered · docs/migration/DECISIONS.md (D-28), docs/migration/PLAN.md (P3.6b unblocked, P3.7b waits), docs/migration/PROGRESS.md · user answers quoted in D-28; decided D-U1, D-U2, D-U3, D-U4, D-U6, D-U22, D-U25, D-U26, D-U27; deferred D-U23; affiliation recorded as a confirmed fact; still open D-U5, D-U7, D-U12, D-U15, D-U24 ("Details" added to D-U24).
+2026-11-25 · P3.4 follow-up (D-U26, D-U27) · site/src/lib/outputs.ts (new: `outputResources`, `privateProjectIds`, shared), site/src/components/content/OutputDetail.astro (uses it; output unchanged), site/src/components/catalog/OutputCatalog.astro (links row: "Details" → canonical page, then PDF/Code/Data/Documentation/PyPI when present) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 47 files, no leakage patterns found;
+  rendered links: masters-thesis [Details]; tirzepatide [Details, Code]; phoskintime-software [Code, Documentation, PyPI] (no canonical page, as in Hugo); prostate [Details] = Hugo's list links (output-actions.html) minus DOI, which stays in the meta column; detail page links unchanged (tirzepatide: DOI, Code);
+  headless Chrome (pub-check.mjs) → ALL PASS: JS and no-JS × 360/768/1280 × light/dark, every link ≥ 44 px tall, no overflow, links stay visible in the BibTeX view;
+  `text_parity.py` /publications/ → 0.467 (unchanged), tirzepatide detail 0.972 (unchanged); `npm run parity` → present 81 · redirected 4 · dropped 1 · missing 118 (unchanged).

@@ -363,3 +363,37 @@ thumbnails (D-U25).
 - Home "Latest" is unchanged (no conference entries).
 - `/conferences/page/1/` → `/conferences/` (pagination alias).
 
+
+## D-28 Answers to the pending decisions — user decision (2026-11-25)
+The user's words are quoted; the line after each quote is how it is carried out.
+- **D-U1 /signal** — "Remove /signal." Retired, implemented in P6.2/P7: the `/signal/` HTML pages redirect to `/`;
+  its assets, feeds, `index.json` and `404.html` become approved drops citing D-28. The Hugo `signal/` source is
+  removed at cutover (Hugo paths are read-only until then).
+- **D-U2 large files** — "Keep large files in or if I don't need to do anything, on Git LFS." Kept in git, as
+  they are now. Git LFS is not zero-effort: git-lfs is not installed here, moving files already in history
+  needs a history rewrite (rule 7 forbids it), and every CI checkout would count against the LFS bandwidth
+  quota. P6.1 only reports sizes; no moves.
+- **D-U3 X link** — "Yes, keep the X link." Stays in the header and footer.
+- **D-U4 tags/categories** — "Redirect hugo tag & category pages to blog if needed." In P3.6: the HTML pages
+  under `/tags/` and `/categories/` (incl. `page/1/`) redirect to `/blog/`. Their `index.xml` feeds cannot be
+  redirected by a static meta refresh, so they are generated at the same paths (RSS of the matching posts),
+  so no URL is dropped.
+- **D-U6 private projects on the map** — "D-U6 is fine." Hidden (the default).
+- **D-U22 blog article layout** — "Write article layout matching the website built until now." P3.6b is
+  unblocked. It uses the PAGE-DESIGNS "Article" structure in the site's existing look (P2.1 tokens, current
+  fonts, light/dark toggle; D-24), and is shown to the user before it is committed.
+- **D-U23 data/cv.yaml** — "I will give the agent full details on my CV for cv.yaml, later after full website
+  built approved." P3.7b waits for those details; `content/portfolio/_index.md` stays the source until then.
+- **D-U25 poster thumbnails** — "poster thumbnails with pdftoppm, yes." Generated once in P3.5b
+  (`/usr/bin/pdftoppm` is installed) and committed.
+- **D-U26 /publications/ list links** — "Yes, to D-U26." Each list entry shows the resource links Hugo's
+  list had (PDF, Code, Data, Documentation, PyPI when present; DOI stays in the meta column), with the same
+  privacy guard as the detail page.
+- **D-U27 /publications/ page link** — "Add internal link to entries in /publications/." Each entry with a
+  `canonical` page gets a separate "Details" link, visible in both the Text and BibTeX views. "Details" is a
+  draft label (added to D-U24).
+- **Affiliation (confirmed fact, rule 2)** — "My affliation was with FU Berlin, & HU Berlin until 10th March
+  2025, to be precise." Recorded only; not yet used on any page. This does not answer the three D-U15
+  questions, which stay open.
+- Still open: D-U5 (the user asked for the list of Phase 5 extras), D-U7 (asked which URLs), D-U12 (asked
+  which statistics), D-U15, D-U24.

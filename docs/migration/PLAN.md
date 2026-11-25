@@ -203,7 +203,7 @@ Pages with no section in PAGE-DESIGNS.md keep their current porting.
     `python3 migration/tools/head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` passes.
 - **P3.6b** Blog post pages `/blog/<slug>/` and `/posts/<slug>/`: the "Article" layout in PAGE-DESIGNS.md
   "Blog" (contents rail, 720 px serif article, right rail, decorative progress bar with JS only).
-  **Blocked on D-U22**: ask the user before building this layout.
+  D-U22 decided (D-28): the PAGE-DESIGNS structure in the site's existing look; shown to the user before commit.
 - **P3.7a** `/about/`: PAGE-DESIGNS.md "About `/about/`: Editorial".
   - Sticky portrait column; "Reproducibility is part of the method" stays an `<h2>`, styled as a pull
     quote.
@@ -211,7 +211,8 @@ Pages with no section in PAGE-DESIGNS.md keep their current porting.
   - "Beyond research" and "Collaboration" verbatim.
 - **P3.7b** `/portfolio/`: PAGE-DESIGNS.md "CV `/portfolio/`: Timeline".
   - New additive `data/cv.yaml` plus a schema, filled verbatim from `content/portfolio/_index.md`. The
-    markdown stays the source until the user approves the YAML (D-U23).
+    markdown stays the source until the user approves the YAML (D-U23). Waits for the user's full CV details,
+    which they give after the whole website is approved (D-28).
   - `SITE.cvUpdated`; kind filter chips; timeline; then "Research profile", "Selected outputs" and
     "Technical competencies" verbatim.
 - **P3.7c** `/gallery/`, `/biobaes/`: no section in PAGE-DESIGNS.md, so they keep their current porting.
