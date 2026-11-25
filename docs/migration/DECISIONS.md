@@ -300,3 +300,19 @@ over PAGE-DESIGNS.md:
 Still open: the draft labels (D-U24), the blog post layout (D-U22), cv.yaml approval (D-U23), poster
 thumbnails (D-U25).
 
+## D-25 Home "Latest" feed rules — accepted (2026-11-25, P3.H)
+- Sources: published blog posts (incl. legacy /posts/) and all entries of `data/outputs.yaml`. At most 5,
+  newest first. Outputs carry only a year, so within a year dated posts come first and outputs follow in
+  their data order. No month is ever assumed. Code: `src/lib/latest.ts`.
+- Date column: `YYYY-MM-DD` for posts, `YYYY` for outputs. Kind column: "Post" for posts. For outputs,
+  `OUTPUT_KIND_OF` (taxonomy.ts) maps `type` to Article / Thesis / Model / Software; an unknown type fails
+  the build with a message saying where to add it.
+- Description, one line with an ellipsis: the post's `description`, else its automatic summary
+  (`plainSummary`, as Hugo); for outputs, the description of the publication page with that `output_id`,
+  else the linked project's `summary`.
+- Link: the post's path; for outputs `canonical`, else the project's `detail_url`, else doi.org / docs /
+  code (PhosKinTime software → /research/phoskintime/).
+- Kind colour tokens `--kind-article/thesis/model/software` in tokens.css (PAGE-DESIGNS values for light;
+  lighter variants for dark), ≥ 5.58:1 on bg and surface in both themes; "Post" uses `--color-muted`.
+- "All publications & outputs →" links to /publications/ (built in P3.4).
+

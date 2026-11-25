@@ -97,3 +97,18 @@ export const LINE_TOKEN: Record<ResearchTag, string> = {
   Workflow: '--line-wf',
 };
 
+/** Output kinds (PAGE-DESIGNS "Global"), mapped from `type` in data/outputs.yaml; colours in tokens.css. */
+export const OUTPUT_KIND_OF: Record<string, 'Article' | 'Thesis' | 'Model' | 'Software'> = {
+  'Peer-reviewed publication': 'Article',
+  Thesis: 'Thesis',
+  'Model / Zenodo output': 'Model',
+  'Research software': 'Software',
+};
+export const KIND_TOKEN: Record<string, string> = {
+  Article: '--kind-article',
+  Thesis: '--kind-thesis',
+  Model: '--kind-model',
+  Software: '--kind-software',
+  Post: '--color-muted',
+};
+

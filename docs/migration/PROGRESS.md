@@ -28,7 +28,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 ## Phase 3 — Pages and shortcodes
 Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and a no-JS check.
 - [x] P3.0 Global styles — not needed (D-24: header, footer, fonts, tokens, toggle stay)
-- [ ] P3.H Home: keep the D-19 home, add the "Latest" feed (D-24)
+- [x] P3.H Home: keep the D-19 home, add the "Latest" feed (D-24)
 - [x] P3.1 /projects/ catalogue and earlier work (theme-grouped cards; earlier-work stays)
 - [x] P3.1b /projects/ "Dossier spreads" — not built (D-24: committed catalogue and anchors stay)
 - [x] P3.2 /research/<id>/ write-ups (no PAGE-DESIGNS section; kept)
@@ -324,4 +324,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-25 · Plan update for PAGE-DESIGNS.md (not committed: shown to the user first) · docs/migration/PLAN.md (Phase 3 rewritten: every task points to its PAGE-DESIGNS section; text parity, URL parity and no-JS check for every page; new tasks P3.0, P3.H, P3.1b, P3.5a/b, P3.6b, P3.7a/b/c), docs/migration/PROGRESS.md (Phase 3 list; D-U16–D-U25) · user: "Read docs/migration/PAGE-DESIGNS.md … show me the updated plan first". PAGE-DESIGNS.md is untracked (written by the user). Conflicts with earlier decisions (D-19, D-U13, D-21, D-U10, the theme toggle, D-23 fonts, P3.1) are listed as D-U16–D-U21, not decided.
 2026-11-25 · PAGE-DESIGNS decisions · docs/migration/DECISIONS.md (D-24), docs/migration/PLAN.md (P3.0 and P3.1b not needed; P3.H = D-19 home + Latest feed; toggle on every page), docs/migration/PROGRESS.md (D-U16–D-U21 decided) · user: "Home remains the same, but with Latest feed displaying. Header remains the same. Footer & Impressum remains the same. All pages have dark/light toggle. Keep the existing fonts as they are right now. Comitted catalogue remains the same, anchors remains the same." Colour tokens kept as in P2.1 as well (recorded in D-24). Still open: D-U22, D-U23, D-U24, D-U25.
 2026-11-25 · P3.3b committed · user: "commit." (approval after review round 1) · final `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found; `npm run parity` → present 76 · redirected 3 · dropped (approved) 1 · missing 124 (later tasks), /software/index/ present as a required added URL.
+2026-11-25 · P3.H · site/src/components/home/LatestFeed.astro (new), site/src/lib/latest.ts (new), site/src/lib/taxonomy.ts (OUTPUT_KIND_OF, KIND_TOKEN), site/src/styles/tokens.css (--kind-* light/dark), site/src/pages/index.astro (feed below the hero), docs/migration/DECISIONS.md (D-25) ·
+  kind colours (python WCAG): light article 5.58/6.09, thesis 8.40/9.16, model 6.65/7.26, software 7.25/7.91; dark 8.31/7.60, 9.51/8.69, 9.02/8.25, 9.61/8.78 (bg/surface);
+  rendered feed: 2026-10-05 Post "Following the Funding Graph…" → /blog/funding-collaboration-networks/; 2025-08-13 Post "Indian Struggle for Independence" → /posts/indian-struggle/; 2025 Thesis → /publications/mishra-2025-masters-thesis/; 2025 Model → /publications/mishra-koenig-2025-tirzepatide/; 2025 Software "PhosKinTime" → /research/phoskintime/ (2019 article is 6th, not shown);
+  `text_parity.py` / → "Only in NEW" is exactly the Latest feed (heading, 5 rows, "All publications & outputs"); the rest of the home is unchanged (D-19);
+  `head_parity.py /` → 0 MISSING/DIFF; `npm run parity` → no new gaps (present 76 · redirected 3 · dropped 1 · missing 124); /publications/ (link target) → P3.4;
+  headless Chrome: JS and no-JS × 360/768/1280 × light/dark → 12 PASS (5 rows, no overflow, one-line descriptions); keyboard suite → ALL PASS; date/kind aligned with the title's first line (≤ 1 px);
+  fixed during the task: date and kind ran together in text ("2026-10-05Post"), now separated; date/kind aligned with the title's last line on two-line titles (inline-block baseline), now the first;
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found.
 

@@ -3,9 +3,11 @@
  * Home page. Ported from layouts/index.html (P2.3), then reduced at the user's request in P2.4
  * (D-19): the hero only, with one row of links for profiles, contact and the CV. The research
  * sections and project cards live on their own pages (/projects/, /software/, …).
+ * P3.H (D-24): plus the "Latest" feed from PAGE-DESIGNS "Home".
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
+import LatestFeed from '../components/home/LatestFeed.astro';
 
 const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
 ---
@@ -25,6 +27,8 @@ const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
       <a href={SITE.cvPath}>CV <span aria-hidden="true">↗</span></a>
     </nav>
   </section>
+
+  <LatestFeed />
 </BaseLayout>
 
 <style>
