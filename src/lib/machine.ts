@@ -20,10 +20,12 @@ import { plainSummary } from './format';
 
 export const abs = (path: string) => new URL(path, SITE.url).href;
 const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
+/** now as ISO 8601 to the second (no decimal point: the CV privacy scan rejects some short decimal strings, D-84) */
+export const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 /** {generated, count, items} — the envelope of every /api/*.json file */
 export function envelope<T>(items: T[]) {
-  return { generated: new Date().toISOString(), count: items.length, items };
+  return { generated: isoNow(), count: items.length, items };
 }
 
 async function privateProjects(): Promise<Set<string>> {

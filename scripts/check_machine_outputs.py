@@ -179,12 +179,22 @@ def check_urls(dist: Path, problems: list[str]) -> str:
     return f"URLs: {len(urls)} absolute site URLs resolve in dist/ (fragments to ids); {len(skipped)} project documentation sites skipped"
 
 
+def check_timestamps(dist: Path, problems: list[str]) -> str:
+    """No sub-second timestamps: a decimal such as "12.3" in a build time can match a CV forbidden string by chance
+    and fail the deploy's privacy scan (D-84). Timestamps are written to the second."""
+    files = [dist / p for p in OUTPUTS] + [dist / "api" / f"{n}.json" for n in API]
+    for f in files:
+        if re.search(r"\d{2}:\d{2}:\d{2}\.\d+Z", f.read_text(encoding="utf-8")):
+            problems.append(f"{f.relative_to(dist)}: a timestamp has fractions of a second (write it to the second, D-84)")
+    return "timestamps to the second"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site-dir", default=str(Path(__file__).resolve().parents[1] / "dist"))
     dist = Path(ap.parse_args().site_dir)
     problems: list[str] = []
-    notes = [f(dist, problems) for f in (check_atom, check_ics, check_bib, check_json, check_llms, check_urls)]
+    notes = [f(dist, problems) for f in (check_atom, check_ics, check_bib, check_json, check_llms, check_urls, check_timestamps)]
     if problems:
         print("Machine-readable outputs: check failed:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 1

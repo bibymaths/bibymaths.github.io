@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from './paths';
+import { isoNow } from './machine';
 
 export const REPOSITORY = 'https://github.com/bibymaths/bibymaths.github.io';
 
@@ -51,7 +52,7 @@ function compute() {
     repository: REPOSITORY,
     ...(commit && { commit, commit_url: `${REPOSITORY}/commit/${commit}` }),
     uncommitted_changes: dirty,
-    built_at: new Date().toISOString(),
+    built_at: isoNow(), // to the second, no decimal point (D-84)
     snapshots,
   };
 }
