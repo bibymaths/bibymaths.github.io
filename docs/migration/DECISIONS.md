@@ -568,3 +568,15 @@ The user's words are quoted; the line after each quote is how it is carried out.
   /pagefind/, written by the postbuild step, so search works on the built site, not in `npm run dev`.
 - Index: `<main>` only (BaseLayout's data-pagefind-body); /search/ itself is not indexed. BaseLayout gets a
   named `head` slot for page-specific head elements (the Pagefind stylesheet).
+
+## D-39 P3.9 social cards — accepted (2026-11-25)
+- `site/scripts/social_cards.py` (from the kit, run at prebuild) is checked against the Hugo-era
+  `scripts/generate_social_cards.rb`: the Ruby script, run from a scratch copy that writes to the scratchpad
+  (Hugo's static/ untouched), and the Python port produce the same 12 SVGs (whitespace-normalised).
+- Change: legacy `/posts/…` entries get no card, as in Hugo (the Ruby generator read content/blog/ only);
+  /posts/indian-struggle/ keeps site.png. Cards stay generated (gitignored), PNG via rsvg-convert.
+- Per-page selection: front-matter `image` (Hugo's first `images:` entry, D-03 import mapping), else
+  `SITE.defaultImage` (/images/social/site.png). New: if the given image file does not exist, BaseLayout warns
+  at build and falls back to site.png, so og:image / twitter:image / BlogPosting image never point to a
+  missing file.
+- The 10 CI-only card URLs of D-U7 all exist in the build; adding them to hugo.txt is still the user's D-U7.

@@ -43,7 +43,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
 - [x] P3.7c Gallery, BioBaes (kept as ported)
 - [x] P3.8 Search (Pagefind)
-- [ ] P3.9 Social cards
+- [x] P3.9 Social cards
 - [x] P3.10 Research network (svelteplot component, kept but not rendered, D-35)
 - [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
 
@@ -427,3 +427,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `head_parity.py /search/` → 0 MISSING/DIFF; `text_parity.py` /search/ → 1.000; `npm run parity` → present 115 · redirected 32 · dropped 1 · missing 56 (/search/ no longer missing);
   headless Chrome (search-check.mjs): /search/?q=phoskintime → 5 results incl. /research/phoskintime/ and its #overview sub-result, input prefilled, input background = page background, no overflow, at 360/1280 × light/dark; header box on /about/ → /search/?q=tirzepatide with 5 results; typing "gallery" → 3 results; no JS → H1, no UI, noscript message; "Built with Astro" (footer) → 0 results. "Back to top" and "Skip to content" returned 1 result each: a python scan of every indexed <main> finds neither phrase, only the separate words ("back", "top") in two posts and /software/index/ — Pagefind matches words, so the header and footer are not indexed;
   after the check: match highlights restyled with tokens (build re-run, rule present in dist).
+2026-11-25 · P3.9 · site/scripts/social_cards.py (no card for /posts/ entries), site/src/layouts/BaseLayout.astro (image fallback to site.png when the file is missing), docs/migration/DECISIONS.md (D-39) ·
+  Ruby vs Python: `ruby <scratch copy of scripts/generate_social_cards.rb writing to the scratchpad>` → "Generated 12 social-card SVG sources"; python compare → all 12 shared SVGs identical after whitespace normalisation; only extra in Python was blog-indian-struggle (removed: Hugo had none);
+  `npm run build` (site/) → prebuild "social_cards: 12 SVG cards", "12 PNGs rendered"; astro check 0 errors / 0 warnings; privacy scan: 103 files, no leakage patterns found;
+  og:image (python over dist): 22 built pages, every og:image target exists in dist (site.png on 12 pages, 9 section/dossier/publication cards, the funding post's figure);
+  `head_parity.py` on the 21 pages Hugo also had → og:image, twitter:image, twitter:card same on all; 0 MISSING/DIFF;
+  fallback test: temporary `image: /images/social/does-not-exist.png` on /gallery/ → build warns "[BaseLayout] /gallery/: image … not found, using /images/social/site.png" and og:image = site.png; file restored with `git checkout`, clean rebuild;
+  the 10 D-U7 card PNGs all present in dist; `npm run parity` → present 115 · redirected 32 · dropped 1 · missing 56 (unchanged).

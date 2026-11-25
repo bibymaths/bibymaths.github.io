@@ -5,6 +5,7 @@
  */
 import '../styles/global.css';
 import { SITE } from '../lib/site';
+import { resolvePublicFile } from '../lib/paths';
 import { NAV, isActive } from '../lib/nav';
 import { assertIntegrity } from '../lib/integrity';
 import { type ArticleMeta, type Crumb, blogPostingJsonLd, breadcrumbJsonLd, organizationJsonLd } from '../lib/seo';
@@ -47,14 +48,20 @@ const current = Astro.url.pathname;
 const isHome = current === '/';
 const fullTitle = isHome || title === SITE.title ? SITE.title : `${title} | ${SITE.title}`;
 const canonical = new URL(current, Astro.site).href;
-const imageUrl = new URL(image, Astro.site).href;
+// og:image / twitter:image: the page's card if its file exists, else the site card (P3.9). Social cards are
+// generated into public/images/social/ at prebuild; other images come from public/ (or Hugo's static/ and
+// assets/ through sync_static.py before cutover).
+const imageExists = /^https?:\/\//.test(image) || resolvePublicFile(image) !== null;
+if (!imageExists) console.warn(`[BaseLayout] ${Astro.url.pathname}: image ${image} not found, using ${SITE.defaultImage}`);
+const cardImage = imageExists ? image : SITE.defaultImage;
+const imageUrl = new URL(cardImage, Astro.site).href;
 // Hugo used the plain page title for og:title / twitter:title, and the site name on home.
 const socialTitle = isHome ? SITE.title : title;
 const articleModified = article?.modified ?? article?.published;
 const keywords = isHome ? SITE.keywords : (article?.keywords ?? []);
 const structuredData = [
   ...(isHome ? [organizationJsonLd()] : [breadcrumbJsonLd(breadcrumbs ?? [{ name: title, path: current }])]),
-  ...(article ? [blogPostingJsonLd({ title, description, path: current, image, article })] : []),
+  ...(article ? [blogPostingJsonLd({ title, description, path: current, image: cardImage, article })] : []),
   ...(jsonLd ? [jsonLd] : []),
 ];
 ---

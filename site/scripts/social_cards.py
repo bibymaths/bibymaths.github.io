@@ -3,7 +3,7 @@
 
 Cards come from:
   - data/social_cards.yaml            (static cards: site, sections, dossiers, publications)
-  - src/content/blog/*/index.md(x)    (published posts → slug "blog-<folder>")
+  - src/content/blog/*/index.md(x)    (published posts under /blog/ → slug "blog-<folder>"; not /posts/)
   - data/conferences.yaml             (→ slug "conference-<id>")
 SVGs are written to public/images/social/<slug>.svg; with --png each is rendered to PNG
 with rsvg-convert (as in the old CI). Output is gitignored and regenerated on every build.
@@ -81,6 +81,9 @@ def collect() -> list[dict]:
     for post in sorted(blog_dir.glob("*/index.md*")) if blog_dir.is_dir() else []:
         meta = front_matter(post)
         if meta.get("draft"):
+            continue
+        # legacy /posts/… entries had no card in Hugo (the Ruby generator read content/blog/ only); they use site.png
+        if str(meta.get("path") or "").startswith("/posts/"):
             continue
         cards.append({
             "slug": f"blog-{post.parent.name}",
