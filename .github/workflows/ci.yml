@@ -1,0 +1,70 @@
+# Checks every pull request into main (user, 2026-11-26, D-82). Never deploys. Its job "Build and check" is a
+# required status check of the main branch protection, so a pull request can only be merged when it passes.
+# The same build as .github/workflows/deploy.yml, minus deploying and minus collecting fresh download statistics
+# (the PR builds from the committed data/metrics.json). Links: internal only (offline); external links are checked
+# by the deploy, so a slow third-party site cannot block a merge.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Gitleaks scans the history; the "added" dates (src/lib/added.ts) read it
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          python3 -m pip install -r scripts/requirements.txt
+          python3 -m pip install -r scripts/requirements-metrics.txt
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - run: npm ci
+
+      - name: Build (cards, astro check, build, Pagefind, privacy scan, output checks)
+        run: npm run build
+        env:
+          # one string per line; the CV forbidden-string check is skipped when the secret is not set (D-44)
+          CV_FORBIDDEN: ${{ secrets.CV_FORBIDDEN }}
+
+      - name: Scan repository with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline
+            --root-dir '${{ github.workspace }}/dist'
+            --index-files index.html
+            --no-progress
+            'dist/**/*.html'
+          fail: true

@@ -1178,3 +1178,13 @@ The user's list before merging PR #4, with the answers to the follow-up question
   deploy), built_at, and the generated_at of the GitHub, Zotero, container-image and download-statistics snapshots.
   Published as "source" in /api/index.json and a "Source" section in /llms.txt; scripts/check_machine_outputs.py
   requires a full commit id and build time in index.json.
+
+## D-82 Branch protection for main — user decision (2026-11-26)
+- User: "Add main branch protection rules"; chose "PRs + checks, admin may bypass". Applied with the GitHub API
+  (classic branch protection on main): pull request required before merging (0 approvals: a sole maintainer cannot
+  approve their own PR); required status check "Build and check", branch up to date before merging; review
+  conversations must be resolved; force pushes and deletion blocked (as before); not enforced for admins, so the
+  owner can still push directly in an emergency.
+- New .github/workflows/ci.yml (job "Build and check", on pull requests into main): tests, npm ci, the full build with
+  the CV_FORBIDDEN secret (cards, astro check, Pagefind, privacy scan, output checks), Gitleaks, internal link check
+  (offline). It never deploys and does not collect fresh statistics; external links stay with the deploy.
