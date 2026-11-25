@@ -9,7 +9,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 ## Phase 0 — Groundwork
 - [x] P0.1 Branch and baseline record
 - [x] P0.2 Hugo baseline build and URL inventory
-- [ ] P0.3 Scaffold Astro in site/
+- [x] P0.3 Scaffold Astro in site/
 - [ ] P0.4 Install the kit's site template
 - [ ] P0.5 CI on the branch (USER pushes)
 
@@ -84,3 +84,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `python3 migration/tools/url_parity.py inventory migration/baseline migration/urls/hugo.txt` → 204 URLs: page 65, feed/sitemap 32 (30 index.xml feeds + /sitemap.xml + /signal/sitemap.xml), file 105, html-file 2 (/404.html, /signal/404.html); 50 of the 204 are under /signal/;
   `LC_ALL=C sort -c migration/urls/hugo.txt` → sorted.
   Notes: no root /robots.txt in the Hugo build (only /signal/robots.txt). CI-only URLs are not in the inventory, see D-U7.
+2026-11-25 · P0.3 · site/ (create-astro minimal scaffold, astro.config.mjs, svelte.config.js, tsconfig.json, .nvmrc, package.json, package-lock.json, src/pages/index.astro, public/), docs/migration/DECISIONS.md (D-03) ·
+  `node --version` → v26.3.1 (Node 26 active LTS since 2026-10-28; Node 22 was maintenance-only, so the user installed 26); `site/.nvmrc` → 26;
+  `npm create astro@latest -- --help` checked first (create-astro 5.3.2, no TS flag; minimal template tsconfig extends astro/tsconfigs/strict);
+  `npm create astro@latest -- site --template minimal --install --no-git --no-ai --skip-houston --yes` → OK;
+  `npx astro add svelte mdx sitemap --yes` → OK (also added required peer @astrojs/markdown-satteri, recorded in D-03);
+  `npm install yaml @observablehq/plot svelteplot @astrojs/rss` and `npm install -D pagefind @astrojs/check typescript` → 0 vulnerabilities;
+  `npm run build` (inside site/) → exit 0, 1 page built; one warning: sitemap skipped because `site` is not set (fixed by the kit's astro.config.mjs in P0.4);
+  `npx astro check` → 0 errors, 0 warnings, 0 hints.

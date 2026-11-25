@@ -18,20 +18,33 @@ Hugo's `public/` is its output folder, but Astro's `public/` is an input folder,
 cannot share a root. Working in `site/` keeps the live site deployable from `main` throughout. At
 cutover, `site/` moves to the repo root.
 
-## D-03 Dependency versions — to be filled at P0.3
+## D-03 Dependency versions — recorded at P0.3 (2026-11-25)
+Scaffolded with `create-astro` 5.3.2 (`--template minimal --install --no-git --no-ai`); the
+template's `tsconfig.json` extends `astro/tsconfigs/strict`. Integrations added with
+`npx astro add svelte mdx sitemap`. Versions below are the resolved versions from
+`site/package-lock.json`.
+
 | Package | Purpose | Resolved version (from package-lock.json) |
 |---|---|---|
-| astro | framework | |
-| @astrojs/svelte, svelte | islands | |
-| @astrojs/mdx | components in Markdown | |
-| @astrojs/sitemap | sitemap | |
-| @astrojs/rss | feeds | |
-| @astrojs/check, typescript | type checking | |
-| yaml | YAML parser for data/ collections | |
-| svelteplot | software map (primary) | |
-| @observablehq/plot | software map (reference/fallback) | |
-| pagefind | search index | |
-Node LTS major (site/.nvmrc): ___
+| astro | framework | 7.4.13 |
+| @astrojs/svelte, svelte | islands | 9.1.6, 5.59.1 |
+| @astrojs/mdx | components in Markdown | 8.1.6 |
+| @astrojs/markdown-satteri | Markdown processor; required peer of @astrojs/mdx 8 (see note) | 0.4.10 |
+| @astrojs/sitemap | sitemap | 3.7.6 |
+| @astrojs/rss | feeds | 4.0.19 |
+| @astrojs/check, typescript | type checking (dev) | 0.9.12, 6.0.3 |
+| yaml | YAML parser for data/ collections | 2.9.1 |
+| svelteplot | software map (primary) | 0.14.2 |
+| @observablehq/plot | software map (reference/fallback) | 0.6.19 |
+| pagefind | search index (dev) | 1.6.0 |
+Node LTS major (site/.nvmrc): 26 (active LTS since 2026-10-28 per nodejs/Release schedule.json;
+local v26.3.1, npm 11.16.0). The user installed Node 26 because the earlier local Node 22 was
+maintenance-only.
+
+Note: `@astrojs/markdown-satteri` is not on the plan's list. `npx astro add mdx` added it as a
+direct dependency because `@astrojs/mdx@8.1.6` declares it as a required (non-optional) peer, and
+`astro@7.4.13` already depends on it, so it is installed whether or not it is listed. No other
+package was added.
 
 ## D-04 `data/*.yaml` stays the single source of truth, shared during migration — accepted
 The Astro collections read `../data/*.yaml` through `src/lib/paths.ts`, which finds the repository
