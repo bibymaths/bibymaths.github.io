@@ -1006,3 +1006,12 @@ The user's words are quoted; the line after each quote is how it is carried out.
   shows (chart type, variables, printed labels and numbers). talks/build_decks.py uses an entry as the slide's heading and
   alt text when pdftotext finds no title (and refuses an entry for a slide that has text); `--check` fails while any slide
   has only "Slide N of M". talks/README.md says so.
+
+## D-69 P6.3 remaining content questions — user decisions (2026-11-26)
+- D-U24 draft labels: "Approve all as they are". The labels listed under D-U24 stay as worded. Noted when asking:
+  /projects/ H1 is now "Research" (the "Two deep dives" draft went with the Research section, D-65), and the
+  /conferences/ empty-state line is in the code but not shown while upcoming meetings exist.
+- D-U37 map dates: "Use the CV start dates". data/projects.yaml gets the optional field `started` (additive; Hugo
+  builds with it): phoskintime "2024-05" (Master's thesis, May 2024 – Apr 2025 in data/cv.yaml) and tirzepatide-pbpk
+  "2025-01" (research internship, Jan–Mar 2025). The map now uses dateSource "started" for both.
+- D-U38 gallery photos: "Keep the originals". No change.

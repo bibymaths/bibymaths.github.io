@@ -12,6 +12,7 @@
   featured: true
   order: 1
   id: phoskintime
+  started: "2024-05"  # D-U37: when the work began (data/cv.yaml), not the repository date
   research_tags:
   - ODE/PDE
   - Optimization
@@ -60,6 +61,7 @@
   featured: true
   order: 4
   id: tirzepatide-pbpk
+  started: "2025-01"  # D-U37: when the work began (data/cv.yaml), not the repository date
   research_tags:
   - ODE/PDE
   - Optimization

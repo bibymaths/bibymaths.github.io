@@ -70,7 +70,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 ## Phase 6 — Repository slimming and leftovers
 - [x] P6.1 Large-file report and options — migration/reports/large-files.md; D-U2 stands, nothing moved
 - [x] P6.2 /signal options — decided "retire" (D-U1, D-28); checked in place
-- [ ] P6.3 Remaining content questions
+- [x] P6.3 Remaining content questions — D-U24, D-U37, D-U38 decided (D-69); no open user decisions left
 
 ## Phase 7 — Cutover
 - [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
@@ -100,7 +100,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U21 (decided 2026-11-25, D-24: committed /projects/ catalogue and its anchors stay) /projects/ redesign (PAGE-DESIGNS "Dossier spreads") replaces the committed P3.1 catalogue, including the D-19 project cards on that page. Hugo's theme anchors (e.g. /projects/#dynamic-signalling--regulatory-systems) would disappear; fragments cannot be redirected. Accept losing them, or keep a theme anchor per table section?
 - [x] D-U22 (decided 2026-11-25, D-28: build it in the site's existing look; show before commit) Blog post "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C): confirm before P3.6b is built (requested by PAGE-DESIGNS and by the user).
 - [x] D-U23 (settled 2026-11-25, D-40: the user supplied the CV details as docs/migration/CV-CONTEXT.md and approved the build with "commit"; was deferred, D-28: the user gives the full CV details after the whole website is approved; P3.7b waits) data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
-- [ ] D-U24 Draft labels in PAGE-DESIGNS.md, which need the user's OK before cutover (blocks cutover):
+- [x] D-U24 (decided 2026-11-26, D-69: approve all as they are) Draft labels in PAGE-DESIGNS.md, which need the user's OK before cutover (blocks cutover):
   - /projects/ H1 "Two deep dives, N more projects";
   - /publications/ H1 "References";
   - /conferences/ H1 "Boarding passes";
@@ -125,8 +125,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U34 (decided 2026-11-25, D-47: rewrite again; run by the user, verified) (3rd P3.11 privacy audit) Unpushed history still holds protected repo #1 in its title form (commits cba68b4, 98ca40e) and forbidden string #8 (9c878d0); the current tree is clean. Second rewrite of the unpushed range (as D-45), or accept? (The title is already public in pushed files on main and in pushed origin/astro-migration history.)
 - [x] D-U35 (decided 2026-11-25, D-48: add KinOpt, curvefit-stats, neuralopt, noisecov; KinOpt started 2024-05; keep the fork) (P4.1) Candidate repos from the snapshot (public, non-fork, not in data/projects.yaml): IFA-2022 (archived), bibymaths (profile README), poster_nscb16 (archived), python_snippets (archived), Clinical-Trials-Stats-R (archived), CasTuner (archived), arata2026 (archived), KinOpt, curvefit-stats, neuralopt, tumor-multiome, noisecov. Which to add with /add-project (none by default)? Optional `started: YYYY-MM` for projects whose repo was created long after the work began. Note: tirzepatide-pbpk's `repo` is the fork bibymaths/tirzepatide-model (upstream matthiaskoenig/tirzepatide-model), so its numbers are the fork's.
 - [x] D-U36 (decided 2026-11-25, D-50: compact layout "1 + 2", approved after the comparison) (P4.1) With 25 tagged projects the /software/ transit map is wider than 1280 px: the "Earlier Work" columns are reached by scrolling inside the map box (44 px stop columns, P3.3b design; the page does not overflow). Keep it, or change the layout (visual decision)?
-- [ ] D-U37 (P4.3, optional) Map dates: tirzepatide-pbpk is placed at Sep 2025 (creation of your fork) and PhosKinTime at Mar 2025 (repo creation), while your CV dates the internship Jan–Mar 2025 and the thesis work May 2024 – Apr 2025. Give `started: YYYY-MM` values if you want them placed by when the work began (never guessed).
-- [ ] D-U38 Gallery photos (95 MB, 38 files, 23 over 2 MB): keep the originals (default), or re-encode them in place at the same file names/URLs (e.g. ≤ 2560 px long side, JPEG q85; saving to be measured first). History keeps the originals either way. See migration/reports/large-files.md. Does not block cutover.
+- [x] D-U37 (decided 2026-11-26, D-69: CV start dates, phoskintime 2024-05, tirzepatide-pbpk 2025-01) (P4.3, optional) Map dates: tirzepatide-pbpk is placed at Sep 2025 (creation of your fork) and PhosKinTime at Mar 2025 (repo creation), while your CV dates the internship Jan–Mar 2025 and the thesis work May 2024 – Apr 2025. Give `started: YYYY-MM` values if you want them placed by when the work began (never guessed).
+- [x] D-U38 (decided 2026-11-26, D-69: keep the originals) Gallery photos (95 MB, 38 files, 23 over 2 MB): keep the originals (default), or re-encode them in place at the same file names/URLs (e.g. ≤ 2560 px long side, JPEG q85; saving to be measured first). History keeps the originals either way. See migration/reports/large-files.md. Does not block cutover.
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -690,3 +690,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   50 /signal URLs in hugo.txt: 9 pages redirect to / (redirects.json), 41 approved drops (D-28), 0 unaccounted (script over hugo.txt, redirects.json, approved-drops.txt);
   `grep -o url= site/dist/signal/index.html` → url=/ ; CUTOVER.md step 3 deletes `signal` and `.github/workflows/hugo.yaml` (the only workflow building it);
   `npm run build` → exit 0, privacy scan clean; `npm run parity` → missing 0, broken 0.
+2026-11-26 · P6.3 remaining content questions · user answers (D-69): D-U24 "Approve all as they are", D-U37 "Use the CV start dates", D-U38 "Keep the originals" · data/projects.yaml (`started` for phoskintime 2024-05 and tirzepatide-pbpk 2025-01, additive), docs/migration/DECISIONS.md (D-69) ·
+  label check before asking (grep over site/dist): all D-U24 labels present except "Two deep dives" (gone with D-65; /projects/ H1 is "Research") and the conferences empty-state line (not rendered now);
+  `npm run build` → exit 0, 0 errors / 0 warnings, privacy scan clean; map data in dist/software/index/index.html → phoskintime started 2024-05-01, tirzepatide-pbpk started 2025-01-01;
+  `validation_parity.py` (project cases) → 3 PASS; `hugo --quiet` → builds with the new field.
