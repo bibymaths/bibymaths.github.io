@@ -7,7 +7,11 @@
 ---
 
 <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-  <span aria-hidden="true">◐</span>
+  <!-- half-filled circle drawn as SVG, so it does not depend on the font having ◐ -->
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+  </svg>
 </button>
 
 <script>
@@ -44,6 +48,8 @@
     width: 2.25rem;
     height: 2.25rem;
     cursor: pointer;
-    font-size: 1.1rem;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
   }
 </style>
