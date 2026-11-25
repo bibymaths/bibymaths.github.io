@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 6 — Repository slimming and leftovers (prepare only; the user decides)
+Current phase: 7 — Cutover (only after the user creates `.claude/cutover-approved`)
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -728,3 +728,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-26 · P6.fix-7 large-file report poster-SVG row · migration/reports/large-files.md (moving the SVGs would change the 6 links on /posters/ only; the stub PDFs link to /posters/#<id>; KiB total written as approximate) ·
   `pdfinfo -url site/public/images/posters/*.pdf` → https://bibymaths.github.io/posters/#poster-… (3); `grep -o 'href="/posters/[^"]*\.svg"' site/dist/posters/index.html` → 3 SVGs × 2 links; no other page in dist links to them;
   report only: `npm run build` → exit 0, privacy scan clean.
+2026-11-26 · Phase gate 6: PASSED (fifth run, after P6.fix-1 to P6.fix-7) · `npx astro check` 0 errors / 0 warnings / 0 hints; `npm run build` exit 0, Pagefind 19 pages, privacy scan 634 files clean; `validation_parity.py` 31 PASS · 0 FAIL; `npm run parity` present 102 · redirected 45 · dropped (approved) 57 · missing 0 · broken 0; lychee not installed locally (runs in CI); phase-reviewer PASS (every figure and options row in migration/reports/large-files.md verified against commands; no moves; /signal and P6.3 verified); privacy-auditor CLEAN; url-parity-auditor PASS. Current phase → 7. Cutover starts only via the user's /cutover.
