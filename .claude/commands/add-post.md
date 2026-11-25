@@ -6,8 +6,8 @@ argument-hint: "<title>"
 Create a blog post draft titled: `$ARGUMENTS`
 
 1. Make a slug (lowercase kebab-case) and check it is not already used in
-   `site/src/content/blog/` and does not collide with a URL in `migration/urls/hugo.txt`.
-2. Create `site/src/content/blog/<slug>/index.mdx` with this front matter:
+   `src/content/blog/` and does not collide with a legacy URL in `src/redirects.json`.
+2. Create `src/content/blog/<slug>/index.mdx` with this front matter:
 
    ```yaml
    ---

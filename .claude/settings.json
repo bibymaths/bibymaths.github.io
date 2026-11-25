@@ -9,11 +9,6 @@
       "Bash(npm view:*)",
       "Bash(npx astro:*)",
       "Bash(npx pagefind:*)",
-      "Bash(node --version)",
-      "Bash(hugo:*)",
-      "Bash(python3 migration/tools/:*)",
-      "Bash(python3 ../migration/tools/:*)",
-      "Bash(python3 site/scripts/:*)",
       "Bash(python3 scripts/:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
@@ -22,12 +17,7 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git branch:*)",
-      "Bash(git rev-parse:*)",
-      "Bash(git submodule update:*)",
-      "Bash(git ls-files:*)",
       "Bash(lychee:*)",
-      "Bash(rsvg-convert:*)",
-      "Bash(du:*)",
       "Bash(ls:*)"
     ],
     "ask": [
@@ -37,15 +27,13 @@
       "Bash(git rm:*)",
       "Bash(npm uninstall:*)",
       "Bash(rm:*)",
-      "Bash(mv:*)",
-      "Bash(touch:*)"
+      "Bash(mv:*)"
     ],
     "deny": [
       "Bash(git push:*)",
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)",
       "Bash(git rebase:*)",
-      "Bash(git submodule deinit:*)",
       "Bash(git filter-branch:*)",
       "Bash(rm -rf:*)",
       "Bash(npm publish:*)",
@@ -54,16 +42,6 @@
     ]
   },
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_status.py\""
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",

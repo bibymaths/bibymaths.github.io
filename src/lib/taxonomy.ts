@@ -1,7 +1,7 @@
 /**
  * Controlled vocabularies. These values come from data/projects.yaml and the old
  * Ruby validators (as of 2026-11). Change them only together with the data, and
- * record the change in docs/migration/DECISIONS.md.
+ * record the change in docs/DECISIONS.md.
  */
 
 export const RESEARCH_TAGS = [

@@ -20,12 +20,12 @@ description: How to port a Hugo page of bibymaths.github.io into the Astro site 
 
 | Hugo source | Astro collection / file | URL |
 |---|---|---|
-| `content/research/<id>/index.md` | `site/src/content/research/<id>/index.md(x)` | `/research/<id>/` |
-| `content/publications/<id>/index.md` | `site/src/content/publications/<id>/index.md(x)` | `/publications/<id>/` |
-| `content/blog/<slug>/index.md` | `site/src/content/blog/<slug>/index.md(x)` | `/blog/<slug>/` |
-| `content/posts/<slug>/index.md` | `site/src/content/blog/<slug>/index.md(x)` with `path: /posts/<slug>/` | `/posts/<slug>/` |
-| section `_index.md` (projects, software, publications, conferences, blog, research, portfolio, search) | `site/src/content/pages/sections/<name>.md` (intro text) + a page in `site/src/pages/` | `/<name>/` |
-| leaf pages (about, impressum, biobaes, gallery, posters, presentations, earlier work) | `site/src/content/pages/<name>.md(x)` with `path:` | path from Hugo (`url:` if set) |
+| `content/research/<id>/index.md` | `src/content/research/<id>/index.md(x)` | `/research/<id>/` |
+| `content/publications/<id>/index.md` | `src/content/publications/<id>/index.md(x)` | `/publications/<id>/` |
+| `content/blog/<slug>/index.md` | `src/content/blog/<slug>/index.md(x)` | `/blog/<slug>/` |
+| `content/posts/<slug>/index.md` | `src/content/blog/<slug>/index.md(x)` with `path: /posts/<slug>/` | `/posts/<slug>/` |
+| section `_index.md` (projects, software, publications, conferences, blog, research, portfolio, search) | `src/content/pages/sections/<name>.md` (intro text) + a page in `src/pages/` | `/<name>/` |
+| leaf pages (about, impressum, biobaes, gallery, posters, presentations, earlier work) | `src/content/pages/<name>.md(x)` with `path:` | path from Hugo (`url:` if set) |
 
 `migration/tools/import_hugo_content.py` does the raw import (Phase 1). It writes
 `hugo_source:` into the front matter so every file traces back to its origin.
@@ -45,7 +45,7 @@ description: How to port a Hugo page of bibymaths.github.io into the Astro site 
 
 ## Shortcode → component map
 
-Components live in `site/src/components/content/`. A page that uses any of them becomes `.mdx`.
+Components live in `src/components/content/`. A page that uses any of them becomes `.mdx`.
 Inside MDX, `{` and `<` in prose must be escaped. Check pages with math or code after renaming.
 
 | Hugo shortcode (params) | Uses | Astro component | Notes |
@@ -64,7 +64,7 @@ Inside MDX, `{` and `<` in prose must be escaped. Check pages with math or code 
 | `project-resources` (id) | 2 | `<ProjectResources id />` | GitHub link only if `repo_visibility: public`; docs/DOI/PyPI independent |
 | `research-workflow` (steps="a\|b\|c") | 2 | `<ResearchWorkflow steps={["a","b","c"]} />` | ordered list, numbered |
 | `research-filter` | 2 | `<ResearchFilter />` | buttons filter by `research_tags`; all cards visible without JS |
-| `project-catalog`, `software-catalog`, `output-catalog`, `conference-catalog` | 1 each | page-level components in `site/src/components/catalog/` | grouping/sorting must match the Hugo output (compare baseline HTML) |
+| `project-catalog`, `software-catalog`, `output-catalog`, `conference-catalog` | 1 each | page-level components in `src/components/catalog/` | grouping/sorting must match the Hugo output (compare baseline HTML) |
 | `research-network` | 1 | `<ResearchNetwork />` | only people/relationships in `data/research_network.yaml`; text fallback list always rendered |
 | `portfolio-photo` | 1 | `<PortfolioPhoto />` | |
 | `blog-source` | 0 (archetype) | `<BlogSource />` | uses `source` front matter |
@@ -78,7 +78,7 @@ reproduce its behaviour. The baseline HTML in `migration/baseline/` is the refer
 - Page-bundle images (next to `index.md` in Hugo, or under `assets/blog/…`) are copied next to
   the Astro page and imported relatively, so Astro optimises them.
 - Site-wide static files (`static/files`, `static/images`, `static/presentations`) are **not**
-  copied into git during migration. `site/scripts/sync_static.py` copies them into `site/public/`
+  copied into git during migration. Since cutover they live in `public/` (sync_static.py is gone)
   at prebuild (gitignored). Their URLs stay the same.
 - Never re-encode or resize a PDF.
 
@@ -97,8 +97,8 @@ Drafts are never included.
 ## Text parity check
 
 ```bash
-# from the repo root, after npm run build in site/
-python3 migration/tools/text_parity.py migration/baseline/<path>/index.html site/dist/<path>/index.html
+# from the repo root, after npm run build
+python3 migration/tools/text_parity.py migration/baseline/<path>/index.html dist/<path>/index.html
 ```
 
 It compares the visible text inside `<main>` (or `<article>`), normalised for whitespace, and

@@ -1,7 +1,7 @@
 /**
  * schema.org JSON-LD for BaseLayout, following what the Hugo site (PaperMod schema_json.html plus
  * layouts/partials/extend_head.html) emitted. Intentional differences are listed in
- * docs/migration/DECISIONS.md (D-17).
+ * docs/DECISIONS.md (D-17).
  */
 import { SITE } from './site';
 

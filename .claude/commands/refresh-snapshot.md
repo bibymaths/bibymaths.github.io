@@ -2,7 +2,7 @@
 description: Refresh the GitHub statistics snapshot that feeds the software map
 ---
 
-1. Inside `site/`, run `npm run snapshot`.
+1. At the repository root, run `npm run snapshot`.
    - Token: the script uses `GITHUB_TOKEN`, then `GH_TOKEN`, then `gh auth token`.
      If none is available, tell the user to run `gh auth login` and stop.
      Never ask the user to paste a token into the chat.

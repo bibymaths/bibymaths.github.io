@@ -20,13 +20,13 @@ third-party requests. Re-apply that patch after `quarto update` of the extension
      # conference: <id from data/conferences.yaml>   (optional: shows "Presented at …")
    ```
    `file:` (a PDF in `/presentations/`) is optional for a talk that has a deck.
-4. `python3 talks/build_decks.py` renders every deck and copies it to `site/public/presentations/`
-   (`--only <slug>` for one talk). Check it with `npm run dev` in `site/`, then commit `talks/<slug>/` and
-   `site/public/presentations/<slug>/`.
+4. `python3 talks/build_decks.py` renders every deck and copies it to `public/presentations/`
+   (`--only <slug>` for one talk). Check it with `npm run dev`, then commit `talks/<slug>/` and
+   `public/presentations/<slug>/`.
 
 ## Decks made from the old PDFs
 
-The 14 older talks were converted from their PDFs: one SVG per page (`site/public/presentations/<slug>/slides/`),
+The 14 older talks were converted from their PDFs: one SVG per page (`public/presentations/<slug>/slides/`),
 shown full-slide, with each page's text as the slide's heading and text alternative. Pages that are only an image
 (no text layer) take their text from `talks/slide-text.yaml` (written by hand, describing only what the slide shows);
 `build_decks.py --check` fails while any slide has no text alternative. Their `index.qmd` files are

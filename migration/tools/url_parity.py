@@ -8,7 +8,7 @@
       or if a redirect points to a path that does not exist in the build.
 
 URLs the user approved dropping are listed in migration/urls/approved-drops.txt, one per line:
-"<path>  <decision id> …" (the decision, e.g. D-21, must exist in docs/migration/DECISIONS.md).
+"<path>  <decision id> …" (the decision, e.g. D-21, must exist in docs/DECISIONS.md).
 They are reported as "dropped (approved)", not as missing.
 
 New URLs that did not exist in Hugo but must exist from now on are listed in
@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REPORT = REPO_ROOT / "migration" / "reports" / "url-parity.md"
 APPROVED_DROPS = REPO_ROOT / "migration" / "urls" / "approved-drops.txt"
 ADDED_URLS = REPO_ROOT / "migration" / "urls" / "added.txt"
-DECISIONS = REPO_ROOT / "docs" / "migration" / "DECISIONS.md"
+DECISIONS = REPO_ROOT / "docs" / "DECISIONS.md"  # moved from docs/migration/ at cutover step 6
 
 # Files that every static build produces in different forms; not meaningful for parity.
 IGNORE_PREFIXES = ("/pagefind/", "/_astro/", "/.well-known/")

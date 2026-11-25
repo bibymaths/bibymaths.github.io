@@ -12,11 +12,11 @@ the working procedure.
 
 ```
 data/projects.yaml ──┐
-                     ├─► site/src/lib/software.ts ─► SoftwarePoint[] ─► <SoftwareMap/> (island)
-site/src/data/       │                                               └► <SoftwareList/> (static table)
+                     ├─► src/lib/software.ts ─► SoftwarePoint[] ─► <SoftwareMap/> (island)
+src/data/       │                                               └► <SoftwareList/> (static table)
  github-snapshot.json┘
      ▲
-     └── site/scripts/fetch_github_snapshot.py  (manual: npm run snapshot; CI: weekly workflow after cutover)
+     └── scripts/fetch_github_snapshot.py  (manual: npm run snapshot; CI: weekly workflow after cutover)
 ```
 
 - The snapshot is **committed**. Builds never call GitHub.
