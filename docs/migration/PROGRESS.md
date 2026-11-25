@@ -11,7 +11,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P0.2 Hugo baseline build and URL inventory
 - [x] P0.3 Scaffold Astro in site/
 - [x] P0.4 Install the kit's site template
-- [ ] P0.5 CI on the branch (USER pushes)
+- [x] P0.5 CI on the branch (USER pushes) — green: https://github.com/bibymaths/bibymaths.github.io/actions/runs/45520923100
 
 ## Phase 1 — Content model and raw import
 - [ ] P1.1 Data collections from data/*.yaml
@@ -98,3 +98,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (inside site/) → exit 0: prebuild `sync_static: 0 copied, 64 up to date` (64 copied on the first run), `social_cards: 10 SVG cards`, `10 PNGs rendered`; `astro check` → 0 errors, 0 warnings, 3 hints; astro build → Complete, sitemap-index.xml written; postbuild Pagefind v1.6.0 → indexed 1 page; `Privacy scan: 17 files, no leakage patterns found (3 protected repositories)`.
   Remaining build warnings (11) are expected: glob-loader base dirs src/content/{pages,research,publications,blog} don't exist until P1.3; `No items found in ../data/conferences.yaml` (the file has `conferences: []`).
   The 3 `astro check` hints come from the template: ts(6385) Zod `.url()` deprecated (content.config.ts:25, lib/network.ts:21, lib/software.ts:20); left for P1.1.
+2026-11-25 · P0.5 · docs/migration/PROGRESS.md ·
+  user pushed astro-migration; run https://github.com/bibymaths/bibymaths.github.io/actions/runs/45520923100 (attempt 1);
+  `gh run view 45520923100 --json status,conclusion,headBranch,headSha,workflowName,event,jobs` → workflow "Astro site (migration CI)", event push, branch astro-migration, headSha da3d539 (= local HEAD and origin/astro-migration), status completed, conclusion success, job build success;
+  steps: Build, Social cards rendered as PNG, URL parity (report only), Internal link check, Upload migration reports → success; URL parity (enforced) → skipped (by design before Phase 3);
+  `grep -nEi "deploy|pages" .github/workflows/astro-ci.yml` → only the header comment "Builds and checks; never deploys.";
+  `npm run build` (inside site/) → exit 0, privacy scan: 17 files, no leakage patterns found.
