@@ -417,3 +417,24 @@ The user's words are quoted; the line after each quote is how it is carried out.
   committed `data/metrics.json` (D-18) with its collection date. The user can refresh it by hand with
   `scripts/update_metrics.py`. Whether `/metrics/software.json` stays as a static copy of that file depends
   on D-U7, which is still open.
+
+## D-30 Statistics are collected on every deploy (corrects D-29's D-U12 entry) — user decision (2026-11-25)
+- User: "the new deploy needs to collect the statistics on each build, I misunderstood if your local
+  builds are doing that." This replaces the D-U12 point of D-29.
+- Local builds and the migration CI (`astro-ci.yml`) do not collect. They render the committed
+  `data/metrics.json`. Collecting needs the GitHub token and network access, and the deploy is the one
+  place that publishes.
+- `migration/cutover/workflows/deploy.yml` (installed at cutover) runs the same five steps as Hugo's
+  `.github/workflows/hugo.yaml`, copied unchanged (step-by-step comparison: same): install and test the
+  metrics tools, restore the cached last-good snapshot, `update_metrics.py --github --deployed-snapshot
+  --previous …` plus `validate_metrics.py`, save the cache, and export `data/metrics.json` + `generated/stats.tex`
+  as the CV artifact. All five run before `npm run build`, so every deploy renders fresh numbers. It also
+  gets Hugo's weekly schedule (`17 3 * * 0`), so the numbers refresh without a push.
+- `/metrics/software.json` is published by the Astro build (`site/src/pages/metrics/software.json.ts`),
+  byte for byte from `data/metrics.json`, because the collector reads the live copy back as a fallback.
+  It is listed in `migration/urls/added.txt`, so parity requires it. Of the D-U7 URLs, only the 10 social
+  cards remain open.
+- Cutover: `tests/test_metrics_workflow.py` is replaced by `migration/cutover/tests/test_metrics_workflow.py`
+  (same checks, reads deploy.yml). `tests/test_metrics_hugo.py` is removed, because it needs Hugo's layouts.
+  In CUTOVER.md step 4, `site/scripts/*` now moves into the existing root `scripts/`. The old
+  `git mv site/scripts .` would have failed, because `scripts/` already exists.

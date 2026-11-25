@@ -54,8 +54,10 @@ Keep `static/` only if D-U2 says so; otherwise it is gone after step 2.
 ## 4. Move the Astro site to the repository root
 
 ```bash
-git mv site/src site/public site/scripts site/astro.config.mjs site/package.json \
+git mv site/src site/public site/astro.config.mjs site/package.json \
   site/package-lock.json site/tsconfig.json site/.nvmrc .
+# scripts/ already exists at the root (statistics collector, D-30): move the files, not the folder
+git mv site/scripts/* scripts/
 ```
 
 Move any other tracked file in `site/` (check with `git ls-files site`). Delete scaffold leftovers
@@ -73,6 +75,10 @@ git rm .github/workflows/astro-ci.yml
 cp migration/cutover/workflows/deploy.yml .github/workflows/deploy.yml
 cp migration/cutover/workflows/github-snapshot.yml .github/workflows/github-snapshot.yml
 cp migration/cutover/dependabot.yml .github/dependabot.yml
+# statistics tests (D-30): the deploy runs `unittest discover -s tests`; point the workflow test at
+# deploy.yml and drop the Hugo template test (it needs hugo.toml and layouts/, removed in step 3)
+cp migration/cutover/tests/test_metrics_workflow.py tests/test_metrics_workflow.py
+git rm tests/test_metrics_hugo.py
 ```
 
 Keep `.lychee.toml` (the deploy workflow uses it). Remove the old `--remap` list: links are checked
