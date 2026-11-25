@@ -845,3 +845,17 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Constraints carried into the tasks: removed PDF URLs need redirects or approved drops per URL group (hard rule 1; "if
   possible"); large files stay in git history (no rewrite); RenderCV, Quarto and the PDF→SVG converter are confirmed with the
   user and their versions recorded at task start (rule 8); the CV PDF only contains facts already in the site's data.
+
+## D-60 P4.7 sample review (ZOTERO-SPEC VERIFY 5) — user acknowledged (2026-11-25)
+- Gate 4 re-run (f5b6c7c) found no evidence that sample items were shown before the "publish" of D-57. This entry
+  records the review made afterwards; it does not claim an earlier one.
+- Shown to the user on 2026-11-25: 10 rows of the research-areas table on /about/, read from the built page
+  (site/dist/about/index.html, built at 2feaafb) exactly as rendered — research area, author, added (quarter),
+  institution (first author), DOI (a doi.org link). Selection: every 42nd row of the 377 in page order (rows 1, 43,
+  85, 126, 168, 210, 252, 293, 335, 377), so every area group is spread over. DOIs shown: 10.1101/2025.05.22.655515,
+  10.1093/nar/gkaf1033, 10.1093/nar/gkm902, 10.1016/j.celrep.2020.03.078, 10.1016/s0092-8674(00)81683-9,
+  10.1038/s41583-023-00740-7, 10.1109/cic.2015.7408651, 10.1016/j.bpj.2024.11.2371, 10.1007/s00204-020-02916-x,
+  10.1016/j.isci.2026.118244.
+- Raised with the user at the same time: the snapshot covers the whole Zotero library with no collection filter, so
+  items from collections the user called private may appear (as author, institution and DOI only).
+- User: "acknowledged". The snapshot stays as published (no collection filter).
