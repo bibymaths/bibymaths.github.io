@@ -44,7 +44,7 @@ maintenance-only.
 Note: `@astrojs/markdown-satteri` is not on the plan's list. `npx astro add mdx` added it as a
 direct dependency because `@astrojs/mdx@8.1.6` declares it as a required (non-optional) peer, and
 `astro@7.4.13` already depends on it, so it is installed whether or not it is listed. No other
-package was added.
+package was added. User approved this dependency on 2026-11-25 (D-U9).
 
 ## D-04 `data/*.yaml` stays the single source of truth, shared during migration — accepted
 The Astro collections read `../data/*.yaml` through `src/lib/paths.ts`, which finds the repository
@@ -100,6 +100,7 @@ whose write-ups are imported only in P1.3. The rule was not weakened. Instead th
 call are removed from `site/src/layouts/BaseLayout.astro`, with a comment that shows the two lines
 to restore. P1.4 restores them and the build must pass with the check active.
 Resolved 2026-11-25 in P1.4: BaseLayout is identical to the kit template again and the build passes with the check active.
+User approved this deferral on 2026-11-25 (D-U9).
 
 
 ## D-15 data/*.yaml loader fails the build on a bad file — accepted (2026-11-25)

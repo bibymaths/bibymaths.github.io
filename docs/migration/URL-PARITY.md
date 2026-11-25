@@ -34,7 +34,7 @@ path. The 404 page is listed as `/404.html`.
 | `/sitemap.xml`, `/robots.txt` | | Astro sitemap integration writes `sitemap-index.xml`; add `/sitemap.xml` as a copy or redirect |
 | `/files/*.pdf`, `/presentations/*.pdf`, `/images/**` | static | synced by `sync_static.py` |
 | `/signal/**` | Blowfish sub-site | decision D-U1 |
-| `/phoskintime/`, `/phospho-velocity/` | **other repositories' GitHub Pages**, not this repo | not in the inventory; never shadow these paths |
+| `/phoskintime/` and one more project docs path (name withheld: protected repository) | **other repositories' GitHub Pages**, not this repo | not in the inventory; never shadow these paths |
 
 ## Checking
 
