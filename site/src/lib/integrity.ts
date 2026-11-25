@@ -103,6 +103,14 @@ async function run(): Promise<void> {
   // R14–R18 research network
   problems.push(...loadNetwork().problems);
 
+  // CV (data/cv.yaml): every selected output exists in outputs.yaml and has a citation somewhere
+  const cvOutputs = await getCollection('cvOutputs');
+  for (const o of cvOutputs) {
+    const output = outputs.find((x) => x.id === o.id);
+    if (!output) problems.push(`cv.yaml: selected_outputs: unknown output "${o.id}" (not in data/outputs.yaml)`);
+    else if (!o.data.citation && !output.data.citation) problems.push(`cv.yaml: selected_outputs: "${o.id}" has no citation (add one in outputs.yaml or here)`);
+  }
+
   // Software map coverage (warnings only)
   for (const p of projects) {
     if (p.data.repo_visibility === 'private' && p.data.show_on_map && !p.data.started) {

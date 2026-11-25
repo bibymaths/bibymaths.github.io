@@ -580,3 +580,20 @@ The user's words are quoted; the line after each quote is how it is carried out.
   at build and falls back to site.png, so og:image / twitter:image / BlogPosting image never point to a
   missing file.
 - The 10 CI-only card URLs of D-U7 all exist in the build; adding them to hugo.txt is still the user's D-U7.
+
+## D-40 P3.7b /portfolio/ CV "Timeline" — user approved (2026-11-25)
+
+- Source of wording changed by the user: `docs/migration/CV-CONTEXT.md` §3–§9 (canonical text, copied exactly)
+  replaces PAGE-DESIGNS' "fill cv.yaml verbatim from content/portfolio/_index.md". DECIDE items use the §12
+  defaults; every choice, check and follow-up is in `docs/CV-DECISIONS.md`.
+- `data/cv.yaml` (new, additive): `entries` (kinds education | research | community | award | teaching) and
+  `selected_outputs` (ids in `data/outputs.yaml`; concept DOIs 10.5281/zenodo.15334702 and 14976788).
+  `data/outputs.yaml`: one additive entry, `acthermal-tumor-software` (also shown on /publications/ and in "Latest").
+- `teaching` chip uses the neutral `--kind-thesis` token. Research profile, intro and competencies are read from
+  `src/content/pages/sections/portfolio.md` (`src/lib/cv.ts`), verbatim.
+- `site/scripts/check_public_build.py` fails the build if /portfolio/ is missing or contains one of nine strings the
+  user listed (contact details, city, personal framing, grades); kept out of git (D-44).
+- `/portfolio/page/1/` → `/portfolio/` added to `src/redirects.json` (Hugo pagination alias, as for other sections).
+- `docs/migration/CV-CONTEXT.md` stays untracked: it names a protected repository, application targets and referees.
+- Open follow-ups (not done here): talks/posters/conferences differences F1–F10 in `docs/CV-DECISIONS.md` §5;
+  competency candidates (§4) await the user.

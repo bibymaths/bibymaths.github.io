@@ -18,6 +18,7 @@ import {
   PROJECT_STATUSES,
   RESEARCH_TAGS,
   THEMES,
+  CV_KINDS,
 } from './lib/taxonomy';
 
 // ---------- shared field types ----------
@@ -207,6 +208,42 @@ const conferenceOutputs = defineCollection({
     .strict(),
 });
 
+// CV (data/cv.yaml, new in P3.7b): timeline entries and the selected outputs of the CV page.
+const cv = defineCollection({
+  loader: yamlDataFile('cv.yaml', 'entries'),
+  schema: z
+    .object({
+      id: z.string().min(1),
+      kind: z.enum(CV_KINDS),
+      date_label: z.string().min(1).optional(),
+      sort_date: yearMonth.optional(), // YYYY-MM sort key; undated entries come last
+      title: z.string().min(1),
+      org: z.string().min(1).optional(),
+      detail: z.array(z.string().min(1)).default([]),
+      link: z
+        .object({
+          label: z.string().min(1),
+          href: z.string().regex(/^(https:\/\/|\/)\S+$/, { message: 'link.href must be an https:// URL or a site path' }),
+        })
+        .strict()
+        .optional(),
+    })
+    .strict()
+    .refine((e) => !e.date_label === !e.sort_date, { message: 'date_label and sort_date go together (both or neither)' }),
+});
+
+const cvOutputs = defineCollection({
+  loader: yamlDataFile('cv.yaml', 'selected_outputs'),
+  schema: z
+    .object({
+      id: z.string().min(1), // an id in data/outputs.yaml (integrity.ts)
+      citation: z.string().min(1).optional(), // only where outputs.yaml has no citation
+      doi: doi.optional(), // replaces the outputs.yaml DOI on the CV page (concept DOI)
+      note: z.string().min(1).optional(),
+    })
+    .strict(),
+});
+
 // ---------- Markdown collections ----------
 
 const hugoTrace = {
@@ -301,4 +338,4 @@ const blog = defineCollection({
     .strict(),
 });
 
-export const collections = { projects, outputs, conferences, conferenceOutputs, pages, research, publications, blog };
+export const collections = { projects, outputs, conferences, conferenceOutputs, cv, cvOutputs, pages, research, publications, blog };

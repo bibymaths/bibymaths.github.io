@@ -118,3 +118,22 @@ export const KIND_TOKEN: Record<string, string> = {
   Post: '--color-muted',
 };
 
+
+/** Kinds of CV entries (data/cv.yaml, P3.7b); `teaching` added at the user's request (CV-DECISIONS.md). */
+export const CV_KINDS = ['education', 'research', 'community', 'award', 'teaching'] as const;
+export type CvKind = (typeof CV_KINDS)[number];
+/** Filter-chip and timeline-dot colour per kind (existing AA tokens; teaching is neutral). */
+export const CV_KIND_TOKEN: Record<CvKind, string> = {
+  education: '--color-accent',
+  research: '--kind-software',
+  community: '--line-bay',
+  award: '--kind-model',
+  teaching: '--kind-thesis',
+};
+export const CV_KIND_LABEL: Record<CvKind, string> = {
+  education: 'Education',
+  research: 'Research',
+  community: 'Community',
+  award: 'Award',
+  teaching: 'Teaching',
+};

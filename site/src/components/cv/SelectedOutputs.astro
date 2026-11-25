@@ -1,0 +1,89 @@
+---
+/**
+ * "Selected outputs" on the CV page (P3.7b): data/cv.yaml `selected_outputs`, in that order. Citation
+ * from data/outputs.yaml (cv.yaml supplies one only where outputs.yaml has none); DOI from cv.yaml when
+ * given (Zenodo concept DOI), else from outputs.yaml; an output without a DOI links its code and PyPI.
+ * Citations are printed as written (never generated); author order is the source's.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+
+const selected = inDataOrder(await getCollection('cvOutputs'), 'cv.yaml', 'selected_outputs');
+const items = await Promise.all(
+  selected.map(async (s) => {
+    const o = await getEntry('outputs', s.id);
+    if (!o) throw new Error(`cv.yaml: selected output "${s.id}" is not in data/outputs.yaml`);
+    const doi = s.data.doi ?? o.data.doi;
+    const links = doi
+      ? [{ label: `doi:${doi}`, href: `https://doi.org/${doi}` }]
+      : [
+          ...(o.data.code ? [{ label: 'GitHub', href: o.data.code }] : []),
+          ...(o.data.pypi ? [{ label: 'PyPI', href: o.data.pypi }] : []),
+        ];
+    return { id: s.id, citation: s.data.citation ?? o.data.citation ?? '', note: s.data.note, links, page: o.data.canonical };
+  }),
+);
+---
+
+<ol class="cv-outputs">
+  {
+    items.map((i) => (
+      <li>
+        <p class="cv-outputs__citation">{i.page ? <a href={i.page}>{i.citation}</a> : i.citation}</p>
+        {i.note && <p class="cv-outputs__note">{i.note}</p>}
+        <ul class="cv-outputs__links">
+          {i.links.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .cv-outputs {
+    margin: 0;
+    padding-inline-start: var(--space-5);
+  }
+  .cv-outputs li + li {
+    margin-block-start: var(--space-4);
+  }
+  .cv-outputs__citation {
+    margin: 0;
+    font-family: var(--font-serif);
+  }
+  .cv-outputs__citation a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-border);
+  }
+  .cv-outputs__citation a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+  .cv-outputs__note {
+    margin: var(--space-1) 0 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  .cv-outputs__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv-outputs__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    overflow-wrap: anywhere;
+  }
+</style>

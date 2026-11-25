@@ -9,6 +9,7 @@ Same patterns as the Hugo-era scripts/check_public_build.py, generalised:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -46,6 +47,44 @@ def build_patterns(private_names: list[str]) -> dict[str, re.Pattern]:
     return patterns
 
 
+# Strings a page must never contain (exact, case-sensitive, anywhere in the HTML). The strings themselves stay
+# out of git (D-44): one per line in config/cv-forbidden.local.txt (gitignored) or in the environment variable
+# CV_FORBIDDEN (CI: a repository secret). Without a list the check is skipped with a warning; the page must
+# still exist. /portfolio/ (the CV): personal and application details kept off the CV page (P3.7b).
+FORBIDDEN_PAGES = ["portfolio/index.html"]
+FORBIDDEN_FILE = "config/cv-forbidden.local.txt"
+
+
+def forbidden_strings() -> list[str] | None:
+    raw = os.environ.get("CV_FORBIDDEN")
+    if raw is None and (REPO_ROOT / FORBIDDEN_FILE).is_file():
+        raw = (REPO_ROOT / FORBIDDEN_FILE).read_text(encoding="utf-8")
+    if raw is None:
+        return None
+    return [line.strip() for line in raw.splitlines() if line.strip() and not line.startswith("#")]
+
+
+def check_forbidden(site_dir: Path, words: list[str] | None) -> list[str]:
+    errors = []
+    for rel in FORBIDDEN_PAGES:
+        page = site_dir / rel
+        if not page.is_file():
+            errors.append(f"{rel}: page missing (expected for the forbidden-string check)")
+            continue
+        if words:
+            text = page.read_text(encoding="utf-8", errors="ignore")
+            errors += [f"{rel}: contains forbidden string #{i} of {FORBIDDEN_FILE} / CV_FORBIDDEN "
+                       "(remove it from data/cv.yaml or the page)"
+                       for i, w in enumerate(words, start=1) if w in text]
+    return errors
+
+
+def protected_name_hits(text: str, names: list[str]) -> list[int]:
+    """1-based numbers of protected names found anywhere in the text, case-insensitive (bare names too)."""
+    low = text.lower()
+    return [i for i, n in enumerate(names, start=1) if n.lower() in low]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--site-dir", default=str(SITE_ROOT / "dist"))
@@ -75,11 +114,21 @@ def main() -> int:
         for label, pattern in patterns.items():
             if pattern.search(text):
                 errors.add(f"{path.relative_to(site_dir)}: {label}")
+        # D-42: a protected name must not appear at all (bare, in docs URLs, ids or anchors)
+        for n in protected_name_hits(text, private_names):
+            errors.add(f"{path.relative_to(site_dir)}: protected repo #{n}: name appears in the page")
+    words = forbidden_strings()
+    if words is None:
+        print(f"warning: no {FORBIDDEN_FILE} and no CV_FORBIDDEN; the CV forbidden-string check is skipped", file=sys.stderr)
+    errors.update(check_forbidden(site_dir, words))
     if errors:
         print("Public-build privacy validation failed:", file=sys.stderr)
         print("\n".join(sorted(errors)), file=sys.stderr)
         return 1
-    print(f"Privacy scan: {scanned} files, no leakage patterns found ({len(private_names)} protected repositories).")
+    forbidden_note = (f"{len(words)} forbidden strings absent from {', '.join(FORBIDDEN_PAGES)}" if words
+                      else "forbidden-string check skipped (no list)")
+    print(f"Privacy scan: {scanned} files, no leakage patterns found ({len(private_names)} protected repositories); "
+          f"no protected names; {forbidden_note}.")
     return 0
 
 

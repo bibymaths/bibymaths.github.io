@@ -1,0 +1,229 @@
+---
+/**
+ * /portfolio/ — CV "Timeline" (PAGE-DESIGNS "CV", P3.7b). Thin route.
+ * Head, title, intro sentence, research profile and competencies: the section entry
+ * src/content/pages/sections/portfolio.md (Hugo content/portfolio/_index.md), verbatim.
+ * Timeline and selected outputs: data/cv.yaml (wording from docs/migration/CV-CONTEXT.md §3–§9;
+ * choices in docs/CV-DECISIONS.md). The portrait and profile links are those of Hugo's
+ * `portfolio-photo` shortcode, as text links.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CvTimeline from '../../components/cv/CvTimeline.astro';
+import SelectedOutputs from '../../components/cv/SelectedOutputs.astro';
+import { competencies, researchProfile } from '../../lib/cv';
+import { formatDate } from '../../lib/format';
+import { SITE } from '../../lib/site';
+import photo from '../../assets/photo.png';
+
+const entry = await getEntry('pages', 'sections/portfolio');
+if (!entry) throw new Error('src/content/pages/sections/portfolio.md is missing (the /portfolio/ section entry).');
+const body = entry.body ?? '';
+const intro = body.match(/<div class="cv-callout">.*?<p>(.*?)<\/p>/)?.[1];
+if (!intro) throw new Error('src/content/pages/sections/portfolio.md: the cv-callout intro sentence is missing.');
+const profile = researchProfile(body);
+const groups = competencies(body);
+
+/** the links of Hugo's portfolio-photo shortcode, same order and URLs */
+const profileLinks = [
+  { label: 'GitHub', href: 'https://github.com/bibymaths' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bibymaths' },
+  { label: 'X', href: 'https://x.com/shadytoyou' },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0005-3179-7408' },
+  { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Abhinav-Mishra-16?ev=hdr_xprf' },
+];
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/portfolio/index.xml">
+  <div class="cv">
+    <header class="cv__header">
+      <div class="cv__portrait">
+        <Image src={photo} alt="Abhinav Mishra" widths={[160, 320]} sizes="160px" class="cv__photo" loading="eager" />
+        <ul class="cv__profiles" aria-label="Profiles">
+          {
+            profileLinks.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="cv__intro">
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>{entry.data.title}</h1>
+        <p class="cv__lead">{intro}</p>
+      </div>
+      <div class="cv__pdf">
+        <a class="cv__download" href={SITE.cvPath}>Download CV (PDF)</a>
+        <p class="cv__updated">Updated <time datetime={SITE.cvUpdated}>{formatDate(SITE.cvUpdated)}</time></p>
+      </div>
+    </header>
+
+    <section aria-labelledby="cv-timeline">
+      <h2 id="cv-timeline" class="visually-hidden">Timeline</h2>
+      <CvTimeline />
+    </section>
+
+    <section class="cv__section" aria-labelledby="research-profile">
+      <h2 id="research-profile">Research profile</h2>
+      <p class="cv__profile">{profile}</p>
+    </section>
+
+    <section class="cv__section" aria-labelledby="selected-outputs">
+      <h2 id="selected-outputs">Selected outputs</h2>
+      <SelectedOutputs />
+      <p class="cv__more">
+        See <a href="/publications/">Publications &amp; Outputs</a> and the curated <a href="/software/">Software portfolio</a> for resource-level links.
+      </p>
+    </section>
+
+    <section class="cv__section" aria-labelledby="technical-competencies">
+      <h2 id="technical-competencies">Technical competencies</h2>
+      <div class="cv__skills">
+        {
+          groups.map((g) => (
+            <section class="cv__skill">
+              <h3>{g.title}</h3>
+              <ul class="cv__chips">
+                {g.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .cv {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .cv__header {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .cv__header {
+      grid-template-columns: 160px minmax(0, 1fr) auto;
+      gap: var(--space-6);
+    }
+    .cv__pdf {
+      text-align: right;
+    }
+  }
+  .cv__portrait :global(.cv__photo) {
+    display: block;
+    width: 160px;
+    height: auto;
+    border-radius: 20px;
+  }
+  .cv__profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv__profiles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .cv__intro h1 {
+    margin: var(--space-1) 0 0;
+  }
+  .cv__lead {
+    max-width: var(--measure);
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+  .cv__download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cv__download:hover {
+    text-decoration: underline;
+  }
+  .cv__updated {
+    margin: var(--space-2) 0 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  .cv__section h2 {
+    margin: 0 0 var(--space-4);
+  }
+  .cv__profile {
+    max-width: var(--measure);
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+  .cv__more {
+    margin: var(--space-4) 0 0;
+    color: var(--color-muted);
+  }
+
+  .cv__skills {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .cv__skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 76rem) {
+    .cv__skills {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .cv__skill {
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .cv__skill h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+  }
+  .cv__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv__chips li {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+</style>

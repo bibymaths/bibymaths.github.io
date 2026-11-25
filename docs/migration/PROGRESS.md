@@ -40,7 +40,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.6 Blog list "Lab notebook", feeds (post pages render with a plain layout until P3.6b)
 - [x] P3.6b Blog post "Article" layout (D-34, approved by the user)
 - [x] P3.7a About "Editorial" (D-36, approved by the user)
-- [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
+- [x] P3.7b CV "Timeline" (data/cv.yaml from CV-CONTEXT.md §3–§9; choices in docs/CV-DECISIONS.md, D-40)
 - [x] P3.7c Gallery, BioBaes (kept as ported)
 - [x] P3.8 Search (Pagefind)
 - [x] P3.9 Social cards
@@ -93,7 +93,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U20 (decided 2026-11-25, D-24: fonts stay as they are; no Newsreader) Fonts: PAGE-DESIGNS wants four self-hosted families site-wide: Space Grotesk, Inter, JetBrains Mono and **Newsreader** (new). The first three are already installed as @fontsource-variable 5.3.0, used on the software pages only (D-23). OK to install Newsreader (@fontsource-variable/newsreader or @fontsource/newsreader) and load all four on every page? Keep the variable packages, or switch to static @fontsource/* weights as the spec names?
 - [x] D-U21 (decided 2026-11-25, D-24: committed /projects/ catalogue and its anchors stay) /projects/ redesign (PAGE-DESIGNS "Dossier spreads") replaces the committed P3.1 catalogue, including the D-19 project cards on that page. Hugo's theme anchors (e.g. /projects/#dynamic-signalling--regulatory-systems) would disappear; fragments cannot be redirected. Accept losing them, or keep a theme anchor per table section?
 - [x] D-U22 (decided 2026-11-25, D-28: build it in the site's existing look; show before commit) Blog post "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C): confirm before P3.6b is built (requested by PAGE-DESIGNS and by the user).
-- [ ] D-U23 (deferred, D-28: the user gives the full CV details after the whole website is approved; P3.7b waits) data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
+- [x] D-U23 (settled 2026-11-25, D-40: the user supplied the CV details as docs/migration/CV-CONTEXT.md and approved the build with "commit"; was deferred, D-28: the user gives the full CV details after the whole website is approved; P3.7b waits) data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
 - [ ] D-U24 Draft labels in PAGE-DESIGNS.md, which need the user's OK before cutover (blocks cutover):
   - /projects/ H1 "Two deep dives, N more projects";
   - /publications/ H1 "References";
@@ -434,3 +434,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `head_parity.py` on the 21 pages Hugo also had → og:image, twitter:image, twitter:card same on all; 0 MISSING/DIFF;
   fallback test: temporary `image: /images/social/does-not-exist.png` on /gallery/ → build warns "[BaseLayout] /gallery/: image … not found, using /images/social/site.png" and og:image = site.png; file restored with `git checkout`, clean rebuild;
   the 10 D-U7 card PNGs all present in dist; `npm run parity` → present 115 · redirected 32 · dropped 1 · missing 56 (unchanged).
+2026-11-25 · P3.7b (built, NOT committed: waits for the user's "approved"; source of wording changed by the user from content/portfolio/_index.md to docs/migration/CV-CONTEXT.md §3–§9) · data/cv.yaml (new), data/outputs.yaml (+acthermal-tumor-software, additive), site/src/content.config.ts (cv, cvOutputs), site/src/lib/{taxonomy.ts (CV_KINDS incl. teaching), integrity.ts, site.ts (cvUpdated), cv.ts (new)}, site/src/components/cv/{CvTimeline,SelectedOutputs}.astro, site/src/pages/portfolio/index.astro (new), site/src/redirects.json (/portfolio/page/1/), site/scripts/check_public_build.py (forbidden strings on /portfolio/), docs/CV-DECISIONS.md (new, for review) ·
+  checks: `gh api repos/bibymaths/<name> --jq .private` → false for bachelor_thesis, phoskintime, liver_prediction, poster_nscb16, acthermal_tumor, tirzepatide-model (protected names checked first, none queried); matthiaskoenig/tirzepatide-model fork=false, bibymaths fork of it; Zenodo concept DOIs 15334702 (PhosKinTime), 14976788 (tirzepatide); JIB "Joint First Authors." from PMC JATS (De Gruyter page blocked: 202/405);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 106 files, no leakage, forbidden strings absent from portfolio/index.html; negative test on a scratch copy (two injected forbidden strings; page removed) → exit 1 with both messages;
+  `npm run parity` → present 116 · redirected 33 · dropped 1 · missing 54 (was 115/32/56: /portfolio/ and /portfolio/page/1/ closed; no new gaps);
+  `head_parity.py /portfolio/` → 0 MISSING/DIFF; `text_parity.py` /portfolio/ → 0.293 (intentional: WEB bullets replaced by CV-CONTEXT text; header intro, research profile, competencies and the publications/software line verbatim);
+  cv.yaml strings vs CV-CONTEXT/WEB (python) → all found except the coursework line (source note "(union across CVs…)" dropped) and spaced date ranges (user's example);
+  headless Chrome (shot.mjs, scratchpad) /portfolio/ 1280 and 390 px × light/dark, and 390 no-JS → no overflow, 1 H1, 14 rows, images loaded, chips hidden without JS.
+2026-11-25 · P3.7b committed · user: "commit." (approval after review of docs/CV-DECISIONS.md, the cv.yaml content and the screenshots; §12 defaults kept, incl. tirzepatide "(2025)", the J1 note wording and acthermal-tumor in outputs.yaml) · docs/migration/DECISIONS.md (D-40). docs/migration/CV-CONTEXT.md left untracked (it holds a protected repository name, application targets and referee surnames).
