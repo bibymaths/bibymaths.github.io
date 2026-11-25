@@ -31,7 +31,7 @@ const resources: Resource[] = [
   p.repo_visibility === 'public' && p.repo && !isHiddenRepo(p.repo, privateIds) ? { label: 'GitHub', href: p.repo, icon: 'code' } : null,
   p.docs ? { label: 'Documentation', href: p.docs, icon: 'book' } : null,
   p.pypi ? { label: 'PyPI', href: `https://pypi.org/project/${p.pypi}/`, icon: 'package' } : null,
-  p.doi ? { label: 'DOI', href: `https://doi.org/${p.doi}`, icon: 'link' } : null,
+  p.doi && p.repo_visibility === 'public' ? { label: 'DOI', href: `https://doi.org/${p.doi}`, icon: 'link' } : null, // D-58
   p.publication ? { label: 'Publication', href: p.publication, icon: 'article' } : null,
   p.report ? { label: 'Report', href: p.report, icon: 'report' } : null,
 ].filter((r): r is Resource => r !== null);

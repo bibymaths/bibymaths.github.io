@@ -55,7 +55,10 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.4b Lines-of-code streamgraph view on the software map (user request, D-53)
 - [x] P4.5 Spec acceptance checklist (10/10, D-55)
 - [x] P4.6 Home-page teaser (optional, USER decides) — skipped by the user (D-56)
-- [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
+- [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57)
+- [ ] P4.fix-1 Opacity encoding on the software map: svelteplot 0.14.2 maps `fillOpacity` through its opacity scale (constants.js `fillOpacity: 'opacity'`), so 0.9/0.35 render as 1/0 and the 3 archived/earlier-work points are hollow; use a scale-free channel (e.g. `{ value: fn, scale: null }`) and verify the computed fill-opacity (gate-4 review)
+- [ ] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
+- [ ] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
 - [ ] P5.1 Quarto revealjs talks (only if USER says yes)
@@ -575,3 +578,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   privacy-auditor → CLEAN (one FIX: record D-57 — done; island props trimmed to the displayed fields: 0 topic names in the page);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; text_parity /about/: only-in-old unchanged (Hugo chrome, "Hi there", research connections D-35).
   User: "publish with shorter caption …, move the table view as an option on the plot … blur the screen … filters and sort options" → done, committed.
+2026-11-25 · D-58 (user request during the phase-4 gate) · site/src/lib/tools.ts, site/src/components/catalog/{ProjectCard,MetricBadges}.astro, site/src/components/content/ProjectResources.astro, site/scripts/check_public_build.py, docs/migration/{DECISIONS (D-58),PROGRESS}.md ·
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; private-3/private-4 on /projects/ and /software/index/: 0 doi.org, 0 zenodo.org links, Zenodo counts still shown; tools.json: 0 private entries with doi; public DOI links unchanged (10 on /software/index/); identifiers loaded for 2 private projects; negative test (a private DOI planted in a scratch copy) → exit 1 "private project #1: its DOI or Zenodo link appears"; `npm run parity` → missing 0; lychee → 0 errors.
+2026-11-25 · Phase gate 4 FAILED (not advanced) · docs/migration/PROGRESS.md (P4.fix-1…3 added) ·
+  `npx astro check` (site/) → 0 errors / 0 warnings / 0 hints; `npm run build` → exit 0, Pagefind 22 pages, privacy scan clean; `validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP; `npm run parity` → present 119 · redirected 42 · dropped 43 · missing 0 · broken 0; lychee (podman) → 1702 total, 971 OK, 0 errors; SOFTWARE-MAP-SPEC checklist 10/10 ticked;
+  url-parity-auditor → PASS (204/204; 1177 internal links and 136 fragments resolve; no map-compare; no new URLs since phase 3);
+  privacy-auditor → CLEAN (notes: N3 private Zenodo DOIs → fixed by D-58 at the user's request; pre-existing N1 pushed URL-PARITY.md line, N2 protected names in Hugo data/, N5 Zotero user id in tracked files, N6 Pagefind wasm CI paths, N7 README localhost, N8/N9 private-1 slug/comment, N10 CV affiliations);
+  phase-reviewer → FAIL: svelteplot's fillOpacity goes through the opacity scale (verified: node_modules/svelteplot/dist/constants.js `fillOpacity: 'opacity'`) → map points 1/0 instead of 0.9/0.35 (3 archived points hollow), checklist item 5 false, streamgraph 1/1 → P4.fix-1…3. Reviewer notes: no-JS /about/ keeps an empty figure and its description; popover can start 12 px left of the viewport at 360 px (inside the scroll box); D-29 was annotated in place instead of superseded by a new entry; no D-52; D-U37 open.

@@ -6,6 +6,7 @@
  */
 import Icon, { type IconName } from '../ui/Icon.astro';
 import { metricBadges } from '../../lib/metrics';
+import { privateAliases } from '../../lib/privacy';
 
 interface Props {
   projectId: string;
@@ -13,7 +14,9 @@ interface Props {
 }
 
 const { projectId, title } = Astro.props;
-const badges = metricBadges(projectId);
+/** a private project's counts stay, but never link to its Zenodo record (the record names the repository; D-58) */
+const isPrivate = (await privateAliases()).has(projectId);
+const badges = metricBadges(projectId).map((b) => (isPrivate ? { ...b, url: undefined } : b));
 const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'download', ghcr: 'container' };
 ---
 

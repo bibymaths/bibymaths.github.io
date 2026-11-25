@@ -9,6 +9,7 @@ Same patterns as the Hugo-era scripts/check_public_build.py, generalised:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -84,6 +85,33 @@ def squash(text: str) -> str:
     return re.sub(r"[-_\s]", "", text.lower())
 
 
+def private_project_identifiers() -> list[list[str]]:
+    """Per private project (data/projects.yaml): its DOI and its Zenodo records' DOIs, concept DOIs and record
+    URLs/ids (data/metrics.json). None of these may appear in the build (D-58): Zenodo record titles name the
+    repository."""
+    try:
+        import yaml
+    except ImportError:
+        return []
+    projects = yaml.safe_load((REPO_ROOT / "data" / "projects.yaml").read_text(encoding="utf-8")) or []
+    metrics_file = REPO_ROOT / "data" / "metrics.json"
+    metrics = json.loads(metrics_file.read_text(encoding="utf-8")).get("projects", {}) if metrics_file.exists() else {}
+    out = []
+    for p in projects:
+        if p.get("repo_visibility") != "private":
+            continue
+        ids = {str(p["doi"]).lower()} if p.get("doi") else set()
+        for r in ((metrics.get(p.get("id")) or {}).get("zenodo") or {}).get("records") or []:
+            for k in ("doi", "concept_doi", "url"):
+                if r.get(k):
+                    ids.add(str(r[k]).lower())
+            if r.get("record_id"):
+                ids.add(f"zenodo.org/records/{r['record_id']}")
+        if ids:
+            out.append(sorted(ids))
+    return out
+
+
 def protected_name_hits(text: str, names: list[str]) -> list[int]:
     """1-based numbers of protected names found anywhere in the text: bare, in URLs, ids, titles; case, "-", "_"
     and spaces ignored."""
@@ -108,6 +136,7 @@ def main() -> int:
         print(f"warning: {names_file.relative_to(REPO_ROOT)} not found; only generic patterns are checked", file=sys.stderr)
 
     patterns = build_patterns(private_names)
+    private_ids = private_project_identifiers()
     errors: set[str] = set()
     scanned = 0
     for path in site_dir.rglob("*"):
@@ -121,6 +150,10 @@ def main() -> int:
             if pattern.search(text):
                 errors.add(f"{path.relative_to(site_dir)}: {label}")
         # D-42: a protected name must not appear at all (bare, in docs URLs, ids or anchors)
+        low = text.lower()
+        for n, ids in enumerate(private_ids, start=1):
+            if any(i in low for i in ids):
+                errors.add(f"{path.relative_to(site_dir)}: private project #{n}: its DOI or Zenodo link appears (D-58)")
         for n in protected_name_hits(text, private_names):
             errors.add(f"{path.relative_to(site_dir)}: protected repo #{n}: name appears in the page")
     words = forbidden_strings()

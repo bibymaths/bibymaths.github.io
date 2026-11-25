@@ -823,3 +823,13 @@ The user's words are quoted; the line after each quote is how it is carried out.
   /software/ quick search) with search (author, institution, DOI), area and quarter filters, sortable columns (aria-sort)
   and a live count; a bubble's "+N more" opens it filtered to that bubble. The server-rendered table stays in the HTML
   and is shown only without JS. Published 2026-11-25.
+
+## D-58 No Zenodo DOIs or Zenodo links for private projects — user decision (2026-11-25)
+
+- Phase-4 privacy audit note N3: the two private projects with a DOI (private-3, private-4) showed it, and their Zenodo
+  download badges linked the Zenodo record; the record titles name the protected repositories. User: "drop the Zenodo
+  DOIs for private projects".
+- Done: no DOI for private projects on project cards, research resources, the software index rows, the quick search and
+  tools.json; their Zenodo badges keep the download count but no link. data/ is unchanged (Hugo still has the DOIs).
+- `check_public_build.py`: a private project's DOI, its Zenodo records' DOIs/concept DOIs/URLs or `zenodo.org/records/<id>`
+  anywhere in the build fails it (identifiers read from data/projects.yaml and data/metrics.json, never printed).
