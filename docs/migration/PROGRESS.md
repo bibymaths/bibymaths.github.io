@@ -34,7 +34,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.2 /research/<id>/ write-ups (no PAGE-DESIGNS section; kept)
 - [x] P3.3 /software/ catalogue — superseded by P3.3b (user, D-23)
 - [x] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; approved by the user after review round 1)
-- [ ] P3.4 Publications "References" + /publications/<id>/
+- [x] P3.4 Publications "References" + /publications/<id>/
 - [ ] P3.5a Conferences "Boarding passes"
 - [ ] P3.5b Talks & posters "Gallery"
 - [ ] P3.6 Blog list "Lab notebook", feeds
@@ -103,6 +103,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /blog/ H1 "Lab notebook";
   - /presentations/ H1 "Gallery".
 - [ ] D-U25 Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
+- [ ] D-U26 /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
+- [ ] D-U27 /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -332,4 +334,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome: JS and no-JS × 360/768/1280 × light/dark → 12 PASS (5 rows, no overflow, one-line descriptions); keyboard suite → ALL PASS; date/kind aligned with the title's first line (≤ 1 px);
   fixed during the task: date and kind ran together in text ("2026-10-05Post"), now separated; date/kind aligned with the title's last line on two-line titles (inline-block baseline), now the first;
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found.
+2026-11-25 · P3.4 · ported by the content-porter agent, checked by me: site/src/pages/publications/{index,[id]}.astro, site/src/components/catalog/OutputCatalog.astro, site/src/components/content/{OutputDetail,RelatedCommentary}.astro, site/src/components/ui/CopyButton.astro, site/src/content/publications/*/index.md → .mdx, site/src/content/pages/sections/publications.md → .mdx, site/src/lib/{seo,taxonomy}.ts, site/src/content.config.ts (optional pdf, data on outputs), migration/tools/head_parity.py (ScholarlyArticle author intentional), docs/migration/DECISIONS.md (D-26) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 43 files, no leakage patterns found;
+  `text_parity.py`: /publications/ 0.467 (PAGE-DESIGNS redesign: group headings, type eyebrows, card titles, author/venue lines → verbatim citations; draft H1 "References"); detail pages 0.983 / 0.975 / 0.972 (only Hugo breadcrumb and author line differ);
+  citations and BibTeX on the list page: 3/3 and 3/3 verbatim (python check against data/outputs.yaml);
+  `head_parity.py` detail pages `--strict` → 0 MISSING/DIFF (author intentional per D-U11: [N. Asati, Abhinav Mishra, A. Shukla, T. Singh], [Abhinav Mishra], [Abhinav Mishra, Matthias König]); /publications/: same except og:locale and the section RSS link (P3.6);
+  `npm run parity` → present 80 · redirected 3 · dropped 1 · missing 120 (was 76/124: the 4 pages now present); /publications/index.xml → P3.6;
+  `validation_parity.py` → 30 PASS · 0 FAIL · 0 SKIP;
+  agent's headless Chrome → 76/76: toggle with aria-pressed (mouse and keyboard), copy of the shown format verbatim, "Copy BibTeX" on all 3 detail pages, targets ≥ 44 px, no JS → citations and BibTeX readable and no buttons, no overflow at 360/768/1280 × light/dark, all 4 /publications/#<id> anchors land on their entry.
 

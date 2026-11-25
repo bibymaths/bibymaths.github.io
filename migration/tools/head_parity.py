@@ -38,7 +38,9 @@ DIST = REPO / "site" / "dist"
 SITE = "https://bibymaths.github.io/"
 INTENTIONAL = {"og:locale"}  # D-17
 IGNORED_LD_KEYS = {"articleBody", "wordCount"}  # D-17
-INTENTIONAL_LD_KEYS = {"CreativeWork": {"author"}}  # D-U11: list every author from outputs.yaml
+# D-U11: publication pages list every author from outputs.yaml (CreativeWork and its subtype
+# ScholarlyArticle, e.g. /publications/mishra-2019-prostate/)
+INTENTIONAL_LD_KEYS = {"CreativeWork": {"author"}, "ScholarlyArticle": {"author"}}
 
 FIELDS = [
     ("title", "title"), ("description", "meta description"), ("keywords", "meta keywords"),

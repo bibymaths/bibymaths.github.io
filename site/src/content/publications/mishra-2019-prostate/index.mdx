@@ -7,7 +7,11 @@ schema_type: ScholarlyArticle
 image: /images/social/mishra-2019-prostate.png
 hugo_source: content/publications/mishra-2019-prostate/index.md
 ---
+import OutputDetail from '../../../components/content/OutputDetail.astro';
+import RelatedCommentary from '../../../components/content/RelatedCommentary.astro';
+
 This peer-reviewed article reports gene-expression analysis across AR, mTOR and MAPK pathways and their overlapping regulatory roles in prostate cancer.
 
-{{< output-detail id="mishra-2019-prostate" >}}
-{{< related-commentary output="mishra-2019-prostate" >}}
+<OutputDetail id="mishra-2019-prostate" />
+
+<RelatedCommentary output="mishra-2019-prostate" />

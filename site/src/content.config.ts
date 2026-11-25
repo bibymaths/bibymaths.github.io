@@ -130,7 +130,10 @@ const outputs = defineCollection({
       volume: z.string().optional(),
       issue: z.string().optional(),
       doi: doi.optional(),
+      // pdf and data: read by Hugo's layouts/partials/output-actions.html; unused in the data today
+      pdf: z.string().regex(/^(https:\/\/|\/)\S+$/, { message: 'pdf must be an https:// URL or a site path' }).optional(),
       code: httpsUrl.optional(),
+      data: httpsUrl.optional(),
       docs: httpsUrl.optional(),
       pypi: httpsUrl.optional(),
       project: z.string().optional(),

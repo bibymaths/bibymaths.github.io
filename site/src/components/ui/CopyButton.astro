@@ -1,0 +1,68 @@
+---
+/**
+ * Copy-to-clipboard button. Copies the text content of the element whose id is in
+ * `data-copy-from` (read on click, so a script may point it at another element, as the
+ * /publications/ format toggle does). While "Copied" shows, a polite status says the same.
+ *
+ * Progressive enhancement: it does nothing without JavaScript, so it is shown only when
+ * BaseLayout's head script has set `html.js`. The text it copies is always visible on the page.
+ */
+interface Props {
+  /** id of the element whose text is copied */
+  from: string;
+  label: string;
+  /** accessible name when the visible label is not specific enough, e.g. "Copy BibTeX for <title>" */
+  ariaLabel?: string;
+}
+
+const { from, label, ariaLabel } = Astro.props;
+---
+
+<span class="copy-button">
+  <button type="button" data-copy-from={from} data-copy-label={label} aria-label={ariaLabel}>{label}</button>
+  <span class="visually-hidden" role="status" data-copy-status></span>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy-from]').forEach((button) => {
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    let timer: number | undefined;
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copyFrom ?? '');
+      if (!source || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(source.textContent ?? '');
+      } catch {
+        return; // clipboard refused: the text stays visible for manual selection
+      }
+      button.textContent = 'Copied';
+      if (status) status.textContent = 'Copied';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = button.dataset.copyLabel ?? '';
+        if (status) status.textContent = '';
+      }, 1600);
+    });
+  });
+</script>
+
+<style>
+  :global(html:not(.js)) .copy-button {
+    display: none;
+  }
+  button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--color-accent);
+  }
+</style>

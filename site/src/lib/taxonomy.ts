@@ -104,6 +104,12 @@ export const OUTPUT_KIND_OF: Record<string, 'Article' | 'Thesis' | 'Model' | 'So
   'Model / Zenodo output': 'Model',
   'Research software': 'Software',
 };
+/** Kind of an output; an unknown `type` fails the build and says where to add it. */
+export function outputKindOf(id: string, type: string): 'Article' | 'Thesis' | 'Model' | 'Software' {
+  const kind = OUTPUT_KIND_OF[type];
+  if (!kind) throw new Error(`outputs.yaml: ${id}: type "${type}" has no kind; add it to OUTPUT_KIND_OF in src/lib/taxonomy.ts`);
+  return kind;
+}
 export const KIND_TOKEN: Record<string, string> = {
   Article: '--kind-article',
   Thesis: '--kind-thesis',

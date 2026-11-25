@@ -1,0 +1,70 @@
+---
+/**
+ * /publications/<id>/ — output pages (collection `publications`; Hugo: content/publications/<id>/index.md).
+ * Head as docs/migration/HEAD-PARITY.md "P3.4": article section "publications" without dates,
+ * breadcrumbs section → page, and the page's schema_type object joined with data/outputs.yaml
+ * through `output_id` (year, doi, and every author per D-U11).
+ */
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { schemaTypeJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('publications', (e) => !e.data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, image, schema_type, output_id } = entry.data;
+const path = `/publications/${entry.id}/`;
+
+const output = await getEntry('outputs', output_id);
+if (!output) throw new Error(`publications/${entry.id}: output_id "${output_id}" is not in data/outputs.yaml.`);
+
+const section = await getEntry('pages', 'sections/publications');
+if (!section) throw new Error('src/content/pages/sections/publications.mdx is missing (the /publications/ section page).');
+const breadcrumbs = [
+  { name: section.data.title, path: section.data.path },
+  { name: title, path },
+];
+const jsonLd = schemaTypeJsonLd({
+  type: schema_type,
+  name: title,
+  description,
+  path,
+  output: { authors: output.data.authors, year: output.data.year, doi: output.data.doi },
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  article={{ section: 'publications' }}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <article class="prose output-page">
+    <header class="output-page__header">
+      <h1>{title}</h1>
+      <p class="output-page__description">{description}</p>
+    </header>
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .output-page__header {
+    margin-block-end: var(--space-5);
+  }
+  .output-page__header h1 {
+    margin: 0;
+  }
+  .output-page__description {
+    margin: var(--space-3) 0 0;
+    color: var(--color-muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+</style>

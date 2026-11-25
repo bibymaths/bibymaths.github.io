@@ -316,3 +316,24 @@ thumbnails (D-U25).
   lighter variants for dark), ≥ 5.58:1 on bg and surface in both themes; "Post" uses `--color-muted`.
 - "All publications & outputs →" links to /publications/ (built in P3.4).
 
+## D-26 P3.4 porting choices — accepted (2026-11-25)
+- /publications/ is PAGE-DESIGNS "References", within D-24: system fonts (citations in `--font-serif`).
+  It is a numbered list, newest first by year then data order. `[n]` is in the `--kind-*` colour. The
+  `citation` is verbatim and links to `canonical`. Outputs without a citation (phoskintime-software)
+  show title, kind and DOI only. Text/BibTeX `aria-pressed` toggle and "Copy citation" appear with JS
+  only; without JS the BibTeX is readable in a `<details>`. The footnote is verbatim from PAGE-DESIGNS.
+  Section entry `pages/sections/publications.mdx` with `<OutputCatalog />`.
+- Every `<li id="<output id>">` is kept (Hugo card ids). Not kept: Hugo's type-group heading anchors
+  `#peer-reviewed-publication`, `#thesis`, `#research-software`, `#model--zenodo-output`. Nothing in
+  data/content/layouts/site links to them (checked by the porter).
+- /publications/<id>/: `OutputDetail` (a faithful port of output-detail + output-actions, with site icons
+  before the link labels as in D-22; code links to private or protected repos are never rendered) and
+  `RelatedCommentary` (blog section only, like Hugo; it renders nothing today). "Copy BibTeX" now works
+  on these pages (Hugo loaded no script for it there). The shared component is `ui/CopyButton.astro`.
+- JSON-LD from `schema_type` via `schemaTypeJsonLd(…, output)`: every author (D-U11), `datePublished` =
+  the year, `sameAs` = the doi.org URL. `head_parity.py` treats ScholarlyArticle `author` as intentional,
+  like CreativeWork.
+- The outputs schema gains optional `pdf` and `data` fields (read by Hugo's output-actions partial; not
+  used in the data today). `outputKindOf()` in taxonomy.ts throws on an unknown type.
+- The detail pages show the description twice (description line + first body paragraph), verbatim as Hugo.
+

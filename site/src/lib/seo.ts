@@ -83,17 +83,30 @@ export function blogPostingJsonLd(opts: {
 }
 
 /**
- * The page's own schema.org object from front-matter `schema_type` (research dossiers:
- * SoftwareSourceCode), as layouts/partials/extend_head.html emitted it: name, description,
- * canonical url and the site author.
+ * The page's own schema.org object from front-matter `schema_type`, as
+ * layouts/partials/extend_head.html emitted it: name, description, canonical url and the site author
+ * (research dossiers: SoftwareSourceCode). Publication pages pass `output`, the joined entry of
+ * data/outputs.yaml: `datePublished` is its year as a string, `sameAs` its doi.org URL (only with a doi),
+ * and `author` lists every author in YAML order (D-U11; Hugo's merge order kept only the site author).
  */
-export function schemaTypeJsonLd(opts: { type: string; name: string; description: string; path: string }): JsonLd {
+export function schemaTypeJsonLd(opts: {
+  type: string;
+  name: string;
+  description: string;
+  path: string;
+  output?: { authors: string[]; year: number; doi?: string };
+}): JsonLd {
+  const { output } = opts;
   return {
     '@context': 'https://schema.org',
     '@type': opts.type,
     name: opts.name,
     description: opts.description,
     url: abs(opts.path),
-    author: { '@type': 'Person', name: SITE.author },
+    author: output
+      ? output.authors.map((name) => ({ '@type': 'Person', name }))
+      : { '@type': 'Person', name: SITE.author },
+    ...(output && { datePublished: String(output.year) }),
+    ...(output?.doi && { sameAs: `https://doi.org/${output.doi}` }),
   };
 }
