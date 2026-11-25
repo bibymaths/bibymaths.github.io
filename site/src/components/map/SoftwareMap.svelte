@@ -24,6 +24,7 @@
   import { Plot, DotX, GridX, AreaY, RuleY } from 'svelteplot';
   import { cubicOut } from 'svelte/easing';
   import type { SoftwareMapData, SoftwarePoint } from '../../lib/software';
+  import { formatBytes } from '../../lib/format';
   import { STATUS_GROUPS } from '../../lib/taxonomy';
 
   interface Props {
@@ -222,6 +223,7 @@
         <span>{streamTip.row} · {streamTip.month}</span>
         <span>+{nf.format(streamTip.added)} added</span>
         <span>−{nf.format(streamTip.deleted)} deleted</span>
+        <span>Net {streamTip.added - streamTip.deleted >= 0 ? '+' : '−'}{nf.format(Math.abs(streamTip.added - streamTip.deleted))}</span>
       </div>
     {/if}
     {#if hovered && view === 'projects'}
@@ -235,6 +237,9 @@
         {#if datum.commits12m !== null}<span>Commits, 12 mo: {datum.commits12m}</span>{/if}
         {#if datum.lastPush}<span>Last push: {month(datum.lastPush)}</span>{/if}
         {#if datum.language}<span>Language: {datum.language}</span>{/if}
+        {#if datum.codeBytes !== null}
+          <span>Code: {datum.languages.slice(0, 3).map((l) => `${l.name} ${formatBytes(l.bytes)}`).join(' · ')}{datum.languages.length > 3 ? ` +${datum.languages.length - 3} more` : ''}</span>
+        {/if}
         {#if datum.latestRelease}<span>Release: {datum.latestRelease}</span>{/if}
         {#if datum.doi}<span>DOI: {datum.doi}</span>{/if}
       </div>

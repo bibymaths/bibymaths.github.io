@@ -29,6 +29,8 @@ const SnapshotRepo = z.object({
   commits_total: z.number().int().nonnegative().nullable(),
   commits_recent: z.number().int().nonnegative().nullable(),
   /** monthly [YYYY-MM, lines added, lines deleted] on the default branch; null = GitHub has no statistics */
+  /** bytes of code per language (GitHub language statistics: vendored, generated and data files left out) */
+  languages: z.record(z.string(), z.number().int().nonnegative()).nullable().optional(),
   code_frequency: z.array(z.tuple([z.string().regex(/^\d{4}-\d{2}$/), z.number().int().nonnegative(), z.number().int().nonnegative()])).nullable().optional(),
 });
 
@@ -56,6 +58,10 @@ export type SoftwarePoint = {
   lastPush: string | null;
   language: string | null;
   latestRelease: string | null;
+  /** current code size per language, largest first (GitHub languages API); [] when unknown or private */
+  languages: { name: string; bytes: number }[];
+  /** sum of `languages`, null when unknown */
+  codeBytes: number | null;
   doi: string | null;
   href: string | null;
   internal: boolean;
@@ -129,6 +135,10 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
       continue;
     }
 
+    const langs = Object.entries(gh?.languages ?? {})
+      .map(([name, bytes]) => ({ name, bytes }))
+      .sort((x, y) => y.bytes - x.bytes);
+
     const href = isPrivate
       ? null
       : p.detail_url ?? p.docs ?? p.repo ?? (p.doi ? `https://doi.org/${p.doi}` : null);
@@ -148,6 +158,8 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
       lastPush: gh?.pushed_at ?? null,
       language: gh?.language ?? null,
       latestRelease: gh?.latest_release?.tag ?? null,
+      languages: langs,
+      codeBytes: langs.length ? langs.reduce((s, l) => s + l.bytes, 0) : null,
       doi: isPrivate ? null : p.doi ?? null,
       href,
       internal: href?.startsWith('/') ?? false,

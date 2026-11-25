@@ -32,6 +32,13 @@ export function formatCount(n: number | null | undefined): string {
   return n === null || n === undefined ? '—' : n.toLocaleString('en-US');
 }
 
+/** 1772160 → "1.8 MB", 34120 → "34 kB", 390 → "390 B" (decimal units, as GitHub's byte counts). */
+export function formatBytes(n: number): string {
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1)} MB`;
+  if (n >= 1e3) return `${Math.round(n / 1e3)} kB`;
+  return `${n} B`;
+}
+
 /**
  * Heading id as Hugo's `anchorize` built it (GitHub style): lower case, every whitespace
  * character becomes "-", everything except letters, digits, "-" and "_" is dropped.

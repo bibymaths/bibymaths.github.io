@@ -769,3 +769,15 @@ The user's words are quoted; the line after each quote is how it is carried out.
   series' datum and `event.dataX`; the tooltip looks the month's numbers up in the data.
 - New wording, added to the draft labels (D-U24): "Projects" | "Lines of code", "Lines added ↑", "Lines deleted ↓", the
   caption under the chart, "Lines of code, table view" and its table caption.
+
+## D-54 Net lines and code size on the software map — user decision (2026-11-25)
+
+- User asked whether "total lines of code = added − deleted" would be a better number. Advice given: keep the mirrored
+  streamgraph (both values as GitHub reports them); a plotted or cumulative net would mislead with this data (e.g.
+  PyNetworKIN −2,191,177 within its window; every file counts). Offered: net in tooltip/table, and the real code size from
+  GitHub's languages API. User: "Both."
+- Done: tooltip "Net ±n", "Net" column in the lines table (its caption explains that net can be negative and is not the
+  code size); `languages` in the snapshot (22/22 repositories, equal to GitHub's live answer for phoskintime and
+  pynetphorest), "Code: …" in the projects tooltip, "Code size" column in the projects table (e.g. PyNetPhorest 141 kB ·
+  Python, against 9.4 M "lines" added in one month — data files).
+- New wording added to the draft labels (D-U24): "Net", "Code:", "Code size", the lines-table caption sentences.

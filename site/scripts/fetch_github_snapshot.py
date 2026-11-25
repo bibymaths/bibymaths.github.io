@@ -142,6 +142,22 @@ def code_frequency(tok: str, owner: str, name: str) -> list[list] | None:
     return None
 
 
+def languages(tok: str, owner: str, name: str) -> dict[str, int] | None:
+    """Bytes of code per language as GitHub's language statistics report them (GET /repos/{o}/{n}/languages;
+    linguist leaves out vendored, generated and data files). None when GitHub returns nothing."""
+    req = urllib.request.Request(f"{REST}/repos/{owner}/{name}/languages", headers={
+        "Authorization": f"bearer {tok}", "Accept": "application/vnd.github+json",
+        "User-Agent": "bibymaths-site-snapshot"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read() or b"{}")
+    except urllib.error.HTTPError as exc:
+        raise SystemExit(f"GitHub API HTTP {exc.code} for {owner}/{name} languages")
+    if not isinstance(data, dict) or not data:
+        return None
+    return {k: int(v) for k, v in sorted(data.items())}
+
+
 def curated_repos() -> tuple[dict[str, tuple[str, str]], set[str]]:
     projects = yaml.safe_load((REPO_ROOT / "data" / "projects.yaml").read_text(encoding="utf-8"))
     repos: dict[str, tuple[str, str]] = {}
@@ -220,6 +236,7 @@ def main() -> int:
                 raise SystemExit(f"ABORT: GitHub reports {owner}/{name} ('{pid}') as PRIVATE. Nothing written.")
             result[pid] = normalise(node)
             result[pid]["code_frequency"] = code_frequency(tok, owner, name)
+            result[pid]["languages"] = languages(tok, owner, name)
 
     if errors and not args.allow_missing:
         for pid, msg in errors.items():

@@ -1,7 +1,7 @@
 {
   "commits_window_days": 365,
   "errors": {},
-  "generated_at": "2026-11-25T09:43:57Z",
+  "generated_at": "2026-11-25T10:06:58Z",
   "repos": {
     "acthermal-tumor": {
       "archived": false,
@@ -22,6 +22,9 @@
       "created_at": "2026-03-17T14:46:21Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Python": 34141
+      },
       "latest_release": {
         "published_at": "2026-05-01T20:26:23Z",
         "tag": "v0.4.0"
@@ -50,6 +53,10 @@
       "created_at": "2024-12-16T14:06:28Z",
       "forks": 0,
       "language": "R",
+      "languages": {
+        "R": 4565,
+        "TeX": 285
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/bachelor_thesis",
       "pushed_at": "2025-03-15T01:49:28Z",
@@ -80,6 +87,12 @@
       "created_at": "2025-05-26T11:17:28Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 642,
+        "Perl": 40064,
+        "Python": 130568,
+        "Shell": 5785
+      },
       "latest_release": {
         "published_at": "2026-04-06T04:36:16Z",
         "tag": "v0.1.2"
@@ -118,6 +131,12 @@
       "created_at": "2025-11-17T02:07:39Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 3280,
+        "HTML": 21897,
+        "Python": 356975,
+        "Shell": 1247
+      },
       "latest_release": {
         "published_at": "2026-04-17T18:43:18Z",
         "tag": "v0.9.1"
@@ -146,6 +165,12 @@
       "created_at": "2025-12-23T18:37:18Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 1395,
+        "Jupyter Notebook": 27871,
+        "Python": 140288,
+        "Shell": 1505
+      },
       "latest_release": {
         "published_at": "2026-04-18T19:49:58Z",
         "tag": "v0.9.4"
@@ -169,6 +194,9 @@
       "created_at": "2026-10-12T23:09:55Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Python": 311755
+      },
       "latest_release": {
         "published_at": "2026-10-13T23:29:28Z",
         "tag": "v0.1.1"
@@ -197,6 +225,11 @@
       "created_at": "2025-07-31T11:43:15Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 935,
+        "Python": 108607,
+        "Rust": 37438
+      },
       "latest_release": {
         "published_at": "2026-04-21T23:14:01Z",
         "tag": "v0.9.3"
@@ -235,6 +268,11 @@
       "created_at": "2026-05-19T10:06:54Z",
       "forks": 0,
       "language": "Jupyter Notebook",
+      "languages": {
+        "Dockerfile": 407,
+        "Jupyter Notebook": 590066,
+        "Python": 303674
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/KinOpt",
       "pushed_at": "2026-11-15T18:29:22Z",
@@ -275,6 +313,10 @@
       "created_at": "2025-01-18T20:18:42Z",
       "forks": 0,
       "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 255437,
+        "R": 51680
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/liver_prediction",
       "pushed_at": "2025-03-20T22:41:48Z",
@@ -295,6 +337,10 @@
       "created_at": "2026-11-14T18:48:38Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Python": 811131,
+        "Shell": 505
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/neuralopt",
       "pushed_at": "2026-11-23T01:31:51Z",
@@ -325,6 +371,15 @@
       "created_at": "2025-01-18T18:54:52Z",
       "forks": 0,
       "language": "Perl",
+      "languages": {
+        "Dockerfile": 1887,
+        "Groovy": 4815,
+        "Makefile": 639,
+        "Nextflow": 9815,
+        "Perl": 29903,
+        "Python": 19321,
+        "Shell": 5036
+      },
       "latest_release": {
         "published_at": "2026-04-20T17:10:35Z",
         "tag": "v1.0.3"
@@ -368,6 +423,14 @@
       "created_at": "2023-01-23T16:15:36Z",
       "forks": 0,
       "language": "Perl",
+      "languages": {
+        "Dockerfile": 328,
+        "Makefile": 430,
+        "Nextflow": 9066,
+        "Perl": 26826,
+        "Python": 13192,
+        "Shell": 1048
+      },
       "latest_release": {
         "published_at": "2025-05-12T16:38:38Z",
         "tag": "v0.2"
@@ -416,6 +479,9 @@
       "created_at": "2023-09-26T22:28:39Z",
       "forks": 0,
       "language": "Nextflow",
+      "languages": {
+        "Nextflow": 15140
+      },
       "latest_release": {
         "published_at": "2026-05-02T23:57:28Z",
         "tag": "v0.9.2"
@@ -439,6 +505,10 @@
       "created_at": "2026-11-20T12:38:42Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Jupyter Notebook": 10770,
+        "Python": 91843
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/noisecov",
       "pushed_at": "2026-11-22T02:50:55Z",
@@ -464,6 +534,9 @@
       "created_at": "2026-03-30T13:47:08Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Python": 86172
+      },
       "latest_release": {
         "published_at": "2026-05-01T22:21:41Z",
         "tag": "v0.1.3"
@@ -487,6 +560,10 @@
       "created_at": "2025-01-18T21:19:05Z",
       "forks": 0,
       "language": "Perl",
+      "languages": {
+        "Perl": 21603,
+        "Raku": 6944
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/perl_snippets",
       "pushed_at": "2025-01-21T16:41:04Z",
@@ -547,6 +624,11 @@
       "created_at": "2025-03-26T14:40:42Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 390,
+        "Jupyter Notebook": 205062,
+        "Python": 1772160
+      },
       "latest_release": {
         "published_at": "2026-06-18T11:39:09Z",
         "tag": "v0.5.0"
@@ -580,6 +662,9 @@
       "created_at": "2025-11-10T23:39:55Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Python": 141201
+      },
       "latest_release": {
         "published_at": "2025-12-02T01:11:54Z",
         "tag": "v0.1.3"
@@ -663,6 +748,12 @@
       "created_at": "2025-11-11T03:45:06Z",
       "forks": 0,
       "language": "Python",
+      "languages": {
+        "Dockerfile": 1172,
+        "Mako": 704,
+        "Python": 258993,
+        "Shell": 6645
+      },
       "latest_release": {
         "published_at": "2026-04-06T01:52:40Z",
         "tag": "v0.1.4"
@@ -701,6 +792,17 @@
       "created_at": "2025-03-20T12:40:50Z",
       "forks": 0,
       "language": "C++",
+      "languages": {
+        "C": 6977,
+        "C++": 183430,
+        "CMake": 2788,
+        "CSS": 2632,
+        "Dockerfile": 1514,
+        "HTML": 1199,
+        "JavaScript": 55859,
+        "Python": 174051,
+        "Shell": 6926
+      },
       "latest_release": {
         "published_at": "2026-05-01T18:40:39Z",
         "tag": "v0.9.0"
@@ -739,6 +841,11 @@
       "created_at": "2025-06-06T23:39:41Z",
       "forks": 0,
       "language": "C++",
+      "languages": {
+        "C": 6977,
+        "C++": 137143,
+        "CMake": 2041
+      },
       "latest_release": {
         "published_at": "2026-05-02T23:30:27Z",
         "tag": "v0.9.0"
@@ -772,6 +879,13 @@
       "created_at": "2025-09-14T03:01:09Z",
       "forks": 0,
       "language": "HTML",
+      "languages": {
+        "Dockerfile": 535,
+        "HTML": 660816,
+        "Python": 189475,
+        "TeX": 64351,
+        "Typst": 50726
+      },
       "latest_release": null,
       "name_with_owner": "bibymaths/tirzepatide-model",
       "pushed_at": "2026-10-24T20:38:08Z",

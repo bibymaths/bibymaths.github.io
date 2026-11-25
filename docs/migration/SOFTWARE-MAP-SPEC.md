@@ -128,3 +128,11 @@ visible, with a collapsible "Table view" `<details open>`.
   with changes, first–last month.
 - Caveat shown under the chart: GitHub counts every file (data, notebooks, generated files); symlog areas are not
   proportional.
+
+## Net change and code size (user request, D-54)
+
+- Streamgraph tooltip and "Lines of code" table: net = added − deleted (month, or the project's period in the table).
+  Not plotted: it can be negative (rewrites, clean-ups, imported history left out) and GitHub counts every file.
+- Code size: the snapshot also stores `languages` (GET /repos/{owner}/{name}/languages: bytes per language, GitHub's
+  linguist statistics without vendored, generated and data files). Projects tooltip: "Code: <lang> <size> · …" (top 3,
+  "+n more"); table column "Code size": total · largest language. Current size only (GitHub keeps no history).

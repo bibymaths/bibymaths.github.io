@@ -1,11 +1,12 @@
 ---
 /**
  * Static, accessible equivalent of the software map. Always in the HTML (works without JS).
- * Columns per SOFTWARE-MAP-SPEC.md: Project, Domain, Started, Stars, Commits (12 mo), Last push, Status;
+ * Columns per SOFTWARE-MAP-SPEC.md: Project, Domain, Started, Stars, Commits (12 mo), Last push, Status, plus
+ * Code size (GitHub language statistics, D-54);
  * grouped by row (domain), sorted by date.
  */
 import type { SoftwareMapData } from '../../lib/software';
-import { formatCount, formatMonth } from '../../lib/format';
+import { formatBytes, formatCount, formatMonth } from '../../lib/format';
 
 interface Props {
   data: SoftwareMapData;
@@ -32,13 +33,14 @@ const groups = data.rows
         <th scope="col" class="num">Commits (12 mo)</th>
         <th scope="col">Last push</th>
         <th scope="col">Status</th>
+        <th scope="col" class="num">Code size</th>
       </tr>
     </thead>
     {
       groups.map((g) => (
         <tbody>
           <tr>
-            <th scope="rowgroup" colspan="7" class="label">{g.row}</th>
+            <th scope="rowgroup" colspan="8" class="label">{g.row}</th>
           </tr>
           {g.points.map((p) => (
             <tr>
@@ -52,6 +54,7 @@ const groups = data.rows
               <td class="num">{formatCount(p.commits12m)}</td>
               <td>{p.lastPush ? formatMonth(p.lastPush) : '—'}</td>
               <td>{p.status}{p.archived ? ' · archived' : ''}</td>
+              <td class="num">{p.codeBytes !== null ? `${formatBytes(p.codeBytes)} · ${p.languages[0].name}` : '—'}</td>
             </tr>
           ))}
         </tbody>

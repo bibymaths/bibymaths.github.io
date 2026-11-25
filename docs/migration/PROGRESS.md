@@ -105,6 +105,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /presentations/ H1 "Gallery";
   - /publications/ entry link "Details" (D-U27);
   - /presentations/ section heading "Posters" (P3.5b, D-31); the three report names (D-32).
+  - /software/index/ net and code size (D-54): "Net", "Code:", "Code size", and the lines-table caption sentences about net.
   - /software/index/ lines-of-code view (D-53): switch "Projects" | "Lines of code", "Lines added ↑", "Lines deleted ↓", the caption under the streamgraph, "Lines of code, table view" and its table caption.
   - /software/index/ map section (kit wording, D-51): eyebrow "Research software map", heading "Projects by domain and time", caption tail "Circle size: stars. Faded: no commits in the last 12 months. Click a circle to open the project.", summary "Table view".
 - [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
@@ -551,3 +552,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   live /software/index/ (headless Chrome, light/dark × 1280/360): "Lines of code" → 44 areas (22 projects × added/deleted), aria-pressed switches, caption, page never overflows; back to "Projects" → 22 linked dots; tooltip at a point inside a stream: "PyNetPhorest | Scientific computing · Nov 2025 | +9,434,270 added | −8,187,844 deleted" = snapshot ['2025-11', 9434270, 8187844]; 360 px: "nf-illumina2lineage · Oct 2023 | +11,129 | −1,324" = snapshot;
   LinesList: 22 rows; PhosKinTime 462,104 / 380,130, 9 months, Mar 2025 – Jun 2026 = snapshot from its start;
   `npm run parity` → missing 0; lychee → 971 OK, 0 errors; `head_parity.py /software/` → 0 MISSING/DIFF; comparison page deleted, not in sitemap.
+2026-11-25 · D-54 net lines and code size (user request) · site/scripts/fetch_github_snapshot.py (languages), site/src/data/github-snapshot.json, site/src/lib/software.ts (languages, codeBytes), site/src/lib/format.ts (formatBytes), site/src/components/map/{SoftwareMap.svelte,SoftwareList.astro,LinesList.astro}, docs/migration/{SOFTWARE-MAP-SPEC,DECISIONS (D-54),PROGRESS}.md ·
+  `gh api repos/bibymaths/{phoskintime,pynetphorest}/languages` → {"Python":1772160,"Jupyter Notebook":205062,"Dockerfile":390}, {"Python":141201}; `npm run snapshot` → 22 repos, 0 errors, languages for 22, 0 protected names; snapshot == GitHub live for both;
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  tables: projects 22 rows with Code size (PhosKinTime 2.0 MB · Python, PyNetPhorest 141 kB · Python); lines 22 rows with Net (PhosKinTime +81,974, PyNetworKIN −2,191,177);
+  tooltips (headless Chrome): projects "Code: Python 1.8 MB · Jupyter Notebook 205 kB · Dockerfile 390 B"; stream "PyNetPhorest · Nov 2025 | +9,434,270 | −8,187,844 | Net +1,246,426";
+  `npm run parity` → missing 0; lychee → 0 errors.
