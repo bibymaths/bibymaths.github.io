@@ -1,7 +1,7 @@
 // @ts-check
 // Astro configuration for bibymaths.github.io.
 // Kit template: merge with whatever `npx astro add` wrote; keep the options below.
-import { copyFileSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
@@ -16,6 +16,26 @@ const sitemapAtHugoPath = {
   hooks: {
     /** @param {{ dir: URL }} options */
     'astro:build:done': ({ dir }) => copyFileSync(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
+  },
+};
+
+/**
+ * Dev server only: serve public/<path>/index.html for a folder URL such as /presentations/sugarcane/, as GitHub
+ * Pages and the built site do. Astro's dev server returns 404 for these (the talk decks are plain HTML in
+ * public/presentations/<slug>/, built by talks/build_decks.py, P5.2). No effect on the build.
+ */
+const publicFolderIndex = {
+  name: 'public-folder-index',
+  enforce: 'pre',
+  /** @param {import('vite').ViteDevServer} server */
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const path = (req.url ?? '').split('?')[0];
+      if (path.endsWith('/') && existsSync(new URL(`./public${decodeURI(path)}index.html`, import.meta.url))) {
+        req.url = `${path}index.html`;
+      }
+      next();
+    });
   },
 };
 
@@ -37,6 +57,7 @@ export default defineConfig({
     }),
     sitemapAtHugoPath, // after sitemap()
   ],
+  vite: { plugins: [publicFolderIndex] },
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },

@@ -1,0 +1,29 @@
+---
+# Template for a new talk (talks/README.md). `python3 talks/new_talk.py <slug> "<title>"` copies it to talks/<slug>/.
+title: "TITLE"
+subtitle: ""
+author: "Abhinav Mishra"
+date: last-modified
+lang: en
+format:
+  clean-revealjs:
+    hash: true
+    # No MathJax from a CDN (the site makes no third-party requests). For formulas, switch to
+    # `html-math-method: katex` only after checking that it loads from the site, not a CDN.
+    html-math-method: plain
+---
+
+## A first section heading
+
+- One idea per slide
+- Images go next to this file: `![Short description of the figure](figure.svg)`
+
+## Code
+
+```python
+print("Every slide is a level-2 heading")
+```
+
+## Questions?
+
+Abhinav Mishra · [bibymaths.github.io](https://bibymaths.github.io/)

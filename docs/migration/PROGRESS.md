@@ -63,7 +63,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 
 ## Phase 5 — CV download, talks as slides, no PDFs (scope set by the user, D-59)
 - [x] P5.1 CV download generated with RenderCV from the site's data — ModernCV, English only, sample chosen by the user (D-62)
-- [ ] P5.2 Talks: every slide → HQ SVG, embedded in Quarto revealjs decks (grantmcdermott/quarto-revealjs-clean); workflow for future talks
+- [x] P5.2 Talks: every slide → HQ SVG, embedded in Quarto revealjs decks (grantmcdermott/quarto-revealjs-clean); workflow for future talks — 14 decks, 443 slides; deck approved by the user (D-63)
 - [ ] P5.3 Remove talk and poster PDFs, replaced by HQ SVG; every removed PDF URL redirected or an approved drop (confirm per URL group)
 
 ## Phase 6 — Repository slimming and leftovers
@@ -635,6 +635,14 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   locale check (user expected content translation): german/french renders differ from english only in "Last updated" (pdftotext diff); `rendercv new --locale german` writes English content; user: "English only. Keep it that way for CV.";
   `python3 site/scripts/cv_pdf.py` → 3 pages, 96 strings found, no forbidden strings; pdftotext of the committed PDF = the chosen ModernCV sample (diff empty);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, Pagefind 22 pages, privacy scan clean; dist/files/Abhinav_Mishra_CV_03_04_2026.pdf = the generated PDF (cmp); `cv_pdf.py --check` → pass; `npm run parity` → missing 0; Hugo static/ untouched.
+2026-11-25 · P5.2 (built, not committed: waiting for the user's approval of one deck) · talks/ (new: _quarto.yml, .gitignore, build_decks.py, new_talk.py, README.md, _template/index.qmd, 14 generated <slug>/index.qmd, vendored _extensions/grantmcdermott/clean v1.5.0 with the Google Fonts patch), site/public/presentations/<slug>/ (14 decks: index.html + slides/*.svg) and site/public/presentations/_libs/ (shared reveal.js), .gitignore (only the synced talk PDFs ignored; /.quarto/), site/src/components/gallery/TalkList.astro (title → deck), site/scripts/check_public_build.py (file-URL pattern skipped in presentations/_libs/), site/tsconfig.json (exclude public/), migration/urls/added.txt (+14 deck URLs, D-63), docs/migration/DECISIONS.md (D-63) ·
+  user choices (AskUserQuestion): pdftocairo; render locally and commit; vendor the clean theme; shrink oversized photos;
+  tools: Quarto 1.9.36, poppler 26.08 (pdftocairo), mutool 1.28.2, Pillow 12.3.0, theme v1.5.0 (5f8a06d);
+  `python3 talks/build_decks.py` → 14 decks, 443 slides (0 via mutool; 23 photos shrunk), "SVG count = PDF page count, one section per slide"; decks 89 MB (84 MB slides + 5.4 MB shared libs, identical per deck by hash), largest slide 3.0 MB;
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, Pagefind 22 pages, privacy scan: 631 files, no leakage patterns, no protected names; first run failed on 'file://' in reveal.js's notes plugin (origin comparison) → narrow skip (D-63), and 227 hints from vendored JS → public/ excluded;
+  `npm run parity` → present 119 · redirected 42 · dropped 43 · missing 0 · broken 0 (14 deck URLs now required);
+  /presentations/ gallery: 14 titles link to decks (all exist in dist), 14 PDF download links kept; dist holds 443 SVG slides;
+  headless Chrome (deck-check.mjs) on dynamic-programming (11), sars-cov-2-assembly (67), bayesian-cancer-classification (49): slide count = PDF pages, slide 1 SVG loaded at 1280×720, 3 images loaded at start (lazy), ArrowRight ×2 / End / Home navigate, 0 requests outside the site, 0 failed requests, no JS → every slide listed as a link.
 2026-11-25 · CV page changes (user request, D-64) · site/src/pages/portfolio/index.astro (sections removed), site/src/components/cv/CvTimeline.astro (row kind label → filter button with JS), site/src/lib/cv.ts (researchProfile removed), site/src/components/cv/SelectedOutputs.astro (deleted), docs/migration/DECISIONS.md (D-64) ·
   headless Chrome before the change: chips filter correctly in dist and in `astro dev` ("Research" → 6 rows, 0 script errors) — the non-working markers were the row kind labels (plain text);
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan clean (9 forbidden strings absent from portfolio/index.html);
@@ -651,3 +659,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `python3 site/scripts/fetch_ghcr_snapshot.py` → "5 public container packages for public projects; 0 skipped";
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan clean;
   headless Chrome (ghcr.mjs) /software/index/ at 1280 and 360 px: container icons on cna-resistdynamics, cetsax, nf-codonanalyzer, pynetworkin, bio-sea-pearl, each linking to github.com/users/bibymaths/packages/container/package/<name>, 44 px targets, named "Container image (GHCR) for <title>"; copy buttons shown; Copy on cetsax → clipboard "docker pull ghcr.io/bibymaths/cetsax"; no overflow.
+2026-11-25 · P5.2 fix (still not committed: waiting for the user's approval of one deck) · site/astro.config.mjs (dev-only Vite middleware `public-folder-index`, enforce 'pre') ·
+  user: the deck titles gave 404 — reproduced in `astro dev`: /presentations/sars-cov-2-assembly/ → 404, …/index.html → 200 (the built site served the folder URL); Astro's dev server does not map folder URLs to public/<path>/index.html, GitHub Pages and the build do;
+  after the fix (fresh `astro dev`; a stale dev server from an earlier test had to be stopped with `astro dev stop`): /presentations/sars-cov-2-assembly/ 200, /presentations/bayesian-cancer-classification/ 200, /presentations/ 200, /about/ 200, /no-such-page/ 404; no effect on the build.
+2026-11-25 · P5.2 committed · user: "approved, sars-cov-2-assembly" (deck checked in the dev server after the 404 fix) · final checks on the current tree: `python3 talks/build_decks.py --check` → 14 decks, 443 slides, SVG count = PDF page count; `npm run build` → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0.

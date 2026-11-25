@@ -2,34 +2,42 @@
 /**
  * The presentations on /presentations/ (port of layouts/_default/presentations.html, PAGE-DESIGNS
  * "Gallery"): every conference output of type Presentation, in data order. Each `<li id="talk-…">`
- * keeps the anchor that conference_outputs.url points to. The title opens the PDF (Hugo's "Open PDF");
- * "PDF ↓" downloads it (Hugo's "Download"). The PDFs keep their URLs (/presentations/<file>).
+ * keeps the anchor that conference_outputs.url points to. The title opens the talk's slide deck
+ * (/presentations/<slug>/, built by talks/build_decks.py, P5.2) when it exists, otherwise the PDF (Hugo's
+ * "Open PDF"); "PDF ↓" downloads the PDF (Hugo's "Download"). The PDFs keep their URLs (/presentations/<file>).
  * Hugo's embedded PDF preview is not kept (PAGE-DESIGNS). "Presented at" appears when an output has
  * a conference, as in Hugo.
  */
 import { getCollection } from 'astro:content';
 import { inDataOrder } from '../../lib/data-order';
 import PresentedAt from '../content/PresentedAt.astro';
+import { resolvePublicFile } from '../../lib/paths';
 
 const talks = inDataOrder(
   await getCollection('conferenceOutputs', (o) => o.data.type === 'Presentation'),
   'conference_outputs.yaml',
   'outputs',
 );
-const missing = talks.filter((t) => !t.data.file).map((t) => t.id);
-if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations without "file": ${missing.join(', ')}`);
+const deckOf = (id: string) => `/presentations/${id.replace(/^talk-/, '')}/`;
+const hasDeck = (id: string) => resolvePublicFile(`${deckOf(id)}index.html`) !== null;
+// a talk needs a PDF (`file`) or a deck (talks/README.md)
+const missing = talks.filter((t) => !t.data.file && !hasDeck(t.id)).map((t) => t.id);
+if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: presentations with neither "file" nor a deck in talks/: ${missing.join(', ')}`);
 ---
 
 <ol class="talks">
   {
     talks.map((t) => {
-      const href = encodeURI(`/presentations/${t.data.file}`);
+      const pdf = t.data.file ? encodeURI(`/presentations/${t.data.file}`) : null;
+      const deck = hasDeck(t.id) ? deckOf(t.id) : null;
       return (
         <li id={t.id}>
-          <a class="talks__title" href={href}>{t.data.title}</a>{' '}
-          <a class="talks__pdf" href={href} download aria-label={`Download PDF: ${t.data.title}`}>
-            PDF ↓
-          </a>
+          <a class="talks__title" href={(deck ?? pdf)!}>{t.data.title}</a>{' '}
+          {pdf && (
+            <a class="talks__pdf" href={pdf} download aria-label={`Download PDF: ${t.data.title}`}>
+              PDF ↓
+            </a>
+          )}
           {t.data.conference && <PresentedAt conference={t.data.conference} />}
         </li>
       );

@@ -146,9 +146,14 @@ def main() -> int:
             continue  # search index fragments are compressed; their source HTML is scanned
         scanned += 1
         text = path.read_text(encoding="utf-8", errors="ignore")
+        rel = path.relative_to(site_dir)
         for label, pattern in patterns.items():
+            # D-63: reveal.js (vendored by Quarto into presentations/_libs/) compares the page origin with the
+            # string 'file://' in its speaker-notes plugin; only that generic pattern is skipped there
+            if label == "file URL" and rel.parts[:2] == ("presentations", "_libs"):
+                continue
             if pattern.search(text):
-                errors.add(f"{path.relative_to(site_dir)}: {label}")
+                errors.add(f"{rel}: {label}")
         # D-42: a protected name must not appear at all (bare, in docs URLs, ids or anchors)
         low = text.lower()
         for n, ids in enumerate(private_ids, start=1):
