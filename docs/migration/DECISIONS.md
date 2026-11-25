@@ -709,3 +709,20 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - `src/lib/integrity.ts` snapshot coverage: warning when a public GitHub project has no snapshot entry (with the
   snapshot error if recorded) or its entry points at another repository; warning for a stale entry without a project;
   build failure for an entry that belongs to a private project.
+
+## D-50 /software/ transit map: compact, scaling layout — user approved (2026-11-25)
+
+- D-U36: with 25 tagged projects the P3.3b map (fixed 44 px columns) no longer fitted 1280 px. User: "propose a more
+  compact layout which can dynamically scale", then "go with 1 + 2, show me the comparison", then "approved" after the
+  side-by-side page (/software/map-compare/, temporary, deleted).
+- 1. Fluid columns: the figure is a size container; each project column is clamp(24px, (box − labels) / columns, 44px)
+  via container-query units; the method-label column narrows below a 60rem box. Stop hit areas ≥ 24 × 44 px
+  (WCAG 2.5.8 AA; the old 44 × 44 was AAA). The map scrolls sideways only when 24 px columns no longer fit.
+- 2. Phone layout (box < 40rem): transposed list — projects as rows grouped by theme, the 7 methods as vertical lines,
+  a dot per project and method (dashed = private), a bar joining a project's methods, a colour legend on top, one link per
+  project with the accessible name "<title> — <methods>" (+ "(private repository)"). Pure CSS; the hidden layout is
+  display:none. New phone caption: "Each coloured line is a method; each row is a project, grouped by research theme.
+  A dot marks a project's method, a bar joins a project's methods, and a dashed dot marks a private repository."
+- Fixes found while building: hidden tooltips were `visibility: hidden` and still widened the scroll area (~115 px) →
+  `display: none` until hover/focus, and the last four columns open their tooltip leftwards; the last theme label grows
+  leftwards; theme labels wrap within the width up to the next label on their row; region label "Methods map".
