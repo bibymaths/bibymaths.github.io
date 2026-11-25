@@ -194,7 +194,7 @@ Spec: `SOFTWARE-MAP-SPEC.md`. Skill: `software-map`.
   "VERIFY, THEN STOP" list, and commit the snapshot only after the user says "publish".
   **Accept:** every item of the spec's VERIFY list has evidence in the log, and the user's "publish".
 
-**Phase gate 4:** P4.1–P4.5 done; spec checklist all ticked.
+**Phase gate 4:** P4.1–P4.5 and P4.7 done (P4.7 added to the gate by the user, 2026-11-25); spec checklist all ticked.
 
 ---
 
