@@ -73,7 +73,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P6.3 Remaining content questions — D-U24, D-U37, D-U38 decided (D-69); no open user decisions left
 - [x] P6.fix-1 migration/reports/large-files.md "Numbers": the tracked total "about 287 MB" is only the last of two `du -ck` totals (xargs split the file list); the full sum is about 361 MiB (excluding the themes/PaperMod submodule), matching the report's own folder table (~363 MB). Correct it there and in the PROGRESS P6.1 log line ("tracked total 287 MB").
 - [x] P6.fix-2 migration/reports/large-files.md, 40 largest files: 19 gallery photos and 7 talk PDFs (not 15 and 8); signal/ has 2,284 tracked files (not 2,270); themes/ is one submodule entry (about 0.8 MB on disk), not "20 files".
-- [ ] P6.fix-3 migration/reports/large-files.md: "History also holds 5 old `.pptx` files (8–9.7 MB each)" is wrong — `git log --all --format= --raw --no-abbrev | grep -i pptx` finds 4 blobs (9.7, 8.6, 8.0, 2.4 MiB). Correct to 4 files, 2.4–9.7 MiB.
+- [x] P6.fix-3 migration/reports/large-files.md: "History also holds 5 old `.pptx` files (8–9.7 MB each)" is wrong — `git log --all --format= --raw --no-abbrev | grep -i pptx` finds 4 blobs (9.7, 8.6, 8.0, 2.4 MiB). Correct to 4 files, 2.4–9.7 MiB.
 - [ ] P6.fix-4 migration/reports/large-files.md units: folder sizes, "about 155 MB", "264.7 MB packed", "211 MB" and "41.2 MB" are MiB values labelled MB; label them MiB (or convert), and state that "23 over 2 MB" counts decimal MB (20 are over 2 MiB).
 
 ## Phase 7 — Cutover
@@ -706,3 +706,6 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | sort -n | tail -40` grouped by folder → 19 / 7 / 9 / 3 / 1 / 1 = 40; `git ls-files signal | wc -l` → 2284; `git ls-files -s themes` → 1 entry, mode 160000; `du -sh themes/PaperMod` → 856K; "about 155 MB leaves the tree" still holds (76.3 + 75.1 + 3.1 + 0.8);
   report only: `npm run build` → exit 0, privacy scan clean.
 2026-11-26 · Phase gate 6 (second run): FAILED (not advanced) · `npx astro check` 0/0/0; `npm run build` exit 0, privacy scan 634 files clean; `validation_parity.py` 31 PASS; `npm run parity` missing 0, broken 0; lychee not installed locally (runs in CI); url-parity-auditor PASS; privacy-auditor CLEAN; phase-reviewer FAIL — large-file report: .pptx count in history (P6.fix-3) and MB/MiB labels (P6.fix-4). Every other figure in the report verified.
+2026-11-26 · P6.fix-3 large-file report .pptx count · migration/reports/large-files.md ("4 old .pptx files (9.7, 8.6, 8.0 and 2.4 MiB)") ·
+  `git log --all --format= --raw --no-abbrev | grep -i pptx` → 4 distinct blobs with content: Simulations of Prokaryotic Genetic Circuits 9.70 MiB, Sugarcane 8.62, Castor Oil 7.99, Clinical Data Management of Prostate Cancer 2.44 (the other hash is the all-zero deletion entry);
+  report only: `npm run build` → exit 0, privacy scan clean.

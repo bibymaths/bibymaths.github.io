@@ -34,7 +34,8 @@ So after the cutover steps already decided, about **155 MB leaves the working tr
 The 40 largest single files (submodule excluded): 19 gallery photos (2.2–8.3 MB), 7 talk PDFs (2.4–41.2 MB), 9 files
 of the Blowfish theme under `signal/` (2.2–4.9 MB), 3 SVG slides/posters (2.3–4.8 MB), 1 report PDF (2.4 MB) and the
 blog demo video (7.9 MB). (Counts corrected in P6.fix-2; the earlier text said 15 photos and 8 PDFs.)
-History also holds 5 old `.pptx` files (8–9.7 MB each) that are no longer in the tree.
+History also holds 4 old `.pptx` files (9.7, 8.6, 8.0 and 2.4 MiB) that are no longer in the tree
+(`git log --all --format= --raw --no-abbrev | grep -i pptx`, distinct blobs; corrected in P6.fix-3).
 
 ## Options per group, with URL impact
 
