@@ -833,3 +833,15 @@ The user's words are quoted; the line after each quote is how it is carried out.
   tools.json; their Zenodo badges keep the download count but no link. data/ is unchanged (Hugo still has the DOIs).
 - `check_public_build.py`: a private project's DOI, its Zenodo records' DOIs/concept DOIs/URLs or `zenodo.org/records/<id>`
   anywhere in the build fails it (identifiers read from data/projects.yaml and data/metrics.json, never printed).
+
+## D-59 Phase 5 scope — user decision (2026-11-25)
+
+- Settles D-U5. User: "CV download option from the data available via RenderCV. Conversion of each slide to svg, and then
+  embedding in QuartoJS, and setting up adding future presentations by using
+  https://github.com/grantmcdermott/quarto-revealjs-clean. Essentially, complete removal of pdfs for talks, if possible.
+  Same for Posters. HQ SVG would do their best." and "that's it for Phase 5".
+- Phase 5 = P5.1 RenderCV CV download, P5.2 talks as SVG slides in Quarto revealjs (clean theme) plus a workflow for future
+  talks, P5.3 removal of talk and poster PDFs in favour of HQ SVG. The former docs section (old P5.3) is dropped.
+- Constraints carried into the tasks: removed PDF URLs need redirects or approved drops per URL group (hard rule 1; "if
+  possible"); large files stay in git history (no rewrite); RenderCV, Quarto and the PDF→SVG converter are confirmed with the
+  user and their versions recorded at task start (rule 8); the CV PDF only contains facts already in the site's data.

@@ -60,10 +60,10 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
 - [x] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
-## Phase 5 — Optional extras
-- [ ] P5.1 Quarto revealjs talks (only if USER says yes)
-- [ ] P5.2 RenderCV CV (only if USER says yes)
-- [ ] P5.3 Docs section (only if USER says yes)
+## Phase 5 — CV download, talks as slides, no PDFs (scope set by the user, D-59)
+- [ ] P5.1 CV download generated with RenderCV from the site's data (user approves a sample)
+- [ ] P5.2 Talks: every slide → HQ SVG, embedded in Quarto revealjs decks (grantmcdermott/quarto-revealjs-clean); workflow for future talks
+- [ ] P5.3 Remove talk and poster PDFs, replaced by HQ SVG; every removed PDF URL redirected or an approved drop (confirm per URL group)
 
 ## Phase 6 — Repository slimming and leftovers
 - [ ] P6.1 Large-file report and options
@@ -79,7 +79,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U2 (decided 2026-11-25, D-28: keep in git; LFS is not zero-effort) Large files (≈180 MB in static/): keep in git, Git LFS, Zenodo, or Release assets (blocks cutover)
 - [x] D-U3 (decided 2026-11-25, D-28: keep) Keep the X (x.com/shadytoyou) link in the header/footer?
 - [x] D-U4 (decided 2026-11-25, D-28: pages redirect to /blog/, feeds generated at their paths; done in P3.6) Hugo tag/category pages: rebuild them, or redirect to /blog/
-- [ ] D-U5 Optional extras (Phase 5): which, if any
+- [x] D-U5 (decided 2026-11-25, D-59: RenderCV CV download; talks as SVG slides in Quarto revealjs clean decks with a workflow for future talks; remove talk and poster PDFs in favour of HQ SVG "if possible"; no docs section) Optional extras (Phase 5): which, if any
 - [x] D-U6 (decided 2026-11-25, D-28: hidden) Private projects on the map: hidden (default), or label-only unlinked circles
 - [ ] D-U7 (partly settled by D-30: /metrics/software.json is built and required; the 10 social cards remain) Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
 - [x] D-U8 (decided 2026-11-25: keep P1.2 open, do P1.3 now, close P1.2 with a full validation_parity.py run right after P1.4) Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
@@ -598,3 +598,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
   headless Chrome (sgop.mjs) /software/index/ → "Lines of code", light and dark: 44 areas, 22 at fill-opacity 0.9 and 22 at 0.55; no 0.9 area below the zero line; the 4 deleted areas the geometric check could not place are 0.1–0.5 px tall (few deleted lines under symlog); screenshot checked (deleted streams visibly lighter);
   side check: Zotero bubbles' constant fillOpacity 0.8 renders as 0.8 (constants are not scaled).
+2026-11-25 · Session hand-over · docs/migration/{PLAN,PROGRESS,DECISIONS (D-59)}.md ·
+  State: branch astro-migration, HEAD after this commit; working tree clean except the untracked Hugo partial layouts/partials/home/ (April 2026, not part of the migration). 0 commits pushed since origin da3d539 — the user pushes.
+  Phase 4: all tasks and gate fixes done (P4.fix-1…3); the gate FAILED once (opacity) and has NOT been re-run → **next session: run /migrate-verify for Phase 4**, then Phase 5.
+  Phase 5 scope set by the user (D-59): P5.1 RenderCV CV, P5.2 talks as SVG slides in Quarto revealjs (clean theme), P5.3 remove talk/poster PDFs (URLs need redirects or approved drops). New tools need the user's OK at task start.
+  Open user decisions: D-U7 (CI-only URLs in hugo.txt), D-U23 (see D-40, effectively superseded by the CV-CONTEXT source), D-U24 draft labels (blocks cutover), D-U37 optional started dates.
+  Environment notes: ZOTERO_API_KEY is needed only to refresh the Zotero snapshot (also stored as a GitHub secret); config/cv-forbidden.local.txt is local and gitignored (CI uses the CV_FORBIDDEN secret); lychee runs via podman (docker.io/lycheeverse/lychee); a static server for site/dist may still listen on 127.0.0.1:4329 from this session.
+  Other Claude sessions on this repo were closed at the user's request (one had redone the committed P3.7b and reverted itself; nothing was lost). Run only one session on the migration at a time.

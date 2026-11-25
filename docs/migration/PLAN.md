@@ -263,14 +263,36 @@ Spec: `SOFTWARE-MAP-SPEC.md`. Skill: `software-map`.
 
 ---
 
-## Phase 5 — Optional extras (each needs a user "yes" first)
+## Phase 5 — CV download, talks as slides, no PDFs (scope set by the user 2026-11-25, D-59)
 
-- **P5.1** Talks as Markdown slides: Quarto `revealjs` sources in `talks/`, rendered in CI to
-  `/presentations/<slug>/`; existing PDFs stay.
-- **P5.2** CV from one data source: RenderCV (YAML → PDF) generating the CV PDF in CI, and the
-  `/portfolio/` page from the same YAML.
-- **P5.3** Starlight-style docs section for software method notes (only if the user wants docs on
-  the main site rather than in each project's own Pages site).
+User: "CV download option from the data available via RenderCV. Conversion of each slide to svg, and then embedding in
+QuartoJS, and setting up adding future presentations by using https://github.com/grantmcdermott/quarto-revealjs-clean.
+Essentially, complete removal of pdfs for talks, if possible. Same for Posters. HQ SVG would do their best." — "that's it
+for Phase 5" (the former P5.3 docs section is dropped).
+
+- **P5.1** CV download via RenderCV: generate the CV PDF from the site's data (`data/cv.yaml`, `data/outputs.yaml`, and the
+  header facts already public on the site) with RenderCV, offered as the "Download CV (PDF)" on /portfolio/. Never add facts
+  that are not in the data (rules 2–3); never publish an application-specific CV. The current
+  `/files/Abhinav_Mishra_CV_03_04_2026.pdf` URL stays reachable (redirect or same path) unless the user approves otherwise;
+  `SITE.cvPath`/`cvUpdated` follow the generated file. Decide with the user: built in CI or committed; theme/layout (show a
+  sample first). **Accept:** the generated PDF matches cv.yaml (text check), the old CV URL still resolves, build/privacy
+  clean, user approves the sample.
+- **P5.2** Talks as Quarto revealjs decks: convert every slide of the existing talk PDFs (`static/presentations/*.pdf`,
+  14 files) to high-quality SVG (one file per slide), embed them as full-slide images in Quarto revealjs decks built on
+  https://github.com/grantmcdermott/quarto-revealjs-clean, published under /presentations/<slug>/, linked from the
+  /presentations/ gallery. Set up the workflow for future talks: a template deck + a short how-to (and an `add-talk` skill
+  or script) so a new talk is written in Quarto with the clean theme. Each slide needs a text alternative (slide title or
+  extracted text) for accessibility. **Accept:** every slide of every talk renders as SVG in its deck (count = PDF page
+  count), keyboard navigation works, no-JS fallback lists the slides, build/privacy/parity clean, user approves one deck.
+- **P5.3** Remove the PDFs for talks and posters, replacing them with HQ SVG: talks via P5.2; posters (`static/images/posters/
+  *.pdf`, 3 files, and the poster reports under /files/) as SVG on /posters/. Every removed PDF URL in
+  `migration/urls/hugo.txt` must redirect to its new page or be an approved drop recorded in DECISIONS.md (hard rule 1;
+  the user said "if possible" — confirm per URL group at task start). Large files stay in git history (D-U2/D-28: no
+  history rewrite). **Accept:** `npm run parity` 0 missing, no PDF left under /presentations/ and /images/posters/ unless
+  the user keeps one, SVG quality checked at 1280 px and on a phone.
+
+New tools (ask at task start, record resolved versions in DECISIONS.md per rule 8): RenderCV (Python), Quarto CLI with the
+clean revealjs extension, a PDF→SVG converter (e.g. poppler's pdftocairo).
 
 ---
 
