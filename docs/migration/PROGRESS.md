@@ -77,6 +77,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P6.fix-4 migration/reports/large-files.md units: folder sizes, "about 155 MB", "264.7 MB packed", "211 MB" and "41.2 MB" are MiB values labelled MB; label them MiB (or convert), and state that "23 over 2 MB" counts decimal MB (20 are over 2 MiB).
 - [x] P6.fix-5 migration/reports/large-files.md still calls D-U38 a "pending decision" and "the only open question" (options paragraph and Recommendation); D-69 decided "Keep the originals" — state the decision.
 - [x] P6.fix-6 migration/reports/large-files.md "Options per group": add rows (or say which row they follow) for `site/public/posters/` (6.7 MiB), `static/files/` (5.0 MiB, reports and CV) and the rest of `assets/blog/` (only its video has a row). Optional precision in the same pass: KiB total is now 369,936; site/dist is 210.1 MiB by `du -sk` (211M is `du -sh` rounding).
+- [ ] P6.fix-7 migration/reports/large-files.md, poster-SVG options row: it says the links "in the 3 stub PDFs at the old poster URLs would have to be changed", but the stub PDFs link to /posters/#<id>, not to the .svg files; only the 3 .svg links on /posters/ would change. Correct the sentence.
 
 ## Phase 7 — Cutover
 - [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
@@ -723,3 +724,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | awk …` → 369936 KiB = 361.3 MiB; `du -sk site/dist` → 215152 KiB = 210.1 MiB;
   every group in the folder table now has an options row (gallery, decks, old PDFs/signal/themes, blog media, poster SVGs, static/files, everything else);
   report only: `npm run build` → exit 0, privacy scan clean.
+2026-11-26 · Phase gate 6 (fourth run): FAILED (not advanced) · `npx astro check` 0/0/0; `npm run build` exit 0, privacy scan 634 files clean; `validation_parity.py` 31 PASS; `npm run parity` missing 0, broken 0; lychee not installed locally (runs in CI); url-parity-auditor PASS; privacy-auditor CLEAN; phase-reviewer FAIL — one wrong claim in the poster-SVG options row (P6.fix-7, introduced in P6.fix-6). All other report figures and rows verified.
