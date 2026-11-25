@@ -23,7 +23,6 @@ interface ToolLink {
   external: boolean;
 }
 const links = [
-  t.detail_url && { label: 'Write-up', href: t.detail_url, icon: 'dossier', external: false },
   t.docs && { label: 'Docs', href: t.docs, icon: 'book', external: true },
   t.doi && { label: 'Cite · DOI', href: `https://doi.org/${t.doi}`, icon: 'link', external: true },
   t.repo && { label: 'GitHub', href: t.repo, icon: 'code', external: true },

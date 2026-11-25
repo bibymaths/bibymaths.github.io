@@ -21,7 +21,6 @@ export interface Tool {
   pypi?: string;
   doi?: string;
   docs?: string;
-  detail_url?: string;
   repo?: string;
 }
 
@@ -44,7 +43,6 @@ export async function getTools(): Promise<Tool[]> {
       ...(p.pypi && { pypi: p.pypi }),
       ...(p.doi && p.repo_visibility === 'public' && { doi: p.doi }), // no DOI for private projects (D-58)
       ...(p.docs && p.repo_visibility === 'public' && { docs: p.docs }), // no docs link for private projects (D-42)
-      ...(p.detail_url && { detail_url: p.detail_url }),
       ...(p.repo_visibility === 'public' && p.repo && !isHiddenRepo(p.repo, privateIds) && { repo: p.repo }),
     }))
     .sort((a, b) => THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme) || a.order - b.order);

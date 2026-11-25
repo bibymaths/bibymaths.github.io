@@ -6,7 +6,7 @@ import type { APIRoute } from 'astro';
 import { getTools } from '../../lib/tools';
 
 export const GET: APIRoute = async () => {
-  const tools = (await getTools()).map(({ id, title, status, summary, methods, tags, pypi, doi, docs, detail_url, repo }) => ({
+  const tools = (await getTools()).map(({ id, title, status, summary, methods, tags, pypi, doi, docs, repo }) => ({
     id,
     title,
     status,
@@ -16,7 +16,6 @@ export const GET: APIRoute = async () => {
     ...(pypi && { pypi }),
     ...(doi && { doi }),
     ...(docs && { docs }),
-    ...(detail_url && { detail_url }),
     ...(repo && { repo }),
   }));
   return new Response(JSON.stringify(tools), { headers: { 'Content-Type': 'application/json' } });

@@ -23,7 +23,6 @@
     pypi?: string;
     doi?: string;
     docs?: string;
-    detail_url?: string;
     repo?: string;
   }
   interface Props {
@@ -277,7 +276,6 @@
               </button>
             {/if}
             <div class="qs-result__links">
-              {#if t.detail_url}<a href={t.detail_url}>Write-up</a>{/if}
               {#if t.docs}<a href={t.docs} target="_blank" rel="noopener noreferrer">Docs</a>{/if}
               {#if t.doi}<a href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener noreferrer">Cite · DOI</a>{/if}
               {#if t.repo}<a href={t.repo} target="_blank" rel="noopener noreferrer">GitHub</a>{/if}

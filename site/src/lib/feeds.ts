@@ -3,7 +3,7 @@
  * section (/blog/index.xml, /projects/index.xml, …), the taxonomy lists (/tags/index.xml,
  * /categories/index.xml) and every term (/tags/<term>/index.xml, /categories/<term>/index.xml).
  *
- * Items are the published regular pages (blog posts, pages, research write-ups, publication pages;
+ * Items are the published regular pages (blog posts, pages, publication pages;
  * section intros and drafts never), newest first, then by title, as Hugo sorted them. Undated pages come
  * last without a pubDate (Hugo printed the year 0001). The description is the front-matter description
  * or the plain-text summary. Channel title and description follow Hugo: "<name> on Abhinav Mishra",
@@ -56,10 +56,9 @@ let cache: FeedItem[] | null = null;
 /** Every published regular page, sorted as in Hugo's feeds. */
 export async function feedItems(): Promise<FeedItem[]> {
   if (cache) return cache;
-  const [blog, pages, research, publications] = await Promise.all([
+  const [blog, pages, publications] = await Promise.all([
     getCollection('blog', (e) => !e.data.draft),
     getCollection('pages', (e) => !e.data.draft && !e.id.startsWith('sections/')),
-    getCollection('research', (e) => !e.data.draft),
     getCollection('publications', (e) => !e.data.draft),
   ]);
   const describe = (description: string | undefined, body: string | undefined) => description ?? plainSummary(body ?? '');
@@ -77,7 +76,6 @@ export async function feedItems(): Promise<FeedItem[]> {
       tags: e.data.tags ?? [],
       categories: e.data.categories ?? [],
     })),
-    ...research.map((e) => ({ title: e.data.title, path: `/research/${e.id}/`, description: e.data.description, section: 'research', tags: [], categories: [] })),
     ...publications.map((e) => ({ title: e.data.title, path: `/publications/${e.id}/`, description: e.data.description, section: 'publications', tags: [], categories: [] })),
   ];
   cache = items.sort(byDateThenTitle);

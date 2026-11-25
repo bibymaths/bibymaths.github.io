@@ -16,6 +16,5 @@ export const NAV = [
 /** True when `current` is the item's page or a page below it. */
 export function isActive(href: string, current: string): boolean {
   if (href === '/') return current === '/';
-  if (href === '/projects/' && current.startsWith('/research/')) return true;
   return current === href || current.startsWith(href);
 }

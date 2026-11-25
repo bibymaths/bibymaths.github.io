@@ -272,21 +272,6 @@ const pages = defineCollection({
 
 const folderId = ({ entry }: { entry: string }) => entry.split('/')[0];
 
-const research = defineCollection({
-  loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/research', generateId: folderId }),
-  schema: z
-    .object({
-      id: z.string().min(1),
-      title: z.string().min(1),
-      description: z.string().min(1),
-      project_id: z.string().min(1),
-      schema_type: z.string().default('SoftwareSourceCode'),
-      image: z.string().optional(),
-      draft: z.boolean().default(false),
-      ...hugoTrace,
-    })
-    .strict(),
-});
 
 const publications = defineCollection({
   loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/publications', generateId: folderId }),
@@ -338,4 +323,4 @@ const blog = defineCollection({
     .strict(),
 });
 
-export const collections = { projects, outputs, conferences, conferenceOutputs, cv, cvOutputs, pages, research, publications, blog };
+export const collections = { projects, outputs, conferences, conferenceOutputs, cv, cvOutputs, pages, publications, blog };

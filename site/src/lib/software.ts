@@ -141,7 +141,7 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
 
     const href = isPrivate
       ? null
-      : p.detail_url ?? p.docs ?? p.repo ?? (p.doi ? `https://doi.org/${p.doi}` : null);
+      : p.docs ?? p.repo ?? (p.doi ? `https://doi.org/${p.doi}` : null); // write-ups removed (D-65)
 
     points.push({
       id: isPrivate ? (aliases.get(id) ?? id) : id, // never a private id on the map (D-42)

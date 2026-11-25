@@ -10,6 +10,7 @@ import { privateAliases } from './privacy';
 import { loadSnapshot } from './software';
 import { anchorize } from './format';
 import { THEMES } from './taxonomy';
+import REDIRECTS from '../redirects.json';
 
 let checked: Promise<void> | null = null;
 
@@ -26,12 +27,11 @@ async function run(): Promise<void> {
   const problems: string[] = [];
   const warnings: string[] = [];
 
-  const [projects, outputs, conferences, conferenceOutputs, research, publications, blog, pages] = await Promise.all([
+  const [projects, outputs, conferences, conferenceOutputs, publications, blog, pages] = await Promise.all([
     getCollection('projects'),
     getCollection('outputs'),
     getCollection('conferences'),
     getCollection('conferenceOutputs'),
-    getCollection('research'),
     getCollection('publications'),
     getCollection('blog'),
     getCollection('pages'),
@@ -41,19 +41,18 @@ async function run(): Promise<void> {
   const outputIds = new Set(outputs.map((o) => o.id));
   const conferenceIds = new Set(conferences.map((c) => c.id));
   const conferenceOutputIds = new Set(conferenceOutputs.map((c) => c.id));
-  const researchIds = new Set(research.map((r) => r.id));
 
   // R20 slugs unique
   for (const slug of duplicates(projects.map((p) => p.data.slug))) problems.push(`projects.yaml: duplicate slug "${slug}"`);
 
-  // R21/R22 detail_url unique and detail page exists
+  // R21/R22 detail_url unique and resolving. The research write-ups were removed (D-65); data/projects.yaml keeps
+  // detail_url for Hugo until cutover, and each one must now be a redirect in src/redirects.json.
   const detailUrls = projects.flatMap((p) => (p.data.detail_url ? [p.data.detail_url] : []));
   for (const url of duplicates(detailUrls)) problems.push(`projects.yaml: duplicate detail_url "${url}"`);
   for (const p of projects) {
     if (!p.data.detail_url) continue;
-    const slug = p.data.detail_url.replace(/^\/research\//, '').replace(/\/$/, '');
-    if (!researchIds.has(slug)) {
-      problems.push(`projects.yaml: ${p.id}: detail page for ${p.data.detail_url} does not exist (expected src/content/research/${slug}/index.md)`);
+    if (!(p.data.detail_url in REDIRECTS)) {
+      problems.push(`projects.yaml: ${p.id}: detail page for ${p.data.detail_url} does not exist and has no redirect in src/redirects.json`);
     }
   }
 
@@ -83,9 +82,6 @@ async function run(): Promise<void> {
   const refCheck = (where: string, kind: string, ids: string[], known: Set<string>) => {
     for (const id of ids) if (!known.has(id)) problems.push(`${where}: unknown ${kind} "${id}"`);
   };
-  for (const r of research) {
-    refCheck(`research/${r.id}`, 'project_id', [r.data.project_id], projectIds);
-  }
   for (const p of publications) {
     refCheck(`publications/${p.id}`, 'output_id', [p.data.output_id], outputIds);
   }
@@ -113,7 +109,7 @@ async function run(): Promise<void> {
     ...projects.map((p) => aliases.get(p.id) ?? p.data.slug),
     ...THEMES.map((t) => anchorize(t)),
   ]);
-  for (const e of [...pages, ...research, ...publications, ...blog]) {
+  for (const e of [...pages, ...publications, ...blog]) {
     for (const m of (e.body ?? '').matchAll(/\/projects\/#([A-Za-z0-9_-]+)/g)) {
       if (!projectAnchors.has(m[1]))
         problems.push(`content ${e.id}: link /projects/#${m[1]} has no target (a private project's anchor is its alias, e.g. ${[...aliases.values()][0] ?? 'private-1'})`);

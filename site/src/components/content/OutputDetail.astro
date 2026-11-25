@@ -31,7 +31,8 @@ let project: { title: string; href: string } | undefined;
 if (o.project) {
   const entry = await getEntry('projects', o.project);
   if (!entry) throw new Error(`[OutputDetail] outputs.yaml: ${id}: unknown project "${o.project}".`);
-  project = { title: entry.data.title, href: entry.data.detail_url ?? `/projects/#${entry.data.slug}` };
+  // the research write-ups were removed (D-65); the project card is the project's page
+  project = { title: entry.data.title, href: `/projects/#${entry.data.slug}` };
 }
 const resources = outputResources(o, await privateProjectIds());
 const bibtexId = `bibtex-${id}`;

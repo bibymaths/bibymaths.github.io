@@ -914,3 +914,20 @@ The user's words are quoted; the line after each quote is how it is carried out.
   errors); the coloured kind label on each row ("Research", "Award", …) looked clickable but was text. With JS it is now
   a button that filters like its chip, and shows all entries again when its kind is already active; without JS it
   stays text.
+
+## D-65 Research section removed (/research/ and both write-ups), redirected — user decision (2026-11-25)
+- User: "Remove Research section page from the website, everything is there in other pages. All related files which
+  helped that section as well." Asked about the scope: "List + both write-ups".
+- Removed: the /research/ list (src/pages/research/index.astro), the write-ups /research/phoskintime/ and
+  /research/tirzepatide-pbpk/ (src/pages/research/[id].astro, src/content/research/), the section intro
+  (sections/research.md), the `research` collection, and the components only they used (RelatedWriting,
+  ResearchWorkflow). Their text stays in git history. Kept: ProjectResources (output pages), PresentedAt (talks, posters).
+- Redirects (hard rule 1): /research/ and /research/page/1/ → /projects/; /research/phoskintime/ →
+  /projects/#phoskintime; /research/tirzepatide-pbpk/ → /projects/#tirzepatide-pbpk (the project cards).
+  /research/index.xml (Hugo feed URL; a feed cannot be redirected) stays as an empty feed titled "Research dossiers".
+- Links that pointed to the write-ups now go elsewhere: project cards drop "Research dossier"; output pages' "Related
+  project" → the project card; the home "Latest" feed → the project card for outputs without their own page; the
+  software map, /software/index/ rows, the quick search and tools.json no longer use detail_url (map click target:
+  docs > repo > DOI, the spec's fallback order).
+- data/projects.yaml keeps `detail_url` for Hugo until cutover (data stays Hugo-compatible). Integrity R22 now requires
+  each detail_url to have a redirect in src/redirects.json (validation case missing-detail-page still fails the build).

@@ -52,7 +52,7 @@ export async function getLatest(limit = 5): Promise<LatestItem[]> {
     const page = publications.find((p) => p.data.output_id === o.id);
     const project = projects.find((p) => p.id === o.data.project);
     const href =
-      o.data.canonical ?? project?.data.detail_url ?? (o.data.doi ? `https://doi.org/${o.data.doi}` : (o.data.docs ?? o.data.code));
+      o.data.canonical ?? (project ? `/projects/#${project.data.slug}` : undefined) ?? (o.data.doi ? `https://doi.org/${o.data.doi}` : (o.data.docs ?? o.data.code));
     if (!href) throw new Error(`outputs.yaml: ${o.id}: no page, project write-up, DOI, docs or code to link to`);
     return {
       year: o.data.year,

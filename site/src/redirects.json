@@ -1,6 +1,6 @@
 {
   "/projects/page/1/": "/projects/",
-  "/research/page/1/": "/research/",
+  "/research/page/1/": "/projects/",
   "/software/page/1/": "/software/",
   "/conferences/page/1/": "/conferences/",
   "/portfolio/page/1/": "/portfolio/",
@@ -40,5 +40,8 @@
   "/signal/log/": "/",
   "/signal/log/page/1/": "/",
   "/signal/series/": "/",
-  "/signal/tags/": "/"
+  "/signal/tags/": "/",
+  "/research/": "/projects/",
+  "/research/phoskintime/": "/projects/#phoskintime",
+  "/research/tirzepatide-pbpk/": "/projects/#tirzepatide-pbpk"
 }

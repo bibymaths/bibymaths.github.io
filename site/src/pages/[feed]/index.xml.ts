@@ -8,12 +8,14 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { TAXONOMIES, feedItems, feedResponse, taxonomyTerms, type Taxonomy } from '../../lib/feeds';
 
-/** Sections whose feed Hugo published (migration/urls/hugo.txt). `posts` has no intro page. */
+/** Sections whose feed Hugo published (migration/urls/hugo.txt). `posts` and `research` (removed, D-65) have no intro
+ * page; /research/index.xml stays as an empty feed under Hugo's channel title, since a feed cannot be redirected. */
+const NAMES: Record<string, string> = { posts: 'Posts', research: 'Research dossiers' };
 const SECTIONS = ['blog', 'posts', 'projects', 'research', 'publications', 'conferences', 'software', 'portfolio'];
 
 export const getStaticPaths = (async () => {
   const intros = await getCollection('pages', (p) => p.id.startsWith('sections/'));
-  const nameOf = (section: string) => intros.find((p) => p.data.path === `/${section}/`)?.data.title ?? 'Posts';
+  const nameOf = (section: string) => NAMES[section] ?? intros.find((p) => p.data.path === `/${section}/`)?.data.title ?? section;
   return [
     ...SECTIONS.map((section) => ({ params: { feed: section }, props: { name: nameOf(section), taxonomy: undefined } })),
     ...TAXONOMIES.map((t) => ({ params: { feed: t }, props: { name: t === 'tags' ? 'Tags' : 'Categories', taxonomy: t } })),

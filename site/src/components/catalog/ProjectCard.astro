@@ -43,7 +43,6 @@ const resources: Resource[] = [
   p.doi && !isPrivate ? { label: 'DOI', sr: ' for ', href: `https://doi.org/${p.doi}`, icon: 'link', external: true } : null,
   p.publication ? { label: 'Publication', sr: ' for ', href: p.publication, icon: 'article', external: true } : null,
   p.report ? { label: 'Report', sr: ' for ', href: p.report, icon: 'report', external: true } : null,
-  p.detail_url ? { label: 'Research dossier', sr: ' for ', href: p.detail_url, icon: 'dossier', external: false } : null,
 ].filter((r): r is Resource => r !== null);
 
 ---
