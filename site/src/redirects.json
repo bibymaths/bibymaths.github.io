@@ -31,5 +31,14 @@
   "/tags/research-funding/": "/blog/",
   "/tags/research-funding/page/1/": "/blog/",
   "/tags/scientific-computing/": "/blog/",
-  "/tags/scientific-computing/page/1/": "/blog/"
+  "/tags/scientific-computing/page/1/": "/blog/",
+  "/signal/": "/",
+  "/signal/authors/": "/",
+  "/signal/categories/": "/",
+  "/signal/fragments/": "/",
+  "/signal/fragments/page/1/": "/",
+  "/signal/log/": "/",
+  "/signal/log/page/1/": "/",
+  "/signal/series/": "/",
+  "/signal/tags/": "/"
 }

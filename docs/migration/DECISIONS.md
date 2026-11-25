@@ -597,3 +597,17 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - `docs/migration/CV-CONTEXT.md` stays untracked: it names a protected repository, application targets and referees.
 - Open follow-ups (not done here): talks/posters/conferences differences F1–F10 in `docs/CV-DECISIONS.md` §5;
   competency candidates (§4) await the user.
+
+## D-41 P3.11 parity sweep — user decisions (2026-11-25)
+
+- `/assets/css/stylesheet.a113ba20…bab9f2c.css` (Hugo/PaperMod content-hashed stylesheet, linked only by Hugo's
+  own pages): **approved drop**, chosen by the user (AskUserQuestion, "Approved drop").
+- `/signal/`: D-28 carried out now instead of in P6.2, because P3.11 needs 0 missing URLs. The 9 page URLs
+  (ending in `/`) redirect to `/` (`site/src/redirects.json`); the 41 assets, feeds, `index.json`, `404.html`,
+  `robots.txt`, `sitemap.xml` and `site.webmanifest` are approved drops citing D-28. P6.2 keeps only the removal
+  of the Hugo `signal/` source at cutover.
+- `/photo.png`: kept, served by the endpoint `site/src/pages/photo.png.ts` from the committed
+  `site/src/assets/photo.png` (no second copy of the file).
+- `/404.html`: `site/src/pages/404.astro`, Hugo's text ("404", title "404 Page not found"), not in the search index.
+- Local link check: lychee from the official `lycheeverse/lychee` container image with podman, `site/dist`
+  mounted read-only, the same arguments as CI (user choice); nothing installed.

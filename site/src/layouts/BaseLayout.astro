@@ -28,6 +28,8 @@ interface Props {
   rss?: string;
   /** set false for pages that should not be in the search index (search page, 404) */
   searchable?: boolean;
+  /** served URL path when it differs from the route path (404.astro is served as /404.html, as in Hugo) */
+  path?: string;
 }
 
 const {
@@ -44,7 +46,7 @@ const {
 
 await assertIntegrity();
 
-const current = Astro.url.pathname;
+const current = Astro.props.path ?? Astro.url.pathname;
 const isHome = current === '/';
 const fullTitle = isHome || title === SITE.title ? SITE.title : `${title} | ${SITE.title}`;
 const canonical = new URL(current, Astro.site).href;
