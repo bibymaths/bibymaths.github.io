@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# RenderCV intermediate files (scripts/cv_pdf.py)
+.cv-build/
 
 # dependencies
 node_modules/

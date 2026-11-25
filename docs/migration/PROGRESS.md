@@ -62,7 +62,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.fix-4 (done 2026-11-25, D-60: 10 rendered rows shown, user "acknowledged") ZOTERO-SPEC VERIFY 5 has no evidence: nothing in PROGRESS.md, D-57 or 954302a shows that 10 sample items were shown to the user before "publish". Either record when and how they were shown (only if the user confirms it), or show the user 10 items from site/src/data/zotero-snapshot.json exactly as rendered (author · quarter · institution · DOI) and log their acknowledgement with the date; never back-fill an unconfirmed claim (USER) (gate-4 re-run review)
 
 ## Phase 5 — CV download, talks as slides, no PDFs (scope set by the user, D-59)
-- [ ] P5.1 CV download generated with RenderCV from the site's data (user approves a sample)
+- [x] P5.1 CV download generated with RenderCV from the site's data — ModernCV, English only, sample chosen by the user (D-62)
 - [ ] P5.2 Talks: every slide → HQ SVG, embedded in Quarto revealjs decks (grantmcdermott/quarto-revealjs-clean); workflow for future talks
 - [ ] P5.3 Remove talk and poster PDFs, replaced by HQ SVG; every removed PDF URL redirected or an approved drop (confirm per URL group)
 
@@ -625,3 +625,13 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   user: "add them" (recommendation: added.txt, so hugo.txt stays the exact Hugo-build inventory);
   `npm run parity` (site/) → present 119 · redirected 42 · dropped 43 · missing 0 · broken 0 · new 19 (was 29: the 10 cards are now required URLs), exit 0;
   negative test: /images/social/talks.png moved out of dist → "missing 1 … MISSING /images/social/talks.png", exit 1; restored → missing 0, exit 0.
+2026-11-25 · P5.1 (built, not committed: waiting for the user's approval of the sample) · site/scripts/cv_pdf.py (new), site/public/files/Abhinav_Mishra_CV_03_04_2026.pdf (generated), .gitignore (track that PDF), site/.gitignore (.cv-build/), site/scripts/sync_static.py (skip the Hugo CV), site/src/lib/site.ts (cvUpdated 2026-11-25), migration/cutover/CUTOVER.md (step 2), docs/migration/DECISIONS.md (D-62) ·
+  user choices (AskUserQuestion): uv tool user-level; commit the PDF; replace the content at the old path; harvard theme with the site's fonts/colours where the theme allows;
+  `uv tool install "rendercv[full]"` → rendercv 2.8, typst 0.15.2, rendercv_fonts 0.5.1;
+  `python3 site/scripts/cv_pdf.py` → rendered, "96 strings from the data found in the PDF; no forbidden strings"; 2 A4 pages; first renders found and fixed: "Jan 2018"/"Jan 2016" from bare years (→ single_date YEAR), "M.Sc. in Bioinformatics" and a stray "M.Sc." (→ AREA template, no degree column), literal ** from a double bold;
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings, Pagefind 22 pages, privacy scan clean; sync_static "0 copied, 70 up to date" (Hugo CV skipped); `cmp dist/files/Abhinav_Mishra_CV_03_04_2026.pdf public/files/…` → identical (the built URL serves the generated CV); /portfolio/ button → /files/Abhinav_Mishra_CV_03_04_2026.pdf, "Updated 25 Nov 2026"; `cv_pdf.py --check` → pass; `npm run parity` → missing 0 (unchanged); Hugo static/ untouched (`git status static/` empty).
+2026-11-25 · P5.1 completed · site/scripts/cv_pdf.py (default theme moderncv, theme's own fonts/colours; `--theme/--out` for samples), site/public/files/Abhinav_Mishra_CV_03_04_2026.pdf (regenerated), docs/migration/DECISIONS.md (D-62 final) ·
+  samples (scratchpad): Harvard (2 pages) and ModernCV (3 pages), both without the site's fonts/colours, both "96 strings from the data found in the PDF; no forbidden strings"; user: "ModernCV.";
+  locale check (user expected content translation): german/french renders differ from english only in "Last updated" (pdftotext diff); `rendercv new --locale german` writes English content; user: "English only. Keep it that way for CV.";
+  `python3 site/scripts/cv_pdf.py` → 3 pages, 96 strings found, no forbidden strings; pdftotext of the committed PDF = the chosen ModernCV sample (diff empty);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings, Pagefind 22 pages, privacy scan clean; dist/files/Abhinav_Mishra_CV_03_04_2026.pdf = the generated PDF (cmp); `cv_pdf.py --check` → pass; `npm run parity` → missing 0; Hugo static/ untouched.

@@ -19,7 +19,7 @@ export const SITE = {
   /** Update when the CV PDF is replaced; the old file name stays reachable via redirects if renamed. */
   cvPath: '/files/Abhinav_Mishra_CV_03_04_2026.pdf',
   /** date of the CV PDF above (PAGE-DESIGNS "CV"); update together with the file */
-  cvUpdated: '2026-04-03',
+  cvUpdated: '2026-11-25',
   social: [
     { name: 'GitHub', url: 'https://github.com/bibymaths' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/bibymaths' },

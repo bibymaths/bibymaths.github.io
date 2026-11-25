@@ -870,3 +870,34 @@ The user's words are quoted; the line after each quote is how it is carried out.
   the exact Hugo-build inventory. `npm run parity` fails if any of them is missing from the build. The Astro build
   already produces all 10 (site/scripts/social_cards.py, D-39).
 - User: "add them" (after the recommendation to use added.txt).
+
+## D-62 P5.1 CV PDF generated with RenderCV — user choices (2026-11-25)
+- Tool (user: "uv tool, user-level"): `uv tool install "rendercv[full]"` → rendercv 2.8 (with typst 0.15.2 Python
+  package, rendercv_fonts 0.5.1; the PDF's Creator reads Typst 0.15.1). Not a project dependency; only needed to
+  regenerate the PDF.
+- Build (user: "Commit the PDF"): `python3 site/scripts/cv_pdf.py` renders and checks; the PDF is committed as
+  `site/public/files/Abhinav_Mishra_CV_03_04_2026.pdf` (.gitignore exception); the deploy needs no RenderCV.
+  `sync_static.py` skips Hugo's copy of that file; CUTOVER.md step 2 keeps the generated one.
+- URL (user: "Replace content at old path"): the generated CV is served at the existing
+  /files/Abhinav_Mishra_CV_03_04_2026.pdf (no new URL); `SITE.cvPath` unchanged, `SITE.cvUpdated` = 2026-11-25.
+  The Hugo site keeps the old hand-made PDF until cutover (Hugo paths read-only).
+- Theme: first rendered as `harvard` with the site's colours and fonts (user: "Use Havard theme … match fonts and
+  colors from the website if allowed"); the user then asked for two samples without the site's fonts and colours,
+  ModernCV and Harvard, and chose **ModernCV** (user: "ModernCV."). Final: RenderCV's `moderncv`, A4, with the theme's
+  own fonts, colours and layout (3 pages; the theme prints "Last updated in <year>" from the render date). Only two
+  template settings, both to keep the data's text unchanged: `single_date: YEAR` (RenderCV printed the bare years
+  "2018"/"2016" as "Jan 2018"/"Jan 2016") and the education line uses AREA (the title as written) instead of
+  RenderCV's "DEGREE in AREA" phrase.
+- Language (user: "English only. Keep it that way for CV."): no locale. Checked before deciding (user expected a
+  locale to translate the content): renders with locale german and french differ from english only in the top note
+  ("Zuletzt aktualisiert 2026" / "Dernière mise à jour 2026"); `rendercv new --locale german` still writes English
+  starter content; the locale model's fields are last_updated, month(s), year(s), present, the degree phrase and month
+  names — RenderCV's fixed words only, never the CV text.
+- Content: only the site's data — data/cv.yaml entries (newest first as on the page; education, research
+  experience, teaching, open science & community, awards), the selected outputs with their citations and (concept)
+  DOIs, the "Research profile" paragraph and the five competency groups from sections/portfolio.md, and header facts
+  already public (name, email, website, GitHub, LinkedIn, ORCID). No phone, city, grades, referees or other CV
+  material. The script fails if a header fact is no longer on the site.
+- Check (acceptance "matches cv.yaml"): pdftotext of the PDF must contain every title, organisation, date label,
+  detail line, citation, note, the profile and every competency item (whitespace-normalised; fallbacks for
+  line-end hyphenation and the date column), and none of the CV forbidden strings.
