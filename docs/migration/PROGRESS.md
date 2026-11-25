@@ -42,7 +42,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.7a About "Editorial" (D-36, approved by the user)
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
 - [x] P3.7c Gallery, BioBaes (kept as ported)
-- [ ] P3.8 Search (Pagefind)
+- [x] P3.8 Search (Pagefind)
 - [ ] P3.9 Social cards
 - [x] P3.10 Research network (svelteplot component, kept but not rendered, D-35)
 - [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
@@ -422,3 +422,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `head_parity.py` on all 20 built HTML pages (/, /about/, /projects/, /projects/earlier-work/, /research/ + 2, /software/, /publications/ + 3, /conferences/, /blog/ + 2 posts, /presentations/, /posters/, /gallery/, /biobaes/) → 0 MISSING/DIFF; /biobaes/ had description and article:tag DIFF before this task (generic route), now same;
   `npm run parity` → present 114 · redirected 32 · dropped 1 · missing 57 (unchanged);
   headless Chrome (gal-check.mjs) → ALL PASS (24): /gallery/ 38/38 photos decoded with the Hugo alt text, 1/2/4 columns at 360/768/1280, no overflow; /biobaes/ tags "Initiative, Bioinformatics, Community"; JS and no-JS, light and dark.
+2026-11-25 · P3.8 · site/src/pages/search/index.astro (new), site/src/layouts/BaseLayout.astro (named `head` slot), docs/migration/DECISIONS.md (D-38) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings; Pagefind 1.6.0 "Indexed 21 pages" (the 32 pages "without an <html> element" are the meta-refresh redirect stubs); privacy scan: 104 files, no leakage patterns found;
+  `head_parity.py /search/` → 0 MISSING/DIFF; `text_parity.py` /search/ → 1.000; `npm run parity` → present 115 · redirected 32 · dropped 1 · missing 56 (/search/ no longer missing);
+  headless Chrome (search-check.mjs): /search/?q=phoskintime → 5 results incl. /research/phoskintime/ and its #overview sub-result, input prefilled, input background = page background, no overflow, at 360/1280 × light/dark; header box on /about/ → /search/?q=tirzepatide with 5 results; typing "gallery" → 3 results; no JS → H1, no UI, noscript message; "Built with Astro" (footer) → 0 results. "Back to top" and "Skip to content" returned 1 result each: a python scan of every indexed <main> finds neither phrase, only the separate words ("back", "top") in two posts and /software/index/ — Pagefind matches words, so the header and footer are not indexed;
+  after the check: match highlights restyled with tokens (build re-run, rule present in dist).

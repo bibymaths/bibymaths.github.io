@@ -108,6 +108,7 @@ const structuredData = [
         if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
       } catch (_) {}
     </script>
+    <slot name="head" /><!-- page-specific head elements, e.g. the Pagefind UI stylesheet on /search/ -->
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

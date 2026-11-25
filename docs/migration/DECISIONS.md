@@ -557,3 +557,14 @@ The user's words are quoted; the line after each quote is how it is carried out.
   and strips blockquote markers, as Hugo ≥ 0.134 does. Before, it cut at the next sentence end, which made
   /biobaes/'s description differ. Re-checked: `head_parity.py` on all 20 built HTML pages → 0 MISSING/DIFF
   (before the change: 0 except /biobaes/); /research/ list text parity unchanged (0.989).
+
+## D-38 P3.8 /search/ — accepted (2026-11-25)
+- Port of layouts/search/pagefind.html: H1 "Search", the section description, Pagefind UI with Hugo's options
+  (showSubResults, no images, excerptLength 24) and Hugo's <noscript> text verbatim. The Pagefind version is the
+  installed one (1.6.0, D-03); Hugo's CI used pagefind 1.4.0.
+- Styled with the site tokens through Pagefind's CSS variables (follows the light/dark toggle); match highlights
+  are an accent underline on the surface colour instead of the browser's yellow.
+- `?q=` from the header search box starts the search (`triggerSearch`). The UI scripts are `is:inline` from
+  /pagefind/, written by the postbuild step, so search works on the built site, not in `npm run dev`.
+- Index: `<main>` only (BaseLayout's data-pagefind-body); /search/ itself is not indexed. BaseLayout gets a
+  named `head` slot for page-specific head elements (the Pagefind stylesheet).
