@@ -6,6 +6,7 @@
   </header>
   <p>{{ $project.summary }}</p>
   {{ with $project.methods }}<p class="project-methods"><span>Methods</span> {{ . }}</p>{{ end }}
+  {{ partial "project-metrics.html" $project }}
   <nav class="resource-links" aria-label="Resources for {{ $project.title }}">
     {{ if and (eq $project.repo_visibility "public") $project.repo }}<a href="{{ $project.repo }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}
     {{ with $project.docs }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Documentation<span class="sr-only"> for {{ $project.title }}</span></a>{{ end }}

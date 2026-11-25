@@ -4,3 +4,4 @@
   {{ if and (not .archived) (or .repo .docs .pypi) }}{{ partial "project-card.html" . }}{{ end }}
 {{ end }}
 </div>
+{{ partial "metrics-note.html" . }}
