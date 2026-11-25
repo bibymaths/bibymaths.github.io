@@ -1,18 +1,11 @@
 /**
- * Parts of the CV page that stay in its section entry (src/content/pages/sections/portfolio.md, the
- * Hugo content/portfolio/_index.md): the "Research profile" paragraph and the five "Technical
- * competencies" groups, both verbatim (PAGE-DESIGNS "CV"). The timeline and the selected outputs come
- * from data/cv.yaml. Each helper throws with the fix when the markdown no longer has the expected shape.
+ * The part of the CV page that stays in its section entry (src/content/pages/sections/portfolio.md, the
+ * Hugo content/portfolio/_index.md): the five "Technical competencies" groups, verbatim (PAGE-DESIGNS "CV").
+ * The timeline comes from data/cv.yaml. The helper throws with the fix when the markdown no longer has the
+ * expected shape. ("Research profile" is no longer on the page, D-64; site/scripts/cv_pdf.py reads it itself.)
  */
 
 const FILE = 'src/content/pages/sections/portfolio.md';
-
-/** The paragraph under "## Research profile". */
-export function researchProfile(body: string): string {
-  const m = body.match(/^## Research profile\s*\n+([^\n#][^\n]*)/m);
-  if (!m) throw new Error(`${FILE}: no paragraph under "## Research profile"; restore the heading and its paragraph.`);
-  return m[1].trim();
-}
 
 export interface CompetencyGroup {
   title: string;

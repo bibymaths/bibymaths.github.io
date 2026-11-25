@@ -42,7 +42,12 @@ const external = (href: string) => href.startsWith('https://');
           <p class="cv-row__date">{e.data.date_label ?? ''}</p>
           <span class="cv-row__rail" aria-hidden="true" />
           <div class="cv-row__body">
-            <p class="cv-row__kind">{CV_KIND_LABEL[e.data.kind]}</p>
+            <p class="cv-row__kind">
+              <span class="cv-row__kind-text">{CV_KIND_LABEL[e.data.kind]}</span>
+              <button type="button" class="cv-row__kind-button" data-row-kind={e.data.kind} aria-label={`Show only ${CV_KIND_LABEL[e.data.kind]} entries`}>
+                {CV_KIND_LABEL[e.data.kind]}
+              </button>
+            </p>
             <h3 class="cv-row__title">{e.data.title}</h3>
             {e.data.org && <p class="cv-row__org">{e.data.org}</p>}
             {e.data.detail.map((line) => (
@@ -80,10 +85,43 @@ const external = (href: string) => href.startsWith('https://');
         if (status) status.textContent = `${shown} of ${rows.length} entries shown`;
       });
     }
+    // the coloured kind label of a row filters like its chip; on the active kind it shows all entries again
+    for (const label of root.querySelectorAll<HTMLButtonElement>('button[data-row-kind]')) {
+      label.addEventListener('click', () => {
+        const chip = buttons.find((b) => b.dataset.kind === label.dataset.rowKind);
+        const all = buttons.find((b) => b.dataset.kind === 'all');
+        const target = chip?.getAttribute('aria-pressed') === 'true' ? all : chip;
+        target?.click();
+        target?.scrollIntoView({ block: 'nearest' });
+      });
+    }
   }
 </script>
 
 <style>
+  /* row kind label: plain text without JS, a filter button with JS */
+  .cv-row__kind-button {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  :global(html.js) .cv-row__kind-button {
+    display: inline-flex;
+    align-items: center;
+  }
+  :global(html.js) .cv-row__kind-text {
+    display: none;
+  }
+  .cv-row__kind-button:hover {
+    text-decoration-style: solid;
+  }
   .cv-chips {
     display: none;
     flex-wrap: wrap;

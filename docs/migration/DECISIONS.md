@@ -901,3 +901,16 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Check (acceptance "matches cv.yaml"): pdftotext of the PDF must contain every title, organisation, date label,
   detail line, citation, note, the profile and every competency item (whitespace-normalised; fallbacks for
   line-end hyphenation and the date column), and none of the CV forbidden strings.
+
+## D-64 CV page: no "Research profile" or "Selected outputs"; row kind labels filter — user request (2026-11-25)
+- User: "In Cv section, clicking on colored section markers doesn't work. Remove the section Research profile & Selected
+  Outputs from CV section as it is mentioned in their own sections etc somewhere." and, asked about the PDF: "Web page
+  only".
+- /portfolio/ no longer shows "Research profile" or "Selected outputs" (with its "See Publications & Outputs …" line);
+  the CV PDF (site/scripts/cv_pdf.py, D-62) keeps both. `data/cv.yaml` `selected_outputs` and the profile paragraph in
+  sections/portfolio.md stay (the PDF reads them). Removed as unused: components/cv/SelectedOutputs.astro and
+  `researchProfile()` in src/lib/cv.ts.
+- The filter chips worked (checked in the built site and the dev server: "Research" → 6 research rows, no script
+  errors); the coloured kind label on each row ("Research", "Award", …) looked clickable but was text. With JS it is now
+  a button that filters like its chip, and shows all entries again when its kind is already active; without JS it
+  stays text.
