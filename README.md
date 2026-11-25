@@ -37,7 +37,8 @@ config/private-repositories.txt   protected repository names: never edit, never 
 ## Add a project
 
 Append an entry to `data/projects.yaml` (or use the Claude Code command `/add-project`). A project with
-`repo_visibility: private` never gets a `repo` field, a GitHub link or statistics. Use only these
+`repo_visibility: private` never gets a `repo` field, a GitHub link, GitHub statistics, a DOI or a Zenodo link
+(its Zenodo download count is shown without a link, D-58). Use only these
 research tags: `ODE/PDE`, `Bayesian`, `Optimization`, `Proteomics`, `Networks`, `HPC`, `Workflow`.
 
 ## Add a publication or scholarly output

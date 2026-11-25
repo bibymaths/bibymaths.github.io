@@ -21,7 +21,8 @@ config/private-repositories.txt   protected repo names — never edit, never cop
 
 ## Rules
 
-1. **Privacy.** `repo_visibility: private` ⇒ no `repo`, no GitHub link, no stats. Never add people,
+1. **Privacy.** `repo_visibility: private` ⇒ no `repo`, no GitHub link, no GitHub stats, no DOI or Zenodo link
+   (a Zenodo download count without a link is allowed, D-58). Never add people,
    supervision, affiliation or collaboration that the user has not confirmed. No travel or booking data.
 2. **No invented facts.** No made-up citations, DOIs, dates, numbers, versions or performance claims.
    Bibliographic `citation`/`bibtex` only from a complete record.
