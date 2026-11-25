@@ -82,6 +82,12 @@ cp migration/cutover/tests/test_metrics_workflow.py tests/test_metrics_workflow.
 git rm tests/test_metrics_hugo.py
 ```
 
+Zotero research areas (P4.7, D-57): add a weekly step to `.github/workflows/github-snapshot.yml` that runs
+`python3 site/scripts/fetch_zotero_snapshot.py` with `env: ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}` (the
+repository secret already exists, set by the user 2026-11-25) and commits `site/src/data/zotero-snapshot.json` and
+`site/src/data/openalex-cache.json` only when they changed. The script never prints or writes the key; on an unchanged
+library it exits without writing (If-Modified-Since-Version). Add `pyyaml` to that job's Python setup.
+
 Keep `.lychee.toml` (the deploy workflow uses it). Remove the old `--remap` list: links are checked
 against `dist/` directly.
 

@@ -16,6 +16,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { pageByPath, pageHead } from '../../lib/pages';
 import { SITE } from '../../lib/site';
 import photo from '../../assets/photo.png';
+import ResearchAreas from '../../components/charts/ResearchAreas.astro';
 
 const entry = await pageByPath('/about/');
 const head = await pageHead(entry);
@@ -52,11 +53,15 @@ const links = [
       <div class="about__body prose">
         <Content />
       </div>
+      <ResearchAreas />
     </article>
   </div>
 </BaseLayout>
 
 <style>
+  .about__main {
+    min-width: 0; /* lets wide content (the research-areas chart) scroll in its own box on phones */
+  }
   .about {
     display: grid;
     gap: var(--space-6);

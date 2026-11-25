@@ -1,0 +1,146 @@
+---
+/**
+ * Research areas of the Zotero library, for /about/ (P4.7, D-57). Heading, the chart island (svelteplot,
+ * drawn in the browser, with a "Table view" dialog), the caption, and the full table (always in the HTML; shown only
+ * without JS, where it is the data). Hidden when
+ * src/data/zotero-snapshot.json is absent. Colours: one AA token per area; "Other topics" in the muted grey.
+ */
+import ResearchAreasChart from './ResearchAreasChart.svelte';
+import { groupAnchor, loadZoteroSnapshot, quarterLabel } from '../../lib/zotero';
+import { formatDate } from '../../lib/format';
+
+const snap = loadZoteroSnapshot();
+/** area → colour token (by meaning, matching the software map's method lines where they correspond) */
+const TOKEN: Record<string, string> = {
+  'Signalling & regulatory networks': '--line-net',
+  'Proteomics & multi-omics': '--line-prot',
+  'Cancer biology & tumour modelling': '--line-opt',
+  'Machine learning, inference & numerics': '--line-bay',
+  'Cardiac & physiological modelling': '--line-ode',
+  'Metabolism & metabolic engineering': '--line-wf',
+  'Biophysics & imaging': '--line-hpc',
+  'Pharmacology & drug discovery': '--area-9',
+  'Other topics': '--map-4',
+};
+const totals = new Map<string, number>();
+for (const it of snap?.items ?? []) totals.set(it.area, (totals.get(it.area) ?? 0) + 1);
+const areas = [...totals.keys()]
+  .sort((a, b) => (a === 'Other topics' ? 1 : b === 'Other topics' ? -1 : totals.get(b)! - totals.get(a)!))
+  .map((name) => {
+    if (!TOKEN[name]) throw new Error(`ResearchAreas: no colour token for area "${name}" (add it to TOKEN).`);
+    return { name, token: TOKEN[name] };
+  });
+const groups = areas.map((a) => ({
+  area: a.name,
+  quarters: [...new Set((snap?.items ?? []).filter((i) => i.area === a.name).map((i) => i.quarter))].sort().map((q) => ({
+    q,
+    items: (snap?.items ?? [])
+      .filter((i) => i.area === a.name && i.quarter === q)
+      .sort((x, y) => (x.author ?? '').localeCompare(y.author ?? '') || (x.doi ?? '').localeCompare(y.doi ?? '')),
+  })),
+}));
+/** what the island needs, nothing more (no OpenAlex topic names in the page payload) */
+const publicSnap = snap && { ...snap, items: snap.items.map((i) => ({ ...i, topic: null })) };
+---
+
+{
+  snap && (
+    <section class="research-areas" aria-labelledby="research-areas-title">
+      <h2 id="research-areas-title">What I read, by research area</h2>
+      <ResearchAreasChart client:visible snapshot={publicSnap!} areas={areas} />
+      <p class="ra-caption">
+        Items added to my Zotero library each quarter, by research area (OpenAlex topics). As of {formatDate(snap.generated_at)}.
+      </p>
+      <details class="ra-table">
+        <summary>Table view: all {snap.totals.assigned} items</summary>
+        <table>
+          <caption>Items in my Zotero library by research area and quarter added</caption>
+          <thead>
+            <tr>
+              <th scope="col">Author</th>
+              <th scope="col">Added</th>
+              <th scope="col">Institution (first author)</th>
+              <th scope="col">DOI</th>
+            </tr>
+          </thead>
+          {groups.map((g) =>
+            g.quarters.map((qg) => (
+              <tbody id={groupAnchor(g.area, qg.q)}>
+                <tr>
+                  <th scope="rowgroup" colspan="4" class="label">
+                    {g.area} · {quarterLabel(qg.q)} · {qg.items.length}
+                  </th>
+                </tr>
+                {qg.items.map((it) => (
+                  <tr>
+                    <th scope="row">{it.author ?? 'Unknown author'}</th>
+                    <td>{quarterLabel(it.quarter)}</td>
+                    <td>{it.institution ?? '—'}</td>
+                    <td>{it.doi ? <a href={`https://doi.org/${it.doi}`} target="_blank" rel="noopener noreferrer">{it.doi}</a> : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            )),
+          )}
+        </table>
+      </details>
+    </section>
+  )
+}
+
+<style>
+  .research-areas {
+    margin-block-start: var(--space-8);
+  }
+  .research-areas h2 {
+    margin: 0 0 var(--space-4);
+  }
+  .ra-caption {
+    max-width: var(--measure);
+    margin: var(--space-3) 0 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  .ra-table {
+    margin-top: var(--space-4);
+  }
+  /* with JS the "Table view" dialog (in the chart) replaces this table; without JS it is the data */
+  :global(html.js) .ra-table {
+    display: none;
+  }
+  summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  .ra-table > table {
+    display: block;
+    max-height: 32rem;
+    overflow: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    margin-top: var(--space-3);
+  }
+  caption {
+    text-align: start;
+    color: var(--color-muted);
+    padding-bottom: var(--space-2);
+  }
+  th,
+  td {
+    text-align: start;
+    padding: var(--space-1) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+    vertical-align: top;
+  }
+  td a {
+    overflow-wrap: anywhere;
+  }
+  th[scope='rowgroup'] {
+    padding-top: var(--space-3);
+  }
+</style>

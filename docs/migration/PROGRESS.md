@@ -55,7 +55,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.4b Lines-of-code streamgraph view on the software map (user request, D-53)
 - [x] P4.5 Spec acceptance checklist (10/10, D-55)
 - [x] P4.6 Home-page teaser (optional, USER decides) — skipped by the user (D-56)
-- [ ] P4.7 Zotero research-areas bubble chart on /about/ (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
+- [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
 - [ ] P5.1 Quarto revealjs talks (only if USER says yes)
@@ -564,3 +564,14 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   privacy: map section 0 private ids/slugs/aliases/titles, 0 protected names; `gh api graphql` phoskintime/KinOpt/acthermal_tumor = snapshot (stars, commits, pushedAt);
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; lychee → 970 OK, 0 errors.
 2026-11-25 · P4.6 · docs/migration/{DECISIONS (D-56),PROGRESS}.md · user: "skip" (no teaser; nothing built).
+2026-11-25 · P4.7 · data/zotero.yaml (new, additive), site/scripts/fetch_zotero_snapshot.py (new), site/src/data/{zotero-snapshot.json,openalex-cache.json} (new), site/src/lib/zotero.ts (new), site/src/components/charts/{ResearchAreas.astro,ResearchAreasChart.svelte,ZoteroPopover.svelte,ZoteroTableDialog.svelte} (new), site/src/pages/about/index.astro, site/src/styles/tokens.css (--area-9), docs/migration/{ZOTERO-SPEC,DECISIONS (D-57),PROGRESS}.md, migration/cutover/CUTOVER.md ·
+  key: env only (24 chars, never printed); `GET /keys/current` → user 14011169, library read, write false, notes false, groups false (after the user removed group access); also stored as the GitHub secret ZOTERO_API_KEY at the user's request (`gh secret set`, value piped, not printed);
+  recon (aggregates only): 417 top-level items, 415 since 2019, 0 area/ tags, 413 with DOI → user: areas from OpenAlex topics, x = quarter; OpenAlex docs read (help.openalex.org): batched doi filter ≤ 100, select, no mailto/polite pool → no e-mail sent or stored;
+  `fetch_zotero_snapshot.py --propose` → 126 OpenAlex topics; mapping topic → subfield → field into 8 areas + Other proposed with totals → user "approved";
+  snapshot (`--force` after merging duplicates): 397 works (18 duplicate saves merged), 377 shown in 9 areas, 20 without an OpenAlex topic, 395 with DOI, 369 with institution; items carry only area, area_source, topic, quarter, author, institution, institution_source, doi (no titles, keys, URLs);
+  hand checks: 3 area/quarter bubbles — every DOI added in that quarter per Zotero; 3 institutions = OpenAlex first author (Inserm; University of Leeds; University of Notre Dame), Crossref has no affiliation for them;
+  browser (headless Chrome): 45 bubbles as labelled buttons; hover tooltip; click/Enter/Space → dialog with focus inside, ≤ 8 rows, DOI links named "DOI <doi>, opens doi.org"; Esc/outside close, focus returns; 360 px: chart scrolls in its box (248 px), page width 360, tap opens the popover inside the chart; found and fixed: page widened to 584 px on phones (about column min-width), crowded bubbles (quarters at equal spacing, lanes per area), popover clipped at the bottom (fits/scrolls inside the chart), missing spaces in popover row and caption;
+  table view (user request at publish): modal with 6 px blurred backdrop, focus in search; area filter 70/377, +"harvard" 4, reset 377; sort Author ▲/▼ with aria-sort; Esc returns focus to the button; "+N more" → filtered to the bubble (23); fits at 360 px; no-JS: no button, server table 377 rows;
+  privacy-auditor → CLEAN (one FIX: record D-57 — done; island props trimmed to the displayed fields: 0 topic names in the page);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0; text_parity /about/: only-in-old unchanged (Hugo chrome, "Hi there", research connections D-35).
+  User: "publish with shorter caption …, move the table view as an option on the plot … blur the screen … filters and sort options" → done, committed.

@@ -1,5 +1,9 @@
 # P4.7 Zotero research-areas bubble chart on /about/ — spec
 
+> **Changed by D-57 (user decisions, 2026-11-25):** areas come from OpenAlex topics (no `area/` tags exist; no title
+> classifier), x = quarter added, duplicates by DOI counted once, no contact e-mail stored or sent. Where this spec
+> differs, D-57 in DECISIONS.md applies.
+
 Recorded 2026-11-25 from the user's request, wording kept. The only change: the contact email
 address is written as `<contact_email from data/zotero.yaml>` instead of a second literal copy.
 **Start:** after P4.3, unless the user says "start now".
@@ -44,7 +48,7 @@ CONFIG: create data/zotero.yaml (additive file)
   year_field: added          # data.dateAdded
   multi_area: count_each
   min_year: 2019
-  contact_email: <contact_email from data/zotero.yaml>
+  contact_email: <contact_email from data/zotero.yaml>   # SUPERSEDED by D-57: not stored, not sent
   publish_items: true
   classifier:
     enabled: true
@@ -100,6 +104,7 @@ INSTITUTION (in this order)
 2. OpenAlex work lookup by DOI: institution(s) of the FIRST author only. Read
    the OpenAlex API docs for the exact endpoint and fields; do not guess. Send
    <contact_email from data/zotero.yaml> as the polite-pool parameter and rate-limit politely.
+   [SUPERSEDED by D-57: the OpenAlex docs (read 2026-11-25) no longer have a mailto/polite pool; no e-mail is sent.]
 3. Otherwise null.
 Cache OpenAlex results in site/src/data/openalex-cache.json, keyed by DOI.
 Record institution_source per item.
