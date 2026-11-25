@@ -109,7 +109,8 @@ def check_json(dist: Path, problems: list[str]) -> str:
     counts = []
     for name in API:
         data = json.loads((dist / "api" / f"{name}.json").read_text(encoding="utf-8"))
-        if set(data) != {"generated", "count", "items"}:
+        expected = {"generated", "count", "items"} | ({"source"} if name == "index" else set())
+        if set(data) != expected:
             problems.append(f"api/{name}.json: keys {sorted(data)}")
             continue
         datetime.fromisoformat(data["generated"].replace("Z", "+00:00"))
@@ -117,6 +118,9 @@ def check_json(dist: Path, problems: list[str]) -> str:
             problems.append(f"api/{name}.json: count {data['count']} != {len(data['items'])} items")
         counts.append(f"{name} {data['count']}")
         if name == "index":
+            src = data.get("source", {})
+            if not re.fullmatch(r"[0-9a-f]{40}", src.get("commit", "")) or not src.get("built_at"):
+                problems.append("api/index.json: source has no full commit id or build time (D-81)")
             for item in data["items"]:
                 path = urlsplit(item["url"]).path
                 if not (dist / path.lstrip("/")).is_file():

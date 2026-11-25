@@ -1167,3 +1167,14 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - Then (user: "Only keep the magnifier, remove the 'Search'"): the header search box is replaced by a round magnifier
   button like the home button; it opens the dialog with its search box focused (results as you type). Without
   JavaScript or a Pagefind index it is a link to /search/.
+
+## D-81 Build provenance instead of a release per deploy — user decision (2026-11-26)
+- Asked whether each deployment should make a release for data provenance: no. Every deploy builds one commit on
+  `main`, which already identifies the exact site and data; a release per deploy (every push and monthly) would be
+  mostly empty. If a citable archive is wanted, make occasional manual releases (e.g. when publications or the CV
+  change) and archive them with Zenodo's GitHub integration.
+- User: "Yes" to stamping each build. src/lib/provenance.ts: repository, commit (GITHUB_SHA in Actions, else
+  `git rev-parse HEAD`) and its URL, uncommitted_changes (ignoring data/metrics.json and generated/, refreshed by the
+  deploy), built_at, and the generated_at of the GitHub, Zotero, container-image and download-statistics snapshots.
+  Published as "source" in /api/index.json and a "Source" section in /llms.txt; scripts/check_machine_outputs.py
+  requires a full commit id and build time in index.json.

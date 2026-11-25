@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import { SITE } from './site';
 import { ENDPOINTS, abs, conferences, cv, posts, publications, software, talks } from './machine';
+import { provenance } from './provenance';
 
 async function pageNote(path: string): Promise<{ title: string; note: string }> {
   const page = (await getCollection('pages')).find((p) => p.data.path === path);
@@ -58,7 +59,23 @@ export async function llmsTxt(): Promise<string> {
     '',
     ...ENDPOINTS.filter((e) => e.path !== '/llms.txt').map((e) => link(e.path, abs(e.path), e.description)),
     '',
+    '## Source',
+    '',
+    ...sourceLines(),
+    '',
   ].join('\n');
+}
+
+const SNAPSHOT_LABEL: Record<string, string> = { github: 'GitHub', zotero: 'Zotero', containers: 'Container image', metrics: 'Download statistics' };
+
+/** provenance lines: the commit this build was made from and the snapshot dates (D-81) */
+function sourceLines(): string[] {
+  const p = provenance();
+  return [
+    p.commit ? link(`Commit ${p.commit.slice(0, 7)}`, p.commit_url!, `the version of the site and its data this build was made from${p.uncommitted_changes ? ', plus uncommitted changes' : ''}`) : link('Repository', p.repository),
+    `- Built: ${p.built_at}`,
+    ...Object.entries(p.snapshots).map(([name, at]) => `- ${SNAPSHOT_LABEL[name] ?? name} data: ${at}`),
+  ];
 }
 
 /** Markdown/MDX body → plain text: imports, components and HTML dropped; links as "text (absolute url)". */
