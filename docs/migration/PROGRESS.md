@@ -71,6 +71,8 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P6.1 Large-file report and options — migration/reports/large-files.md; D-U2 stands, nothing moved
 - [x] P6.2 /signal options — decided "retire" (D-U1, D-28); checked in place
 - [x] P6.3 Remaining content questions — D-U24, D-U37, D-U38 decided (D-69); no open user decisions left
+- [ ] P6.fix-1 migration/reports/large-files.md "Numbers": the tracked total "about 287 MB" is only the last of two `du -ck` totals (xargs split the file list); the full sum is about 361 MiB (excluding the themes/PaperMod submodule), matching the report's own folder table (~363 MB). Correct it there and in the PROGRESS P6.1 log line ("tracked total 287 MB").
+- [ ] P6.fix-2 migration/reports/large-files.md, 40 largest files: 19 gallery photos and 7 talk PDFs (not 15 and 8); signal/ has 2,284 tracked files (not 2,270); themes/ is one submodule entry (about 0.8 MB on disk), not "20 files".
 
 ## Phase 7 — Cutover
 - [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
@@ -694,3 +696,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   label check before asking (grep over site/dist): all D-U24 labels present except "Two deep dives" (gone with D-65; /projects/ H1 is "Research") and the conferences empty-state line (not rendered now);
   `npm run build` → exit 0, 0 errors / 0 warnings, privacy scan clean; map data in dist/software/index/index.html → phoskintime started 2024-05-01, tirzepatide-pbpk started 2025-01-01;
   `validation_parity.py` (project cases) → 3 PASS; `hugo --quiet` → builds with the new field.
+2026-11-26 · Phase gate 6: FAILED (not advanced) · `npx astro check` 0/0/0; `npm run build` exit 0, Pagefind 19 pages, privacy scan 634 files clean; `validation_parity.py` 31 PASS; `npm run parity` missing 0, broken 0; lychee not installed locally (runs in CI); url-parity-auditor PASS (204 URLs; /signal 9 redirects + 41 drops; 38 gallery files byte-identical); privacy-auditor CLEAN (note: the GHCR image-name check matches protected names exactly, not as substrings); phase-reviewer FAIL — P6.1 report figures (P6.fix-1 total size, P6.fix-2 counts).
