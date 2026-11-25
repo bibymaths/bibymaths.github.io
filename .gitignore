@@ -39,3 +39,6 @@ __pycache__/
 # signal sub-site build output (user-approved addition at P0.1)
 /signal/public/
 /signal/resources/
+
+# CV forbidden strings for the privacy scan: local only (CI reads the CV_FORBIDDEN secret), D-44
+config/cv-forbidden.local.txt

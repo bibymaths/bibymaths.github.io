@@ -6,6 +6,9 @@
 import { getCollection } from 'astro:content';
 import { loadNetwork } from './network';
 import { resolvePublicFile } from './paths';
+import { privateAliases } from './privacy';
+import { anchorize } from './format';
+import { THEMES } from './taxonomy';
 
 let checked: Promise<void> | null = null;
 
@@ -102,6 +105,19 @@ async function run(): Promise<void> {
 
   // R14–R18 research network
   problems.push(...loadNetwork().problems);
+
+  // Links to /projects/#<anchor> in content must hit a card (public slug or private alias, D-42) or a theme heading
+  const aliases = await privateAliases();
+  const projectAnchors = new Set([
+    ...projects.map((p) => aliases.get(p.id) ?? p.data.slug),
+    ...THEMES.map((t) => anchorize(t)),
+  ]);
+  for (const e of [...pages, ...research, ...publications, ...blog]) {
+    for (const m of (e.body ?? '').matchAll(/\/projects\/#([A-Za-z0-9_-]+)/g)) {
+      if (!projectAnchors.has(m[1]))
+        problems.push(`content ${e.id}: link /projects/#${m[1]} has no target (a private project's anchor is its alias, e.g. ${[...aliases.values()][0] ?? 'private-1'})`);
+    }
+  }
 
   // CV (data/cv.yaml): every selected output exists in outputs.yaml and has a citation somewhere
   const cvOutputs = await getCollection('cvOutputs');

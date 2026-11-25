@@ -47,6 +47,9 @@ jobs:
       # prebuild: static sync + social cards · build: astro check + astro build · postbuild: Pagefind + privacy scan
       - name: Build
         run: npm run build
+        env:
+          # one string per line; the CV forbidden-string check is skipped when the secret is not set (D-44)
+          CV_FORBIDDEN: ${{ secrets.CV_FORBIDDEN }}
 
       - name: Social cards rendered as PNG
         run: ls public/images/social/*.png > /dev/null

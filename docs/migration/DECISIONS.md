@@ -630,3 +630,15 @@ The user's words are quoted; the line after each quote is how it is carried out.
   docs/CV-DECISIONS.md, DECISIONS.md (D-40) and PROGRESS.md; the forbidden-string list moved out of git (D-44).
 - User: "Let the metadata in gallery pictures be." GPS EXIF stays in the 12 gallery photos (D-U30); the gallery
   shows place and year derived from it (separate change, D-43).
+
+## D-44 Second P3.11 privacy audit — fixes (2026-11-25)
+
+- The /portfolio/ forbidden strings are no longer in the repository in any form. The unsalted SHA-256 hashes of
+  D-42 were recoverable (3- and 6-character entries in seconds, the rest by guessing). `check_public_build.py`
+  reads the strings from `config/cv-forbidden.local.txt` (gitignored, created locally) or from the environment
+  variable `CV_FORBIDDEN`. The CI build step passes the repository secret `CV_FORBIDDEN` (the user adds it in GitHub). Without either, the
+  check is skipped with a warning (an empty secret counts as "no list"); the page must still exist.
+  The unpushed commits that held the strings were rewritten with the user's approval (D-45).
+- `/about/` linked to a private project's old card anchor (`/projects/#<slug>`), broken by D-42. Only the link
+  target changed, to the alias `/projects/#private-1`; the wording is unchanged. `integrity.ts` now fails the
+  build when content links to a `/projects/#…` anchor that no card or theme heading has.
