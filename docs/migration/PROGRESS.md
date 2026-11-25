@@ -22,7 +22,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 ## Phase 2 — Design system and site shell
 - [x] P2.1 Tokens, base layout, navigation
 - [x] P2.2 Head/SEO parity (home and /about/ now; research/publication/blog head spec carried into P3.2/P3.4/P3.6 by user decision)
-- [ ] P2.3 Home page
+- [x] P2.3 Home page
 - [ ] P2.4 Visual approval (USER)
 
 ## Phase 3 — Pages and shortcodes
@@ -72,6 +72,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U9 (decided 2026-11-25: yes to all three — (a) mask the name, done; (b) D-14 approved; (c) @astrojs/markdown-satteri approved) Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
 - [x] D-U10 (decided 2026-11-25: no Hugo/PaperMod line; footer says "Built with Astro"; toggle symbol made font-independent — done) Footer wording (for P2.4): Hugo's footer reads "2026 © Abhinav Mishra · Impressum · Powered by Hugo & PaperMod" with a ▲ go-to-top button. The new footer has the copyright, Impressum and "Back to top ↑", with no "Powered by" line. Keep it that way, or add a line such as "Built with Astro"? The theme-toggle glyph ◐ also renders small in some system fonts.
 - [x] D-U11 (decided 2026-11-25: list all authors from outputs.yaml; spec updated in HEAD-PARITY.md, applied in P3.4) Publication JSON-LD authors: Hugo's extend_head.html was meant to list every author of an output (from data/outputs.yaml) in the CreativeWork `author`, but its `merge` order kept only "Abhinav Mishra", so the live jointly-authored tirzepatide output names one author. Keep Hugo's actual output (default, see HEAD-PARITY.md P3.4), or list all authors from outputs.yaml?
+- [ ] D-U12 Distribution statistics refresh (blocks cutover): the live Hugo deploy (`.github/workflows/hugo.yaml`) runs `scripts/update_metrics.py --github --deployed-snapshot` and `validate_metrics.py` before each build and publishes `/metrics/software.json`. The Astro site now shows the same numbers from the committed `data/metrics.json` (D-18). At cutover, should the new deploy workflow run the same collector, so the numbers stay current, or should the statistics be dropped? See also D-U7 (`/metrics/software.json` URL).
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -214,3 +215,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-25 · D-U11 · docs/migration/HEAD-PARITY.md (P3.4 spec: author = every author from outputs.yaml), migration/tools/head_parity.py (CreativeWork `author` difference reported as `intentional`), docs/migration/DECISIONS.md (D-17 note) ·
   user: "list all authors for D-U11";
   `python3 migration/tools/head_parity.py / /about/` → unchanged result (all same except og:locale intentional, RSS link added); `python3 -m py_compile migration/tools/head_parity.py` → OK.
+2026-11-25 · P2.3 · site/src/pages/index.astro (home: hero, identity links, research focus, guiding questions, selected work, working approach; same order and words as layouts/index.html), site/src/components/catalog/ProjectCard.astro (new, port of project-card.html; GitHub link only for public projects), site/src/lib/metrics.ts (new, D-18), docs/migration/DECISIONS.md (D-18) ·
+  design: frontend-design skill applied within the plan's brief (P2.1 tokens unchanged; serif hero headline as the one loud element; mono eyebrows as the plan asks; thin-bordered cards; 2×2 featured grid from 48rem; numbered markers only where Hugo had them);
+  `python3 migration/tools/text_parity.py migration/baseline/index.html site/dist/index.html` → similarity 1.000, sentences 59 vs 59, no differences (the first run had 0.999: metric lines and their notes ran together; fixed by emitting the newline Hugo had);
+  featured from data: expected (featured, sorted by order, first 4) phoskintime, phoscrosstalk, tirzepatide-pbpk, acthermal-tumor = new cards = Hugo cards;
+  nav links (skipped by text_parity) compared by script: "Primary destinations", "Professional profiles and contact" and the 4 card resource navs have the same href/target/text as Hugo (PhosKinTime docs link: same URL, Hugo absolute vs new absolute; only my check stripped the host); CV link = SITE.cvPath;
+  privacy: private project phoscrosstalk card has 0 github.com links; privacy scan: 27 files, no leakage patterns found;
+  headless Chrome (CDP), 360/768/1280 px × light/dark: no horizontal overflow, CLS 0; keyboard test on / at 1280 and 360 px → 26 PASS (skip link → "Explore research"; 42/34 tab stops up to "Back to top ↑", all visible with outline);
+  `python3 migration/tools/head_parity.py /` → 0 MISSING/DIFF;
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints.

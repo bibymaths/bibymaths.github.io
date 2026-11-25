@@ -1,0 +1,141 @@
+---
+/**
+ * One research project (data/projects.yaml), as Hugo's layouts/partials/project-card.html.
+ * Used on the home page (featured) and the /projects/ catalogue (P3.1).
+ * Privacy: the GitHub link is rendered only for repo_visibility: public.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { metricLines } from '../../lib/metrics';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** heading level inside the surrounding section */
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const p = project.data;
+const Heading = headingLevel;
+const metrics = metricLines(project.id);
+
+const resources = [
+  p.repo_visibility === 'public' && p.repo ? { label: 'GitHub', href: p.repo, sr: ' for ' } : null,
+  p.docs ? { label: 'Documentation', href: p.docs, sr: ' for ' } : null,
+  p.pypi ? { label: 'PyPI', href: `https://pypi.org/project/${p.pypi}/`, sr: ' package for ' } : null,
+  p.doi ? { label: 'DOI', href: `https://doi.org/${p.doi}`, sr: ' for ' } : null,
+  p.publication ? { label: 'Publication', href: p.publication, sr: ' for ' } : null,
+  p.report ? { label: 'Report', href: p.report, sr: ' for ' } : null,
+].filter((r) => r !== null);
+---
+
+<article class="project-card" id={p.slug} data-research-tags={p.research_tags.join('|')}>
+  <header class="project-card__header">
+    <Heading class="project-card__title">{p.title}</Heading>
+    <span class="project-card__status label">{p.status}</span>
+  </header>
+  <p class="project-card__summary">{p.summary}</p>
+  <p class="project-card__methods"><span class="label">Methods</span> {p.methods}</p>
+  {
+    metrics.length > 0 && (
+      <ul class="project-card__metrics" aria-label={`Distribution statistics for ${p.title}`}>
+        {metrics.map((m) => (
+          <li>
+            {m.url ? <a href={m.url}>{m.text}</a> : m.text}{'\n'}
+            <small>
+              {m.packages?.map((pkg, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={pkg.url}>{pkg.name}</a>
+                </>
+              ))}
+              {m.note}
+            </small>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <nav class="project-card__links" aria-label={`Resources for ${p.title}`}>
+    {
+      resources.map((r) => (
+        <a href={r.href} target="_blank" rel="noopener noreferrer">
+          {r.label}
+          <span class="visually-hidden">
+            {r.sr}
+            {p.title}
+          </span>
+        </a>
+      ))
+    }
+    {
+      p.detail_url && (
+        <a href={p.detail_url}>
+          Research dossier<span class="visually-hidden"> for {p.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .project-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .project-card__title {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .project-card__status {
+    white-space: nowrap;
+  }
+  .project-card p {
+    margin: 0;
+  }
+  .project-card__summary {
+    max-width: var(--measure);
+  }
+  .project-card__methods {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+  .project-card__methods .label {
+    margin-inline-end: var(--space-2);
+  }
+  .project-card__metrics {
+    margin: 0;
+    padding: var(--space-3) 0 0;
+    list-style: none;
+    border-top: var(--border-width) solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .project-card__metrics li + li {
+    margin-top: var(--space-2);
+  }
+  .project-card__metrics small {
+    display: block;
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+  }
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-size: var(--step--1);
+  }
+</style>

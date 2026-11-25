@@ -144,3 +144,14 @@ that pass `article`, plus the page's `schema_type` object. Intentional differenc
 User scope decision (P2.2): compare home and `/about/` now. Record the head spec for research,
 publication and blog pages as acceptance for P3.2/P3.4/P3.6 (`HEAD-PARITY.md`, `migration/tools/head_parity.py`).
 D-U11 (user, 2026-11-25): the publication CreativeWork `author` lists every author from `data/outputs.yaml` in YAML order. This differs from Hugo's single-author output, which came from a bug in extend_head.html.
+
+## D-18 Distribution statistics on project cards read data/metrics.json — accepted (2026-11-25, P2.3)
+The Hugo project cards show PyPI, Zenodo and GHCR statistics from `data/metrics.json` (written by
+`scripts/update_metrics.py`; partial `layouts/partials/project-metrics.html`). The plan does not mention
+this file, but home-page text parity needs those lines. `site/src/lib/metrics.ts` reads the file at build
+time, validates the fields shown (Zod, loose objects so the collector can add fields), and builds the same
+lines as the Hugo partial: wording, order, `en-US` thousands separators, " · stale" marker, and the
+collection date. It never fetches. `src/components/catalog/ProjectCard.astro` renders them and is reused in
+P3.1. This is not the software map, whose numbers still come only from `github-snapshot.json`.
+Open: refreshing the numbers in the new deploy workflow at cutover (D-U12).
+
