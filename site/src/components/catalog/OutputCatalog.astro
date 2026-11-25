@@ -7,6 +7,9 @@
  * - the `citation` verbatim (serif), linked to the output's `canonical` page when it has one.
  *   Without a citation only the title, kind and DOI are shown. A citation is never generated;
  * - the BibTeX verbatim in a <details> below the citation;
+ * - a links row (D-U26/D-U27, D-28): "Details" to the output's own page (internal, shown in both the
+ *   Text and BibTeX views), then the resource links Hugo's list cards had (PDF, Code, Data,
+ *   Documentation, PyPI when present; DOI stays in the meta column), with the detail page's privacy guard;
  * - on the right: kind · doi:… (link to doi.org).
  *
  * Progressive enhancement: without JavaScript the citation and the BibTeX disclosure are both on the
@@ -15,18 +18,23 @@
  */
 import { getCollection } from 'astro:content';
 import CopyButton from '../ui/CopyButton.astro';
+import Icon from '../ui/Icon.astro';
 import { KIND_TOKEN, outputKindOf } from '../../lib/taxonomy';
+import { outputResources, privateProjectIds } from '../../lib/outputs';
 
 // stable sort: within a year the data order of outputs.yaml is kept
 const outputs = (await getCollection('outputs')).sort((a, b) => b.data.year - a.data.year);
 
+const privateIds = await privateProjectIds();
 const entries = outputs.map((o, i) => {
   const kind = outputKindOf(o.id, o.data.type);
   const formats = [
     ...(o.data.citation ? [{ key: 'text', label: 'Text', sourceId: `cite-text-${o.id}` }] : []),
     ...(o.data.bibtex ? [{ key: 'bibtex', label: 'BibTeX', sourceId: `cite-bibtex-${o.id}` }] : []),
   ];
-  return { ...o.data, n: i + 1, kind, kindToken: KIND_TOKEN[kind], formats };
+  // DOI is already in the meta column
+  const resources = outputResources(o.data, privateIds).filter((r) => r.label !== 'DOI');
+  return { ...o.data, n: i + 1, kind, kindToken: KIND_TOKEN[kind], formats, resources };
 });
 ---
 
@@ -61,6 +69,22 @@ const entries = outputs.map((o, i) => {
                 )}
                 <CopyButton from={e.formats[0].sourceId} label="Copy citation" ariaLabel={`Copy citation for ${e.title}`} />
               </div>
+            )}
+            {(e.canonical || e.resources.length > 0) && (
+              <nav class="ref__links" aria-label={`Links for ${e.title}`}>
+                {e.canonical && (
+                  <a href={e.canonical} class="ref__page">
+                    <Icon name="dossier" />
+                    Details
+                  </a>
+                )}
+                {e.resources.map((r) => (
+                  <a href={r.href} target="_blank" rel="noopener noreferrer">
+                    <Icon name={r.icon} />
+                    {r.label}
+                  </a>
+                ))}
+              </nav>
             )}
           </div>
           <p class="ref__meta">
@@ -217,6 +241,29 @@ const entries = outputs.map((o, i) => {
   :global(html:not(.js)) .ref__tools {
     display: none;
   }
+  .ref__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin-block-start: var(--space-2);
+  }
+  .ref__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .ref__links a:hover {
+    color: var(--color-accent);
+  }
+  .ref__links .ref__page {
+    color: var(--color-accent);
+  }
+
   .ref__formats {
     display: inline-flex;
     border: var(--border-width) solid var(--color-border);

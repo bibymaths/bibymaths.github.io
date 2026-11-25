@@ -10,10 +10,10 @@
  * "Copy BibTeX" works (Hugo's detail pages loaded no script for it) and is shown only with JS;
  * a code link to a protected or private repository is never rendered (CLAUDE.md rule 2).
  */
-import { getCollection, getEntry } from 'astro:content';
-import Icon, { type IconName } from '../ui/Icon.astro';
+import { getEntry } from 'astro:content';
+import Icon from '../ui/Icon.astro';
 import CopyButton from '../ui/CopyButton.astro';
-import { isHiddenRepo } from '../../lib/privacy';
+import { outputResources, privateProjectIds } from '../../lib/outputs';
 
 interface Props {
   /** output id in data/outputs.yaml */
@@ -33,21 +33,7 @@ if (o.project) {
   if (!entry) throw new Error(`[OutputDetail] outputs.yaml: ${id}: unknown project "${o.project}".`);
   project = { title: entry.data.title, href: entry.data.detail_url ?? `/projects/#${entry.data.slug}` };
 }
-const privateIds = (await getCollection('projects', (e) => e.data.repo_visibility === 'private')).flatMap((e) => [e.id, e.data.slug]);
-
-interface Resource {
-  label: string;
-  href: string;
-  icon: IconName;
-}
-const resources: Resource[] = [
-  o.doi ? { label: 'DOI', href: `https://doi.org/${o.doi}`, icon: 'link' } : null,
-  o.pdf ? { label: 'PDF', href: o.pdf, icon: 'article' } : null,
-  o.code && !isHiddenRepo(o.code, privateIds) ? { label: 'Code', href: o.code, icon: 'code' } : null,
-  o.data ? { label: 'Data', href: o.data, icon: 'download' } : null,
-  o.docs ? { label: 'Documentation', href: o.docs, icon: 'book' } : null,
-  o.pypi ? { label: 'PyPI', href: o.pypi, icon: 'package' } : null,
-].filter((r): r is Resource => r !== null);
+const resources = outputResources(o, await privateProjectIds());
 const bibtexId = `bibtex-${id}`;
 ---
 
