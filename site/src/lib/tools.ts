@@ -5,7 +5,7 @@
  * its `id` is its alias "private-<n>" (D-42).
  */
 import { getCollection } from 'astro:content';
-import { isHiddenRepo, privateAliases } from './privacy';
+import { isHiddenRepo, privateAliases, publicTitle } from './privacy';
 import { THEMES, type ResearchTag, type Theme } from './taxonomy';
 
 export interface Tool {
@@ -33,7 +33,7 @@ export async function getTools(): Promise<Tool[]> {
   return projects
     .map(({ id, data: p }) => ({
       id: aliases.get(id) ?? id,
-      title: p.title,
+      title: publicTitle(p.title, p.theme, p.repo_visibility === 'private'), // D-46
       status: p.status,
       summary: p.summary,
       methods: p.methods,

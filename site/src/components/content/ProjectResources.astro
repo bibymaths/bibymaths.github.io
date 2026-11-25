@@ -7,7 +7,7 @@
  */
 import { getCollection, getEntry } from 'astro:content';
 import Icon, { type IconName } from '../ui/Icon.astro';
-import { isHiddenRepo } from '../../lib/privacy';
+import { isHiddenRepo, publicTitle } from '../../lib/privacy';
 
 interface Props {
   /** project id in data/projects.yaml */
@@ -40,7 +40,7 @@ const headingId = `resources-${id}`;
 
 <section class="dossier-resources" aria-labelledby={headingId}>
   <h2 id={headingId}>Resources</h2>
-  <nav class="resource-links" aria-label={`Resources for ${p.title}`}>
+  <nav class="resource-links" aria-label={`Resources for ${publicTitle(p.title, p.theme, p.repo_visibility === 'private')}`}>
     {
       resources.map((r) => (
         <a href={r.href} target="_blank" rel="noopener noreferrer">

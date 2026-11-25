@@ -68,3 +68,20 @@ export async function realProjectId(publicId: string): Promise<string> {
   for (const [real, alias] of await privateAliases()) if (alias === publicId) return real;
   return publicId;
 }
+
+/** lower-case, without "-", "_" and white space: how names are compared, so separator variants match too */
+export function squash(text: string): string {
+  return text.toLowerCase().replace(/[-_\s]/g, '');
+}
+
+/**
+ * Title a page may show for a project. A private project whose title spells a protected repository name
+ * (case, "-", "_" and spaces ignored) is shown as "Private project (<theme>)" (user decision D-U31, D-46);
+ * every other title is shown as written in data/projects.yaml.
+ */
+export function publicTitle(title: string, theme: string, isPrivate: boolean): string {
+  if (!isPrivate) return title;
+  const t = squash(title);
+  for (const n of names()) if (t.includes(squash(n))) return `Private project (${theme})`;
+  return title;
+}

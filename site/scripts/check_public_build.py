@@ -79,10 +79,16 @@ def check_forbidden(site_dir: Path, words: list[str] | None) -> list[str]:
     return errors
 
 
+def squash(text: str) -> str:
+    """lower-case, without "-", "_" and white space, so separator variants of a name match too (D-46)"""
+    return re.sub(r"[-_\s]", "", text.lower())
+
+
 def protected_name_hits(text: str, names: list[str]) -> list[int]:
-    """1-based numbers of protected names found anywhere in the text, case-insensitive (bare names too)."""
-    low = text.lower()
-    return [i for i, n in enumerate(names, start=1) if n.lower() in low]
+    """1-based numbers of protected names found anywhere in the text: bare, in URLs, ids, titles; case, "-", "_"
+    and spaces ignored."""
+    low = squash(text)
+    return [i for i, n in enumerate(names, start=1) if squash(n) in low]
 
 
 def main() -> int:

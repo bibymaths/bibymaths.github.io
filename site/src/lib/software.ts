@@ -5,6 +5,7 @@
  * No network access here — ever.
  */
 import { getCollection } from 'astro:content';
+import { publicTitle } from './privacy';
 import { z } from 'astro/zod';
 import {
   STATUS_GROUP_OF,
@@ -119,7 +120,7 @@ export async function getSoftwareMapData(): Promise<SoftwareMapData> {
 
     points.push({
       id,
-      title: p.title,
+      title: publicTitle(p.title, p.theme, isPrivate), // D-46
       theme: p.theme,
       row: THEME_SHORT[p.theme],
       status: p.status,

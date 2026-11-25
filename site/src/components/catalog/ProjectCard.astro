@@ -9,7 +9,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon, { type IconName } from '../ui/Icon.astro';
 import { metricBadges } from '../../lib/metrics';
-import { publicProjectId } from '../../lib/privacy';
+import { publicProjectId, publicTitle } from '../../lib/privacy';
 import MetricBadges from './MetricBadges.astro';
 
 interface Props {
@@ -25,6 +25,8 @@ const badges = metricBadges(project.id);
 const isPrivate = p.repo_visibility === 'private';
 /** anchor: the slug, or "private-<n>" for a private project (its slug may be a protected name, D-42) */
 const anchor = await publicProjectId(project.id, p.slug);
+/** shown title: a private project's title never spells a protected repository name (D-46) */
+const title = publicTitle(p.title, p.theme, isPrivate);
 
 interface Resource {
   label: string;
@@ -48,7 +50,7 @@ const resources: Resource[] = [
 
 <article class="project-card" id={anchor} data-research-tags={p.research_tags.join('|')}>
   <header class="project-card__header">
-    <Heading class="project-card__title">{p.title}</Heading>
+    <Heading class="project-card__title">{title}</Heading>
     <span class="project-card__status label">{p.status}</span>
   </header>
   <p class="project-card__summary">{p.summary}</p>
@@ -57,20 +59,20 @@ const resources: Resource[] = [
     (resources.length > 0 || badges.length > 0) && (
       <footer class="project-card__footer">
         {resources.length > 0 && (
-          <nav class="project-card__links" aria-label={`Resources for ${p.title}`}>
+          <nav class="project-card__links" aria-label={`Resources for ${title}`}>
             {resources.map((r) => (
               <a href={r.href} title={r.label} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <Icon name={r.icon} />
                 <span class="visually-hidden">
                   {r.label}
                   {r.sr}
-                  {p.title}
+                  {title}
                 </span>
               </a>
             ))}
           </nav>
         )}
-        <MetricBadges projectId={project.id} title={p.title} />
+        <MetricBadges projectId={project.id} title={title} />
       </footer>
     )
   }

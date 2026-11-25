@@ -642,3 +642,34 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - `/about/` linked to a private project's old card anchor (`/projects/#<slug>`), broken by D-42. Only the link
   target changed, to the alias `/projects/#private-1`; the wording is unchanged. `integrity.ts` now fails the
   build when content links to a `/projects/#…` anchor that no card or theme heading has.
+
+## D-45 Rewrite of the unpushed commits that held CV strings — user approved, not yet run (2026-11-25)
+
+- User (AskUserQuestion): "Rewrite unpushed only" — an exception to CLAUDE.md rule 7 for the commits after
+  `origin/astro-migration` (da3d539) only: 7446cda, 01db35d and e47fde8 held the /portfolio/ forbidden strings (plain
+  or hashed) and source-CV codes. Nothing pushed changes; no force push is needed.
+- The agent's `git filter-branch` call was blocked by the permission prompt, so the user runs it (command in the
+  session report; sanitizer script kept outside the repository because it contains the strings it removes).
+  Backup branch: `backup/before-cv-history-rewrite` (68c7a2d), deleted by the user when satisfied.
+
+## D-46 Private project titles that spell a protected repository name — user decision D-U31 (2026-11-25)
+
+- User: "Neutral title". `publicTitle()` (src/lib/privacy.ts) shows "Private project (<theme>)" for a private
+  project whose title contains a protected repository name, comparing case-, "-", "_" and space-insensitively
+  (today: `private-2`). Used by project cards, tools (map, quick search, index, tools.json), research resources and
+  the software map. No name is written in code; `data/` is unchanged (Hugo still shows the original title).
+- `check_public_build.py` compares protected names the same way (separator variants fail the build).
+- The title was removed from docs/CV-DECISIONS.md §4 and an older PROGRESS.md line.
+
+## D-43 /gallery/ places from the photos' metadata — user decisions (2026-11-25)
+
+- User: "Let the metadata in gallery pictures be, but if you can pull their location: City, Country, Year and put
+  it nicely on the website"; after review: "Places only, no year".
+- `site/scripts/gallery_places.py` (stdlib EXIF reader, checked against Pillow: 0 mismatches over 38 photos) matches
+  each photo's GPS position offline to the nearest GeoNames place in cities15000 (CC BY 4.0, downloaded once; districts
+  PPLX skipped so the city is named; at most 50 km). No coordinate is sent anywhere or written to any file:
+  `site/src/data/gallery-places.json` holds only city and country (12 photos). Run it again when photos change.
+- Places the user supplies for photos without GPS go in `site/src/data/gallery-places.user.json` (same shape; wins).
+- Caption under the photo: a pin icon and "City, Country" (mono, small); no caption without a place. One credit line
+  under the grid: "Places come from the photos' location metadata; place names from GeoNames (CC BY 4.0)."
+- The 12 photos keep their GPS EXIF (user decision, D-U30).
