@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 2 — Design system and site shell
+Current phase: 3 — Pages and shortcodes
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -74,6 +74,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U11 (decided 2026-11-25: list all authors from outputs.yaml; spec updated in HEAD-PARITY.md, applied in P3.4) Publication JSON-LD authors: Hugo's extend_head.html was meant to list every author of an output (from data/outputs.yaml) in the CreativeWork `author`, but its `merge` order kept only "Abhinav Mishra", so the live jointly-authored tirzepatide output names one author. Keep Hugo's actual output (default, see HEAD-PARITY.md P3.4), or list all authors from outputs.yaml?
 - [ ] D-U12 Distribution statistics refresh (blocks cutover): the live Hugo deploy (`.github/workflows/hugo.yaml`) runs `scripts/update_metrics.py --github --deployed-snapshot` and `validate_metrics.py` before each build and publishes `/metrics/software.json`. The Astro site now shows the same numbers from the committed `data/metrics.json` (D-18). At cutover, should the new deploy workflow run the same collector, so the numbers stay current, or should the statistics be dropped? See also D-U7 (`/metrics/software.json` URL).
 - [ ] D-U13 Home link: since D-19 the header has no site name, so inner pages have no link back to the home page. Options: link the footer "2026 © Abhinav Mishra" to /, add "Home" to the menu, or leave as is. (Asked at P2.4; the user approved the design without choosing.)
+- [ ] D-U14 Sign-off for D-18: the project cards show PyPI/Zenodo/GHCR counts read from `data/metrics.json` (the same file the live Hugo cards use). The kit's rule names only `data/*.yaml` and `github-snapshot.json` as number sources, so this needs the user's OK before P3.1 renders the cards. (Raised by the Phase 2 reviewer.)
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -235,3 +236,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 26 files, no leakage patterns found.
   Open for the user: with the name gone from the header, there is no link back to the home page on other pages (Hugo's header name was that link).
 2026-11-25 · P2.4 · docs/migration/PROGRESS.md · user: "approved." (visual approval of home, header, footer, both themes, after round 1 / D-19); the open home-link question moved to D-U13.
+2026-11-25 · Phase gate 2 PASSED · docs/migration/PROGRESS.md (current phase → 3) ·
+  `npx astro check` (site/) → 0 errors, 0 warnings, 0 hints;
+  `npm run build` (site/) → exit 0, Pagefind indexed 8 pages, privacy scan: 26 files, no leakage patterns found;
+  `python3 ../migration/tools/validation_parity.py` → exit 0, 30 PASS · 0 FAIL · 0 SKIP (of 30);
+  `git diff main -- data/ | wc -l` → 0; `npm run parity` not required before Phase 3; lychee not installed locally (runs in CI);
+  phase-reviewer → Overall PASS (P2.1–P2.4 and gate 2; it re-measured contrast, ran 46/46 keyboard checks, measured CLS 0 in 24 runs, confirmed D-19 removals match the request and the remaining home text is verbatim).
+  Reviewer notes (not failures): search box and toggle border vs background 1.32:1 light / 1.44:1 dark (below WCAG 1.4.11's 3:1 for control boundaries); `<link rel="sitemap">` added and Hugo's empty keywords meta on /about/ dropped (not listed in D-17); "Back to top" targets #main, not the page top; D-16 lacks a "superseded by D-19" note; D-18 lacks user sign-off (→ D-U14); raw-imported pages' text parity spot checks (about 0.863, presentations 0.245, …) are Phase 3 work.
