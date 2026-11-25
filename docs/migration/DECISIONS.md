@@ -204,3 +204,18 @@ D-U13 (user, 2026-11-25): a small home icon link (house, 36 px round outline lik
 Open for P3.6: Hugo pointed the RSS `<link>` on /projects/ to the section feed `/projects/index.xml`
 (in the URL inventory); the new page links `/index.xml` (D-17). Revisit when the feeds are built.
 
+## D-21 Impressum not rendered; footer small, centred, at the bottom — user decision (2026-11-25)
+User: "Remove the impressum from render but keep the source files. Move the footer all the way down to
+bottom center, keeping it small."
+- `site/src/content/pages/impressum/index.md` is kept, with `draft: true`, so /impressum/ is not built,
+  not in the sitemap and not in the search index. The Hugo source `content/impressum/index.md` is untouched
+  (read-only before cutover). The footer link "Impressum" is removed.
+- URL drop approved by the user: `/impressum/` is in `migration/urls/approved-drops.txt` (no page, no
+  redirect). `url_parity.py` now reads that file and reports such URLs as "dropped (approved)". Each line
+  must cite a decision id that exists here.
+- Note given to the user: the page's own text cites § 5 TMG (now § 5 DDG); a German site may need an
+  Impressum if it counts as business-like. The user decides.
+- Footer: 0.75rem, centred, items "2026 © Abhinav Mishra · Built with Astro · Back to top ↑". `body` is a
+  full-height flex column (`min-height: 100dvh`) and `main` grows, so the footer sits at the bottom of the
+  window on short pages and after the content on long ones.
+

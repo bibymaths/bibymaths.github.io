@@ -6,6 +6,10 @@
   compare <baseline.txt> <site_dir> [--redirects redirects.json] [--report path.md]
       Report baseline URLs missing from the new build. Exit 1 if any are missing,
       or if a redirect points to a path that does not exist in the build.
+
+URLs the user approved dropping are listed in migration/urls/approved-drops.txt, one per line:
+"<path>  <decision id> …" (the decision, e.g. D-21, must exist in docs/migration/DECISIONS.md).
+They are reported as "dropped (approved)", not as missing.
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REPORT = REPO_ROOT / "migration" / "reports" / "url-parity.md"
+APPROVED_DROPS = REPO_ROOT / "migration" / "urls" / "approved-drops.txt"
+DECISIONS = REPO_ROOT / "docs" / "migration" / "DECISIONS.md"
 
 # Files that every static build produces in different forms; not meaningful for parity.
 IGNORE_PREFIXES = ("/pagefind/", "/_astro/", "/.well-known/")
@@ -62,6 +68,24 @@ def cmd_inventory(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_approved_drops() -> dict[str, str]:
+    """Approved drops: path -> decision text. Each line must cite a decision id that exists."""
+    if not APPROVED_DROPS.exists():
+        return {}
+    decisions = DECISIONS.read_text(encoding="utf-8") if DECISIONS.exists() else ""
+    drops: dict[str, str] = {}
+    for n, line in enumerate(APPROVED_DROPS.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.split("#", 1)[0].strip() if line.lstrip().startswith("#") else line.strip()
+        if not line:
+            continue
+        path, _, note = line.partition(" ")
+        ids = [t for t in note.split() if t.startswith("D-")]
+        if not ids or not all(f"## {i} " in decisions for i in ids):
+            raise SystemExit(f"{APPROVED_DROPS.name}:{n}: {path} must cite a decision id that exists in DECISIONS.md")
+        drops[normalise(path)] = note.strip()
+    return drops
+
+
 def normalise(path: str) -> str:
     path = path.split("#", 1)[0]
     if not path.startswith("/"):
@@ -76,12 +100,15 @@ def cmd_compare(args: argparse.Namespace) -> int:
     if args.redirects and Path(args.redirects).exists():
         redirects = {normalise(k): normalise(v) for k, v in json.loads(Path(args.redirects).read_text(encoding="utf-8")).items()}
 
-    present, redirected, missing = [], [], []
+    drops = load_approved_drops()
+    present, redirected, missing, dropped = [], [], [], []
     for url in baseline:
         if url in built and url not in redirects:
             present.append(url)
         elif url in redirects:
             redirected.append(url)
+        elif url in drops:
+            dropped.append(url)
         else:
             missing.append(url)
 
@@ -95,6 +122,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
         "",
         f"- present: {len(present)}",
         f"- redirected: {len(redirected)}",
+        f"- dropped (approved): {len(dropped)}",
         f"- **missing: {len(missing)}**",
         f"- broken redirect targets: {len(broken_redirects)}",
         f"- new URLs (not in baseline): {len(new_urls)}",
@@ -108,13 +136,14 @@ def cmd_compare(args: argparse.Namespace) -> int:
     section("Missing", missing)
     section("Broken redirect targets", broken_redirects)
     section("Redirected", [f"{u} -> {redirects[u]}" for u in redirected])
+    section("Dropped (approved)", [f"{u} -> {drops[u]}" for u in dropped])
     section("New URLs", new_urls)
 
     report = Path(args.report)
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"present {len(present)} · redirected {len(redirected)} · missing {len(missing)} · "
+    print(f"present {len(present)} · redirected {len(redirected)} · dropped (approved) {len(dropped)} · missing {len(missing)} · "
           f"broken redirects {len(broken_redirects)} · new {len(new_urls)}")
     print(f"Report: {report}")
     for url in missing[:25]:

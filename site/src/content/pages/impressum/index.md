@@ -2,6 +2,8 @@
 title: Impressum
 date: 2025-04-23
 path: /impressum/
+# Not rendered: the user asked to remove the Impressum from the site but keep this source (D-21, 2026-11-25).
+draft: true
 hugo_source: content/impressum/index.md
 ---
 **Angaben gemäß § 5 TMG**

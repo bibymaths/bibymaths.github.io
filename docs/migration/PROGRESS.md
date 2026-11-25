@@ -259,3 +259,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   filter (agent, headless Chrome): keyboard operable; "Bayesian" → private-2 + cetsax (= YAML), 2 of 5 sections; "HPC" → 4 (= YAML); "All" → 22; JS disabled → filter hidden, all 22 cards visible; no overflow at 360/768/1280 (1/2/3 columns);
   privacy guard (node, names not printed): 3/3 protected names hidden incl. upper-case and `.git`; private project id hidden; public perl_snippets shown;
   `npm run parity` → /projects/ and /projects/earlier-work/ present; /projects/page/1/ listed as redirect; still missing in this family: /projects/index.xml (P3.6), /categories/projects/* (D-U4).
+2026-11-25 · D-21 (user request) · site/src/content/pages/impressum/index.md (`draft: true`, source kept), site/src/layouts/BaseLayout.astro (footer: Impressum link removed; 0.75rem, centred), site/src/styles/global.css (body full-height flex column), migration/urls/approved-drops.txt (new: /impressum/ D-21), migration/tools/url_parity.py (reads approved drops; each must cite an existing decision), docs/migration/DECISIONS.md (D-21) ·
+  user: "Remove the impressum from render but keep the source files. Move the footer all the way down to bottom center, keeping it small.";
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 28 files, no leakage patterns found; `ls dist | grep -c impressum` → 0; sitemap mentions → 0; built HTML linking /impressum/ → 0;
+  `npm run parity` → "present 72 · redirected 1 · dropped (approved) 1 · missing 130"; first run refused the drop until D-21 existed (the citation check works);
+  headless Chrome (CDP), / and /projects/ at 1280 and 360 px, light and dark: footer bottom = page bottom (on / = window bottom 800 px; on /projects/ after the content), 12 px text, centred (offset 0 px), no overflow; at 360 px it wraps to two centred lines; keyboard suite → ALL PASS (footer "Back to top" reachable).
+  Told the user: the Impressum text cites § 5 TMG/DDG, which can require an Impressum on German sites; their decision.
+

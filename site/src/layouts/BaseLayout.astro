@@ -139,7 +139,6 @@ const structuredData = [
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <span>{SITE.copyright}</span>
-        <a href="/impressum/">Impressum</a>
         <span>Built with <a href="https://astro.build/" rel="noopener noreferrer" target="_blank">Astro</a></span>
         <a href="#main">Back to top ↑</a>
       </div>
@@ -303,19 +302,22 @@ const structuredData = [
     }
   }
   main {
+    flex: 1 0 auto;
     padding-block: var(--space-6) var(--space-8);
-    min-height: 60vh;
   }
+  /* small, centred, always at the very bottom (body is a full-height column, see global.css) */
   .site-footer {
     border-top: var(--border-width) solid var(--color-border);
     color: var(--color-muted);
-    font-size: var(--step--1);
+    font-size: 0.75rem;
   }
   .site-footer__inner {
     display: flex;
-    gap: var(--space-5);
     flex-wrap: wrap;
-    padding-block: var(--space-5);
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    text-align: center;
   }
   .site-footer a {
     color: inherit;

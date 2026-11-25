@@ -1,0 +1,3 @@
+# URLs from migration/urls/hugo.txt that the user approved dropping (no page, no redirect).
+# One per line: "<path>  <decision id> <short note>". The decision must exist in docs/migration/DECISIONS.md.
+/impressum/  D-21 user asked to stop rendering the Impressum (source kept), 2026-11-25
