@@ -82,3 +82,18 @@ export const PRIVATE_TRAVEL_FIELDS = [
   'portal_credentials',
   'invitation_link',
 ] as const;
+
+/** Row order of the methods transit map on /software/ (user spec, P3.3b). */
+export const MAP_LINES = ['ODE/PDE', 'Optimization', 'Bayesian', 'Proteomics', 'Networks', 'HPC', 'Workflow'] as const satisfies readonly ResearchTag[];
+
+/** Colour token per research tag (tokens.css --line-*). */
+export const LINE_TOKEN: Record<ResearchTag, string> = {
+  'ODE/PDE': '--line-ode',
+  Optimization: '--line-opt',
+  Bayesian: '--line-bay',
+  Proteomics: '--line-prot',
+  Networks: '--line-net',
+  HPC: '--line-hpc',
+  Workflow: '--line-wf',
+};
+

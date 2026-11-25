@@ -33,7 +33,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.1b /projects/ "Dossier spreads" — not built (D-24: committed catalogue and anchors stay)
 - [x] P3.2 /research/<id>/ write-ups (no PAGE-DESIGNS section; kept)
 - [x] P3.3 /software/ catalogue — superseded by P3.3b (user, D-23)
-- [ ] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; built, review round 1 done, waiting for the user's "commit")
+- [x] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; approved by the user after review round 1)
 - [ ] P3.4 Publications "References" + /publications/<id>/
 - [ ] P3.5a Conferences "Boarding passes"
 - [ ] P3.5b Talks & posters "Gallery"
@@ -323,4 +323,5 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   fixed during the round: icons sat at the far right edge on wide screens (tags row limited to the text width); the expanded dialog showed a second scrollbar (dialog overflow hidden, only the results list scrolls).
 2026-11-25 · Plan update for PAGE-DESIGNS.md (not committed: shown to the user first) · docs/migration/PLAN.md (Phase 3 rewritten: every task points to its PAGE-DESIGNS section; text parity, URL parity and no-JS check for every page; new tasks P3.0, P3.H, P3.1b, P3.5a/b, P3.6b, P3.7a/b/c), docs/migration/PROGRESS.md (Phase 3 list; D-U16–D-U25) · user: "Read docs/migration/PAGE-DESIGNS.md … show me the updated plan first". PAGE-DESIGNS.md is untracked (written by the user). Conflicts with earlier decisions (D-19, D-U13, D-21, D-U10, the theme toggle, D-23 fonts, P3.1) are listed as D-U16–D-U21, not decided.
 2026-11-25 · PAGE-DESIGNS decisions · docs/migration/DECISIONS.md (D-24), docs/migration/PLAN.md (P3.0 and P3.1b not needed; P3.H = D-19 home + Latest feed; toggle on every page), docs/migration/PROGRESS.md (D-U16–D-U21 decided) · user: "Home remains the same, but with Latest feed displaying. Header remains the same. Footer & Impressum remains the same. All pages have dark/light toggle. Keep the existing fonts as they are right now. Comitted catalogue remains the same, anchors remains the same." Colour tokens kept as in P2.1 as well (recorded in D-24). Still open: D-U22, D-U23, D-U24, D-U25.
+2026-11-25 · P3.3b committed · user: "commit." (approval after review round 1) · final `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found; `npm run parity` → present 76 · redirected 3 · dropped (approved) 1 · missing 124 (later tasks), /software/index/ present as a required added URL.
 

@@ -1,0 +1,294 @@
+---
+/**
+ * Methods transit map for /software/ (P3.3b, server-rendered HTML/CSS, no JS needed to see it).
+ * Rows = research tags (MAP_LINES order, one --line-* colour each); columns = projects grouped
+ * under theme bands, then by `order`. A line spans its first to last stop. A project on several
+ * lines gets a vertical interchange connector and a larger stop. Private projects: dashed stop.
+ * No project names above the columns (user, P3.3b review): each stop carries "<title> — <tag>" as its
+ * accessible name and as a tooltip on hover and keyboard focus. Projects without a method tag have no
+ * stop, so they get no column; they are listed on /software/index/. Every stop links to
+ * /software/index/#<id>; with JS the QuickSearch island opens the dialog instead.
+ */
+import type { Tool } from '../../lib/tools';
+import { LINE_TOKEN, MAP_LINES, THEME_SHORT, type Theme } from '../../lib/taxonomy';
+
+interface Props {
+  tools: Tool[];
+}
+
+const tools = Astro.props.tools.filter((t) => t.tags.some((tag) => (MAP_LINES as readonly string[]).includes(tag)));
+
+// grid lines: column 1 = method labels; project i sits in column i + 2.
+// Rows: 1–2 theme labels (two levels), 3 band rule, 4+ method lines.
+const LINE_ROW0 = 4;
+const col = (i: number) => i + 2;
+const rowOf = (lineIndex: number) => LINE_ROW0 + lineIndex;
+
+const groups: { theme: Theme; start: number; span: number }[] = [];
+tools.forEach((t, i) => {
+  const last = groups.at(-1);
+  if (last && last.theme === t.theme) last.span += 1;
+  else groups.push({ theme: t.theme, start: i, span: 1 });
+});
+
+const lines = MAP_LINES.map((tag, li) => {
+  const stops = tools.flatMap((t, i) => (t.tags.includes(tag) ? [i] : []));
+  return { tag, li, token: LINE_TOKEN[tag], first: stops[0], last: stops.at(-1), stops };
+});
+
+const lineIndexes = (t: Tool) => MAP_LINES.flatMap((tag, li) => (t.tags.includes(tag) ? [li] : []));
+const total = tools.length;
+---
+
+<figure class="transit">
+  <div class="transit__scroll" role="region" aria-label="Methods map (scrolls sideways)" tabindex="0">
+    <div class="transit__grid" style={`--cols: ${total}`}>
+      {
+        groups.map((g, gi) => (
+          <>
+            <div
+              class:list={['band-bg', gi % 2 === 0 && 'band-bg--tint']}
+              style={`grid-column: ${col(g.start)} / span ${g.span}; grid-row: 1 / -1`}
+              aria-hidden="true"
+            />
+            <div
+              class="band-label"
+              style={`grid-column: ${col(g.start)} / span ${g.span}; grid-row: ${gi % 2 === 0 ? 1 : 2}`}
+            >
+              {THEME_SHORT[g.theme]}
+            </div>
+            <div class="band-rule" style={`grid-column: ${col(g.start)} / span ${g.span}; grid-row: 3`} aria-hidden="true" />
+          </>
+        ))
+      }
+
+
+      {
+        lines.map((l) => (
+          <>
+            <div class="line-label" style={`grid-row: ${rowOf(l.li)}; --c: var(${l.token})`}>
+              <span class="line-label__swatch" aria-hidden="true" />
+              {l.tag}
+            </div>
+            {l.stops.length > 0 && (
+              <div
+                class="line"
+                style={`grid-column: ${col(l.first!)} / ${col(l.last!) + 1}; grid-row: ${rowOf(l.li)}; --c: var(${l.token})`}
+                aria-hidden="true"
+              />
+            )}
+          </>
+        ))
+      }
+
+      {
+        tools.map((t, i) => {
+          const rows = lineIndexes(t);
+          return (
+            rows.length > 1 && (
+              <div
+                class="connector"
+                style={`grid-column: ${col(i)}; grid-row: ${rowOf(rows[0])} / ${rowOf(rows.at(-1)!) + 1}`}
+                aria-hidden="true"
+              />
+            )
+          );
+        })
+      }
+
+      {
+        tools.flatMap((t, i) =>
+          t.tags
+            .filter((tag) => (MAP_LINES as readonly string[]).includes(tag))
+            .map((tag) => (
+              <a
+                class:list={['stop', t.tags.length > 1 && 'stop--interchange', t.private && 'stop--private']}
+                href={`/software/index/#${t.id}`}
+                aria-label={`${t.title} — ${tag}`}
+                data-tip={`${t.title} — ${tag}`}
+                data-tool={t.id}
+                style={`grid-column: ${col(i)}; grid-row: ${rowOf(MAP_LINES.indexOf(tag as (typeof MAP_LINES)[number]))}; --c: var(${LINE_TOKEN[tag]})`}
+              />
+            )),
+        )
+      }
+    </div>
+  </div>
+  <figcaption>
+    Each coloured line is a method; each column is a project, grouped by research theme. Point at or focus a stop to
+    see the project. A larger stop joins a project's methods, and a dashed stop marks a private repository.
+  </figcaption>
+</figure>
+
+<style>
+  .transit {
+    margin: 0;
+  }
+  .transit__scroll {
+    overflow-x: auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .transit__grid {
+    --col: 2.75rem; /* 44 px: every stop is a 44 × 44 target */
+    --row: 2.75rem;
+    --label: 8.5rem;
+    display: grid;
+    grid-template-columns: var(--label) repeat(var(--cols), var(--col)) var(--space-4);
+    grid-template-rows: 1.5rem 1.5rem 0.75rem repeat(7, var(--row));
+    width: max-content;
+    padding-block: var(--space-3) var(--space-4);
+    font-family: var(--font-ui);
+  }
+
+  /* theme bands */
+  .band-bg {
+    z-index: 0;
+  }
+  .stop:hover,
+  .stop:focus-visible {
+    z-index: 7; /* keep the tooltip above neighbouring stops and lines */
+  }
+  .band-bg--tint {
+    background: color-mix(in srgb, var(--color-border) 30%, transparent);
+  }
+  .band-label {
+    z-index: 1;
+    align-self: end;
+    padding-inline-start: var(--space-2);
+    font-family: var(--font-code);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-muted);
+    overflow: visible;
+  }
+  .band-rule {
+    z-index: 1;
+    align-self: center;
+    margin-inline: var(--space-1);
+    border-top: 2px solid var(--color-muted);
+  }
+
+  /* method labels stay visible while the map scrolls sideways */
+  .line-label {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    background: var(--color-surface);
+    color: var(--c);
+    font-family: var(--font-code);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .line-label__swatch {
+    width: 1rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .line {
+    position: relative;
+    z-index: 2;
+  }
+  .line::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--col) / 2);
+    right: calc(var(--col) / 2);
+    top: calc(50% - 3px);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--c);
+  }
+
+  .connector {
+    position: relative;
+    z-index: 3;
+  }
+  .connector::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    left: calc(50% - 4px);
+    width: 8px;
+    border: 2px solid var(--color-text);
+    border-radius: 4px;
+    background: var(--color-surface);
+  }
+
+  .stop {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .stop::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--c);
+    border-radius: 50%;
+    background: var(--color-surface);
+    transition: transform 0.12s ease;
+  }
+  .stop--interchange::before {
+    width: 20px;
+    height: 20px;
+  }
+  .stop--private::before {
+    border-style: dashed;
+  }
+  .stop:hover::before,
+  .stop:focus-visible::before {
+    transform: scale(1.25);
+  }
+  /* the stop's project name, shown on hover and on keyboard focus */
+  .stop::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% - 4px);
+    left: 50%;
+    z-index: 6;
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .stop:hover::after,
+  .stop:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stop::before {
+      transition: none;
+    }
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+</style>

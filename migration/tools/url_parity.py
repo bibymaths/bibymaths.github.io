@@ -10,6 +10,10 @@
 URLs the user approved dropping are listed in migration/urls/approved-drops.txt, one per line:
 "<path>  <decision id> …" (the decision, e.g. D-21, must exist in docs/migration/DECISIONS.md).
 They are reported as "dropped (approved)", not as missing.
+
+New URLs that did not exist in Hugo but must exist from now on are listed in
+migration/urls/added.txt ("<path>  <decision id> …", same format). A listed URL that is not built
+counts as missing. migration/urls/hugo.txt stays an exact inventory of the Hugo baseline.
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REPORT = REPO_ROOT / "migration" / "reports" / "url-parity.md"
 APPROVED_DROPS = REPO_ROOT / "migration" / "urls" / "approved-drops.txt"
+ADDED_URLS = REPO_ROOT / "migration" / "urls" / "added.txt"
 DECISIONS = REPO_ROOT / "docs" / "migration" / "DECISIONS.md"
 
 # Files that every static build produces in different forms; not meaningful for parity.
@@ -68,20 +73,20 @@ def cmd_inventory(args: argparse.Namespace) -> int:
     return 0
 
 
-def load_approved_drops() -> dict[str, str]:
-    """Approved drops: path -> decision text. Each line must cite a decision id that exists."""
-    if not APPROVED_DROPS.exists():
+def load_approved_drops(file: Path = APPROVED_DROPS) -> dict[str, str]:
+    """path -> decision text from an approved-drops/added list. Each line must cite an existing decision id."""
+    if not file.exists():
         return {}
     decisions = DECISIONS.read_text(encoding="utf-8") if DECISIONS.exists() else ""
     drops: dict[str, str] = {}
-    for n, line in enumerate(APPROVED_DROPS.read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
         line = line.split("#", 1)[0].strip() if line.lstrip().startswith("#") else line.strip()
         if not line:
             continue
         path, _, note = line.partition(" ")
         ids = [t for t in note.split() if t.startswith("D-")]
         if not ids or not all(f"## {i} " in decisions for i in ids):
-            raise SystemExit(f"{APPROVED_DROPS.name}:{n}: {path} must cite a decision id that exists in DECISIONS.md")
+            raise SystemExit(f"{file.name}:{n}: {path} must cite a decision id that exists in DECISIONS.md")
         drops[normalise(path)] = note.strip()
     return drops
 
@@ -112,8 +117,12 @@ def cmd_compare(args: argparse.Namespace) -> int:
         else:
             missing.append(url)
 
+    added = load_approved_drops(ADDED_URLS)
+    for url in added:
+        if url not in built and url not in redirects:
+            missing.append(url)
     broken_redirects = [f"{src} -> {dst}" for src, dst in sorted(redirects.items()) if dst not in built and not dst.startswith("http")]
-    new_urls = sorted(built - set(baseline) - set(redirects))
+    new_urls = sorted(built - set(baseline) - set(redirects) - set(added))
 
     lines = [
         "# URL parity report",
@@ -137,6 +146,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
     section("Broken redirect targets", broken_redirects)
     section("Redirected", [f"{u} -> {redirects[u]}" for u in redirected])
     section("Dropped (approved)", [f"{u} -> {drops[u]}" for u in dropped])
+    section("Added (required new URLs)", [f"{u} -> {added[u]}" for u in sorted(added)])
     section("New URLs", new_urls)
 
     report = Path(args.report)

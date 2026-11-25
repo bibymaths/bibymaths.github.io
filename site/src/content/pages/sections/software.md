@@ -10,7 +10,3 @@ hugo_source: content/software/_index.md
 </div>
 
 The collection includes Python packages, JAX-based numerical models, Nextflow workflows, SBML/PEtab interoperability tools, and parallel sequence algorithms. Entries below are limited to work already presented on this website.
-
-{{< research-filter >}}
-
-{{< software-catalog >}}

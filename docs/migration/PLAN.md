@@ -175,8 +175,8 @@ Pages with no section in PAGE-DESIGNS.md keep their current porting.
   projects collection only; no repo link for private projects; no invented numbers. Hugo's /software/
   wording moves verbatim to /software/index/. `/software/index/` is a required new URL
   (`migration/urls/added.txt`). **Accept:** build, astro check and privacy scan pass; keyboard-only and
-  no-JS walkthroughs pass; the user approves the result before commit. Built; review round 1 done;
-  waiting for the user's "commit". It follows the light/dark toggle (D-24).
+  no-JS walkthroughs pass; the user approves the result before commit. Done: approved after review
+  round 1. It follows the light/dark toggle (D-24).
 - **P3.4** `/publications/` and `/publications/<id>/`: PAGE-DESIGNS.md "Publications `/publications/`:
   References".
   - Numbered list; `citation` verbatim, never generated; Text/BibTeX toggle showing only the formats

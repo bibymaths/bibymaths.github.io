@@ -115,3 +115,21 @@ export function metricBadges(projectId: string): MetricBadge[] {
   }
   return badges;
 }
+
+/**
+ * For the statistics note (Hugo layouts/partials/metrics-note.html): the latest `collected_at` of any
+ * available source, and whether any available source is stale.
+ */
+export function metricsObservation(): { latest: string | null; stale: boolean } {
+  let latest: string | null = null;
+  let stale = false;
+  for (const project of Object.values(load().projects)) {
+    for (const source of Object.values(project as Record<string, unknown>)) {
+      const s = source as { available?: boolean; collected_at?: string; status?: string } | null;
+      if (!s || typeof s !== 'object' || !s.available) continue;
+      if (s.collected_at && (!latest || s.collected_at > latest)) latest = s.collected_at;
+      if (s.status === 'stale') stale = true;
+    }
+  }
+  return { latest, stale };
+}

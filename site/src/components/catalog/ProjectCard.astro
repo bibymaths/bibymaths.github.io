@@ -9,6 +9,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon, { type IconName } from '../ui/Icon.astro';
 import { metricBadges } from '../../lib/metrics';
+import MetricBadges from './MetricBadges.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -39,7 +40,6 @@ const resources: Resource[] = [
   p.detail_url ? { label: 'Research dossier', sr: ' for ', href: p.detail_url, icon: 'dossier', external: false } : null,
 ].filter((r): r is Resource => r !== null);
 
-const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'download', ghcr: 'container' };
 ---
 
 <article class="project-card" id={p.slug} data-research-tags={p.research_tags.join('|')}>
@@ -66,22 +66,7 @@ const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'downloa
             ))}
           </nav>
         )}
-        {badges.length > 0 && (
-          <ul class="project-card__stats" aria-label={`Distribution statistics for ${p.title}`}>
-            {badges.map((b) => {
-              const inner = (
-                <>
-                  <Icon name={badgeIcon[b.source]} size={13} />
-                  <span aria-hidden="true">
-                    {b.value} <span class="unit">{b.unit}</span>
-                  </span>
-                  <span class="visually-hidden">{b.label}</span>
-                </>
-              );
-              return <li title={b.label}>{b.url ? <a href={b.url}>{inner}</a> : inner}</li>;
-            })}
-          </ul>
-        )}
+        <MetricBadges projectId={project.id} title={p.title} />
       </footer>
     )
   }
@@ -155,31 +140,4 @@ const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'downloa
     border-color: var(--color-accent);
   }
 
-  .project-card__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--color-muted);
-  }
-  .project-card__stats li,
-  .project-card__stats a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-  }
-  .project-card__stats a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .project-card__stats a:hover {
-    color: var(--color-accent);
-  }
-  .project-card__stats .unit {
-    opacity: 0.85;
-  }
 </style>

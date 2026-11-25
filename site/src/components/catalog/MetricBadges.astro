@@ -1,0 +1,67 @@
+---
+/**
+ * Compact distribution statistics for one project (D-18 source, D-19 look): icon + short count +
+ * source, full wording in hidden text and the tooltip. Nothing when no source has a count above 0.
+ * Used by ProjectCard (/projects/) and ToolRow (/software/index/).
+ */
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { metricBadges } from '../../lib/metrics';
+
+interface Props {
+  projectId: string;
+  title: string;
+}
+
+const { projectId, title } = Astro.props;
+const badges = metricBadges(projectId);
+const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'download', ghcr: 'container' };
+---
+
+{
+  badges.length > 0 && (
+    <ul class="stats" aria-label={`Distribution statistics for ${title}`}>
+      {badges.map((b) => {
+        const inner = (
+          <>
+            <Icon name={badgeIcon[b.source]} size={13} />
+            <span aria-hidden="true">
+              {b.value} <span class="unit">{b.unit}</span>
+            </span>
+            <span class="visually-hidden">{b.label}</span>
+          </>
+        );
+        return <li title={b.label}>{b.url ? <a href={b.url}>{inner}</a> : inner}</li>;
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .stats li,
+  .stats a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .stats a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .stats a:hover {
+    color: var(--color-accent);
+  }
+  .stats .unit {
+    opacity: 0.85;
+  }
+</style>

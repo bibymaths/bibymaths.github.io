@@ -50,6 +50,20 @@
   --map-3: #b0601a; /* Prototype & model */
   --map-4: #7a7d86; /* Earlier work */
 
+  /* methods transit map (/software/): one line colour per research tag, ≥ 4.5:1 on bg and surface */
+  --line-ode: #1f5fbf;
+  --line-opt: #b0480c;
+  --line-bay: #7a3fb0;
+  --line-prot: #0b7166;
+  --line-net: #b4233f;
+  --line-hpc: #7d6300;
+  --line-wf: #3d6b2f;
+
+  /* software pages only (fonts loaded there from @fontsource-variable, D-23) */
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
+  --font-ui: 'Inter Variable', var(--font-sans);
+  --font-code: 'JetBrains Mono Variable', var(--font-mono);
+
   color-scheme: light dark;
 }
 
@@ -67,6 +81,13 @@
   --map-2: #6fcf97;
   --map-3: #f2a65a;
   --map-4: #9a9da6;
+  --line-ode: #7fb0ff;
+  --line-opt: #f5a35c;
+  --line-bay: #c9a6f7;
+  --line-prot: #4fd1bd;
+  --line-net: #ff8fa6;
+  --line-hpc: #e3c85a;
+  --line-wf: #9ed686;
 }
 
 /* dark: system preference when no explicit choice */
@@ -84,5 +105,12 @@
     --map-2: #6fcf97;
     --map-3: #f2a65a;
     --map-4: #9a9da6;
+    --line-ode: #7fb0ff;
+    --line-opt: #f5a35c;
+    --line-bay: #c9a6f7;
+    --line-prot: #4fd1bd;
+    --line-net: #ff8fa6;
+    --line-hpc: #e3c85a;
+    --line-wf: #9ed686;
   }
 }
