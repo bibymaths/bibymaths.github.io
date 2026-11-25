@@ -670,6 +670,8 @@ The user's words are quoted; the line after each quote is how it is carried out.
   PPLX skipped so the city is named; at most 50 km). No coordinate is sent anywhere or written to any file:
   `site/src/data/gallery-places.json` holds only city and country (12 photos). Run it again when photos change.
 - Places the user supplies for photos without GPS go in `site/src/data/gallery-places.user.json` (same shape; wins).
+  The user supplied all 26 (2026-11-25), verbatim, e.g. "Dharamshala, India" (GeoNames spells the two GPS photos
+  "Dharamsala"). Credit line since then: "… (place names from GeoNames, CC BY 4.0) or were added by hand."
 - Caption under the photo: a pin icon and "City, Country" (mono, small); no caption without a place. One credit line
   under the grid: "Places come from the photos' location metadata; place names from GeoNames (CC BY 4.0)."
 - The 12 photos keep their GPS EXIF (user decision, D-U30).
