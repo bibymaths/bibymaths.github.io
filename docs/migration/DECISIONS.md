@@ -155,3 +155,28 @@ collection date. It never fetches. `src/components/catalog/ProjectCard.astro` re
 P3.1. This is not the software map, whose numbers still come only from `github-snapshot.json`.
 Open: refreshing the numbers in the new deploy workflow at cutover (D-U12).
 
+## D-19 Home page, header and card changes from the user's review — accepted (2026-11-25, P2.4 round 1)
+User request: remove the headline "Mechanistic models and scientific software for signalling dynamics,
+multi-omics and drug response."; put the action links and the profile links under one umbrella and keep
+only contact links and the CV under the name; remove the name from the header; move the search box into
+the menu row in place of the "Search" item, next to CV; remove "Research focus" and everything after it
+from the home page; keep project cards in their own sections; use icons for card links and for the counts,
+keep them small, and hide a count when fetching failed or it is zero.
+Done as:
+- Home (`src/pages/index.astro`) = eyebrow, name (serif, the large element now), the "I combine …" paragraph,
+  and one link row "Professional profiles and contact": GitHub, LinkedIn, Email, CV ↗.
+  Removed from the home page: the headline, "Explore research", "Research software", "Publications &
+  outputs", the Conferences/Blog/About links, Research focus, Questions driving my research, Selected work,
+  and Working approach. Their text existed only on the Hugo home page (checked with grep over the
+  baseline), so it is no longer on the site. It stays in the Hugo sources and git history.
+  This supersedes P2.3's acceptance (text parity 1.00): parity on `/` is now 0.159 by the user's choice.
+- Header: no site name; menu row = 8 Hugo menu items without "Search", then the search box, then the
+  theme toggle. `/search/` remains (P3.8). Below 60rem: Menu (`<details>`), search box, toggle.
+- Project cards (`ProjectCard.astro`, shown on /projects/ from P3.1): resource links are 32 px icon
+  buttons (`src/components/ui/Icon.astro`, inline SVG drawn for this site, no package, no brand logos)
+  with a tooltip and a visually hidden name ("GitHub for PhosKinTime"). Statistics are small badges
+  (download/container icon + compact count + "PyPI / 30 d", "Zenodo", "GHCR"), with the full wording
+  and collection date in hidden text and the tooltip. A badge is omitted when the source is unavailable
+  or the count is 0. The card footer is omitted when there are neither links nor badges.
+- The research-dossier icon is an arrow, so it differs from the documentation book.
+

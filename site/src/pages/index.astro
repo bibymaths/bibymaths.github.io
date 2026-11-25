@@ -1,153 +1,47 @@
 ---
 /**
- * Home page. Ported from layouts/index.html (P2.3): same sections, same order, same words.
- * Featured projects come from data/projects.yaml (featured: true, sorted by order, first 4).
+ * Home page. Ported from layouts/index.html (P2.3), then reduced at the user's request in P2.4
+ * (D-19): the hero only, with one row of links for profiles, contact and the CV. The research
+ * sections and project cards live on their own pages (/projects/, /software/, …).
  */
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/catalog/ProjectCard.astro';
 import { SITE } from '../lib/site';
 
-const featured = (await getCollection('projects', (p) => p.data.featured))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
-
 const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
-
-const focus = [
-  ['01', 'Dynamic signalling', 'ODE-based representations of phosphorylation, regulatory networks and time-resolved molecular responses.'],
-  ['02', 'Cancer & drug response', 'Mechanistic models of treatment response, pharmacokinetics and coupled biological dynamics.'],
-  ['03', 'Multi-omics inference', 'Optimization and Bayesian approaches for extracting dynamic structure from proteomic and molecular measurements.'],
-  ['04', 'Research software', 'Testable packages, interoperable models and portable workflows that make computational analyses reusable.'],
-] as const;
-
-const questions = [
-  'How can sparse longitudinal omics measurements constrain mechanistic models without hiding uncertainty?',
-  'How can signalling-network dynamics be inferred when prior knowledge and measurements are incomplete?',
-  'How can mechanistic and statistical models remain interoperable, inspectable and reproducible?',
-  'How can molecular perturbations be connected quantitatively to treatment-response dynamics?',
-];
-
-const steps = [
-  ['01', 'Biological question'],
-  ['02', 'Mathematical representation'],
-  ['03', 'Numerical solution'],
-  ['04', 'Optimization & inference'],
-  ['05', 'Interpretation'],
-  ['06', 'Reproducible output'],
-] as const;
 ---
 
 <BaseLayout title={SITE.title}>
-  <div class="home" aria-labelledby="home-title">
-    <section class="hero">
-      <p class="eyebrow">Computational Systems Biologist</p>
-      <h1 id="home-title">Abhinav Mishra</h1>
-      <p class="hero__headline">Mechanistic models and scientific software for signalling dynamics, multi-omics and drug response.</p>
-      <p class="hero__support">
-        I combine mathematical modelling, optimization, Bayesian inference and reproducible scientific computing to study
-        dynamic biological systems, particularly cancer signalling, treatment response and pharmacological processes.
-      </p>
-      <nav class="hero__actions" aria-label="Primary destinations">
-        <a class="button-primary" href="/projects/">Explore research</a>
-        <a href="/software/">Research software</a>
-        <a href="/publications/">Publications &amp; outputs</a>
-        <a href={SITE.cvPath}>CV <span aria-hidden="true">↗</span></a>
-      </nav>
-      <nav class="hero__identity" aria-label="Professional profiles and contact">
-        <a href={social('GitHub')} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href={social('LinkedIn')} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="/conferences/">Conferences</a>
-        <a href="/blog/">Blog</a>
-        <a href={social('Email')}>Email</a>
-        <a href="/about/">About</a>
-      </nav>
-    </section>
-
-    <section class="home-section" aria-labelledby="themes-title">
-      <header class="section-heading">
-        <p class="eyebrow">Research focus</p>
-        <h2 id="themes-title">From biological mechanism to reproducible computation</h2>
-      </header>
-      <div class="focus-grid">
-        {
-          focus.map(([n, title, text]) => (
-            <article>
-              <span class="focus-grid__number label">{n}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="questions-title">
-      <header class="section-heading">
-        <p class="eyebrow">Questions driving my research</p>
-        <h2 id="questions-title">Problems I want to understand</h2>
-      </header>
-      <ol class="questions">{questions.map((q) => <li>{q}</li>)}</ol>
-    </section>
-
-    <section class="home-section" aria-labelledby="selected-title">
-      <header class="section-heading section-heading--row">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 id="selected-title">A connected modelling portfolio</h2>
-        </div>
-        <a class="section-link" href="/projects/">View all research <span aria-hidden="true">→</span></a>
-      </header>
-      <div class="featured-grid">{featured.map((project) => <ProjectCard project={project} />)}</div>
-    </section>
-
-    <section class="home-section" aria-labelledby="path-title">
-      <p class="eyebrow">Working approach</p>
-      <h2 id="path-title">A traceable path from question to output</h2>
-      <ol class="path">
-        {
-          steps.map(([n, step]) => (
-            <li>
-              <span class="label">{n}</span>
-              {step}
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-  </div>
+  <section class="hero" aria-labelledby="home-title">
+    <p class="eyebrow">Computational Systems Biologist</p>
+    <h1 id="home-title">Abhinav Mishra</h1>
+    <p class="hero__support">
+      I combine mathematical modelling, optimization, Bayesian inference and reproducible scientific computing to study
+      dynamic biological systems, particularly cancer signalling, treatment response and pharmacological processes.
+    </p>
+    <nav class="hero__links" aria-label="Professional profiles and contact">
+      <a href={social('GitHub')} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={social('LinkedIn')} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={social('Email')}>Email</a>
+      <a href={SITE.cvPath}>CV <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
 </BaseLayout>
 
 <style>
-  .home {
-    display: grid;
-    gap: var(--space-8);
-  }
-  .home h2,
-  .home h3 {
-    margin: 0;
+  .hero {
+    padding-block: var(--space-7) var(--space-6);
   }
   .eyebrow {
-    margin: 0 0 var(--space-2);
+    margin: 0 0 var(--space-3);
   }
-
-  /* hero: the one loud element is the serif headline */
-  .hero {
-    padding-block: var(--space-6) var(--space-4);
-  }
+  /* the one loud element: the name, in the serif face */
   .hero h1 {
     margin: 0;
-    font-size: var(--step-2);
-    letter-spacing: -0.01em;
-  }
-  .hero__headline {
-    margin: var(--space-4) 0 0;
-    max-width: 22ch;
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 1.4rem + 3vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
+    font-size: clamp(2.6rem, 1.6rem + 5vw, 5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .hero__support {
     margin: var(--space-5) 0 0;
@@ -156,129 +50,15 @@ const steps = [
     font-size: var(--step-1);
     line-height: 1.5;
   }
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-5);
-    margin-top: var(--space-6);
-  }
-  .button-primary {
-    padding: var(--space-2) var(--space-5);
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    color: var(--color-accent-contrast);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .button-primary:hover {
-    text-decoration: underline;
-  }
-  .hero__identity {
+  .hero__links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-5);
+    margin-top: var(--space-6);
     padding-top: var(--space-4);
     border-top: var(--border-width) solid var(--color-border);
+    max-width: 60ch;
     font-family: var(--font-mono);
     font-size: var(--step--1);
-  }
-  .hero__identity a {
-    color: var(--color-muted);
-  }
-  .hero__identity a:hover {
-    color: var(--color-text);
-  }
-
-  .section-heading {
-    margin-bottom: var(--space-5);
-  }
-  .section-heading--row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
-  }
-  .section-link {
-    white-space: nowrap;
-  }
-
-  /* research focus: four areas, each under a thin rule */
-  .focus-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--space-5) var(--space-6);
-  }
-  .focus-grid article {
-    padding-top: var(--space-3);
-    border-top: 2px solid var(--color-text);
-  }
-  .focus-grid h3 {
-    margin-top: var(--space-2);
-    font-size: var(--step-1);
-  }
-  .focus-grid p {
-    margin: var(--space-2) 0 0;
-    color: var(--color-muted);
-  }
-
-  /* questions: an ordered list set as statements */
-  .questions {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: q;
-    max-width: 52rem;
-  }
-  .questions li {
-    counter-increment: q;
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: var(--space-3);
-    padding-block: var(--space-4);
-    border-bottom: var(--border-width) solid var(--color-border);
-    font-family: var(--font-serif);
-    font-size: var(--step-1);
-    line-height: 1.4;
-  }
-  .questions li::before {
-    content: counter(q);
-    padding-top: 0.2em;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-
-  /* four featured cards: one column on phones, two by two from tablet width */
-  .featured-grid {
-    display: grid;
-    gap: var(--space-5);
-  }
-  @media (min-width: 48rem) {
-    .featured-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* working approach: a real sequence, drawn as one line of steps */
-  .path {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    margin: var(--space-5) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .path li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-3) var(--space-3) 0;
-    border-top: 2px solid var(--color-accent);
-    font-weight: 600;
-  }
-  .path .label {
-    font-weight: 400;
   }
 </style>

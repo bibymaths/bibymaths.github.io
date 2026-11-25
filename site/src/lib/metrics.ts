@@ -40,13 +40,17 @@ const Ghcr = z.looseObject({
 const ProjectMetrics = z.looseObject({ pypi: Pypi.optional(), zenodo: Zenodo.optional(), ghcr: Ghcr.optional() });
 const MetricsFile = z.looseObject({ projects: z.record(z.string(), ProjectMetrics) });
 
-export interface MetricLine {
-  /** link target; undefined for GHCR, whose packages are linked in `details` */
+/** One compact statistic for a project card (D-18, shortened at the user's request in P2.4). */
+export interface MetricBadge {
+  source: 'pypi' | 'zenodo' | 'ghcr';
+  /** link to the source page, when there is exactly one */
   url?: string;
-  text: string;
-  /** small print after the line; plain text, or a list of linked packages for GHCR */
-  note: string;
-  packages?: { name: string; url: string }[];
+  /** short count as shown, e.g. "1.2K" */
+  value: string;
+  /** short unit next to the count, e.g. "PyPI / 30 d" */
+  unit: string;
+  /** full wording for screen readers and the tooltip */
+  label: string;
 }
 
 let cache: z.infer<typeof MetricsFile> | null = null;
@@ -63,42 +67,51 @@ function load(): z.infer<typeof MetricsFile> {
   return cache;
 }
 
-const count = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const full = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const day = (iso?: string) => (iso ?? '').slice(0, 10);
 
 /**
- * The statistic lines for one project, in Hugo's order (PyPI, Zenodo records, GHCR).
- * Empty when nothing is available, so the card shows no list.
+ * Compact statistics for one project, in Hugo's order (PyPI, Zenodo records, GHCR).
+ * A source is left out when it is unavailable (fetch failed) or its count is zero.
  */
-export function metricLines(projectId: string): MetricLine[] {
+export function metricBadges(projectId: string): MetricBadge[] {
   const m = load().projects[projectId];
   if (!m) return [];
-  const lines: MetricLine[] = [];
-  if (m.pypi?.available && m.pypi.downloads_30d !== undefined) {
-    lines.push({
+  const badges: MetricBadge[] = [];
+  const stale = (s?: string) => (s === 'stale' ? ', stale' : '');
+  if (m.pypi?.available && m.pypi.downloads_30d) {
+    const n = m.pypi.downloads_30d;
+    badges.push({
+      source: 'pypi',
       url: m.pypi.url,
-      text: `PyPI · ${count.format(m.pypi.downloads_30d)} downloads / 30 days`,
-      note: `Latest available window; dates not reported${m.pypi.status === 'stale' ? ' · stale' : ''}; collected ${day(m.pypi.collected_at)}`,
+      value: compact.format(n),
+      unit: 'PyPI / 30 d',
+      label: `PyPI: ${full.format(n)} downloads in the latest 30-day window (collected ${day(m.pypi.collected_at)}${stale(m.pypi.status)})`,
     });
   }
   if (m.zenodo?.available) {
-    const stale = m.zenodo.status === 'stale';
     for (const r of m.zenodo.records) {
-      if (r.unique_downloads_all_versions === undefined) continue;
-      lines.push({
+      const n = r.unique_downloads_all_versions;
+      if (!n) continue;
+      badges.push({
+        source: 'zenodo',
         url: r.url,
-        text: `Zenodo · ${count.format(r.unique_downloads_all_versions)} unique downloads`,
-        note: `All versions · ${r.resource_type}${stale ? ' · stale' : ''}; collected ${day(m.zenodo.collected_at)}`,
+        value: compact.format(n),
+        unit: 'Zenodo',
+        label: `Zenodo: ${full.format(n)} unique downloads, all versions, ${r.resource_type} (collected ${day(m.zenodo.collected_at)}${stale(m.zenodo.status)})`,
       });
     }
   }
   if (m.ghcr?.available && m.ghcr.packages.length > 0) {
-    const n = m.ghcr.packages.length;
-    lines.push({
-      text: `GHCR · ${n} public container${n === 1 ? '' : 's'}${m.ghcr.status === 'stale' ? ' · stale' : ''}`,
-      note: `; collected ${day(m.ghcr.collected_at)}`,
-      packages: m.ghcr.packages.map((p) => ({ name: p.name, url: p.url })),
+    const pk = m.ghcr.packages;
+    badges.push({
+      source: 'ghcr',
+      url: pk.length === 1 ? pk[0].url : undefined,
+      value: String(pk.length),
+      unit: 'GHCR',
+      label: `GHCR: ${pk.length} public container${pk.length === 1 ? '' : 's'}: ${pk.map((p) => p.name).join(', ')} (collected ${day(m.ghcr.collected_at)}${stale(m.ghcr.status)})`,
     });
   }
-  return lines;
+  return badges;
 }

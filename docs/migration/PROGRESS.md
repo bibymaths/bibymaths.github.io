@@ -224,3 +224,12 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome (CDP), 360/768/1280 px × light/dark: no horizontal overflow, CLS 0; keyboard test on / at 1280 and 360 px → 26 PASS (skip link → "Explore research"; 42/34 tab stops up to "Back to top ↑", all visible with outline);
   `python3 migration/tools/head_parity.py /` → 0 MISSING/DIFF;
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints.
+2026-11-25 · P2.4 round 1 (user review; P2.4 stays open until approval) · site/src/pages/index.astro (hero only), site/src/layouts/BaseLayout.astro (header: menu, search box after CV, toggle; no site name), site/src/lib/nav.ts ("Search" item removed), site/src/components/catalog/ProjectCard.astro (icon links, stat badges), site/src/lib/metrics.ts (metricBadges: compact, skips unavailable and zero), site/src/components/ui/Icon.astro (new), docs/migration/DECISIONS.md (D-19) ·
+  user feedback implemented as listed in D-19;
+  grep over migration/baseline for the removed home sections → found only in /index.html (the text leaves the site; kept in Hugo/git);
+  temporary page src/pages/card-preview.astro (all 22 cards) used for checking, then deleted (`ls site/dist | grep -c card-preview` → 0 after the final build);
+  card checks: 70 links in cards, 0 without an accessible name (e.g. "GitHub for PhosKinTime", "PyPI: 11 downloads in the latest 30-day window (collected 2026-10-25)"); 0 zero-count badges (tirzepatide Zenodo 0 hidden); private phoscrosstalk card: 0 GitHub links, no footer;
+  headless Chrome (CDP) 360/960/1280 × light/dark on / and the card preview: no horizontal overflow, header one row (65 px), menu not wrapped at 1280; keyboard test → ALL PASS (1280: skip link, 8 menu links ending at CV, search box, toggle, footer; 360: Menu opens with Enter; CLS 0 for stored theme none/light/dark);
+  `python3 migration/tools/head_parity.py /` → 0 MISSING/DIFF; `text_parity.py` on / → 0.159 (intentional, D-19);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 26 files, no leakage patterns found.
+  Open for the user: with the name gone from the header, there is no link back to the home page on other pages (Hugo's header name was that link).

@@ -1,4 +1,7 @@
-/** Main menu, same order and URLs as the Hugo site (hugo.toml [[menu.main]]). */
+/**
+ * Main menu, same order and URLs as the Hugo site (hugo.toml [[menu.main]]), except "Search":
+ * the header search box takes its place next to CV (user request, P2.4). /search/ still exists.
+ */
 export const NAV = [
   { label: 'Research', href: '/projects/' },
   { label: 'Software', href: '/software/' },
@@ -8,7 +11,6 @@ export const NAV = [
   { label: 'Talks', href: '/presentations/' },
   { label: 'About', href: '/about/' },
   { label: 'CV', href: '/portfolio/' },
-  { label: 'Search', href: '/search/' },
 ] as const;
 
 /** True when `current` is the item's page or a page below it. */

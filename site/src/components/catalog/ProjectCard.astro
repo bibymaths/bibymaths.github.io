@@ -1,11 +1,14 @@
 ---
 /**
  * One research project (data/projects.yaml), as Hugo's layouts/partials/project-card.html.
- * Used on the home page (featured) and the /projects/ catalogue (P3.1).
+ * Used on the /projects/ catalogue (P3.1).
+ * Resource links are icon buttons and statistics are compact badges (user request, P2.4).
+ * Every icon has a visually hidden name and a tooltip.
  * Privacy: the GitHub link is rendered only for repo_visibility: public.
  */
 import type { CollectionEntry } from 'astro:content';
-import { metricLines } from '../../lib/metrics';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { metricBadges } from '../../lib/metrics';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -16,16 +19,27 @@ interface Props {
 const { project, headingLevel = 'h3' } = Astro.props;
 const p = project.data;
 const Heading = headingLevel;
-const metrics = metricLines(project.id);
+const badges = metricBadges(project.id);
 
-const resources = [
-  p.repo_visibility === 'public' && p.repo ? { label: 'GitHub', href: p.repo, sr: ' for ' } : null,
-  p.docs ? { label: 'Documentation', href: p.docs, sr: ' for ' } : null,
-  p.pypi ? { label: 'PyPI', href: `https://pypi.org/project/${p.pypi}/`, sr: ' package for ' } : null,
-  p.doi ? { label: 'DOI', href: `https://doi.org/${p.doi}`, sr: ' for ' } : null,
-  p.publication ? { label: 'Publication', href: p.publication, sr: ' for ' } : null,
-  p.report ? { label: 'Report', href: p.report, sr: ' for ' } : null,
-].filter((r) => r !== null);
+interface Resource {
+  label: string;
+  /** hidden text after the label, as in Hugo: "GitHub for X", "PyPI package for X" */
+  sr: string;
+  href: string;
+  icon: IconName;
+  external: boolean;
+}
+const resources: Resource[] = [
+  p.repo_visibility === 'public' && p.repo ? { label: 'GitHub', sr: ' for ', href: p.repo, icon: 'code', external: true } : null,
+  p.docs ? { label: 'Documentation', sr: ' for ', href: p.docs, icon: 'book', external: true } : null,
+  p.pypi ? { label: 'PyPI', sr: ' package for ', href: `https://pypi.org/project/${p.pypi}/`, icon: 'package', external: true } : null,
+  p.doi ? { label: 'DOI', sr: ' for ', href: `https://doi.org/${p.doi}`, icon: 'link', external: true } : null,
+  p.publication ? { label: 'Publication', sr: ' for ', href: p.publication, icon: 'article', external: true } : null,
+  p.report ? { label: 'Report', sr: ' for ', href: p.report, icon: 'report', external: true } : null,
+  p.detail_url ? { label: 'Research dossier', sr: ' for ', href: p.detail_url, icon: 'dossier', external: false } : null,
+].filter((r): r is Resource => r !== null);
+
+const badgeIcon: Record<string, IconName> = { pypi: 'download', zenodo: 'download', ghcr: 'container' };
 ---
 
 <article class="project-card" id={p.slug} data-research-tags={p.research_tags.join('|')}>
@@ -36,45 +50,41 @@ const resources = [
   <p class="project-card__summary">{p.summary}</p>
   <p class="project-card__methods"><span class="label">Methods</span> {p.methods}</p>
   {
-    metrics.length > 0 && (
-      <ul class="project-card__metrics" aria-label={`Distribution statistics for ${p.title}`}>
-        {metrics.map((m) => (
-          <li>
-            {m.url ? <a href={m.url}>{m.text}</a> : m.text}{'\n'}
-            <small>
-              {m.packages?.map((pkg, i) => (
+    (resources.length > 0 || badges.length > 0) && (
+      <footer class="project-card__footer">
+        {resources.length > 0 && (
+          <nav class="project-card__links" aria-label={`Resources for ${p.title}`}>
+            {resources.map((r) => (
+              <a href={r.href} title={r.label} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <Icon name={r.icon} />
+                <span class="visually-hidden">
+                  {r.label}
+                  {r.sr}
+                  {p.title}
+                </span>
+              </a>
+            ))}
+          </nav>
+        )}
+        {badges.length > 0 && (
+          <ul class="project-card__stats" aria-label={`Distribution statistics for ${p.title}`}>
+            {badges.map((b) => {
+              const inner = (
                 <>
-                  {i > 0 && ', '}
-                  <a href={pkg.url}>{pkg.name}</a>
+                  <Icon name={badgeIcon[b.source]} size={13} />
+                  <span aria-hidden="true">
+                    {b.value} <span class="unit">{b.unit}</span>
+                  </span>
+                  <span class="visually-hidden">{b.label}</span>
                 </>
-              ))}
-              {m.note}
-            </small>
-          </li>
-        ))}
-      </ul>
+              );
+              return <li title={b.label}>{b.url ? <a href={b.url}>{inner}</a> : inner}</li>;
+            })}
+          </ul>
+        )}
+      </footer>
     )
   }
-  <nav class="project-card__links" aria-label={`Resources for ${p.title}`}>
-    {
-      resources.map((r) => (
-        <a href={r.href} target="_blank" rel="noopener noreferrer">
-          {r.label}
-          <span class="visually-hidden">
-            {r.sr}
-            {p.title}
-          </span>
-        </a>
-      ))
-    }
-    {
-      p.detail_url && (
-        <a href={p.detail_url}>
-          Research dossier<span class="visually-hidden"> for {p.title}</span>
-        </a>
-      )
-    }
-  </nav>
 </article>
 
 <style>
@@ -114,28 +124,62 @@ const resources = [
   .project-card__methods .label {
     margin-inline-end: var(--space-2);
   }
-  .project-card__metrics {
-    margin: 0;
-    padding: var(--space-3) 0 0;
-    list-style: none;
+
+  .project-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-3);
     border-top: var(--border-width) solid var(--color-border);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-  .project-card__metrics li + li {
-    margin-top: var(--space-2);
-  }
-  .project-card__metrics small {
-    display: block;
-    color: var(--color-muted);
-    font-family: var(--font-sans);
   }
   .project-card__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    margin-top: auto;
-    padding-top: var(--space-2);
-    font-size: var(--step--1);
+    gap: var(--space-1);
+  }
+  /* icon buttons: 32 px targets (WCAG 2.2 target size ≥ 24 px) */
+  .project-card__links a {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    color: var(--color-muted);
+  }
+  .project-card__links a:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .project-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .project-card__stats li,
+  .project-card__stats a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .project-card__stats a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .project-card__stats a:hover {
+    color: var(--color-accent);
+  }
+  .project-card__stats .unit {
+    opacity: 0.85;
   }
 </style>
