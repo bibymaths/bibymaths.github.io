@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 0 — Groundwork
+Current phase: 1 — Content model and raw import
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -104,3 +104,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   steps: Build, Social cards rendered as PNG, URL parity (report only), Internal link check, Upload migration reports → success; URL parity (enforced) → skipped (by design before Phase 3);
   `grep -nEi "deploy|pages" .github/workflows/astro-ci.yml` → only the header comment "Builds and checks; never deploys.";
   `npm run build` (inside site/) → exit 0, privacy scan: 17 files, no leakage patterns found.
+2026-11-25 · Phase gate 0 PASSED · docs/migration/PROGRESS.md (current phase → 1) ·
+  `npx astro check` (site/) → 0 errors, 0 warnings, 3 hints (template Zod `.url()` deprecation, deferred to P1.1);
+  `npm run build` (site/) → exit 0, Pagefind indexed 1 page, privacy scan: 17 files, no leakage patterns found;
+  validation_parity.py and `npm run parity` → not applicable before Phase 1 / Phase 3; lychee not installed locally (runs in CI, green in run 45520923100);
+  phase-reviewer → Overall PASS, every P0.1–P0.5 criterion and gate 0 PASS.
+  Reviewer notes for the user (not gate failures): (1) docs/migration/URL-PARITY.md:37 contains a name from config/private-repositories.txt (from the kit commit c93598d); (2) D-14 integrity deferral was not user-approved, P1.4 restores it; (3) unplanned dependency @astrojs/markdown-satteri (required peer, D-03) has no logged user sign-off.
