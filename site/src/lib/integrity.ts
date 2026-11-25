@@ -74,8 +74,11 @@ async function run(): Promise<void> {
     if (co.data.project && !projectIds.has(co.data.project)) {
       problems.push(`conference_outputs.yaml: ${co.id}: unknown project "${co.data.project}"`);
     }
-    if (co.data.file && !resolvePublicFile(`/presentations/${co.data.file}`)) {
-      problems.push(`conference_outputs.yaml: ${co.id}: presentation file "${co.data.file}" does not exist in presentations/`);
+    // R26: a `file` must exist, unless the output has its slide deck (/presentations/<slug>/): since cutover the talk
+    // PDFs are gone and the decks replace them (D-67); `file` stays in the data as the record of the source PDF
+    const deck = `/presentations/${co.id.replace(/^talk-/, '')}/index.html`;
+    if (co.data.file && !resolvePublicFile(`/presentations/${co.data.file}`) && !resolvePublicFile(deck)) {
+      problems.push(`conference_outputs.yaml: ${co.id}: presentation file "${co.data.file}" does not exist in presentations/ and the output has no slide deck`);
     }
   }
 

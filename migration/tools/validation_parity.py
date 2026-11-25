@@ -133,7 +133,8 @@ CASES: list[Case] = [
     Case("output-unknown-project", "R24", "build", edit("outputs.yaml", lambda d: d[0].__setitem__("project", "no-such-project")), "no-such-project"),
     Case("conference-output-unknown-conference", "R25", "build", edit("conference_outputs.yaml", lambda d: d["outputs"][0].__setitem__("conference", "no-such-conference")), "no-such-conference"),
     Case("conference-output-unknown-project", "N4", "build", edit("conference_outputs.yaml", lambda d: first(d["outputs"], lambda o: o.get("project")).__setitem__("project", "no-such-project-x")), "no-such-project-x"),
-    Case("conference-output-missing-file", "R26", "build", edit("conference_outputs.yaml", lambda d: first(d["outputs"], lambda o: o.get("file")).__setitem__("file", "does-not-exist.pdf")), "does-not-exist.pdf"),
+    # R26 since cutover: a missing `file` fails only for an output without a slide deck, so the case uses a poster (D-67)
+    Case("conference-output-missing-file", "R26", "build", edit("conference_outputs.yaml", lambda d: first(d["outputs"], lambda o: o.get("type") != "Presentation").__setitem__("file", "does-not-exist.pdf")), "does-not-exist.pdf"),
     Case("blog-unknown-related-project", "R27", "build", blog_front_matter(lambda f: f.__setitem__("related_projects", ["no-such-project"])), "no-such-project"),
 ]
 
@@ -157,15 +158,17 @@ def make_workspace(tmp: Path) -> Path:
         if here == site_src:
             skipped |= {"node_modules", "dist", ".astro"} & set(names)
         if here == site_src / "public":
-            # synced static files (large, gitignored); file checks fall back to the symlinked static/
-            skipped |= {"files", "images", "presentations"} & set(names)
+            # large folders (gallery photos, decks, blog media, files; tracked since cutover step 2): linked below, not copied
+            skipped |= {"files", "images", "presentations", "blog"} & set(names)
         return skipped
 
     shutil.copytree(site_src, root / "site", ignore=ignore)
     (root / "site" / "node_modules").symlink_to(REPO / "site" / "node_modules", target_is_directory=True)
-    # the committed talk decks (P5.2): /presentations/ requires a deck per talk (D-67); linked, not copied (87 MB)
-    if (site_src / "public" / "presentations").is_dir():
-        (root / "site" / "public" / "presentations").symlink_to(site_src / "public" / "presentations", target_is_directory=True)
+    # the large public/ folders are linked, not copied: decks (/presentations/ requires a deck per talk, D-67), gallery
+    # photos and other images, blog media and files (moved there from Hugo's static/ and assets/ at cutover step 2)
+    for name in ("presentations", "images", "blog", "files"):
+        if (site_src / "public" / name).is_dir():
+            (root / "site" / "public" / name).symlink_to(site_src / "public" / name, target_is_directory=True)
     return root
 
 
