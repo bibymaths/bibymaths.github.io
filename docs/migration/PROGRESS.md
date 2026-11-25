@@ -72,7 +72,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P6.2 /signal options — decided "retire" (D-U1, D-28); checked in place
 - [x] P6.3 Remaining content questions — D-U24, D-U37, D-U38 decided (D-69); no open user decisions left
 - [x] P6.fix-1 migration/reports/large-files.md "Numbers": the tracked total "about 287 MB" is only the last of two `du -ck` totals (xargs split the file list); the full sum is about 361 MiB (excluding the themes/PaperMod submodule), matching the report's own folder table (~363 MB). Correct it there and in the PROGRESS P6.1 log line ("tracked total 287 MB").
-- [ ] P6.fix-2 migration/reports/large-files.md, 40 largest files: 19 gallery photos and 7 talk PDFs (not 15 and 8); signal/ has 2,284 tracked files (not 2,270); themes/ is one submodule entry (about 0.8 MB on disk), not "20 files".
+- [x] P6.fix-2 migration/reports/large-files.md, 40 largest files: 19 gallery photos and 7 talk PDFs (not 15 and 8); signal/ has 2,284 tracked files (not 2,270); themes/ is one submodule entry (about 0.8 MB on disk), not "20 files".
 
 ## Phase 7 — Cutover
 - [ ] P7 Cutover per migration/cutover/CUTOVER.md (USER creates .claude/cutover-approved first)
@@ -700,3 +700,6 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-26 · P6.fix-1 large-file report total · migration/reports/large-files.md ("Numbers": 361.3 MiB disk usage, 352.5 MiB bytes, with the single-pass command and the cause of the old figure), docs/migration/PROGRESS.md (P6.1 log line annotated) ·
   `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | awk …` → 369928 KiB = 361.3 MiB, 3217 files; byte sum (python over git ls-files) → 352.5 MiB; `git ls-files -z | xargs -0 -n 100000 du -ck | grep -c 'total$'` → 2 (the cause: two du runs);
   report only, site unchanged: `npm run build` → exit 0, privacy scan clean.
+2026-11-26 · P6.fix-2 large-file report counts · migration/reports/large-files.md (40 largest: 19 gallery photos, 7 talk PDFs, 9 signal/ theme files, 3 SVGs, 1 report PDF, 1 video; signal/ 75.1 MB, 2,284 files; themes/ one submodule entry, 0.8 MB on disk) ·
+  `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | sort -n | tail -40` grouped by folder → 19 / 7 / 9 / 3 / 1 / 1 = 40; `git ls-files signal | wc -l` → 2284; `git ls-files -s themes` → 1 entry, mode 160000; `du -sh themes/PaperMod` → 856K; "about 155 MB leaves the tree" still holds (76.3 + 75.1 + 3.1 + 0.8);
+  report only: `npm run build` → exit 0, privacy scan clean.

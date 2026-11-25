@@ -20,19 +20,20 @@ No file was moved, deleted or rewritten for this report (D-U2 / D-28: large file
 | `static/images/gallery/` | 95.4 MB | 38 | Gallery photos, served at `/images/gallery/<file>` (38 URLs in hugo.txt); 23 are over 2 MB, the largest 6960×3904 px | moved to `site/public/images/gallery/` (D-U2) |
 | `site/public/presentations/` | 85.8 MB | 502 | The 14 SVG talk decks (P5.2) | stays |
 | `static/presentations/` | 76.3 MB | 14 | Old talk PDFs; approved drops (D-67) | deleted from the tree (CUTOVER.md step 2) |
-| `signal/` | 75.0 MB | 2,270 | /signal sub-site source (mostly the Blowfish theme and its example site) | deleted (D-28) |
+| `signal/` | 75.1 MB | 2,284 | /signal sub-site source (mostly the Blowfish theme and its example site) | deleted (D-28) |
 | `assets/blog/` | 9.6 MB | 7 | Blog media, incl. one 7.9 MB demo video | moved with the blog |
 | `site/public/posters/` | 6.7 MB | 3 | Poster SVGs (P5.3) | stays |
 | `static/files/` | 5.0 MB | 9 | Reports and the old CV | moved; the old CV copy deleted (D-62) |
 | `static/images/posters/` | 3.1 MB | 3 | Old poster PDFs; replaced by stub PDFs (D-67) | deleted from the tree |
-| `themes/` (PaperMod) | 2.2 MB | 20 | Hugo theme | deleted |
+| `themes/` (PaperMod) | 0.8 MB on disk | 1 submodule entry | Hugo theme (git submodule) | deleted (submodule removal is a USER step) |
 | everything else | about 4 MB | — | code, data, docs | — |
 
 So after the cutover steps already decided, about **155 MB leaves the working tree** (`static/presentations`,
 `signal/`, `static/images/posters`, `themes/`). The largest group left is the gallery (95 MB).
 
-The 40 largest single files: 15 gallery photos (2.2–8.3 MB), 8 talk PDFs (2.4–41.2 MB), 9 files of the Blowfish
-theme under `signal/`, 3 SVG slides/posters (2.3–4.9 MB), 1 report PDF (2.4 MB) and the blog demo video (7.9 MB).
+The 40 largest single files (submodule excluded): 19 gallery photos (2.2–8.3 MB), 7 talk PDFs (2.4–41.2 MB), 9 files
+of the Blowfish theme under `signal/` (2.2–4.9 MB), 3 SVG slides/posters (2.3–4.8 MB), 1 report PDF (2.4 MB) and the
+blog demo video (7.9 MB). (Counts corrected in P6.fix-2; the earlier text said 15 photos and 8 PDFs.)
 History also holds 5 old `.pptx` files (8–9.7 MB each) that are no longer in the tree.
 
 ## Options per group, with URL impact
