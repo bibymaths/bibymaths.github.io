@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 4 — Research-software map
+Current phase: 5 — CV download, talks as slides, no PDFs
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -614,3 +614,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   phase-reviewer → FAIL on one item: P4.7 ZOTERO-SPEC VERIFY 5 (10 sample items shown before "publish") has no evidence → P4.fix-4. Everything else PASS, including the opacity fixes (map 19 × 0.9 / 3 × 0.35 = commits rule; streamgraph 22 × 0.9 / 22 × 0.55) and SOFTWARE-MAP-SPEC checklist 10/10. Non-blocking notes: faded circles reach 3:1 only through the 2.5 px ring of archived points; "1 stars" plural in an accessible name; /about/ popover can start off-screen inside the chart's scroll box at 360 px; earlier notes still open (empty figure on no-JS /about/, D-29 edited in place, no D-52, D-U37).
 2026-11-25 · P4.fix-4 · docs/migration/DECISIONS.md (D-60), docs/migration/PROGRESS.md ·
   10 rows read from site/dist/about/index.html (python over the research-areas table: 377 rows; every 42nd row, rows 1…377) and shown to the user as rendered (area · author · added · institution (first author) · DOI); the whole-library scope (no collection filter) raised at the same time; user: "acknowledged" → VERIFY 5 now has evidence (D-60). No code or data changed. Next: re-run /migrate-verify for Phase 4.
+2026-11-25 · Phase gate 4 PASSED · docs/migration/PROGRESS.md (current phase → 5) ·
+  at HEAD 8ae954c: `npx astro check` (part of `npm run build`) → 0 errors / 0 warnings / 0 hints; `npm run build` → exit 0, Pagefind "Indexed 22 pages", privacy scan: 126 files, no leakage patterns, no protected names, 9 forbidden strings absent from portfolio/index.html; `validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP; `npm run parity` → present 119 · redirected 42 · dropped (approved) 43 · missing 0 · broken redirects 0; lychee not installed locally (runs in CI);
+  phase-reviewer → PASS on every criterion (P4.1–P4.5, P4.7 VERIFY 1–5, P4.fix-1…4, SOFTWARE-MAP-SPEC checklist 10/10, text/URL parity, dependencies, numbers traced to snapshots);
+  privacy-auditor → CLEAN (no new findings; known notes only: whole-library Zotero scope (D-60), chart props wider than D-57 lists, Zotero user id in tracked files (N5), protected names in Hugo data (N2), private titles without links (N8/N9), private Zenodo counts (D-58));
+  url-parity-auditor → PASS (204/204; static files byte-identical to the baseline; 1315 internal references and 136 fragments resolve; no new URLs since the phase-3 gate);
+  user (2026-11-25): the docs sites of KinOpt, curvefit-stats and neuralopt (bibymaths.github.io/<name>/) are live — closes the auditors' offline-uncheckable note;
+  non-blocking reviewer notes carried forward: /about/ research-areas popover (340 px) is clipped by 14–36 px inside the 312 px chart box at 360 px; faded map circles reach 3:1 only through the archived 2.5 px ring; "1 stars" in an accessible name; D-57 lists fewer island fields than are passed; empty labelled figures without JS on /about/ and the software map; D-60 says "every 42nd row" — the rows are evenly spaced (k·376/9, rounded), not exact multiples; no D-52, D-29 edited in place, D-U37 open.
