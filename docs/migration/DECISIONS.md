@@ -143,4 +143,4 @@ that pass `article`, plus the page's `schema_type` object. Intentional differenc
 - Dropped as obsolete: `X-UA-Compatible`, `shrink-to-fit=no`, `generator`.
 User scope decision (P2.2): compare home and `/about/` now. Record the head spec for research,
 publication and blog pages as acceptance for P3.2/P3.4/P3.6 (`HEAD-PARITY.md`, `migration/tools/head_parity.py`).
-
+D-U11 (user, 2026-11-25): the publication CreativeWork `author` lists every author from `data/outputs.yaml` in YAML order. This differs from Hugo's single-author output, which came from a bug in extend_head.html.

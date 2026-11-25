@@ -11,7 +11,8 @@ Normalisation, so that only real differences show:
 - ISO timestamps are compared as instants (Hugo +00:00 vs JavaScript .000Z).
 - BlogPosting `articleBody` and `wordCount` are ignored (intentionally dropped, D-17).
 
-Known intentional differences (D-17) still print, so the reader sees them: og:locale en_US.
+Known intentional differences still print, marked `intentional`, so the reader sees them:
+og:locale en_US (D-17); CreativeWork author lists all authors from outputs.yaml (D-U11).
 
 Usage (from the repository root, after `npm run build` in site/):
   python3 migration/tools/head_parity.py / /about/
@@ -34,6 +35,7 @@ DIST = REPO / "site" / "dist"
 SITE = "https://bibymaths.github.io/"
 INTENTIONAL = {"og:locale"}  # D-17
 IGNORED_LD_KEYS = {"articleBody", "wordCount"}  # D-17
+INTENTIONAL_LD_KEYS = {"CreativeWork": {"author"}}  # D-U11: list every author from outputs.yaml
 
 FIELDS = [
     ("title", "title"), ("description", "meta description"), ("keywords", "meta keywords"),
@@ -150,7 +152,14 @@ def compare(url_path: str) -> int:
             status = "added"
         else:
             diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
-            status = "same" if not diff else f"DIFF {diff}"
+            allowed = INTENTIONAL_LD_KEYS.get(t, set())
+            real = [k for k in diff if k not in allowed]
+            if real:
+                status = f"DIFF {real}"
+            elif diff:
+                status = f"intentional {diff}"
+            else:
+                status = "same"
         problems += status == "MISSING" or status.startswith("DIFF")
         print(f"  JSON-LD {str(t):17} {status}")
     return problems

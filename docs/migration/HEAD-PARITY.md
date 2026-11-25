@@ -2,7 +2,7 @@
 
 Check with `python3 migration/tools/head_parity.py <url paths…> --strict` after `npm run build`.
 It compares every field below with the Hugo baseline. Intentional differences are listed in
-`DECISIONS.md` D-17: `og:locale` is `en_US` (Hugo `en-us`); BlogPosting has no `articleBody` or
+`DECISIONS.md` D-17: `og:locale` is `en_US` (Hugo `en-us`); CreativeWork `author` lists all authors (D-U11); BlogPosting has no `articleBody` or
 `wordCount`; dates are omitted when the page has none (Hugo wrote `0001-01-01`); the RSS
 `<link>` is on every page.
 
@@ -51,9 +51,10 @@ exact Hugo output. Take them from the content collection or `data/`; do not hard
   This is the title of `pages/sections/publications.md`.
 - `jsonLd` (schema_type `CreativeWork`, joined with `outputs.yaml` through `output_id`):
   `{"@context":"https://schema.org","@type":"CreativeWork","name":<title>,"description":<description>,"url":<canonical>,"author":{"@type":"Person","name":"Abhinav Mishra"},"datePublished":"<year as string>","sameAs":"https://doi.org/<doi>"}`.
-  `sameAs` appears only when the output has a `doi`. **Open decision D-U11:** Hugo meant `author` to list every
-  author from `outputs.yaml`, but its `merge` order kept the single "Abhinav Mishra". The default
-  is to reproduce Hugo's actual output until the user decides.
+  `sameAs` appears only when the output has a `doi`. **D-U11 (user, 2026-11-25):** `author` lists every
+  author of the output from `outputs.yaml`, in the YAML order, each as `{"@type":"Person","name":<name>}`.
+  Hugo meant to do this, but its `merge` order kept the single "Abhinav Mishra". `head_parity.py`
+  reports this difference as `intentional`.
 
 ### P3.6 `/blog/<slug>/` (checked on `/blog/funding-collaboration-networks/`)
 - `title`, `description` from front matter. `image`: front-matter `image`
