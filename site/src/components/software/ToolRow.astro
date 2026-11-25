@@ -1,4 +1,5 @@
 ---
+import { realProjectId } from '../../lib/privacy';
 /**
  * One tool on /software/index/: server-rendered <li id="<id>"> so the page and #anchors work without JS.
  * Resource links (write-up, docs, "Cite · DOI", GitHub for public repos only, PyPI) are small icon
@@ -28,6 +29,8 @@ const links = [
   t.repo && { label: 'GitHub', href: t.repo, icon: 'code', external: true },
   t.pypi && { label: 'PyPI', href: `https://pypi.org/project/${t.pypi}/`, icon: 'package', external: true },
 ].filter((l): l is ToolLink => Boolean(l));
+/** metrics are keyed by the real project id; a private tool shows its alias (D-42) */
+const metricsId = await realProjectId(t.id);
 ---
 
 <li class="tool" id={t.id} data-tool-row={t.id}>
@@ -72,7 +75,7 @@ const links = [
       </div>
     )
   }
-  <MetricBadges projectId={t.id} title={t.title} />
+  <MetricBadges projectId={metricsId} title={t.title} />
 </li>
 
 <style>

@@ -611,3 +611,22 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - `/404.html`: `site/src/pages/404.astro`, Hugo's text ("404", title "404 Page not found"), not in the search index.
 - Local link check: lychee from the official `lycheeverse/lychee` container image with podman, `site/dist`
   mounted read-only, the same arguments as CI (user choice); nothing installed.
+
+## D-42 Privacy fixes after the P3.11 audit — user decisions (2026-11-25)
+
+- User: "stop showing docs links and ids for private projects." A private project now has no Documentation/Docs
+  link anywhere (/projects/ cards, /software/ map and search, /software/index/, tools.json), and its id or slug is
+  replaced by the alias `private-<n>` (n = position among private projects in data/projects.yaml;
+  `src/lib/privacy.ts` `privateAliases()`): card anchors, `data-tool`, `/software/index/#…`, the visible id and
+  tools.json. Metric badges still look up the real id at build time (`realProjectId`). The old fragments
+  `/projects/#<slug>` of private projects stop working (approved with this decision). `data/` is unchanged.
+- `/metrics/software.json` no longer publishes the private projects (D-30 published data/metrics.json byte for
+  byte). Its `summary` is recomputed with the rules of `scripts/metrics/core.py summarize()`; the file passes
+  `core.validate()` and equals Python's `json_text()` of the same filter. When the collector reads the live copy
+  back (`--deployed-snapshot`), private projects fall back to the other candidates (local/cache snapshot).
+- `check_public_build.py`: a protected repository name anywhere in a built text file (bare, in any URL, id or
+  anchor) now fails the build, not only github.com/API/raw links.
+- User: "Fix the CV details in tracked files." The strings and the source-CV codes were removed from
+  docs/CV-DECISIONS.md, DECISIONS.md (D-40) and PROGRESS.md; the forbidden-string list moved out of git (D-44).
+- User: "Let the metadata in gallery pictures be." GPS EXIF stays in the 12 gallery photos (D-U30); the gallery
+  shows place and year derived from it (separate change, D-43).

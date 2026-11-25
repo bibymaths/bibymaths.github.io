@@ -1,10 +1,11 @@
 /**
  * Research software tools for /software/ (methods transit map) and /software/index/ (full index).
  * Built only from the projects collection (data/projects.yaml). Privacy: `repo` is set only for
- * public repositories that are not protected (src/lib/privacy.ts).
+ * public repositories that are not protected (src/lib/privacy.ts); a private project has no `docs` and
+ * its `id` is its alias "private-<n>" (D-42).
  */
 import { getCollection } from 'astro:content';
-import { isHiddenRepo } from './privacy';
+import { isHiddenRepo, privateAliases } from './privacy';
 import { THEMES, type ResearchTag, type Theme } from './taxonomy';
 
 export interface Tool {
@@ -28,9 +29,10 @@ export interface Tool {
 export async function getTools(): Promise<Tool[]> {
   const projects = await getCollection('projects');
   const privateIds = projects.filter((p) => p.data.repo_visibility === 'private').flatMap((p) => [p.id, p.data.slug]);
+  const aliases = await privateAliases(); // private projects: "private-<n>", never their id (D-42)
   return projects
     .map(({ id, data: p }) => ({
-      id,
+      id: aliases.get(id) ?? id,
       title: p.title,
       status: p.status,
       summary: p.summary,
@@ -41,7 +43,7 @@ export async function getTools(): Promise<Tool[]> {
       private: p.repo_visibility === 'private',
       ...(p.pypi && { pypi: p.pypi }),
       ...(p.doi && { doi: p.doi }),
-      ...(p.docs && { docs: p.docs }),
+      ...(p.docs && p.repo_visibility === 'public' && { docs: p.docs }), // no docs link for private projects (D-42)
       ...(p.detail_url && { detail_url: p.detail_url }),
       ...(p.repo_visibility === 'public' && p.repo && !isHiddenRepo(p.repo, privateIds) && { repo: p.repo }),
     }))
