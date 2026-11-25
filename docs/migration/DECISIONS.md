@@ -516,3 +516,21 @@ The user's words are quoted; the line after each quote is how it is carried out.
   (none on the oldest), "All posts" → /blog/.
 - Reading-progress bar: 3 px accent bar fixed at the top, JS only, aria-hidden.
 - User: "commit" after review.
+
+## D-35 Research connections: svelteplot component, not rendered — user decision (2026-11-25)
+- User (during P3.10): "Remove the research connections to render, after converting the method to svelte plot
+  based. Keep the source files."
+- `src/components/content/ResearchNetwork.astro` (data, layout, Hugo's heading and intro, the text view) and
+  `ResearchNetworkPlot.svelte` (the graph, svelteplot 0.14.2, already installed): rendered at build time without
+  a client directive, so no JavaScript. Data only from data/research_network.yaml through src/lib/network.ts
+  (rules R14–R18 still run in integrity.ts on every build). The portrait is `src/assets/photo.png` (copy of
+  Hugo's assets/photo.png, via astro:assets; also the P3.7a portrait).
+- svelteplot details found in its source (node_modules/svelteplot/dist): at build time it lays out on its
+  default 500-unit canvas (the layout box is 500 units wide, so 1 unit = 1 px); constant colours need a channel
+  object `{ value, scale: null }`, otherwise a string is read as a field and mapped through the colour scale;
+  the y direction is set with `reverse: true`, not with the domain order. Below 30rem the graph is hidden; the
+  text view stays.
+- Not rendered anywhere: /about/ no longer shows "Research connections" (Hugo's section and its text view are
+  dropped from the page; the source files and the data stay). To show it again, put `<ResearchNetwork />` in a
+  page. This replaces PAGE-DESIGNS "About: Research connections" for P3.7a.
+- The conventions name svelteplot for the software map; this second use is the user's request.

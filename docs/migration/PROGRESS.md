@@ -44,7 +44,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [ ] P3.7c Gallery, BioBaes (kept as ported)
 - [ ] P3.8 Search (Pagefind)
 - [ ] P3.9 Social cards
-- [ ] P3.10 Research network (used by P3.7a)
+- [x] P3.10 Research network (svelteplot component, kept but not rendered, D-35)
 - [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
 
 ## Phase 4 — Research-software map
@@ -402,3 +402,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome (article-check.mjs) → ALL PASS (26): both posts at JS/no-JS × 360/768/1280 × light/dark: 3 columns from 76rem (1 below), body column 720 px with 21 px serif (18 px on phones), contents (11 H2s on the funding post; none on the short post) open on wide screens and closed under 76rem with JS, progress bar only with JS and aria-hidden, Copy link only with JS, next post → /posts/indian-struggle/, no overflow; scrolling to #institutions-form-another-network marks it in the rail (aria-current=location), progress 0.50, sticky rail at 32 px; 12 contents stops reachable by keyboard with a focus ring;
   fixed during the task: title and date of the next-post card ran together in text.
 2026-11-25 · P3.6b committed · user: "commit." (approval after review) · docs/migration/DECISIONS.md (D-34).
+2026-11-25 · P3.10 · site/src/components/content/ResearchNetwork.astro, site/src/components/content/ResearchNetworkPlot.svelte (new), site/src/assets/photo.png (copy of Hugo assets/photo.png), site/src/content/pages/about/index.md → .mdx (Hugo's `{{< research-network >}}` line removed; `<img …>` self-closed for MDX; no wording change), docs/migration/PLAN.md (P3.7a, P3.10), docs/migration/DECISIONS.md (D-35) ·
+  first built as a hand-written SVG and shown on /about/ (12/12 browser checks, text view verbatim); then, at the user's request mid-task, redrawn with svelteplot and taken off the page;
+  `cmp assets/photo.png site/src/assets/photo.png` → identical;
+  svelteplot version verified on /about/ before removal: colours = site tokens in the rendered SVG (stroke: var(--color-border), fill: var(--color-bg), …), nodes at translate(125, 60) and (375, 60) in a 500 × 170 viewBox, portrait served from /_astro/…webp, labels under the nodes, graph hidden below 30rem, no overflow at 360/1280 (screenshots checked in light and dark);
+  after removal: `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 103 files, no leakage patterns found; `grep -rln ResearchNetwork site/src` → only the two component files and lib/network.ts;
+  `text_parity.py` /about/ → 0.861: only in old = Hugo chrome (Home, description, date line) and the research-connections section (removed by the user, D-35); the rest of /about/ unchanged;
+  `validation_parity.py --only network-duplicate-id network-missing-center-image network-missing-person-image network-unknown-target network-missing-label` → 5 PASS (the data is still validated on every build).

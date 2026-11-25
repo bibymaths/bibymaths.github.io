@@ -207,7 +207,7 @@ Pages with no section in PAGE-DESIGNS.md keep their current porting.
 - **P3.7a** `/about/`: PAGE-DESIGNS.md "About `/about/`: Editorial".
   - Sticky portrait column; "Reproducibility is part of the method" stays an `<h2>`, styled as a pull
     quote.
-  - Research connections (P3.10) from `research_network.yaml` only, with the text fallback.
+  - No research connections on the page (D-35: the P3.10 component exists but is not rendered).
   - "Beyond research" and "Collaboration" verbatim.
 - **P3.7b** `/portfolio/`: PAGE-DESIGNS.md "CV `/portfolio/`: Timeline".
   - New additive `data/cv.yaml` plus a schema, filled verbatim from `content/portfolio/_index.md`. The
@@ -221,7 +221,8 @@ Pages with no section in PAGE-DESIGNS.md keep their current porting.
   `<main>` only, excluding nav and footer. The header search box submits here (`?q=`).
 - **P3.9** Social cards: `site/scripts/social_cards.py` (port of the Ruby generator) and per-page
   `image` selection. The fallback is `/images/social/site.png`.
-- **P3.10** `ResearchNetwork` component (only confirmed data, with a text fallback), used by P3.7a.
+- **P3.10** `ResearchNetwork` component (only confirmed data, with a text fallback); svelteplot graph, not rendered
+  on any page (D-35).
 - **P3.11** Parity sweep:
   - `npm run parity` = 0 missing (ported or redirected; drops only with user approval);
   - privacy auditor CLEAN;
