@@ -56,7 +56,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.5 Spec acceptance checklist (10/10, D-55)
 - [x] P4.6 Home-page teaser (optional, USER decides) — skipped by the user (D-56)
 - [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57)
-- [ ] P4.fix-1 Opacity encoding on the software map: svelteplot 0.14.2 maps `fillOpacity` through its opacity scale (constants.js `fillOpacity: 'opacity'`), so 0.9/0.35 render as 1/0 and the 3 archived/earlier-work points are hollow; use a scale-free channel (e.g. `{ value: fn, scale: null }`) and verify the computed fill-opacity (gate-4 review)
+- [x] P4.fix-1 Opacity encoding on the software map: svelteplot 0.14.2 maps `fillOpacity` through its opacity scale (constants.js `fillOpacity: 'opacity'`), so 0.9/0.35 render as 1/0 and the 3 archived/earlier-work points are hollow; use a scale-free channel (e.g. `{ value: fn, scale: null }`) and verify the computed fill-opacity (gate-4 review)
 - [ ] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
 - [ ] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
@@ -585,3 +585,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   url-parity-auditor → PASS (204/204; 1177 internal links and 136 fragments resolve; no map-compare; no new URLs since phase 3);
   privacy-auditor → CLEAN (notes: N3 private Zenodo DOIs → fixed by D-58 at the user's request; pre-existing N1 pushed URL-PARITY.md line, N2 protected names in Hugo data/, N5 Zotero user id in tracked files, N6 Pagefind wasm CI paths, N7 README localhost, N8/N9 private-1 slug/comment, N10 CV affiliations);
   phase-reviewer → FAIL: svelteplot's fillOpacity goes through the opacity scale (verified: node_modules/svelteplot/dist/constants.js `fillOpacity: 'opacity'`) → map points 1/0 instead of 0.9/0.35 (3 archived points hollow), checklist item 5 false, streamgraph 1/1 → P4.fix-1…3. Reviewer notes: no-JS /about/ keeps an empty figure and its description; popover can start 12 px left of the viewport at 360 px (inside the scroll box); D-29 was annotated in place instead of superseded by a new entry; no D-52; D-U37 open.
+2026-11-25 · P4.fix-1 · site/src/components/map/SoftwareMap.svelte (projects view: `fillOpacity={{ value: …, scale: null }}`) ·
+  cause confirmed in node_modules/svelteplot/dist/constants.js (`fillOpacity: 'opacity'` → scaled to 1/0);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  headless Chrome (opacity.mjs) /software/index/, light and dark: 22/22 points' computed fill-opacity equals the rule from their own table row (commits 12 mo > 0 → 0.9, else 0.35); 3 at 0.35 (Liver Prediction, Prostate Cancer Biomarker Discovery, Perl bioinformatics snippets); 0 without fill; every fill is a legend colour (screenshot checked).
+  Not in this task: P4.fix-2 (re-verify checklist item 5 and correct the evidence), P4.fix-3 (streamgraph opacity).

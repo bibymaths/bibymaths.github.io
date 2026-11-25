@@ -187,7 +187,7 @@
           fy="row"
           r="radius"
           fill="statusGroup"
-          fillOpacity={(d: Row) => ((d.commits12m ?? 0) > 0 ? 0.9 : 0.35)}
+          fillOpacity={{ value: (d: Row) => ((d.commits12m ?? 0) > 0 ? 0.9 : 0.35), scale: null }} // literal values: svelteplot otherwise maps fillOpacity through its opacity scale (P4.fix-1)
           stroke={{ value: (d: Row) => (d.archived ? 'var(--color-muted)' : 'var(--color-text)'), scale: null }}
           strokeWidth={(d: Row) => (d.archived ? 2.5 : 0.75)}
           strokeDasharray={(d: Row) => (d.archived ? '3 2' : 'none')}
