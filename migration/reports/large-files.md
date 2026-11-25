@@ -4,7 +4,10 @@ No file was moved, deleted or rewritten for this report (D-U2 / D-28: large file
 
 ## Numbers
 
-- Tracked files: 3,217, about 287 MB in the working tree (`git ls-files -z | xargs -0 du -ck`).
+- Tracked files: 3,217 plus the `themes/PaperMod` submodule. Disk usage 361.3 MiB (369,928 KiB), summed in one pass:
+  `git ls-files -z | grep -zv '^themes/PaperMod$' | xargs -0 du -k | awk -F'\t' '{s+=$1} END {print s}'`; the sum of
+  the file sizes in bytes is 352.5 MiB. (An earlier version said "about 287 MB": `xargs` split the list into two `du -ck`
+  runs and only the last run's total was read. Corrected in P6.fix-1.)
 - Repository history (`git count-objects -vH`): 264.7 MB packed. This does not shrink whatever happens to the
   working tree, because history is never rewritten (rule 7).
 - Built site (`site/dist`): 211 MB. GitHub Pages allows a published site of up to 1 GB and files of up to 100 MB;
