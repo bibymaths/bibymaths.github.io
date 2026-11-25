@@ -1,0 +1,52 @@
+# Large files: report and options (P6.1, 2026-11-25)
+
+No file was moved, deleted or rewritten for this report (D-U2 / D-28: large files stay in git; no history rewrite).
+
+## Numbers
+
+- Tracked files: 3,217, about 287 MB in the working tree (`git ls-files -z | xargs -0 du -ck`).
+- Repository history (`git count-objects -vH`): 264.7 MB packed. This does not shrink whatever happens to the
+  working tree, because history is never rewritten (rule 7).
+- Built site (`site/dist`): 211 MB. GitHub Pages allows a published site of up to 1 GB and files of up to 100 MB;
+  the largest tracked file is 41.2 MB.
+
+## By folder (tracked files, largest first)
+
+| Folder | Size | Files | What it is | At cutover (already decided) |
+|---|---:|---:|---|---|
+| `static/images/gallery/` | 95.4 MB | 38 | Gallery photos, served at `/images/gallery/<file>` (38 URLs in hugo.txt); 23 are over 2 MB, the largest 6960×3904 px | moved to `site/public/images/gallery/` (D-U2) |
+| `site/public/presentations/` | 85.8 MB | 502 | The 14 SVG talk decks (P5.2) | stays |
+| `static/presentations/` | 76.3 MB | 14 | Old talk PDFs; approved drops (D-67) | deleted from the tree (CUTOVER.md step 2) |
+| `signal/` | 75.0 MB | 2,270 | /signal sub-site source (mostly the Blowfish theme and its example site) | deleted (D-28) |
+| `assets/blog/` | 9.6 MB | 7 | Blog media, incl. one 7.9 MB demo video | moved with the blog |
+| `site/public/posters/` | 6.7 MB | 3 | Poster SVGs (P5.3) | stays |
+| `static/files/` | 5.0 MB | 9 | Reports and the old CV | moved; the old CV copy deleted (D-62) |
+| `static/images/posters/` | 3.1 MB | 3 | Old poster PDFs; replaced by stub PDFs (D-67) | deleted from the tree |
+| `themes/` (PaperMod) | 2.2 MB | 20 | Hugo theme | deleted |
+| everything else | about 4 MB | — | code, data, docs | — |
+
+So after the cutover steps already decided, about **155 MB leaves the working tree** (`static/presentations`,
+`signal/`, `static/images/posters`, `themes/`). The largest group left is the gallery (95 MB).
+
+The 40 largest single files: 15 gallery photos (2.2–8.3 MB), 8 talk PDFs (2.4–41.2 MB), 9 files of the Blowfish
+theme under `signal/`, 3 SVG slides/posters (2.3–4.9 MB), 1 report PDF (2.4 MB) and the blog demo video (7.9 MB).
+History also holds 5 old `.pptx` files (8–9.7 MB each) that are no longer in the tree.
+
+## Options per group, with URL impact
+
+| Group | Keep in git (decided, D-U2) | Git LFS | Zenodo | GitHub Release assets |
+|---|---|---|---|---|
+| Gallery photos (95 MB) | No URL change | No URL change on Pages only if the deploy checks out LFS files; needs git-lfs, uses LFS bandwidth on every CI checkout; existing history stays | URLs change to zenodo.org; the 38 `/images/gallery/*.jpg` URLs cannot be redirected (not HTML) → 38 drops | URLs change to github.com/…/releases/download/…; same 38 drops |
+| Talk decks (86 MB) | No URL change | As above | Not suitable: a deck is a web page of many small files | Not suitable, same reason |
+| Blog video (7.9 MB) | No URL change | As above | URL changes; the post's embed must be edited (wording rule 4 is not affected) | Same |
+| Old talk/poster PDFs, signal/, themes/ | Deleted at cutover anyway | — | Could archive the talk PDFs as a dataset (no URL impact: they are already approved drops) | Same |
+
+A further option that does not move anything: **re-encode the gallery photos in place** (same file names, so the same
+URLs), e.g. to at most 2560 px on the long side at JPEG quality 85. Estimated working-tree saving: most of the 95 MB
+(not measured; would be measured before any change). History keeps the originals. This changes how the photos look at
+full size, so it needs the user's approval (pending decision D-U38). Keeping the originals is the default.
+
+## Recommendation
+
+Keep D-U2 as decided: nothing to move. The cutover steps already remove about 155 MB from the working tree. The only
+open question is optional: D-U38 (re-encode the gallery photos at the same URLs, or keep the originals).

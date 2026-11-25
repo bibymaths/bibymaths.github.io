@@ -68,7 +68,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P5.fix-1 Text alternatives for 27 image-only slides (P5.2 requires a slide title or extracted text per slide; they have only "Slide N of M"): eda-machine-learning 10, genomic-circuits 6, liver-prediction 6, sars-cov-2-assembly 4, prokaryotic-genetic-circuits 1 — source pages are raster with no text layer. Write alt text (hand/OCR, user to check wording) or user accepts the gap (record in DECISIONS.md); fix talks/README.md:30 either way.
 
 ## Phase 6 — Repository slimming and leftovers
-- [ ] P6.1 Large-file report and options
+- [x] P6.1 Large-file report and options — migration/reports/large-files.md; D-U2 stands, nothing moved
 - [ ] P6.2 /signal options
 - [ ] P6.3 Remaining content questions
 
@@ -126,6 +126,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U35 (decided 2026-11-25, D-48: add KinOpt, curvefit-stats, neuralopt, noisecov; KinOpt started 2024-05; keep the fork) (P4.1) Candidate repos from the snapshot (public, non-fork, not in data/projects.yaml): IFA-2022 (archived), bibymaths (profile README), poster_nscb16 (archived), python_snippets (archived), Clinical-Trials-Stats-R (archived), CasTuner (archived), arata2026 (archived), KinOpt, curvefit-stats, neuralopt, tumor-multiome, noisecov. Which to add with /add-project (none by default)? Optional `started: YYYY-MM` for projects whose repo was created long after the work began. Note: tirzepatide-pbpk's `repo` is the fork bibymaths/tirzepatide-model (upstream matthiaskoenig/tirzepatide-model), so its numbers are the fork's.
 - [x] D-U36 (decided 2026-11-25, D-50: compact layout "1 + 2", approved after the comparison) (P4.1) With 25 tagged projects the /software/ transit map is wider than 1280 px: the "Earlier Work" columns are reached by scrolling inside the map box (44 px stop columns, P3.3b design; the page does not overflow). Keep it, or change the layout (visual decision)?
 - [ ] D-U37 (P4.3, optional) Map dates: tirzepatide-pbpk is placed at Sep 2025 (creation of your fork) and PhosKinTime at Mar 2025 (repo creation), while your CV dates the internship Jan–Mar 2025 and the thesis work May 2024 – Apr 2025. Give `started: YYYY-MM` values if you want them placed by when the work began (never guessed).
+- [ ] D-U38 Gallery photos (95 MB, 38 files, 23 over 2 MB): keep the originals (default), or re-encode them in place at the same file names/URLs (e.g. ≤ 2560 px long side, JPEG q85; saving to be measured first). History keeps the originals either way. See migration/reports/large-files.md. Does not block cutover.
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -679,3 +680,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0, broken 0.
 2026-11-25 · Phase gate 5: PASSED (second run, after P5.fix-1) · `npx astro check` 0 errors / 0 warnings / 0 hints; `npm run build` exit 0, Pagefind 19 pages, privacy scan 634 files clean; `validation_parity.py` 31 PASS · 0 FAIL; `npm run parity` present 102 · redirected 45 · dropped (approved) 57 · missing 0 · broken 0; lychee not installed locally (runs in CI); phase-reviewer PASS (all P5.1–P5.3 and P5.fix-1 criteria; 6 slide descriptions checked against renders); privacy-auditor CLEAN (notes only: protected names in data/ predate Phase 5 and stay out of the build; CV PDF keeps Research profile/Selected outputs as chosen in D-64; package-name hardening idea for fetch_ghcr_snapshot.py); url-parity-auditor PASS (204 Hugo URLs accounted for; 1,236 internal deck links resolve). Current phase → 6.
 2026-11-25 · fetch_ghcr_snapshot.py hardening (user request; privacy-auditor note at gate 5) · site/scripts/fetch_ghcr_snapshot.py: an image whose own name is protected is skipped, not only one whose repository is · `python3 site/scripts/fetch_ghcr_snapshot.py` → 5 packages, 0 skipped, package list identical to the committed snapshot (snapshot file left unchanged).
+2026-11-25 · P6.1 large-file report · migration/reports/large-files.md (new) · no file moved (D-U2/D-28) ·
+  `git ls-files -z | xargs -0 du -k | sort -n | tail -40` → largest 41.2 MB (Bayesian talk PDF), then 8.5/8.2 MB gallery photos and the 7.9 MB blog video; tracked total 287 MB;
+  grouped: gallery 95.4 MB, decks 85.8 MB, talk PDFs 76.3 MB, signal/ 75.0 MB, assets/blog 9.6 MB, posters SVG 6.7 MB, static/files 5.0 MB; about 155 MB leaves the tree at cutover by decisions already made (talk PDFs, signal/, poster PDFs, themes/);
+  `git count-objects -vH` → 264.7 MB packed history (unchanged by any option; no rewrite); `du -sh site/dist` → 211 MB (Pages limit 1 GB);
+  options per group (keep / LFS / Zenodo / Release assets) with URL impact in the report; new optional decision D-U38 (gallery re-encode at the same URLs);
+  `npm run build` → exit 0, privacy scan clean.
