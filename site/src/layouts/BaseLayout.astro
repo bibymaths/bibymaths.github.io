@@ -6,11 +6,8 @@
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import { NAV, isActive } from '../lib/nav';
+import { assertIntegrity } from '../lib/integrity';
 import ThemeToggle from '../components/ui/ThemeToggle.astro';
-// P0.4: assertIntegrity() is deferred until P1.4, because the research write-ups that
-// data/projects.yaml links to are imported only in P1.3. P1.4 restores the import and the call:
-//   import { assertIntegrity } from '../lib/integrity';
-//   await assertIntegrity();
 
 interface Props {
   title: string;
@@ -26,6 +23,8 @@ interface Props {
 
 const { title, description = SITE.description, image = SITE.defaultImage, jsonLd, noindex = false, searchable = true } =
   Astro.props;
+
+await assertIntegrity();
 
 const current = Astro.url.pathname;
 const isHome = current === '/';

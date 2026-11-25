@@ -109,3 +109,4 @@ returns, so `astro sync`/`astro build` exit 0 with an empty collection. A duplic
 the file first and throws, so the build stops with the message. No dependency; Hugo data unchanged.
 Limit: in `astro dev`, a file edited while the server runs is re-read by the inner `file()` loader
 only, so the pre-check runs at startup and in every build, not on each hot reload.
+Resolved 2026-11-25 in P1.4: BaseLayout is identical to the kit template again and the build passes with the check active.

@@ -15,9 +15,9 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 
 ## Phase 1 — Content model and raw import
 - [x] P1.1 Data collections from data/*.yaml
-- [ ] P1.2 Validation parity with the Ruby checks — partial: 17 PASS · 12 FAIL · 1 SKIP; the 12 build-stage cases need `assertIntegrity()` (P1.4), R27 needs blog content (P1.3); see log and D-U8
+- [x] P1.2 Validation parity with the Ruby checks (closed after P1.4 per D-U8: 30/30 PASS)
 - [x] P1.3 Raw content import
-- [ ] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
+- [x] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
 
 ## Phase 2 — Design system and site shell
 - [ ] P2.1 Tokens, base layout, navigation
@@ -139,3 +139,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   protected-name check (grep -F with config/private-repositories.txt over site/src/content and import.md) → 0 files;
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, Pagefind indexed 8 pages, privacy scan: 26 files, no leakage patterns found; the 4 glob-loader "base directory does not exist" warnings are gone; remaining warning: empty data/conferences.yaml.
   Shortcodes stay as literal text (Phase 3); files needing .mdx are listed in the report. migration/reports/url-parity.md (from the gate review's parity run) left untracked.
+2026-11-25 · P1.4 (and closes P1.2 per D-U8) · site/src/layouts/BaseLayout.astro restored to the kit template (`import { assertIntegrity }` + `await assertIntegrity()`), ends the D-14 deferral; integrity.ts unchanged (it already implements R14–R27) ·
+  `diff -q migration/site-template/src/layouts/BaseLayout.astro site/src/layouts/BaseLayout.astro` → identical;
+  `npm run build` (site/) with the check active → exit 0, astro check 0 errors / 0 warnings / 0 hints, no `[integrity]` warnings, Pagefind indexed 8 pages, privacy scan: 26 files, no leakage patterns found;
+  `python3 migration/tools/validation_parity.py` → exit 0, baseline-clean PASS, 30 PASS · 0 FAIL · 0 SKIP (of 30): R1–R27 and N1–N3, including all 12 build-stage cases that failed in P1.2 and R27 (blog-unknown-related-project) that was skipped;
+  `git diff main -- data/ | wc -l` → 0.
+  Note: several expect strings are short ('image', 'unknown', 'label', 'duplicate', 'slug'). These cases built successfully before this change, and the clean baseline builds now, so the new failures come from the restored integrity check.
