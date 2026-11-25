@@ -58,7 +58,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P4.7 Zotero research-areas bubble chart on /about/ — published by the user (D-57)
 - [x] P4.fix-1 Opacity encoding on the software map: svelteplot 0.14.2 maps `fillOpacity` through its opacity scale (constants.js `fillOpacity: 'opacity'`), so 0.9/0.35 render as 1/0 and the 3 archived/earlier-work points are hollow; use a scale-free channel (e.g. `{ value: fn, scale: null }`) and verify the computed fill-opacity (gate-4 review)
 - [x] P4.fix-2 SOFTWARE-MAP-SPEC checklist item 5 ("legend matches fill colours") is ticked but false (checked `fill`, not what is drawn): re-verify after P4.fix-1 and correct the evidence in the spec and in PROGRESS.md (gate-4 review)
-- [ ] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
+- [x] P4.fix-3 Same opacity bug in the lines-of-code streamgraph: added/deleted streams (0.9/0.55) both render at 1 (gate-4 review) (spec: ZOTERO-SPEC.md; start after P4.3 unless the user says "start now"; snapshot committed only after the user's "publish") (USER approvals inside)
 
 ## Phase 5 — Optional extras
 - [ ] P5.1 Quarto revealjs talks (only if USER says yes)
@@ -593,3 +593,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-25 · P4.fix-2 · docs/migration/SOFTWARE-MAP-SPEC.md (checklist item 5 evidence), docs/migration/PROGRESS.md (P4.5 log line marked) ·
   headless Chrome (pixels.mjs, --force-color-profile=srgb) /software/index/ light and dark after P4.fix-1: 22/22 circles' fill is a legend colour; screenshot centre pixel vs legend colour blended at the circle's opacity over the page background: max deviation 11/255 (light), 9/255 (dark);
   contrast of drawn fills vs background: light 4.61 (blue, 1), 3.86 (green, 13), 3.61 (orange, 5) at 0.9; dark 6.90 / 7.93 / 7.53; faded grey at 0.35: 1.49 light, 1.90 dark (the "faded" encoding), each with a 2.5 px muted ring at 6.03 / 7.50; thin rings 15.44 / 14.64 → item 5 holds, with the ring carrying the ≥ 3:1 for faded circles (WCAG 1.4.11 boundary), recorded as such.
+2026-11-25 · P4.fix-3 · site/src/components/map/SoftwareMap.svelte (streamgraph: `fillOpacity={{ value: d => d.series.endsWith('|deleted') ? 0.55 : 0.9, scale: null }}`) ·
+  first attempt (literal value by `d.value < 0`) gave 0.9 for all 44 areas: an area takes its first row's value, often a zero month (-0 < 0 is false) → rule by series identity;
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
+  headless Chrome (sgop.mjs) /software/index/ → "Lines of code", light and dark: 44 areas, 22 at fill-opacity 0.9 and 22 at 0.55; no 0.9 area below the zero line; the 4 deleted areas the geometric check could not place are 0.1–0.5 px tall (few deleted lines under symlog); screenshot checked (deleted streams visibly lighter);
+  side check: Zotero bubbles' constant fillOpacity 0.8 renders as 0.8 (constants are not scaled).

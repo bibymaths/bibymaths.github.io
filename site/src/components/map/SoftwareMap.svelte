@@ -217,7 +217,7 @@
             y="value"
             z="series"
             fill="row"
-            fillOpacity={(d: SRow) => (d.value < 0 ? 0.55 : 0.9)}
+            fillOpacity={{ value: (d: SRow) => (d.series.endsWith('|deleted') ? 0.55 : 0.9), scale: null }} // literal, by series (an area takes its first row's value, often a zero month): added 0.9, deleted 0.55 (P4.fix-3)
             stroke={{ value: () => 'var(--color-surface)', scale: null }}
             strokeWidth={streamGroup === 'project' ? 0.75 : 0.5}
             curve="monotone-x"
