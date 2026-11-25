@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 1 — Content model and raw import
+Current phase: 2 — Design system and site shell
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -145,3 +145,43 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `python3 migration/tools/validation_parity.py` → exit 0, baseline-clean PASS, 30 PASS · 0 FAIL · 0 SKIP (of 30): R1–R27 and N1–N3, including all 12 build-stage cases that failed in P1.2 and R27 (blog-unknown-related-project) that was skipped;
   `git diff main -- data/ | wc -l` → 0.
   Note: several expect strings are short ('image', 'unknown', 'label', 'duplicate', 'slug'). These cases built successfully before this change, and the clean baseline builds now, so the new failures come from the restored integrity check.
+2026-11-25 · Phase gate 1 PASSED · docs/migration/PROGRESS.md (current phase → 2) ·
+  `npx astro check` (site/) → 0 errors, 0 warnings, 0 hints;
+  `npm run build` (site/) → exit 0, Pagefind indexed 8 pages, no `[integrity]` warnings, privacy scan: 26 files, no leakage patterns found;
+  `git diff main -- data/ | wc -l` → 0; `npm run parity` not enforced before Phase 3; lychee not installed locally (runs in CI);
+  phase-reviewer → Overall PASS (every P1.1–P1.4 criterion and gate 1; it also confirmed all 30 rules with its own mutations in scratch copies);
+  `python3 ../migration/tools/validation_parity.py` → exit 0, full output:
+    baseline-clean                           PASS (unmutated copy builds)
+    visibility-enum                          PASS  failed with 'repo_visibility'
+    private-with-repo                        PASS  failed with 'private'
+    repo-http                                PASS  failed with 'https'
+    bad-research-tag                         PASS  failed with 'research_tags'
+    missing-summary                          PASS  failed with 'summary'
+    bad-theme                                PASS  failed with 'theme'
+    unknown-project-key                      PASS  failed with 'reop'
+    bad-doi                                  PASS  failed with 'doi'
+    duplicate-project-id                     PASS  failed with 'duplicate id'
+    conference-missing-city                  PASS  failed with 'city'
+    conference-bad-section                   PASS  failed with 'section'
+    conference-bad-status                    PASS  failed with 'status'
+    conference-end-before-start              PASS  failed with 'end_date'
+    conference-attended-status               PASS  failed with 'attended'
+    conference-upcoming-attended             PASS  failed with 'attended'
+    conference-http-url                      PASS  failed with 'https'
+    conference-travel-field                  PASS  failed with 'hotel'
+    network-duplicate-id                     PASS  failed with 'duplicate'
+    network-missing-center-image             PASS  failed with 'image_asset'
+    network-missing-person-image             PASS  failed with 'image'
+    network-unknown-target                   PASS  failed with 'unknown'
+    network-missing-label                    PASS  failed with 'label'
+    duplicate-slug                           PASS  failed with 'slug'
+    duplicate-detail-url                     PASS  failed with 'detail_url'
+    missing-detail-page                      PASS  failed with 'detail page'
+    duplicate-canonical                      PASS  failed with 'canonical'
+    output-unknown-project                   PASS  failed with 'no-such-project'
+    conference-output-unknown-conference     PASS  failed with 'no-such-conference'
+    conference-output-missing-file           PASS  failed with 'does-not-exist.pdf'
+    blog-unknown-related-project             PASS  failed with 'no-such-project'
+    30 PASS · 0 FAIL · 0 SKIP (of 30)
+  Correction to the P1.3 entry: "0 body differences" is overstated. The importer and my check use the same front-matter regex (`---\s*\n?`), which also eats the blank line after the closing `---`; that blank line is dropped in the 21 files that have a body. Whitespace only, no wording or rendering change (reviewer confirmed).
+  Reviewer notes (not failures): validation_parity.py has short expect strings ('image', 'unknown', 'label', 'slug', 'duplicate'); integrity gaps not required by the Ruby rules (draft research page satisfies R22; research/publication front-matter id not checked against folder; output canonical not checked against a publications entry; unique-path check covers pages and blog only); CONTENT-MODEL.md collection table lags the schemas (blog featured/related_talks/conference, pages tags/categories). D-U9 still open.
