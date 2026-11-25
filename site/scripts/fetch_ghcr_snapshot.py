@@ -2,8 +2,8 @@
 """Snapshot of the public container images on GitHub's package registry (GHCR) for /software/index/ (D-66).
 
 Lists the public container packages of the account through the GitHub REST API and keeps only those linked to a
-public repository that is the `repo` of a project in data/projects.yaml with `repo_visibility: public` and whose
-name is not in config/private-repositories.txt. Writes site/src/data/ghcr-snapshot.json:
+public repository that is the `repo` of a project in data/projects.yaml with `repo_visibility: public`, where
+neither the repository name nor the image name is in config/private-repositories.txt. Writes site/src/data/ghcr-snapshot.json:
   {generated_at, packages: [{project, name, image, url}]}
 No numbers: GitHub's API gives no download count for container packages (only the package web page shows one).
 
@@ -68,7 +68,8 @@ def main() -> int:
                 skipped += 1
                 continue
             project = by_repo.get((repo.get("html_url") or "").rstrip("/").lower())
-            if not project:
+            # the image's own name must not be a protected name either, even when its repository is public
+            if not project or item["name"].lower() in protected:
                 skipped += 1
                 continue
             name = item["name"]
