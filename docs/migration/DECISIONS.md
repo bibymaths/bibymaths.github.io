@@ -126,3 +126,21 @@ only, so the pre-check runs at startup and in every build, not on each hot reloa
 - Colour tokens are unchanged from the kit. All text pairs pass WCAG AA in both themes (ratios in the
   P2.1 log).
 All of this is open to change in the visual review (P2.4).
+
+## D-17 `<head>` parity rules — accepted (2026-11-25, P2.2; scope chosen by the user)
+BaseLayout reproduces the Hugo head field for field (see `HEAD-PARITY.md`). JSON-LD is built in
+`site/src/lib/seo.ts`: Organization on home, BreadcrumbList on every other page, BlogPosting for pages
+that pass `article`, plus the page's `schema_type` object. Intentional differences:
+- `og:locale` is `en_US`, the Open Graph format. Hugo wrote `en-us`.
+- BlogPosting omits `articleBody` and `wordCount`. Hugo copied the whole page text into the head
+  (2–10 KB per page). The text is already in the HTML body.
+- Dates are omitted when a page has none. Hugo wrote `0001-01-01T00:00:00Z` into BlogPosting for the
+  research and publication pages.
+- Hugo's duplicated OG/Twitter tags (PaperMod plus extend_head) are emitted once, and its empty
+  `og:description` on home is gone.
+- The RSS `<link rel="alternate">` is on every page. Hugo had it on list pages only. This lets feed
+  readers find the feed from any page.
+- Dropped as obsolete: `X-UA-Compatible`, `shrink-to-fit=no`, `generator`.
+User scope decision (P2.2): compare home and `/about/` now. Record the head spec for research,
+publication and blog pages as acceptance for P3.2/P3.4/P3.6 (`HEAD-PARITY.md`, `migration/tools/head_parity.py`).
+

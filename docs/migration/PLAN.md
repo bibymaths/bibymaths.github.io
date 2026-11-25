@@ -146,14 +146,17 @@ For each page: same URL, text parity 1.00 (or explained), shortcodes converted, 
 
 - **P3.1** `/projects/` research catalogue (grouped by theme, cards, status labels, method tags,
   `ResearchFilter` enhancement), `/projects/earlier-work/`
-- **P3.2** `/research/<id>/` write-ups (`ProjectResources`, `RelatedWriting`, `ResearchWorkflow`)
+- **P3.2** `/research/<id>/` write-ups (`ProjectResources`, `RelatedWriting`, `ResearchWorkflow`).
+  Head: meets the P3.2 spec in `HEAD-PARITY.md`; `python3 migration/tools/head_parity.py /research/phoskintime/ --strict` passes.
 - **P3.3** `/software/` catalogue (the map is added in Phase 4; leave a slot)
 - **P3.4** `/publications/` and `/publications/<id>/` (`OutputDetail` with Cite/BibTeX copy,
-  `RelatedCommentary`, JSON-LD)
+  `RelatedCommentary`, JSON-LD). Head: meets the P3.4 spec in `HEAD-PARITY.md` (D-U11 for authors);
+  `python3 migration/tools/head_parity.py /publications/mishra-koenig-2025-tirzepatide/ --strict` passes.
 - **P3.5** `/conferences/`, `/presentations/`, `/posters/` (`OutputConference`, `ResourceLink`, PDFs
   at the same URLs)
 - **P3.6** `/blog/`, `/blog/<slug>/`, `/posts/<slug>/`, RSS feeds at the baseline paths; decide
-  tags/categories pages (user decision D-U4)
+  tags/categories pages (user decision D-U4). Head: meets the P3.6 spec in `HEAD-PARITY.md`;
+  `python3 migration/tools/head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` passes.
 - **P3.7** `/about/`, `/portfolio/`, `/gallery/`, `/biobaes/`, `/impressum/`
 - **P3.8** `/search/` with Pagefind UI (indexes `<main>` only; excludes nav/footer)
 - **P3.9** Social cards: `site/scripts/social_cards.py` (port of the Ruby generator) and per-page

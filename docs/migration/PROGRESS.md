@@ -21,7 +21,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 
 ## Phase 2 — Design system and site shell
 - [x] P2.1 Tokens, base layout, navigation
-- [ ] P2.2 Head/SEO parity
+- [x] P2.2 Head/SEO parity (home and /about/ now; research/publication/blog head spec carried into P3.2/P3.4/P3.6 by user decision)
 - [ ] P2.3 Home page
 - [ ] P2.4 Visual approval (USER)
 
@@ -71,6 +71,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U8 (decided 2026-11-25: keep P1.2 open, do P1.3 now, close P1.2 with a full validation_parity.py run right after P1.4) Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
 - [x] D-U9 (decided 2026-11-25: yes to all three — (a) mask the name, done; (b) D-14 approved; (c) @astrojs/markdown-satteri approved) Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
 - [x] D-U10 (decided 2026-11-25: no Hugo/PaperMod line; footer says "Built with Astro"; toggle symbol made font-independent — done) Footer wording (for P2.4): Hugo's footer reads "2026 © Abhinav Mishra · Impressum · Powered by Hugo & PaperMod" with a ▲ go-to-top button. The new footer has the copyright, Impressum and "Back to top ↑", with no "Powered by" line. Keep it that way, or add a line such as "Built with Astro"? The theme-toggle glyph ◐ also renders small in some system fonts.
+- [ ] D-U11 Publication JSON-LD authors: Hugo's extend_head.html was meant to list every author of an output (from data/outputs.yaml) in the CreativeWork `author`, but its `merge` order kept only "Abhinav Mishra", so the live jointly-authored tirzepatide output names one author. Keep Hugo's actual output (default, see HEAD-PARITY.md P3.4), or list all authors from outputs.yaml?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -203,3 +204,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   user: keep it without the Hugo footer line, use "Built with Astro", adjust the symbol;
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean;
   headless Chrome (CDP) on /impressum/: footer text "2026 © Abhinav Mishra | Impressum | Built with Astro | Back to top ↑" in light and dark; toggle display grid, icon 18 px, renders in both themes (screenshots checked); with JS disabled `html.js` absent and toggle display none.
+2026-11-25 · P2.2 · site/src/lib/seo.ts (new), site/src/layouts/BaseLayout.astro (og/twitter title = page title, keywords, robots, hreflang, TileColor, og:locale, article:* fields, JSON-LD list), site/src/pages/[...path].astro (passes `article` from date/updated/tags), migration/tools/head_parity.py (new), docs/migration/HEAD-PARITY.md (new: 5-page table + spec), docs/migration/PLAN.md (head criteria added to P3.2/P3.4/P3.6), docs/migration/DECISIONS.md (D-17) ·
+  user scope decision (AskUserQuestion): compare home and /about/ now; spec for the 3 Phase 3 pages;
+  first comparison found on both pages: og:title/twitter:title had " | Abhinav Mishra" (Hugo: page title); missing og:locale, msapplication-TileColor, hreflang alternate, robots, article:published/modified_time (/about/), JSON-LD Organization (home), BreadcrumbList + BlogPosting (/about/); keywords joined with ", " (Hugo ",") → all fixed;
+  `python3 migration/tools/head_parity.py / /about/ /research/phoskintime/ /publications/mishra-koenig-2025-tirzepatide/ /blog/funding-collaboration-networks/ --strict` → / and /about/: every field "same" except og:locale (intentional, en_US) and the RSS link on /about/ (added); JSON-LD Organization same, BreadcrumbList same, BlogPosting same (articleBody/wordCount ignored, D-17); the 3 other pages "new page missing (not built yet)" → exit 1 by design until P3.2/P3.4/P3.6;
+  table of 5 pages × fields: docs/migration/HEAD-PARITY.md; spec values checked against the baseline (section titles "Research dossiers", "Publications & Outputs", "Blog"; /posts/ breadcrumb "Posts");
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 26 files, no leakage patterns found.
+  Found: Hugo's CreativeWork JSON-LD names only one author for the jointly-authored output (merge order in extend_head.html) → D-U11.
