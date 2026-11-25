@@ -20,7 +20,7 @@ const childPages = (
 ).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/projects/index.xml">
   <div class="section-page">
     <header class="section-page__header">
       <h1>{entry.data.title}</h1>

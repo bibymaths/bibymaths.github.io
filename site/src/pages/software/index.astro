@@ -15,7 +15,7 @@ if (!section) throw new Error('src/content/pages/sections/software.md is missing
 const tools = await getTools();
 ---
 
-<SoftwareLayout title={section.data.title} description={section.data.description} image={section.data.image}>
+<SoftwareLayout title={section.data.title} description={section.data.description} image={section.data.image} rss="/software/index.xml">
   <header class="sw-head">
     <h1>{section.data.title}</h1>
     {section.data.description && <p class="sw-head__lede">{section.data.description}</p>}

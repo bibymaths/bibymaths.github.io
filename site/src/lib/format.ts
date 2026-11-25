@@ -7,6 +7,20 @@ export function formatDate(value: Date | string): string {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** 2026-10-05 → "5 October 2026" (as Hugo's blog list printed dates). */
+export function formatLongDate(value: Date | string): string {
+  const d = typeof value === 'string' ? new Date(value) : value;
+  return `${d.getUTCDate()} ${MONTHS_LONG[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/** 2026-10-05 → "05 Oct" (blog list rows). */
+export function formatDayMonth(value: Date | string): string {
+  const d = typeof value === 'string' ? new Date(value) : value;
+  return `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]}`;
+}
+
 /** 2026-11-01 → "Nov 2026". */
 export function formatMonth(value: Date | string): string {
   const d = typeof value === 'string' ? new Date(value) : value;

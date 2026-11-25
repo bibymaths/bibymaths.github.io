@@ -18,7 +18,7 @@ const dossiers = (await getCollection('research', (e) => !e.data.draft))
   .map((e) => ({ title: e.data.title, href: `/research/${e.id}/`, summary: hugoSummary(e.body ?? '') }));
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/research/index.xml">
   <div class="section-page">
     <header class="section-page__header">
       <h1>{entry.data.title}</h1>

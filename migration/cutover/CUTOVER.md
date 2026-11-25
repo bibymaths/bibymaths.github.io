@@ -24,7 +24,8 @@ git log --oneline <base-sha>..origin/main -- content data static assets   # base
 Apply the user's decisions exactly as recorded in DECISIONS.md:
 
 - D-U2 "keep in git": `git mv static/files site/public/files` (same for `images`, `presentations`)
-  and remove those lines from `.gitignore`. Other choices: follow the recorded plan.
+  and remove those lines from `.gitignore`. Also `git mv assets/blog site/public/blog`: the blog figures
+  and video that Hugo published from assets/ at /blog/2026/… (synced by sync_static.py until then, P3.6). Other choices: follow the recorded plan.
 - D-U1: "archived copy": commit the built `migration/baseline/signal/` as `site/public/signal/`.
   "port": the page must already exist. "retire": add redirects for every `/signal/…` URL.
 

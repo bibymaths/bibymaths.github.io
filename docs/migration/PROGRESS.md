@@ -37,7 +37,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.4 Publications "References" + /publications/<id>/
 - [x] P3.5a Conferences "Boarding passes" (built with the CBC 3.0 entry, D-27; the empty state is in the code but not live, since the data now has an entry)
 - [x] P3.5b Talks & posters "Gallery" (thumbnails per D-U25)
-- [ ] P3.6 Blog list "Lab notebook", feeds
+- [x] P3.6 Blog list "Lab notebook", feeds (post pages render with a plain layout until P3.6b)
 - [ ] P3.6b Blog post "Article" layout (D-U22 decided, D-28: existing site look; show before commit)
 - [ ] P3.7a About "Editorial"
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
@@ -384,3 +384,13 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan: 48 files, no leakage patterns found;
   `text_parity.py` /posters/ → 0.881 (was 0.930: Hugo's heading "Report: Complex Systems in Bioinformatics" replaced as asked; anchor #report-complex-systems-in-bioinformatics present once); /presentations/ → 0.576;
   headless Chrome (gallery-check.mjs) → ALL PASS (29), no overflow with the longer names at 360/768/1280.
+2026-11-25 · P3.6 · site/src/pages/blog/index.astro, site/src/components/blog/{NotebookList,PostPage}.astro, site/src/pages/{blog,posts}/[slug].astro, site/src/lib/blog.ts, site/src/lib/feeds.ts, site/src/pages/index.xml.ts, site/src/pages/[feed]/index.xml.ts, site/src/pages/[taxonomy]/[term]/index.xml.ts (all new), site/src/components/content/{Figure,Video}.astro (new), site/src/content/blog/funding-collaboration-networks/index.md → .mdx (7 shortcodes → components; text unchanged), site/src/layouts/BaseLayout.astro (`rss` prop), section pages projects/research/software/publications/conferences (own feed in head), site/src/lib/format.ts (formatLongDate, formatDayMonth), site/src/redirects.json (+28 → /blog/), site/scripts/sync_static.py (assets/blog → public/blog), site/src/styles/prose.css (long links wrap), .gitignore (/site/public/blog/), migration/cutover/CUTOVER.md (git mv assets/blog), docs/migration/DECISIONS.md (D-33) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 102 files, no leakage patterns found;
+  `python3 migration/tools/head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` → 0 MISSING/DIFF (og:locale intentional, RSS link added) — the P3.6 acceptance command passes;
+  `head_parity.py /blog/ /projects/ /research/ /software/ /publications/ /conferences/` → 0 MISSING/DIFF; the section RSS links that were DIFF since P3.1–P3.5a are now same;
+  feeds (python over baseline vs dist, every non-signal index.xml): 23 of 23 present and well-formed; channel titles and item links equal and in Hugo's order, except /index.xml without /impressum/ (D-21);
+  `npm run parity` → present 114 · redirected 32 · dropped 1 · missing 57 · broken redirects 0 (was 81/4/1/118); the remaining missing are later tasks (/portfolio/, /search/, /sitemap.xml, /404.html, /photo.png, the Hugo CSS bundle, /signal/…);
+  `text_parity.py`: /blog/funding-collaboration-networks/ 0.998 and /posts/indian-struggle/ 0.994 (only Hugo's breadcrumb and author line differ; new: section link, "date · N min read", hidden "Tags" heading); /blog/ 0.727 (draft H1, filter, year/date/reading-time rows; Hugo's row description and lower-case tag lines replaced by "category · #tags", per PAGE-DESIGNS);
+  `validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP;
+  headless Chrome (blog-check.mjs) → ALL PASS (45): /blog/ and both posts at JS/no-JS × 360/768/1280 × light/dark (rows, years, filter only with JS, 6 figures loaded with width/height, video, tags, no overflow); filter "#history", "network platform", "research funding" → 1 row, "zzz" → empty message and 0 years, "" → all; status text in the live region; keyboard reaches RSS, the filter and the posts; /tags/history/, /categories/projects/, /posts/ land on /blog/;
+  found and fixed: separators marked aria-hidden made "Projects#network-science" and "5 October 20266 min read" for screen readers; a written-out URL overflowed the post at 360 px; site/public/blog/ was not gitignored (9.7 MB of synced media).

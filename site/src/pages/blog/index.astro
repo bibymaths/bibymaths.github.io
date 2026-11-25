@@ -1,0 +1,60 @@
+---
+/**
+ * /blog/ — "Lab notebook" (PAGE-DESIGNS "Blog", P3.6; follows the light/dark toggle, D-24). Thin route:
+ * the section entry (src/content/pages/sections/blog.md) gives the head and the intro (verbatim);
+ * <NotebookList /> renders every post, including the legacy /posts/… ones. The prompt line and the
+ * H1 are draft labels (D-U24). The page links the blog feed (Hugo: /blog/index.xml).
+ */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotebookList from '../../components/blog/NotebookList.astro';
+
+const entry = await getEntry('pages', 'sections/blog');
+if (!entry) throw new Error('src/content/pages/sections/blog.md is missing (the /blog/ section entry).');
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image} rss="/blog/index.xml">
+  <header class="blog-head">
+    <p class="blog-head__prompt" aria-hidden="true">~/blog $ ls -lt</p>
+    <h1>Lab notebook</h1>
+    <div class="blog-head__intro"><Content /></div>
+    <p class="blog-head__rss"><a href="/blog/index.xml">RSS feed</a></p>
+  </header>
+  <NotebookList />
+</BaseLayout>
+
+<style>
+  .blog-head {
+    margin-block-end: var(--space-6);
+  }
+  .blog-head__prompt {
+    margin: 0;
+    color: var(--kind-software);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .blog-head h1 {
+    margin: var(--space-2) 0 var(--space-4);
+  }
+  .blog-head__intro {
+    max-width: var(--measure);
+  }
+  .blog-head__intro :global(.page-lede .eyebrow) {
+    margin-bottom: var(--space-2);
+  }
+  .blog-head__intro :global(.page-lede .lead) {
+    margin-top: 0;
+    font-size: var(--step-1);
+  }
+  .blog-head__rss {
+    margin: var(--space-4) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .blog-head__rss a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

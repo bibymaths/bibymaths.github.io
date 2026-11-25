@@ -23,6 +23,8 @@ interface Props {
   /** BreadcrumbList; defaults to the page itself for every page except home */
   breadcrumbs?: Crumb[];
   noindex?: boolean;
+  /** RSS feed of this page (Hugo: a section list links its own feed); default the site feed */
+  rss?: string;
   /** set false for pages that should not be in the search index (search page, 404) */
   searchable?: boolean;
 }
@@ -35,6 +37,7 @@ const {
   article,
   breadcrumbs,
   noindex = false,
+  rss = '/index.xml',
   searchable = true,
 } = Astro.props;
 
@@ -92,7 +95,7 @@ const structuredData = [
     <link rel="icon" type="image/png" sizes="32x32" href={SITE.favicons.png32} />
     <link rel="apple-touch-icon" href={SITE.favicons.appleTouch} />
     <link rel="mask-icon" href={SITE.favicons.maskIcon} color={SITE.themeColor} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rss} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

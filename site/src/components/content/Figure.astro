@@ -1,0 +1,55 @@
+---
+/**
+ * Hugo shortcode `figure` (layouts/_shortcodes/figure.html): src, alt, caption, width.
+ * The image keeps its URL (/blog/2026/… is published from Hugo's assets/ by sync_static.py, and the
+ * post's og:image points to one of them), so it is a plain <img> with its intrinsic width and height
+ * (read from the PNG header, so the layout does not shift), lazy-loaded. `width` (e.g. "45%") applies
+ * from 48rem up; on phones the figure is full width. alt is required.
+ */
+import fs from 'node:fs';
+import { resolvePublicFile } from '../../lib/paths';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: string;
+}
+
+const { src, alt, caption, width = '80%' } = Astro.props;
+const file = resolvePublicFile(src);
+if (!file) throw new Error(`[Figure] ${Astro.url.pathname}: image ${src} not found in public/ (or Hugo static/ / assets/ via sync_static.py).`);
+const head = fs.readFileSync(file).subarray(0, 24);
+const isPng = head.toString('ascii', 1, 4) === 'PNG';
+const size = isPng ? { width: head.readUInt32BE(16), height: head.readUInt32BE(20) } : {};
+---
+
+<figure class="figure" style={`--figure-width: ${width}`}>
+  <img src={src} alt={alt} loading="lazy" decoding="async" {...size} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: var(--space-6) 0;
+  }
+  @media (min-width: 48rem) {
+    .figure {
+      width: var(--figure-width);
+      min-width: min(100%, 24rem);
+    }
+  }
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-1);
+    background: var(--paper);
+  }
+  .figure figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+</style>

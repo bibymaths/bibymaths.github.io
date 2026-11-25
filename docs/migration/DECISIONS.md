@@ -479,3 +479,26 @@ The user's words are quoted; the line after each quote is how it is carried out.
     its anchor #report-complex-systems-in-bioinformatics is kept.
 - The names appear in the "Reports" lists on /presentations/ and /posters/ (src/lib/gallery.ts). The PDFs
   and their URLs are unchanged. Supersedes the report-title point of D-31.
+
+## D-33 P3.6 blog list, posts, feeds and redirects — accepted (2026-11-25)
+- /blog/ "Lab notebook" (PAGE-DESIGNS "Blog", within D-24: site fonts and colour tokens, follows the toggle):
+  prompt line "~/blog $ ls -lt" (decorative, aria-hidden) and H1 "Lab notebook" (drafts, D-U24); the section
+  intro verbatim; a visible "RSS feed" link; a `grep` filter (`<input type="search">` with a label, plain inline
+  script, matches every typed word against title, description and tags, "#tag" works; hidden without JS);
+  year groups; rows: "05 Oct" · title with "category · #tags" · reading time ceil(words / 220) min. As the spec
+  says, rows do not repeat the post description (Hugo's list did); it stays on the post and in the filter.
+  The prompt green is `--kind-software` (AA in both themes) instead of #4ADE80; the year uses `--color-muted`
+  instead of #3A3E45, which fails contrast.
+- /blog/ lists every post, including /posts/indian-struggle/. /posts/ and /posts/page/1/ redirect to /blog/
+  (rule 1 allows a redirect; nothing is dropped). /posts/index.xml stays a feed.
+- Post pages (/blog/<slug>/, /posts/<slug>/) now render with a plain prose layout (`PostPage.astro`) so their
+  head meets the HEAD-PARITY P3.6 spec. P3.6b replaces the layout with the "Article" design (D-U22, D-28).
+  Shortcodes `figure` and `video` → `<Figure>`/`<Video>` (plain `<img>`/`<video>` at the same URLs; the post's
+  og:image is one of them). The blog media come from Hugo's `assets/blog/`: `sync_static.py` copies them to
+  `site/public/blog/` (gitignored); at cutover `git mv assets/blog site/public/blog` (CUTOVER.md step 2).
+- Feeds (`src/lib/feeds.ts`, @astrojs/rss, already a planned dependency): every non-signal `index.xml` in
+  hugo.txt is generated at its path, with Hugo's channel titles and the same items in the same order. Only
+  difference: /index.xml has no /impressum/ item (not rendered, D-21). Undated items have no pubDate (Hugo
+  printed the year 0001). Section list pages now link their own feed in `<head>`, as Hugo did (`rss` prop).
+- D-U4: 26 tag/category pages (+ page/1/) redirect to /blog/; their feeds are generated.
+- `.prose a { overflow-wrap: anywhere }`: a written-out GitHub URL widened the post to 385 px at 360 px.

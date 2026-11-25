@@ -16,6 +16,9 @@ draft: false
 path: /blog/funding-collaboration-networks/
 hugo_source: content/blog/funding-collaboration-networks/index.md
 ---
+import Figure from '../../../components/content/Figure.astro';
+import Video from '../../../components/content/Video.astro';
+
 Research funding is usually presented as a collection of projects: investigator, institution, funding programme, start date, end date.
 
 But research itself does not operate as a collection of isolated projects.
@@ -80,34 +83,34 @@ _A scientist with many collaborators is not necessarily the scientist who acts a
 
 That distinction is one of the reasons I find network representations particularly useful for bibliometric data.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/centrality_distributions.png"
-    width="45%"
-    alt="Distribution of centrality measures across researchers in the coauthorship network"
-    caption="Distribution of centrality measures across researchers in the demonstration coauthorship network, highlighting variation in structural position and network importance."
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/centrality_distributions.png"
+  width="45%"
+  alt="Distribution of centrality measures across researchers in the coauthorship network"
+  caption="Distribution of centrality measures across researchers in the demonstration coauthorship network, highlighting variation in structural position and network importance."
+/>
 
 ## Looking at communities
 
 One of my favourite outputs is the network coloured by detected community.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/coauthorship_network_community.png"
-    width="45%"
-    alt="Researcher coauthorship network coloured by detected collaboration community"
-    caption="Researcher coauthorship network coloured by detected community, revealing densely connected collaboration groups within the demonstration network."
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/coauthorship_network_community.png"
+  width="45%"
+  alt="Researcher coauthorship network coloured by detected collaboration community"
+  caption="Researcher coauthorship network coloured by detected community, revealing densely connected collaboration groups within the demonstration network."
+/>
 
 Rather than treating the corpus as a single homogeneous network, community detection exposes regions with denser internal collaboration.
 
 The same graph can then be coloured according to funding membership.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/coauthorship_network_funder.png"
-    width="45%"
-    alt="Researcher coauthorship network coloured by funding cohort"
-    caption="Researcher coauthorship network annotated by funding cohort, showing how EKFS-, DFG- and jointly represented researchers are distributed across the collaboration structure."
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/coauthorship_network_funder.png"
+  width="45%"
+  alt="Researcher coauthorship network coloured by funding cohort"
+  caption="Researcher coauthorship network annotated by funding cohort, showing how EKFS-, DFG- and jointly represented researchers are distributed across the collaboration structure."
+/>
 
 These are two views of exactly the same underlying structure.
 
@@ -125,12 +128,12 @@ That separation between topology and annotation is important. Funding source sho
 
 By aggregating researcher-level collaborations, the pipeline also constructs an institutional collaboration network.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/institution_collaboration_network.png"
-    width="45%"
-    alt="Institution-level biomedical research collaboration network"
-    caption="Institution-level collaboration network obtained by aggregating researcher coauthorship relationships, highlighting connections between participating biomedical research organisations."
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/institution_collaboration_network.png"
+  width="45%"
+  alt="Institution-level biomedical research collaboration network"
+  caption="Institution-level collaboration network obtained by aggregating researcher coauthorship relationships, highlighting connections between participating biomedical research organisations."
+/>
 
 This representation shifts the unit of analysis from individual scientists to organisations.
 
@@ -144,12 +147,12 @@ A researcher's association with a funder is not necessarily static. Funding can 
 
 I therefore represent observed funding histories as trajectories and visualise transitions using an alluvial representation.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/funding_trajectories_alluvial.png"
-    alt="Alluvial diagram of researcher funding trajectories across EKFS and DFG"
-    caption="Alluvial representation of funding trajectories in the demonstration dataset, illustrating transitions and overlap between EKFS and DFG funding cohorts over time."
-    width="45%"
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/funding_trajectories_alluvial.png"
+  alt="Alluvial diagram of researcher funding trajectories across EKFS and DFG"
+  caption="Alluvial representation of funding trajectories in the demonstration dataset, illustrating transitions and overlap between EKFS and DFG funding cohorts over time."
+  width="45%"
+/>
 
 The current demonstration dataset includes researchers belonging only to one funding cohort as well as researchers appearing in both. The important point, however, is the analytical machinery rather than the particular proportions in this prototype dataset.
 
@@ -161,12 +164,12 @@ Those would remain observational relationships—not causal conclusions.
 
 The pipeline can divide publications into temporal windows and reconstruct the collaboration graph for each period.
 
-{{< figure
-    src="/blog/2026/funding-network-analysis/images/temporal_snapshots_evolution.png"
-    alt="Temporal snapshots showing the evolution of the researcher collaboration network"
-    caption="Temporal snapshots of the demonstration coauthorship network, showing how collaboration structure and connectivity evolve across successive publication periods."
-    width="45%"
->}}
+<Figure
+  src="/blog/2026/funding-network-analysis/images/temporal_snapshots_evolution.png"
+  alt="Temporal snapshots showing the evolution of the researcher collaboration network"
+  caption="Temporal snapshots of the demonstration coauthorship network, showing how collaboration structure and connectivity evolve across successive publication periods."
+  width="45%"
+/>
 
 This allows a static network to become a sequence of network states.
 
@@ -186,11 +189,11 @@ The pipeline exports network representations that can be loaded into tools such 
 
 I also loaded the collaboration network into **[Gephi Lite](https://lite.gephi.org/)** and explored it interactively.
 
-{{< video
-    src="blog/2026/funding-network-analysis/videos/funding-network-explorer-demo.mp4"
-    width="650px"
-    caption="Interactive exploration of the demonstration coauthorship network in Gephi Lite, showing its community structure, densely connected regions and bridging relationships."
->}}
+<Video
+  src="blog/2026/funding-network-analysis/videos/funding-network-explorer-demo.mp4"
+  width="650px"
+  caption="Interactive exploration of the demonstration coauthorship network in Gephi Lite, showing its community structure, densely connected regions and bridging relationships."
+/>
 
 You can zoom from the global structure down to individual nodes, inspect dense neighbourhoods, identify bridges and watch the community structure become visible spatially.
 

@@ -35,6 +35,7 @@ __pycache__/
 /site/public/files/
 /site/public/images/
 /site/public/presentations/
+/site/public/blog/
 # signal sub-site build output (user-approved addition at P0.1)
 /signal/public/
 /signal/resources/
