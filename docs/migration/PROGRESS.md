@@ -45,7 +45,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.8 Search (Pagefind)
 - [x] P3.9 Social cards
 - [x] P3.10 Research network (svelteplot component, kept but not rendered, D-35)
-- [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
+- [x] P3.11 Parity sweep (URLs, privacy, links, 404); parity-enforced created (D-41–D-47)
 
 ## Phase 4 — Research-software map
 - [ ] P4.1 GitHub snapshot committed, candidates reviewed (USER)
@@ -113,7 +113,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U31 (decided 2026-11-25, D-46: neutral title "Private project (<theme>)"; done) (2nd P3.11 privacy audit) The display title of private project `private-2` spells protected repository #1 without its separator (on /projects/, /software/, /software/index/, tools.json; also in docs/CV-DECISIONS.md §4 and an old PROGRESS.md line; the live Hugo site shows the same title). Keep the title public (record it, allow-list it in the scanner, and make the scanner separator-insensitive), or show a different public title for it on the new site (site-side override; data/ unchanged)?
 - [x] D-U32 (done by the user 2026-11-25: rewrite ran; origin part intact, 0 CV strings in origin..HEAD, final tree differs from the pre-rewrite HEAD only in DECISIONS.md) (D-45) Run the approved rewrite of the unpushed commits (the agent's call was blocked by the permission prompt); then delete backup/before-cv-history-rewrite.
 - [x] D-U33 (supplied by the user 2026-11-25: all 26, in gallery-places.user.json) (D-43) Places for the 26 gallery photos without GPS metadata, supplied by the user (one-by-one page in the session scratchpad).
-- [ ] D-U34 (3rd P3.11 privacy audit) Unpushed history still holds protected repo #1 in its title form (commits cba68b4, 98ca40e) and forbidden string #8 (9c878d0); the current tree is clean. Second rewrite of the unpushed range (as D-45), or accept? (The title is already public in pushed files on main and in pushed origin/astro-migration history.)
+- [x] D-U34 (decided 2026-11-25, D-47: rewrite again; run by the user, verified) (3rd P3.11 privacy audit) Unpushed history still holds protected repo #1 in its title form (commits cba68b4, 98ca40e) and forbidden string #8 (9c878d0); the current tree is clean. Second rewrite of the unpushed range (as D-45), or accept? (The title is already public in pushed files on main and in pushed origin/astro-migration history.)
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -485,3 +485,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 2026-11-25 · gallery spelling + 3rd P3.11 privacy audit · site/src/data/gallery-places.user.json ("Dharamsala" for the user's 5 photos, user request), docs/migration/{DECISIONS,PROGRESS}.md ·
   privacy-auditor (3rd run) → site/dist clean (no protected names incl. Pagefind, no CV strings, no private links/ids/docs, no coordinates); FINDINGS only in tracked text/unpushed history: F1 protected repo #1 (title form) added in unpushed commits cba68b4 and 98ca40e (removed from the tree by D-46), F2 forbidden string #8 quoted in the D-44 log line (9c878d0) → replaced by a placeholder in the tree; history: user decision D-U34;
   `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan clean; /gallery/: 7 × "Dharamsala, India", 0 × "Dharamshala".
+2026-11-25 · P3.11 closed · migration/urls/parity-enforced (new, empty), docs/migration/{DECISIONS (D-47),PROGRESS}.md ·
+  2nd rewrite (D-U34) run by the user; verified: origin/astro-migration ancestor of HEAD; tree = pre-rewrite HEAD (`git diff --stat refs/original/… HEAD` empty); added lines in origin..HEAD (50 commits): protected names 0, old CV quotes/hashes 0, CV strings of 6+ chars only inside `fontFamily` (bdfdf69, chance substring);
+  acceptance: `npm run build` (site/) → exit 0, 0 errors / 0 warnings / 0 hints, Pagefind 22 pages, privacy scan clean ("no protected names; 9 forbidden strings absent") ✔;
+  `npm run parity` → exit 0, present 119 · redirected 42 · dropped (approved) 43 · missing 0 · broken redirects 0 ✔;
+  lychee 0.24.2 (podman, CI arguments, --network=none) → exit 0, 937 OK, 0 errors ✔; dist/404.html exists (Hugo text and canonical) ✔;
+  privacy auditor: 3rd run site/dist clean; its two history findings resolved by the rewrite (verified above) ✔;
+  `python3 migration/tools/validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP.
+  Still open before cutover (not part of P3.11): D-U24 draft labels.

@@ -676,3 +676,14 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Caption under the photo: a pin icon and "City, Country" (mono, small); no caption without a place. One credit line
   under the grid: "Places come from the photos' location metadata; place names from GeoNames (CC BY 4.0)."
 - The 12 photos keep their GPS EXIF (user decision, D-U30).
+
+## D-47 Second rewrite of the unpushed commits; P3.11 closed (2026-11-25)
+
+- Third P3.11 privacy audit: site/dist clean. Unpushed history still held protected repo #1 in its title form
+  (two docs lines) and one CV string quoted in a log line. User: "Rewrite again" (rule 7 exception, unpushed range
+  only, as D-45). The user ran the script (filter-branch over cba68b4^..HEAD, 31 commits); origin/astro-migration
+  untouched; the final tree is identical to the pre-rewrite HEAD.
+- Verified after the rewrite instead of a fourth full audit: in `git log -p origin/astro-migration..HEAD` no added
+  line contains a protected name (any case/separator form), the old CV log quotes or the D-42 hashes; CV strings of
+  6+ characters occur only as the chance substring inside the Svelte attribute `fontFamily` (not personal data).
+- `migration/urls/parity-enforced` created: CI now fails on URL-parity gaps and broken internal links.
