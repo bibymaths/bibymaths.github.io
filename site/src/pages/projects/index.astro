@@ -1,0 +1,138 @@
+---
+/**
+ * /projects/ — the research catalogue (Hugo: content/projects/_index.md with the list template).
+ * Renders the section entry `pages/sections/projects.mdx` (intro, <ResearchFilter />,
+ * <ProjectCatalog />), then links to the section's child pages, as Hugo's list template did
+ * (today: /projects/earlier-work/).
+ */
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+const SECTION = '/projects/';
+
+const entry = await getEntry('pages', 'sections/projects');
+if (!entry) throw new Error('src/content/pages/sections/projects.mdx is missing (the /projects/ section intro).');
+const { Content } = await render(entry);
+
+const childPages = (
+  await getCollection('pages', (p) => !p.data.draft && p.data.path.startsWith(SECTION) && p.data.path !== SECTION)
+).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+  <div class="section-page">
+    <header class="section-page__header">
+      <h1>{entry.data.title}</h1>
+      {entry.data.description && <p class="section-page__description">{entry.data.description}</p>}
+    </header>
+
+    <div class="section-page__body">
+      <Content />
+    </div>
+
+    {
+      childPages.length > 0 && (
+        <ul class="section-page__children">
+          {childPages.map((page) => (
+            <li>
+              <a href={page.data.path}>
+                <span class="section-page__child-title">{page.data.title}</span>
+                <Icon name="dossier" size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .section-page__header {
+    margin-block-end: var(--space-6);
+  }
+  .section-page__header h1 {
+    margin: 0;
+  }
+  .section-page__description {
+    margin: var(--space-3) 0 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+  }
+
+  /* intro HTML from the MDX body (kept verbatim from Hugo, so styled from here) */
+  .section-page__body :global(.page-lede) {
+    margin-block: 0 var(--space-6);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--color-accent);
+  }
+  .section-page__body :global(.page-lede .eyebrow) {
+    margin: 0 0 var(--space-2);
+  }
+  .section-page__body :global(.page-lede .lead) {
+    max-width: var(--measure);
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .section-page__body :global(.research-trajectory) {
+    margin: var(--space-4) 0 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    line-height: 1.8;
+  }
+  .section-page__body :global(.research-trajectory span) {
+    padding-inline: var(--space-1);
+    color: var(--color-accent);
+  }
+  .section-page__body :global(.docker-note) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: var(--measure);
+    margin-block: 0 var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+  }
+  .section-page__body :global(.docker-note .icon) {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: var(--color-muted);
+  }
+  .section-page__body :global(.docker-note p) {
+    margin: var(--space-1) 0 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+
+  .section-page__children {
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .section-page__children a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .section-page__children a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .section-page__child-title {
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+</style>

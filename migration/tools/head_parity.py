@@ -8,7 +8,9 @@ Normalisation, so that only real differences show:
 - Hugo emitted many OG/Twitter tags twice (PaperMod plus layouts/partials/extend_head.html);
   repeated identical values count once, and empty values ("None", "") are ignored.
 - Root-relative URLs are resolved against https://bibymaths.github.io/.
-- ISO timestamps are compared as instants (Hugo +00:00 vs JavaScript .000Z).
+- ISO timestamps are compared as instants (Hugo +00:00 vs JavaScript .000Z); Hugo's
+  0001-01-01 "no date" placeholder counts as absent (D-17).
+- Text is compared with whitespace collapsed and HTML entities unescaped.
 - BlogPosting `articleBody` and `wordCount` are ignored (intentionally dropped, D-17).
 
 Known intentional differences still print, marked `intentional`, so the reader sees them:
@@ -21,6 +23,7 @@ Usage (from the repository root, after `npm run build` in site/):
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -104,10 +107,13 @@ def norm(value):
     if value in (None, "", "None"):
         return None
     if isinstance(value, str):
+        if value.startswith("0001-01-01"):
+            return None  # Hugo's placeholder for "no date" (D-17: omitted)
         if re.match(r"^\d{4}-\d\d-\d\dT", value):
             return datetime.fromisoformat(value.replace("Z", "+00:00")).isoformat()
         if value.startswith("/"):
             return urljoin(SITE, value)
+        value = " ".join(html.unescape(value).split()) or None  # whitespace and &amp; are not differences
     return value
 
 

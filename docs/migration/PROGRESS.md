@@ -26,7 +26,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P2.4 Visual approval (USER) — approved by the user 2026-11-25 after review round 1 (D-19)
 
 ## Phase 3 — Pages and shortcodes
-- [ ] P3.1 /projects/ catalogue and earlier work
+- [x] P3.1 /projects/ catalogue and earlier work
 - [ ] P3.2 /research/<id>/ write-ups
 - [ ] P3.3 /software/ catalogue
 - [ ] P3.4 Publications list and output pages
@@ -249,3 +249,13 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   headless Chrome (CDP) on / and /about/, 1280 and 360 px, light and dark: home icon 36 px at the row start, directly left of "Research" (desktop) / "Menu" (phones); accessible name "Home"; aria-current="page" only on / (accent ring); no overflow (document width = viewport); header height 65 px; first fix: at 360 px the search placeholder was cut to "Searc" → row gap and input padding reduced on phones → placeholder fits;
   keyboard suite → ALL PASS (Home is tab stop 2, after the skip link).
 2026-11-25 · D-U14 · docs/migration/PROGRESS.md, docs/migration/DECISIONS.md · user: "Yes, use metrics.json." (D-18 approved).
+2026-11-25 · P3.1 · /projects/ ported by the content-porter agent (site/src/pages/projects/index.astro, site/src/components/catalog/ProjectCatalog.astro, site/src/components/content/ResearchFilter.astro, site/src/content/pages/sections/projects.md → .mdx, site/src/lib/format.ts `anchorize`); /projects/earlier-work/ by me (site/src/content/pages/projects-earlier-work/index.md → .mdx, site/src/components/content/RepoLink.astro, site/src/lib/privacy.ts); site/src/pages/[...path].astro (summary description, section crumbs, article:section), site/src/layouts/BaseLayout.astro (og:type rule), site/src/lib/format.ts (`plainSummary`), site/src/redirects.json (/projects/page/1/), migration/tools/head_parity.py (normalisation), docs/migration/DECISIONS.md (D-20) ·
+  D-U14 recorded first (user: use metrics.json);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 29 files, no leakage patterns found;
+  `text_parity.py` /projects/ → 0.965; remaining differences: breadcrumb "Home" (Hugo chrome) and the statistic lines (badges per D-19; Hugo's "Zenodo · 0" omitted); with those removed from both sides (agent's scratch copies) → 1.000, 107 vs 107 sentences;
+  `text_parity.py` /projects/earlier-work/ → 0.950; differences: "Home » Research" breadcrumb and "Abhinav Mishra" author line (Hugo chrome, not ported), "GitHub" now link text instead of the badge image's alt (same accessible name);
+  `head_parity.py / /about/ /projects/ /projects/earlier-work/` → all fields same except og:locale (intentional), RSS link (added on single pages; /projects/ section feed → P3.6, D-20);
+  catalogue (agent, Python over dist): all 22 projects once, under their theme, in order; 5 theme ids equal the baseline anchors; 4 private projects: 0 github.com links;
+  filter (agent, headless Chrome): keyboard operable; "Bayesian" → private-2 + cetsax (= YAML), 2 of 5 sections; "HPC" → 4 (= YAML); "All" → 22; JS disabled → filter hidden, all 22 cards visible; no overflow at 360/768/1280 (1/2/3 columns);
+  privacy guard (node, names not printed): 3/3 protected names hidden incl. upper-case and `.git`; private project id hidden; public perl_snippets shown;
+  `npm run parity` → /projects/ and /projects/earlier-work/ present; /projects/page/1/ listed as redirect; still missing in this family: /projects/index.xml (P3.6), /categories/projects/* (D-U4).

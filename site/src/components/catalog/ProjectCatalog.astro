@@ -1,0 +1,105 @@
+---
+/**
+ * The research catalogue on /projects/, as Hugo's layouts/shortcodes/project-catalog.html:
+ * an index of the research themes, then one section per theme (THEMES order) with its project
+ * cards sorted by `order`. Data: the `projects` collection (data/projects.yaml).
+ *
+ * Heading ids are Hugo's `anchorize` of the theme name, so old links to /projects/#<theme>
+ * keep working. A theme without projects gets no section (Hugo's filter script hid it).
+ * <ResearchFilter /> hides cards and sections through `data-research-tags` / `data-project-theme`.
+ */
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import { THEMES } from '../../lib/taxonomy';
+import { anchorize } from '../../lib/format';
+
+const projects = await getCollection('projects');
+const groups = THEMES.map((theme) => ({
+  theme,
+  id: anchorize(theme),
+  projects: projects.filter((p) => p.data.theme === theme).sort((a, b) => a.data.order - b.data.order),
+})).filter((g) => g.projects.length > 0);
+---
+
+<nav class="theme-index" aria-label="Research themes">
+  {groups.map((g) => <a href={`#${g.id}`}>{g.theme}</a>)}
+</nav>
+
+<div class="project-catalog">
+  {
+    groups.map((g) => (
+      <section class="project-theme" aria-labelledby={g.id} data-project-theme>
+        <header class="project-theme__heading">
+          <p class="eyebrow">Research theme</p>
+          <h2 id={g.id}>{g.theme}</h2>
+        </header>
+        <div class="project-grid">
+          {g.projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* jump links: plain text links on a ruled row, so they do not look like the filter buttons */
+  .theme-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-block: 0 var(--space-7);
+    padding-block: var(--space-3);
+    border-block: var(--border-width) solid var(--color-border);
+    font-size: var(--step--1);
+  }
+  .theme-index a {
+    color: var(--color-muted);
+    text-decoration-color: var(--color-border);
+  }
+  .theme-index a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+
+  .project-theme {
+    margin-block: 0 var(--space-8);
+  }
+  .project-theme:last-child {
+    margin-block-end: 0;
+  }
+  .project-theme__heading {
+    margin-block-end: var(--space-5);
+  }
+  .project-theme__heading .eyebrow {
+    margin: 0 0 var(--space-1);
+  }
+  .project-theme__heading h2 {
+    margin: 0;
+    font-size: var(--step-3);
+    scroll-margin-top: var(--space-5);
+  }
+
+  /* one column on phones, two from 48rem, three on wide screens */
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  @media (min-width: 48rem) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* the filter sets `hidden`; the card's own display: flex would otherwise win over it */
+  .project-catalog :global([hidden]) {
+    display: none !important;
+  }
+</style>

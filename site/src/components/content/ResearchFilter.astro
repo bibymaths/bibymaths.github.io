@@ -1,0 +1,98 @@
+---
+/**
+ * Filter buttons for the research catalogue, as Hugo's layouts/shortcodes/research-filter.html.
+ * Each button shows only the project cards whose `data-research-tags` ("A|B|C") contain its tag,
+ * and hides a theme section (`data-project-theme`) when none of its cards is visible.
+ *
+ * Progressive enhancement: without JavaScript every card stays visible and the controls are
+ * not shown (they appear only when BaseLayout's head script has set `html.js`).
+ * Used in src/content/pages/sections/projects.mdx, above <ProjectCatalog />.
+ */
+import { RESEARCH_TAGS } from '../../lib/taxonomy';
+
+const filters = [{ value: 'all', label: 'All' }, ...RESEARCH_TAGS.map((tag) => ({ value: tag, label: tag }))];
+---
+
+<div class="research-filter" data-research-filter>
+  <p class="research-filter__label label" id="research-filter-label">Filter by method or data context</p>
+  <div class="research-filter__controls" role="group" aria-labelledby="research-filter-label">
+    {
+      filters.map((f) => (
+        <button type="button" data-filter={f.value} aria-pressed={f.value === 'all' ? 'true' : 'false'}>
+          {f.label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+</div>
+
+<script>
+  function initResearchFilter(root: HTMLElement) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-filter]'));
+    const status = root.querySelector<HTMLElement>('[data-filter-status]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-research-tags]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-project-theme]'));
+
+    function applyFilter(value: string) {
+      let visible = 0;
+      for (const card of cards) {
+        const tags = (card.dataset.researchTags ?? '').split('|').filter(Boolean);
+        const show = value === 'all' || tags.includes(value);
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      for (const section of sections) {
+        section.hidden = !Array.from(section.querySelectorAll<HTMLElement>('[data-research-tags]')).some((c) => !c.hidden);
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+      }
+      if (status) status.textContent = `${visible} ${visible === 1 ? 'project shown' : 'projects shown'}`;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-research-filter]').forEach(initResearchFilter);
+</script>
+
+<style>
+  /* the controls do nothing without JavaScript, so they are shown only when it runs */
+  :global(html:not(.js)) .research-filter {
+    display: none;
+  }
+  .research-filter {
+    margin-block: var(--space-6) var(--space-5);
+  }
+  .research-filter__label {
+    margin: 0 0 var(--space-2);
+  }
+  .research-filter__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .research-filter__controls button {
+    min-height: 2rem;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .research-filter__controls button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+  .research-filter__controls button[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+</style>

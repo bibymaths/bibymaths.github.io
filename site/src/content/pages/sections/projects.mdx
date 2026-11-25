@@ -5,6 +5,9 @@ date: 2026-04-29
 path: /projects/
 hugo_source: content/projects/_index.md
 ---
+import ResearchFilter from '../../../components/content/ResearchFilter.astro';
+import ProjectCatalog from '../../../components/catalog/ProjectCatalog.astro';
+
 <div class="page-lede">
 <p class="eyebrow">Research portfolio</p>
 <p class="lead">I translate biological questions into quantitative representations, solve and interrogate those models, and package the resulting methods as reproducible research software.</p>
@@ -16,6 +19,6 @@ hugo_source: content/projects/_index.md
   <div><strong>Container images</strong><p>Containerized releases are available with the relevant public packages in the <a href="https://github.com/bibymaths?tab=packages" target="_blank" rel="noopener noreferrer">GitHub package registry</a>.</p></div>
 </aside>
 
-{{< research-filter >}}
+<ResearchFilter />
 
-{{< project-catalog >}}
+<ProjectCatalog />

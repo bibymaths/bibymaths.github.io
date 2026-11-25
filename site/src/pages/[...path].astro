@@ -8,6 +8,7 @@
  */
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { plainSummary } from '../lib/format';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages', (p) => !p.id.startsWith('sections/') && !p.data.draft);
@@ -19,16 +20,34 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const { path, title } = entry.data;
+
+// As Hugo: no description → automatic summary of the body; a page inside a section
+// (e.g. /projects/earlier-work/) gets article:section and a parent breadcrumb.
+const description = entry.data.description ?? plainSummary(entry.body ?? '');
+const segments = path.split('/').filter(Boolean);
+const sectionPath = segments.length > 1 ? `/${segments[0]}/` : undefined;
+const parent = sectionPath
+  ? (await getCollection('pages', (p) => p.id.startsWith('sections/') && p.data.path === sectionPath))[0]
+  : undefined;
+const breadcrumbs = [...(parent ? [{ name: parent.data.title, path: parent.data.path }] : []), { name: title, path }];
 ---
 
 <BaseLayout
-  title={entry.data.title}
-  description={entry.data.description}
+  title={title}
+  description={description}
   image={entry.data.image}
-  article={{ published: entry.data.date, modified: entry.data.updated, tags: entry.data.tags, keywords: entry.data.tags }}
+  breadcrumbs={breadcrumbs}
+  article={{
+    section: sectionPath ? segments[0] : undefined,
+    published: entry.data.date,
+    modified: entry.data.updated,
+    tags: entry.data.tags,
+    keywords: entry.data.tags,
+  }}
 >
   <article class="prose">
-    <h1>{entry.data.title}</h1>
+    <h1>{title}</h1>
     <Content />
   </article>
 </BaseLayout>

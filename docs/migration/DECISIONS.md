@@ -182,3 +182,25 @@ Done as:
   or the count is 0. The card footer is omitted when there are neither links nor badges.
 - The research-dossier icon is an arrow, so it differs from the documentation book.
 D-U13 (user, 2026-11-25): a small home icon link (house, 36 px round outline like the theme toggle, colours from theme tokens, accent ring on the home page) starts the header row, left of "Research" (desktop) or "Menu" (phones).
+
+## D-20 P3.1 porting choices — accepted (2026-11-25)
+- `og:type` is `article` only for pages that pass `article` (Hugo single pages) and `website` otherwise
+  (home and list/section pages such as /projects/), as Hugo emitted it. Changed in BaseLayout.
+- The generic page route (`[...path].astro`) follows Hugo for pages without a `description`: it uses an
+  automatic plain-text summary of the body (`plainSummary`, 70 words extended to the sentence end).
+  A page inside a section (e.g. /projects/earlier-work/) gets `article:section` = the first path segment
+  and a BreadcrumbList with the section page as parent.
+- `{{< github url >}}` → `<RepoLink url />`: a plain "GitHub" link with the site's code icon instead of
+  Hugo's img.shields.io badge image, so no third-party image request. It renders nothing for a
+  repository named in config/private-repositories.txt or matching a private project's id/slug
+  (`src/lib/privacy.ts`; tested on all protected names, case and `.git` variants).
+- /projects/ lists its child pages (today "Earlier Work") as one bordered row link after the catalogue,
+  in place of Hugo's PaperMod list entry, without a second `<h2>`.
+- ResearchFilter: plain `<script>`; hidden without JS (`html.js`); the live status is not announced on
+  load, only after a filter is chosen.
+- `/projects/page/1/` (Hugo pagination alias, a meta-refresh to /projects/) → `src/redirects.json`.
+- `head_parity.py` compares text with whitespace collapsed and entities unescaped, and treats Hugo's
+  0001-01-01 placeholder date as absent (D-17).
+Open for P3.6: Hugo pointed the RSS `<link>` on /projects/ to the section feed `/projects/index.xml`
+(in the URL inventory); the new page links `/index.xml` (D-17). Revisit when the feeds are built.
+
