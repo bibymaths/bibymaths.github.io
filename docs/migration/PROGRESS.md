@@ -16,7 +16,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 ## Phase 1 — Content model and raw import
 - [x] P1.1 Data collections from data/*.yaml
 - [ ] P1.2 Validation parity with the Ruby checks — partial: 17 PASS · 12 FAIL · 1 SKIP; the 12 build-stage cases need `assertIntegrity()` (P1.4), R27 needs blog content (P1.3); see log and D-U8
-- [ ] P1.3 Raw content import
+- [x] P1.3 Raw content import
 - [ ] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
 
 ## Phase 2 — Design system and site shell
@@ -68,7 +68,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [ ] D-U5 Optional extras (Phase 5): which, if any
 - [ ] D-U6 Private projects on the map: hidden (default), or label-only unlinked circles
 - [ ] D-U7 Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
-- [ ] D-U8 Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
+- [x] D-U8 (decided 2026-11-25: keep P1.2 open, do P1.3 now, close P1.2 with a full validation_parity.py run right after P1.4) Order of P1.2: its acceptance ("all cases PASS") cannot be met before P1.3 (blog content for R27) and P1.4 (restores `assertIntegrity()`, which runs the 12 build-stage cases R14–R18, R20–R26). Proposal: keep P1.2 open and close it with a full `validation_parity.py` run right after P1.4, or fold that run into P1.4's acceptance.
 - [ ] D-U9 Phase-gate-0 reviewer notes: (a) docs/migration/URL-PARITY.md:37 holds a name from config/private-repositories.txt (from the kit commit), mask it?; (b) approve D-14 (integrity deferral) retroactively?; (c) approve the unplanned required peer dependency @astrojs/markdown-satteri (D-03)?
 
 ## Session log
@@ -129,3 +129,13 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   SKIP: blog-unknown-related-project (no blog content until P1.3).
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 17 files, no leakage patterns found.
   Leftover: /tmp/vp-duplicate-project-id-0urnja24 (from a `--keep` debug run; deleting it was declined at the permission prompt).
+2026-11-25 · P1.3 · site/src/content/** (22 files: pages 15, blog 2, publications 3, research 2), migration/reports/import.md ·
+  D-U8 decided by the user before starting: P1.2 stays open and is closed right after P1.4;
+  `python3 migration/tools/import_hugo_content.py --dry-run` → 22 files planned, no duplicate destinations or paths, no page-bundle resources; dropped keys only layout/showToc/hideSummary/outputs and `type` on research/publications; nothing in hugo_extra;
+  `python3 migration/tools/import_hugo_content.py` → 22 files imported; report: migration/reports/import.md;
+  `find content -name '*.md' | wc -l` → 22; `find site/src/content -name '*.md' | wc -l` → 22 (each listed in the report);
+  body check (python: text after the front matter vs the file named in `hugo_source`) → 22 files, 0 body differences;
+  data store after build → pages 15, blog 2, publications 3, research 2, projects 22, outputs 4, conferenceOutputs 17 (collections validate);
+  protected-name check (grep -F with config/private-repositories.txt over site/src/content and import.md) → 0 files;
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, Pagefind indexed 8 pages, privacy scan: 26 files, no leakage patterns found; the 4 glob-loader "base directory does not exist" warnings are gone; remaining warning: empty data/conferences.yaml.
+  Shortcodes stay as literal text (Phase 3); files needing .mdx are listed in the report. migration/reports/url-parity.md (from the gate review's parity run) left untracked.
