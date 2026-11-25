@@ -83,3 +83,8 @@ monthly snapshot workflow (`.github/workflows/github-snapshot.yml`, 1st of the m
 distribution statistics, builds the site, scans the repository with Gitleaks and checks links before
 publishing. Repository secrets used: `CV_FORBIDDEN` (privacy scan of the CV), `ZOTERO_API_KEY`, and
 optionally `GHCR_READ_TOKEN`.
+
+## License
+
+Content (text, images, photographs, talks, posters, CV): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/),
+see `LICENSE-CONTENT.md`. Source code: MIT, see `LICENSE`. Third-party material keeps its own license.

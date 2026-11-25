@@ -1,0 +1,151 @@
+/*
+ * Colour themes to test (user, 2026-11-26, D-75). Applied with <html data-palette="…"> (the picker in the footer);
+ * without data-palette the site's own colours (tokens.css) apply. Each theme sets only the core colour tokens, in a
+ * light and a dark variant; chart, status and kind colours keep the site's values (checked for contrast with the data).
+ *
+ * Values are copied from each project's official source (all MIT):
+ *   Catppuccin  github.com/catppuccin/palette palette.json · (c) 2021 Catppuccin
+ *   Nord        github.com/nordtheme/nord src/nord.css · (c) 2016-present Sven Greb
+ *   Rosé Pine   github.com/rose-pine/palette source/index.ts · (c) mvllow
+ *   Solarized   github.com/altercation/solarized README · (c) 2011 Ethan Schoonover
+ * Token order in each variant: bg, surface, text, muted, border, accent, accent-contrast, focus.
+ * Contrast (WCAG, against bg and surface): below 4.5:1 — Nord light accent 3.3, Rosé Pine Dawn muted 4.0, Solarized
+ * light muted 4.4 and accent 3.0, Solarized dark text 4.9 ok, muted 4.1 and accent 3.5. Kept as the projects define
+ * them, so each theme looks as designed while testing; the picker marks those variants.
+ */
+
+/* catppuccin: Latte: mantle, base, text, subtext1, surface0, mauve, base, red · Mocha: mantle, base, text, subtext0, surface1, mauve, crust, peach */
+:root[data-palette='catppuccin']:not([data-theme='dark']) {
+  --color-bg: #e6e9ef;
+  --color-surface: #eff1f5;
+  --color-text: #4c4f69;
+  --color-muted: #5c5f77;
+  --color-border: #ccd0da;
+  --color-accent: #8839ef;
+  --color-accent-contrast: #eff1f5;
+  --color-focus: #d20f39;
+}
+:root[data-palette='catppuccin'][data-theme='dark'] {
+  --color-bg: #181825;
+  --color-surface: #1e1e2e;
+  --color-text: #cdd6f4;
+  --color-muted: #a6adc8;
+  --color-border: #45475a;
+  --color-accent: #cba6f7;
+  --color-accent-contrast: #11111b;
+  --color-focus: #fab387;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='catppuccin']:not([data-theme='light']) {
+    --color-bg: #181825;
+    --color-surface: #1e1e2e;
+    --color-text: #cdd6f4;
+    --color-muted: #a6adc8;
+    --color-border: #45475a;
+    --color-accent: #cba6f7;
+    --color-accent-contrast: #11111b;
+    --color-focus: #fab387;
+  }
+}
+
+/* nord: Snow Storm: nord5, nord6, nord0, nord3, nord4, nord10, nord6, nord11 · Polar Night: nord0, nord1, nord6, nord4, nord2, nord8, nord0, nord13 */
+:root[data-palette='nord']:not([data-theme='dark']) {
+  --color-bg: #e5e9f0;
+  --color-surface: #eceff4;
+  --color-text: #2e3440;
+  --color-muted: #4c566a;
+  --color-border: #d8dee9;
+  --color-accent: #5e81ac;
+  --color-accent-contrast: #eceff4;
+  --color-focus: #bf616a;
+}
+:root[data-palette='nord'][data-theme='dark'] {
+  --color-bg: #2e3440;
+  --color-surface: #3b4252;
+  --color-text: #eceff4;
+  --color-muted: #d8dee9;
+  --color-border: #434c5e;
+  --color-accent: #88c0d0;
+  --color-accent-contrast: #2e3440;
+  --color-focus: #ebcb8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='nord']:not([data-theme='light']) {
+    --color-bg: #2e3440;
+    --color-surface: #3b4252;
+    --color-text: #eceff4;
+    --color-muted: #d8dee9;
+    --color-border: #434c5e;
+    --color-accent: #88c0d0;
+    --color-accent-contrast: #2e3440;
+    --color-focus: #ebcb8b;
+  }
+}
+
+/* rose-pine: Dawn: base, surface, text, subtle, overlay, pine, surface, love · Main: base, surface, text, subtle, highlightMed, iris, base, gold */
+:root[data-palette='rose-pine']:not([data-theme='dark']) {
+  --color-bg: #faf4ed;
+  --color-surface: #fffaf3;
+  --color-text: #575279;
+  --color-muted: #797593;
+  --color-border: #f2e9e1;
+  --color-accent: #286983;
+  --color-accent-contrast: #fffaf3;
+  --color-focus: #b4637a;
+}
+:root[data-palette='rose-pine'][data-theme='dark'] {
+  --color-bg: #191724;
+  --color-surface: #1f1d2e;
+  --color-text: #e0def4;
+  --color-muted: #908caa;
+  --color-border: #403d52;
+  --color-accent: #c4a7e7;
+  --color-accent-contrast: #191724;
+  --color-focus: #f6c177;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='rose-pine']:not([data-theme='light']) {
+    --color-bg: #191724;
+    --color-surface: #1f1d2e;
+    --color-text: #e0def4;
+    --color-muted: #908caa;
+    --color-border: #403d52;
+    --color-accent: #c4a7e7;
+    --color-accent-contrast: #191724;
+    --color-focus: #f6c177;
+  }
+}
+
+/* solarized: Light: base3, base2, base02, base01, base1, blue, base3, orange · Dark: base03, base02, base1, base0, base01, blue, base3, yellow */
+:root[data-palette='solarized']:not([data-theme='dark']) {
+  --color-bg: #fdf6e3;
+  --color-surface: #eee8d5;
+  --color-text: #073642;
+  --color-muted: #586e75;
+  --color-border: #93a1a1;
+  --color-accent: #268bd2;
+  --color-accent-contrast: #fdf6e3;
+  --color-focus: #cb4b16;
+}
+:root[data-palette='solarized'][data-theme='dark'] {
+  --color-bg: #002b36;
+  --color-surface: #073642;
+  --color-text: #93a1a1;
+  --color-muted: #839496;
+  --color-border: #586e75;
+  --color-accent: #268bd2;
+  --color-accent-contrast: #fdf6e3;
+  --color-focus: #b58900;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='solarized']:not([data-theme='light']) {
+    --color-bg: #002b36;
+    --color-surface: #073642;
+    --color-text: #93a1a1;
+    --color-muted: #839496;
+    --color-border: #586e75;
+    --color-accent: #268bd2;
+    --color-accent-contrast: #fdf6e3;
+    --color-focus: #b58900;
+  }
+}

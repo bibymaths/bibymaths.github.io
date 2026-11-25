@@ -1,129 +1,46 @@
 ---
 /**
- * /about/ — "Editorial" (PAGE-DESIGNS "About", P3.7a; within D-24 fonts and tokens; no research
- * connections, D-35). Thin route: the pages entry (src/content/pages/about/index.md) gives the head
- * (pageHead, unchanged), the H1 (front-matter `headline`, Hugo's first H2, verbatim) and the body.
- *
- * Left column (sticky from 60rem, 340 px): portrait (src/assets/photo.png via astro:assets, radius 20 px),
- * the greeting "Hi there." in italic serif (replaces Hugo's waving-hand emoji image, per PAGE-DESIGNS) and
- * the links Email, LinkedIn, GitHub, CV (from SITE, as on the home page).
- * Right column: eyebrow "About", H1, the body in serif (first paragraph 22 px, the rest 20 px). The H2
- * "Reproducibility is part of the method" stays an <h2>, styled as a pull quote.
+ * /about/ — "Editorial" (PAGE-DESIGNS "About", P3.7a; no research connections, D-35). Thin route: the pages entry
+ * (src/content/pages/about/index.md) gives the head (pageHead) and the body.
+ * User, 2026-11-26 (D-74): no portrait, greeting or link list; the content takes the full width. The H1 is "About"
+ * (styled as the eyebrow; the headline "I make biological dynamics computationally tractable" was removed). "What I
+ * read" (the research-areas chart) comes first, then the body in serif.
  */
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { pageByPath, pageHead } from '../../lib/pages';
-import { SITE } from '../../lib/site';
-import photo from '../../assets/photo.png';
 import ResearchAreas from '../../components/charts/ResearchAreas.astro';
 
 const entry = await pageByPath('/about/');
 const head = await pageHead(entry);
 const { Content } = await render(entry);
-const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
-const links = [
-  { label: 'Email', href: social('Email') },
-  { label: 'LinkedIn', href: social('LinkedIn'), external: true },
-  { label: 'GitHub', href: social('GitHub'), external: true },
-  { label: 'CV', href: SITE.cvPath },
-];
 ---
 
 <BaseLayout {...head}>
-  <div class="about">
-    <aside class="about__side" aria-label="Portrait and contact">
-      <Image src={photo} alt="Portrait of Abhinav Mishra" widths={[340, 680]} sizes="(min-width: 60rem) 340px, 12rem" class="about__photo" loading="eager" />
-      <p class="about__greeting">Hi there.</p>
-      <ul class="about__links">
-        {
-          links.map((l) => (
-            <li>
-              <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </aside>
-    <article class="about__main">
-      <p class="eyebrow">About</p>
-      <h1>{entry.data.headline ?? entry.data.title}</h1>
-      <ResearchAreas />
-      <div class="about__body prose">
-        <Content />
-      </div>
-    </article>
-  </div>
+  <article class="about">
+    <h1 class="eyebrow">{entry.data.headline ?? entry.data.title}</h1>
+    <ResearchAreas />
+    <div class="about__body prose">
+      <Content />
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-  .about__main {
+  .about {
     min-width: 0; /* lets wide content (the research-areas chart) scroll in its own box on phones */
   }
-  .about {
-    display: grid;
-    gap: var(--space-6);
+  .about > h1.eyebrow {
+    margin: 0 0 var(--space-4);
+    font-size: var(--step--1);
+    font-weight: 500;
   }
-  @media (min-width: 60rem) {
-    .about {
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: var(--space-8);
-      align-items: start;
-    }
-    .about__side {
-      position: sticky;
-      top: var(--space-6);
-    }
-  }
-
-  .about__side :global(.about__photo) {
-    display: block;
-    width: 12rem;
-    height: auto;
-    border-radius: 20px;
-    /* the portrait is a transparent cut-out: a tile behind it shows the rounded frame */
-    background: var(--color-surface);
-  }
-  @media (min-width: 60rem) {
-    .about__side :global(.about__photo) {
-      width: 100%;
-    }
-  }
-  .about__greeting {
-    margin: var(--space-4) 0 var(--space-3);
-    font-family: var(--font-serif);
-    font-size: var(--step-3);
-    font-style: italic;
-    line-height: 1.1;
-  }
-  .about__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .about__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
-  .about__main .eyebrow {
-    margin: 0;
-  }
-  .about__main h1 {
-    max-width: 22ch;
-    margin: var(--space-2) 0 var(--space-6);
-    font-size: var(--step-4);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+  /* space between the chart's caption and the text that follows */
+  .about :global(.research-areas) {
+    margin-block-end: var(--space-8);
   }
   .about__body {
-    max-width: 40rem;
+    max-width: 46rem;
     font-family: var(--font-serif);
     font-size: 1.125rem;
     line-height: 1.65;
@@ -143,16 +60,5 @@ const links = [
     font-family: var(--font-sans);
     font-size: var(--step-2);
     line-height: 1.25;
-  }
-  /* the pull quote: still an <h2> in the outline */
-  .about__body :global(h2#reproducibility-is-part-of-the-method) {
-    margin-block: var(--space-7) var(--space-5);
-    padding-inline-start: var(--space-4);
-    border-inline-start: 4px solid var(--color-accent);
-    color: var(--color-accent);
-    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.125rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
   }
 </style>

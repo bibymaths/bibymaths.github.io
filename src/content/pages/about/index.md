@@ -1,28 +1,18 @@
 ---
 title: About
-headline: I make biological dynamics computationally tractable
 description: About Abhinav Mishra, a computational systems biologist developing mechanistic models and reproducible scientific software.
 date: 2025-09-12
 path: /about/
 hugo_source: content/about.md
 ---
-I am a computational systems biologist interested in how molecular networks change over time and in response to perturbation. My work focuses on signalling dynamics, cancer systems biology, multi-omics measurements and pharmacological processes.
-
-Mathematical modelling is central to that work. I translate a biological question into an explicit quantitative representation, implement its ODE or PDE dynamics, and use numerical optimization, Bayesian inference and sensitivity analysis to connect model behaviour with measurements. Projects such as [PhosKinTime](/software/index/#phoskintime), [PhosCrosstalk](/software/index/#private-1) and the [tirzepatide PBPK model](/software/index/#tirzepatide-pbpk) show different parts of that trajectory.
-
-## Reproducibility is part of the method
-
 A model is most useful when its assumptions and computational path can be inspected. I therefore develop packages, documented workflows and interoperable model outputs alongside the analysis itself. This includes scientific Python, JAX numerical computing, SBML/PEtab model exchange, and containerized Nextflow workflows.
 
-My longer-term direction is to combine interpretable mechanistic models with uncertainty-aware inference and multi-omics data, contributing quantitative methods **toward precision medicine** without overstating their current clinical scope.
-
-Beyond research, I support open scientific exchange through [BioBaes](/biobaes/), a community initiative for people working across biology and data.
+Beyond research, I supported open scientific exchange in India through [BioBaes](/biobaes/), a community initiative for people working across biology and data.
 
 ## Beyond research
 
 I also keep a personal [photography gallery](/gallery/) and can be contacted through the links in the site header.
 
+## Open to opportunities
 
-## Collaboration
-
-I am particularly interested in collaborations involving longitudinal multi-omics, mechanistic disease models, signalling-network inference and reproducible scientific computing—especially where explicit models can connect molecular measurements to dynamic treatment response. If those questions overlap with your work, please reach out to me.
+I am open to PhD positions and to research contracts with universities and research institutes, particularly involving longitudinal multi-omics, mechanistic disease models, signalling-network inference and reproducible scientific computing—especially where explicit models can connect molecular measurements to dynamic treatment response. If those questions overlap with your work, please reach out to me.

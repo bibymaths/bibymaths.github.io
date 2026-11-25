@@ -115,6 +115,9 @@ const structuredData = [
       try {
         const stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+        // colour theme being tested (footer picker, D-75); none = the site's own colours
+        const palette = localStorage.getItem('palette');
+        if (palette) document.documentElement.dataset.palette = palette;
       } catch (_) {}
     </script>
     <slot name="head" /><!-- page-specific head elements, e.g. the Pagefind UI stylesheet on /search/ -->
@@ -152,10 +155,43 @@ const structuredData = [
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <span>{SITE.copyright}</span>
+        <span
+          >Content <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener noreferrer" target="_blank"
+            >CC BY-NC 4.0</a
+          > · Code <a href="https://github.com/bibymaths/bibymaths.github.io/blob/main/LICENSE" rel="noopener noreferrer" target="_blank"
+            >MIT</a
+          ></span
+        >
         <span>Built with <a href="https://astro.build/" rel="noopener noreferrer" target="_blank">Astro</a></span>
         <a href="#main">Back to top ↑</a>
+        <!-- colour themes to test (D-75); remove once one is chosen -->
+        <label class="palette-picker">
+          <span>Colours</span>
+          <select data-palette-picker>
+            <option value="">Site default</option>
+            <option value="catppuccin">Catppuccin</option>
+            <option value="nord">Nord (light accent below AA)</option>
+            <option value="rose-pine">Rosé Pine (Dawn muted text below AA)</option>
+            <option value="solarized">Solarized (accents below AA)</option>
+          </select>
+        </label>
       </div>
     </footer>
+    <script>
+      const picker = document.querySelector<HTMLSelectElement>('[data-palette-picker]');
+      if (picker) {
+        picker.value = document.documentElement.dataset.palette ?? '';
+        picker.addEventListener('change', () => {
+          const value = picker.value;
+          if (value) document.documentElement.dataset.palette = value;
+          else delete document.documentElement.dataset.palette;
+          try {
+            if (value) localStorage.setItem('palette', value);
+            else localStorage.removeItem('palette');
+          } catch (_) {}
+        });
+      }
+    </script>
   </body>
 </html>
 
@@ -331,6 +367,23 @@ const structuredData = [
     gap: var(--space-1) var(--space-4);
     padding-block: var(--space-3);
     text-align: center;
+  }
+  .palette-picker {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  :global(html:not(.js)) .palette-picker {
+    display: none;
+  }
+  .palette-picker select {
+    min-height: 2rem;
+    padding: 0 var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
   }
   .site-footer a {
     color: inherit;

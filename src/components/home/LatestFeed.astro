@@ -1,7 +1,10 @@
 ---
 /**
  * Home "Latest" feed (P3.H, PAGE-DESIGNS "Home" section 1, within D-24): date · kind · title + one-line
- * description, then a link to all publications & outputs.
+ * description, then a link to all publications & outputs. Upcoming conferences appear as "Event" (src/lib/latest.ts).
+ * "New" (user, 2026-11-26, D-74): for 30 days after an item was added, a "New" tag with a fuse that burns down over
+ * the month; its glow fades with it, and its title says how many days ago. Computed in the browser from the row's
+ * data-added date, so it is right on any day, not only on build days; without JavaScript no tag is shown.
  */
 import { getLatest } from '../../lib/latest';
 import { KIND_TOKEN } from '../../lib/taxonomy';
@@ -16,12 +19,18 @@ import ExploreLink from '../ui/ExploreLink.astro';
       <h2 id="latest-title" class="eyebrow">Latest</h2>
       <ol class="latest__list">
         {items.map((it) => (
-          <li class="latest__row">
+          <li class="latest__row" data-added={it.added}>
             <time class="latest__date" datetime={it.datetime}>
               {it.dateLabel}
             </time>{' '}
             <span class="latest__kind" style={`--c: var(${KIND_TOKEN[it.kind]})`}>
               {it.kind}
+              {it.added && (
+                <span class="latest__new" hidden>
+                  <span class="latest__new-label">New</span>
+                  <span class="latest__fuse" aria-hidden="true" />
+                </span>
+              )}
             </span>{' '}
             <div class="latest__body">
               <a class="latest__title" href={it.href}>
@@ -36,6 +45,22 @@ import ExploreLink from '../ui/ExploreLink.astro';
     </section>
   )
 }
+
+<script>
+  const DAYS = 30;
+  for (const row of document.querySelectorAll<HTMLElement>('.latest__row[data-added]')) {
+    // whole calendar days between the date added and the visitor's today (both as UTC midnights of those dates)
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today - Date.parse(`${row.dataset.added}T00:00:00Z`)) / 86_400_000);
+    const tag = row.querySelector<HTMLElement>('.latest__new');
+    if (!tag || Number.isNaN(days) || days < 0 || days >= DAYS) continue;
+    const age = days;
+    tag.style.setProperty('--fresh', String(1 - age / DAYS));
+    tag.title = days === 0 ? 'Added today' : `Added ${days} day${days === 1 ? '' : 's'} ago`;
+    tag.hidden = false;
+  }
+</script>
 
 <style>
   .latest {
@@ -72,6 +97,69 @@ import ExploreLink from '../ui/ExploreLink.astro';
   .latest__kind {
     color: var(--c);
     font-weight: 600;
+  }
+  /* "New": a tag with a fuse that burns down over 30 days; --fresh goes from 1 (today) to 0 (day 30) */
+  .latest__new {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: var(--space-1);
+    vertical-align: top;
+  }
+  .latest__kind .latest__new {
+    display: flex;
+    width: fit-content;
+  }
+  /* after the rule above, so a hidden tag (older than 30 days, or no JS) stays hidden */
+  .latest__kind .latest__new[hidden] {
+    display: none;
+  }
+  .latest__new-label {
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    box-shadow: 0 0 calc(10px * var(--fresh, 1)) color-mix(in srgb, var(--color-accent) calc(70% * var(--fresh, 1)), transparent);
+    color: var(--color-accent-contrast);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    opacity: calc(0.55 + 0.45 * var(--fresh, 1));
+  }
+  .latest__fuse {
+    position: relative;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-border);
+    overflow: hidden;
+  }
+  .latest__fuse::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% * var(--fresh, 1));
+    background: var(--color-accent);
+  }
+  /* the burning end of the fuse */
+  .latest__fuse::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: calc(100% * var(--fresh, 1) - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-focus);
+    animation: latest-spark 1.2s ease-in-out infinite;
+  }
+  @keyframes latest-spark {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.6);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .latest__fuse::after {
+      animation: none;
+    }
   }
   .latest__title {
     display: block; /* first-line baseline, so date and kind align with the title's first line */

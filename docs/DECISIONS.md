@@ -1082,3 +1082,37 @@ The user's list before merging PR #4, with the answers to the follow-up question
   coordinates contained them by chance; mapSamples 4000 at 96 × 48 (5000–6000 skip every 8th–9th dot in a row).
 - Places: src/lib/cv.ts (city-centre coordinates); each institution named in the caption must occur in an `org` of
   data/cv.yaml, or the build fails.
+
+## D-74 Second round of pre-merge changes — user requests (2026-11-26)
+- License (user: "Code MIT + content CC BY-NC 4.0"): code stays MIT (LICENSE); content is CC BY-NC 4.0, set out in
+  LICENSE-CONTENT.md (which folders it covers; third-party material keeps its own license) with a link to the official
+  legal code. Footer: "Content CC BY-NC 4.0 · Code MIT", both linked. README has a License section.
+- /about/: no portrait, greeting or link list; full width. The H1 is "About" (the headline "I make biological dynamics
+  computationally tractable" removed); "What I read" first, then the text, with more space after the chart caption.
+  The text starts at "A model is most useful…"; the paragraph after it ("My longer-term direction…") and the two before
+  it are removed; "Beyond research, I supported open scientific exchange in India through BioBaes…" (user: in the
+  past, in India); "Collaboration" becomes "Open to opportunities" (PhD positions, research contracts with universities
+  and research institutes), keeping the user's interests and closing sentence. The BioBaes and opportunities sentences
+  are new wording for the user to review. Note: data/cv.yaml still dates BioBaes "2020–present"; not changed.
+- Research-areas chart: the "Table view" button moved below the plot, on the left, just before the caption.
+- Home "Latest": upcoming conferences (data/conferences.yaml, section "upcoming") are included automatically as
+  "Event", dated by their start date and linking to /conferences/#<id>. A "New" tag shows for 30 days after an item was
+  added: posts by their date, data entries by the first git commit that added their id (no hand-kept date). The tag
+  has a fuse that burns down over the month, its glow fading with it; computed in the browser (calendar days in the
+  visitor's time zone), so it is right on any day; hidden without JavaScript.
+- /publications/: on wide screens the DOI link sits on the line below the kind, both on the right.
+- /portfolio/: the CV download is a link with a download icon at the end of the profile line; the "Updated …" line is
+  gone; the URL stays (/files/Abhinav_Mishra_CV_03_04_2026.pdf) and the browser saves the file as
+  Abhinav_Mishra_CV_<DD_MM_YYYY of SITE.cvUpdated>.pdf.
+
+## D-75 Colour themes to test — user request (2026-11-26)
+- User: "Explore some color themes … open source so I can test a few"; chose Catppuccin, Nord, Rosé Pine and Solarized.
+- src/styles/palettes.css: for each, a light and a dark variant of the core tokens (bg, surface, text, muted, border,
+  accent, accent-contrast, focus), with hex values copied from each project's official source (Catppuccin palette.json;
+  Nord src/nord.css; Rosé Pine source/index.ts; Solarized README; all MIT). Within each palette, colours meeting WCAG AA
+  (4.5:1) on its backgrounds were preferred; where none exists the official colour is kept and the picker says "below
+  AA" (Nord light accent 3.3; Rosé Pine Dawn muted 4.0; Solarized accents 3.0/3.5 and muted 4.4/4.1). Chart, status and
+  kind colours keep the site's values.
+- A "Colours" picker in the footer sets <html data-palette> and remembers the choice (localStorage, applied before
+  first paint). Temporary: once the user picks a theme, its values replace the defaults in tokens.css and the picker
+  and palettes.css go.

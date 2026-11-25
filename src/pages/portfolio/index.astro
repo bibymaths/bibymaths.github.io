@@ -16,7 +16,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CvTimeline from '../../components/cv/CvTimeline.astro';
 import DottedMap from '../../components/cv/DottedMap.svelte';
 import { placesFromCv } from '../../lib/cv';
-import { formatDate } from '../../lib/format';
+import Icon from '../../components/ui/Icon.astro';
 import { SITE } from '../../lib/site';
 import photo from '../../assets/photo.png';
 
@@ -26,6 +26,10 @@ const body = entry.body ?? '';
 const intro = body.match(/<div class="cv-callout">.*?<p>(.*?)<\/p>/)?.[1];
 if (!intro) throw new Error('src/content/pages/sections/portfolio.md: the cv-callout intro sentence is missing.');
 const places = placesFromCv((await getCollection('cv')).map((e) => e.data.org ?? '').filter(Boolean));
+/** the CV keeps its URL (SITE.cvPath); the saved file is named by the update date, like the original CV file
+ * name (Abhinav_Mishra_CV_DD_MM_YYYY.pdf; user, 2026-11-26) */
+const [cvY, cvM, cvD] = SITE.cvUpdated.split('-');
+const cvFile = `Abhinav_Mishra_CV_${cvD}_${cvM}_${cvY}.pdf`;
 /** Europe to South Asia: all three places with room for their labels */
 const MAP_REGION = { lat: { min: 5, max: 62 }, lng: { min: -12, max: 100 } };
 
@@ -59,11 +63,13 @@ const profileLinks = [
               </li>
             ))
           }
+          <li>
+            <a class="cv__download" href={SITE.cvPath} download={cvFile} aria-label={`Download CV (PDF, ${cvFile})`}>
+              <Icon name="download" size={14} />
+              CV
+            </a>
+          </li>
         </ul>
-      </div>
-      <div class="cv__pdf">
-        <a class="cv__download" href={SITE.cvPath}>Download CV (PDF)</a>
-        <p class="cv__updated">Updated <time datetime={SITE.cvUpdated}>{formatDate(SITE.cvUpdated)}</time></p>
       </div>
     </header>
 
@@ -111,11 +117,8 @@ const profileLinks = [
   }
   @media (min-width: 60rem) {
     .cv__header {
-      grid-template-columns: 200px minmax(0, 1fr) auto;
+      grid-template-columns: 200px minmax(0, 1fr);
       gap: var(--space-6);
-    }
-    .cv__pdf {
-      text-align: right;
     }
     /* the portrait runs from the top of the intro down to the line of profile links */
     .cv__portrait {
@@ -155,26 +158,8 @@ const profileLinks = [
     font-family: var(--font-serif);
     font-size: var(--step-1);
   }
-  .cv__download {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-5);
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    color: var(--color-accent-contrast);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .cv__download:hover {
-    text-decoration: underline;
-  }
-  .cv__updated {
-    margin: var(--space-2) 0 0;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
+  .cv__profiles .cv__download {
+    gap: 0.3em;
   }
 
   .cv__section h2 {

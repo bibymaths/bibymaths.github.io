@@ -1,15 +1,24 @@
 /**
  * "Latest" feed for the home page (P3.H; PAGE-DESIGNS "Home", kept within D-24).
- * Up to `limit` items, newest first, merged from published blog posts (full date) and outputs
- * (year only — a month is never invented). Within a year, dated posts come before year-only outputs;
- * outputs keep their order in data/outputs.yaml. Every field comes from the collections.
+ * Up to `limit` items, newest first, merged from published blog posts (full date), upcoming conferences from
+ * data/conferences.yaml (section "upcoming"; start date; user, 2026-11-26, D-74) and outputs (year only — a month is
+ * never invented). Within a year, dated items come before year-only outputs; outputs keep their order in
+ * data/outputs.yaml. Every field comes from the collections.
+ *
+ * `added`: when the item was added, for the "New" marker (LatestFeed shows it for 30 days, computed in the browser).
+ * Posts: their date. Data entries: the first commit that added `id: <id>` to their YAML file (git history; the deploy
+ * checks out the full history). Without git history `added` is left out and no marker is shown.
  */
+import { execFileSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
 import { OUTPUT_KIND_OF } from './taxonomy';
 import { plainSummary } from './format';
+import { REPO_ROOT } from './paths';
 
 export interface LatestItem {
   kind: string;
+  /** YYYY-MM-DD the item was added, if known */
+  added?: string;
   /** shown in the date column: YYYY-MM-DD for posts, YYYY for outputs */
   dateLabel: string;
   datetime: string;
@@ -18,12 +27,29 @@ export interface LatestItem {
   href: string;
 }
 
+/** Date (YYYY-MM-DD) of the first commit that added `id: <id>` to data/<file>, or undefined. */
+function firstAdded(file: string, id: string): string | undefined {
+  try {
+    const out = execFileSync('git', ['log', '--reverse', '--format=%cs', '-S', `id: ${id}`, '--', `data/${file}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return out.split('\n').find(Boolean);
+  } catch {
+    return undefined;
+  }
+}
+
+const isoOf = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
+
 export async function getLatest(limit = 5): Promise<LatestItem[]> {
-  const [posts, outputs, publications, projects] = await Promise.all([
+  const [posts, outputs, publications, projects, conferences] = await Promise.all([
     getCollection('blog', (p) => !p.data.draft),
     getCollection('outputs'),
     getCollection('publications', (p) => !p.data.draft),
     getCollection('projects'),
+    getCollection('conferences', (c) => c.data.section === 'upcoming'),
   ]);
 
   const postItems = posts.map((p) => {
@@ -35,6 +61,7 @@ export async function getLatest(limit = 5): Promise<LatestItem[]> {
       seq: 0,
       item: {
         kind: 'Post',
+        added: iso,
         dateLabel: iso,
         datetime: iso,
         title: p.data.title,
@@ -61,6 +88,7 @@ export async function getLatest(limit = 5): Promise<LatestItem[]> {
       seq,
       item: {
         kind,
+        added: firstAdded('outputs.yaml', o.id),
         dateLabel: String(o.data.year),
         datetime: String(o.data.year),
         title: o.data.title,
@@ -70,7 +98,27 @@ export async function getLatest(limit = 5): Promise<LatestItem[]> {
     };
   });
 
-  return [...postItems, ...outputItems]
+  // upcoming events: the conference card is their page
+  const eventItems = conferences.map((c) => {
+    const iso = isoOf(c.data.start_date);
+    return {
+      year: Number(iso.slice(0, 4)),
+      dated: true,
+      time: Date.parse(iso),
+      seq: 0,
+      item: {
+        kind: 'Event',
+        added: firstAdded('conferences.yaml', c.id),
+        dateLabel: iso,
+        datetime: iso,
+        title: c.data.name,
+        description: `${c.data.status} · ${c.data.city}, ${c.data.country}`,
+        href: `/conferences/#${c.id}`,
+      },
+    };
+  });
+
+  return [...eventItems, ...postItems, ...outputItems]
     .sort(
       (a, b) =>
         b.year - a.year || Number(b.dated) - Number(a.dated) || b.time - a.time || a.seq - b.seq,

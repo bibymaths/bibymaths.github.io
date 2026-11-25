@@ -10,7 +10,7 @@
  * - a links row (D-U26/D-U27, D-28): "Details" to the output's own page (internal, shown in both the
  *   Text and BibTeX views), then the resource links Hugo's list cards had (PDF, Code, Data,
  *   Documentation, PyPI when present; DOI stays in the meta column), with the detail page's privacy guard;
- * - on the right: kind · doi:… (link to doi.org).
+ * - on the right: the kind, and below it doi:… (link to doi.org).
  *
  * Progressive enhancement: without JavaScript the citation and the BibTeX disclosure are both on the
  * page. With JS (`html.js`, set before first paint) a "Text" / "BibTeX" toggle group (aria-pressed,
@@ -89,12 +89,7 @@ const entries = outputs.map((o, i) => {
           </div>
           <p class="ref__meta">
             <span class="ref__kind">{e.kind}</span>
-            {e.doi && (
-              <>
-                <span class="ref__sep"> · </span>
-                <a href={`https://doi.org/${e.doi}`}>doi:{e.doi}</a>
-              </>
-            )}
+            {e.doi && <a href={`https://doi.org/${e.doi}`}>doi:{e.doi}</a>}
           </p>
         </li>
       ))
@@ -149,14 +144,11 @@ const entries = outputs.map((o, i) => {
       grid-template-areas: 'num body meta';
       gap: var(--space-2) var(--space-5);
     }
+    /* from 48rem: kind, and the DOI link on the line below it, both on the right (user, 2026-11-26) */
     .ref .ref__meta {
-      flex-direction: row;
-      align-items: baseline;
-      justify-content: flex-end;
+      align-items: flex-end;
+      text-align: right;
       white-space: nowrap;
-    }
-    .ref__meta .ref__sep {
-      display: inline;
     }
   }
 
@@ -290,7 +282,7 @@ const entries = outputs.map((o, i) => {
     color: var(--color-accent-contrast);
   }
 
-  /* phones: kind above the DOI, no separator; from 48rem: "kind · doi:…" on one line */
+  /* the kind above the DOI link, no separator; on the right from 48rem */
   .ref__meta {
     grid-area: meta;
     display: flex;
@@ -302,10 +294,6 @@ const entries = outputs.map((o, i) => {
     font-size: var(--step--1);
     line-height: 1.5;
     overflow-wrap: anywhere;
-  }
-  .ref__sep {
-    display: none;
-    white-space: pre;
   }
   .ref__kind {
     color: var(--ref-kind);

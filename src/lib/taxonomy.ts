@@ -116,6 +116,7 @@ export const KIND_TOKEN: Record<string, string> = {
   Model: '--kind-model',
   Software: '--kind-software',
   Post: '--color-muted',
+  Event: '--area-9', // upcoming conferences in the home feed (D-74); AA on light and dark surfaces
 };
 
 

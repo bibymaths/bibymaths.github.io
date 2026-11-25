@@ -120,18 +120,12 @@
 </script>
 
 {#if mounted}
-  <div class="ra-toolbar">
-    <button type="button" class="ra-tablebtn" aria-haspopup="dialog" bind:this={tableButton} onclick={() => openTable()}>
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 2.5h13v11h-13zM1.5 6h13M1.5 9.5h13M6 6v7.5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
-      Table view
-    </button>
-  </div>
   <ZoteroTableDialog bind:this={table} items={snapshot.items} areas={areas.map((a) => a.name)} />
 {/if}
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="ra-frame" role="figure" aria-label="Research areas of my Zotero library, per quarter" aria-describedby="research-areas-desc">
   <p id="research-areas-desc" class="visually-hidden">
-    Bubbles are buttons: press Enter to list a bubble's items. All items are in the table view (button above the chart).
+    Bubbles are buttons: press Enter to list a bubble's items. All items are in the table view (button below the chart).
   </p>
   <div class="ra-canvas" bind:this={canvas} bind:clientWidth={cw} {onclick} {onkeydown}>
     {#if mounted}
@@ -181,12 +175,21 @@
     {/if}
   </div>
 </div>
+{#if mounted}
+  <!-- below the plot, on the left, just before the caption (user, 2026-11-26) -->
+  <div class="ra-toolbar">
+    <button type="button" class="ra-tablebtn" aria-haspopup="dialog" bind:this={tableButton} onclick={() => openTable()}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 2.5h13v11h-13zM1.5 6h13M1.5 9.5h13M6 6v7.5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
+      Table view
+    </button>
+  </div>
+{/if}
 
 <style>
   .ra-toolbar {
     display: flex;
-    justify-content: flex-end;
-    margin-block-end: var(--space-2);
+    justify-content: flex-start;
+    margin-block-start: var(--space-3);
   }
   .ra-tablebtn {
     display: inline-flex;
