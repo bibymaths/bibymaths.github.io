@@ -2,13 +2,13 @@
 
 Current phase: 0 — Groundwork
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
-Hugo version used for the baseline: (fill in at P0.2)
+Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
 Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at the bottom.
 
 ## Phase 0 — Groundwork
 - [x] P0.1 Branch and baseline record
-- [ ] P0.2 Hugo baseline build and URL inventory
+- [x] P0.2 Hugo baseline build and URL inventory
 - [ ] P0.3 Scaffold Astro in site/
 - [ ] P0.4 Install the kit's site template
 - [ ] P0.5 CI on the branch (USER pushes)
@@ -67,6 +67,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [ ] D-U4 Hugo tag/category pages: rebuild them, or redirect to /blog/
 - [ ] D-U5 Optional extras (Phase 5): which, if any
 - [ ] D-U6 Private projects on the map: hidden (default), or label-only unlinked circles
+- [ ] D-U7 Add the 11 CI-only live URLs to `migration/urls/hugo.txt` so parity protects them? They are produced by CI steps outside the Hugo build, so the inventory lacks them: `/metrics/software.json` (read by `layouts/partials/metrics-note.html` and by `scripts/update_metrics.py --deployed-snapshot`) and 10 social cards `/images/social/{site,blog,conferences,posters,talks,phoskintime,tirzepatide-pbpk,mishra-koenig-2025-tirzepatide,mishra-2025-masters-thesis,mishra-2019-prostate}.png` (og:image targets). `/pagefind/*` is excluded by the tool on purpose.
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -76,3 +77,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `git check-ignore -v` on migration/baseline, site/{node_modules,dist,.astro,public/files,public/images,public/presentations} → all matched by .gitignore:31–37;
   user-approved extra: /signal/public/ and /signal/resources/ ignored (.gitignore:39–40, D-13).
   Left untouched: untracked layouts/partials/home/custom.html (Hugo path, not part of this task).
+2026-11-25 · P0.2 · migration/urls/hugo.txt (new), docs/migration/PROGRESS.md ·
+  `git submodule update --init --recursive` → themes/PaperMod 5a46517 (v8.0-32-g5a46517), already present;
+  baseline built with HUGO_ENVIRONMENT=production TZ=America/Los_Angeles and the PLAN commands (main + `--source signal`) → main 63 pages/64 static/18 aliases, signal 18 pages/7 static/2 aliases, no errors;
+  local `hugo version` → v0.149.0+extended; CI pins 0.146.0. Built again with official v0.146.0 extended (sha256 checked against release checksums, scratchpad only) → URL inventory differs in 4 content-hashed bundles (/assets/css/stylesheet.<hash>.css, /signal/css/main.bundle.min.<hash>.css, /signal/js/main.bundle.min.<hash>.js, /signal/js/shortcodes/gallery.min.<hash>.js). Baseline and hugo.txt were rebuilt with 0.146.0 to match the deployed site; `diff -rq` against a fresh 0.146.0 build → identical;
+  `python3 migration/tools/url_parity.py inventory migration/baseline migration/urls/hugo.txt` → 204 URLs: page 65, feed/sitemap 32 (30 index.xml feeds + /sitemap.xml + /signal/sitemap.xml), file 105, html-file 2 (/404.html, /signal/404.html); 50 of the 204 are under /signal/;
+  `LC_ALL=C sort -c migration/urls/hugo.txt` → sorted.
+  Notes: no root /robots.txt in the Hugo build (only /signal/robots.txt). CI-only URLs are not in the inventory, see D-U7.
