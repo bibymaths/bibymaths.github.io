@@ -1,0 +1,3 @@
+# Python dependencies of the site's build scripts (stdlib otherwise).
+# Fedora: sudo dnf install python3-pyyaml librsvg2-tools   (rsvg-convert renders social cards)
+PyYAML>=6

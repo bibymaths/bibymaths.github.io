@@ -10,14 +10,14 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P0.1 Branch and baseline record
 - [x] P0.2 Hugo baseline build and URL inventory
 - [x] P0.3 Scaffold Astro in site/
-- [ ] P0.4 Install the kit's site template
+- [x] P0.4 Install the kit's site template
 - [ ] P0.5 CI on the branch (USER pushes)
 
 ## Phase 1 — Content model and raw import
 - [ ] P1.1 Data collections from data/*.yaml
 - [ ] P1.2 Validation parity with the Ruby checks
 - [ ] P1.3 Raw content import
-- [ ] P1.4 Cross-collection integrity
+- [ ] P1.4 Cross-collection integrity (also restore `assertIntegrity()` in BaseLayout, deferred at P0.4, D-14)
 
 ## Phase 2 — Design system and site shell
 - [ ] P2.1 Tokens, base layout, navigation
@@ -92,3 +92,9 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm install yaml @observablehq/plot svelteplot @astrojs/rss` and `npm install -D pagefind @astrojs/check typescript` → 0 vulnerabilities;
   `npm run build` (inside site/) → exit 0, 1 page built; one warning: sitemap skipped because `site` is not set (fixed by the kit's astro.config.mjs in P0.4);
   `npx astro check` → 0 errors, 0 warnings, 0 hints.
+2026-11-25 · P0.4 · site/: template copied from migration/site-template/ (astro.config.mjs overwritten; scripts/, src/components, src/content.config.ts, src/layouts, src/lib, src/pages/[...path].astro, src/redirects.json, src/styles added), package.json scripts merged from package.scripts.json (dependencies unchanged), src/pages/index.astro = placeholder with BaseLayout + site title; BaseLayout integrity call deferred (D-14); docs/migration/DECISIONS.md (D-14) ·
+  `python3 -c "import yaml"` → PyYAML 6.0.3 already installed, no pip install needed; `rsvg-convert --version` → 2.63.2 (PNG cards rendered locally);
+  first `npm run build` → exit 1: integrity check failed, the research detail pages for phoskintime and tirzepatide-pbpk don't exist yet (they arrive in P1.3) → fixed by D-14;
+  `npm run build` (inside site/) → exit 0: prebuild `sync_static: 0 copied, 64 up to date` (64 copied on the first run), `social_cards: 10 SVG cards`, `10 PNGs rendered`; `astro check` → 0 errors, 0 warnings, 3 hints; astro build → Complete, sitemap-index.xml written; postbuild Pagefind v1.6.0 → indexed 1 page; `Privacy scan: 17 files, no leakage patterns found (3 protected repositories)`.
+  Remaining build warnings (11) are expected: glob-loader base dirs src/content/{pages,research,publications,blog} don't exist until P1.3; `No items found in ../data/conferences.yaml` (the file has `conferences: []`).
+  The 3 `astro check` hints come from the template: ts(6385) Zod `.url()` deprecated (content.config.ts:25, lib/network.ts:21, lib/software.ts:20); left for P1.1.

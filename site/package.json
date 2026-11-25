@@ -7,9 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "predev": "python3 scripts/sync_static.py",
+    "prebuild": "python3 scripts/sync_static.py && python3 scripts/social_cards.py --png --allow-missing-png",
+    "postbuild": "pagefind --site dist && python3 scripts/check_public_build.py --site-dir dist",
+    "check": "astro check",
+    "parity": "python3 ../migration/tools/url_parity.py compare ../migration/urls/hugo.txt dist --redirects src/redirects.json",
+    "snapshot": "python3 scripts/fetch_github_snapshot.py",
+    "cards": "python3 scripts/social_cards.py --png"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

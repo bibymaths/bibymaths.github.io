@@ -1,0 +1,84 @@
+/**
+ * Controlled vocabularies. These values come from data/projects.yaml and the old
+ * Ruby validators (as of 2026-11). Change them only together with the data, and
+ * record the change in docs/migration/DECISIONS.md.
+ */
+
+export const RESEARCH_TAGS = [
+  'ODE/PDE',
+  'Bayesian',
+  'Optimization',
+  'Proteomics',
+  'Networks',
+  'HPC',
+  'Workflow',
+] as const;
+export type ResearchTag = (typeof RESEARCH_TAGS)[number];
+
+/** Catalogue themes, in display order. Also the rows of the software map. */
+export const THEMES = [
+  'Dynamic Signalling & Regulatory Systems',
+  'Mechanistic Cancer & Drug-Response Modelling',
+  'Proteomics & Multi-Omics Inference',
+  'Scientific Computing & Research Infrastructure',
+  'Earlier Work',
+] as const;
+export type Theme = (typeof THEMES)[number];
+
+/** Short row labels for the software map (monospace, uppercase in CSS). */
+export const THEME_SHORT: Record<Theme, string> = {
+  'Dynamic Signalling & Regulatory Systems': 'Signalling',
+  'Mechanistic Cancer & Drug-Response Modelling': 'Cancer & drug response',
+  'Proteomics & Multi-Omics Inference': 'Proteomics & multi-omics',
+  'Scientific Computing & Research Infrastructure': 'Scientific computing',
+  'Earlier Work': 'Earlier work',
+};
+
+export const PROJECT_STATUSES = [
+  'Flagship Research',
+  'Active Research',
+  'Research Model',
+  'Research Prototype',
+  'Research Software',
+  'Released',
+  'Archived / Earlier Work',
+  'Educational / Earlier Work',
+  'Thesis / Earlier Work',
+] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
+/** Four colour groups for the map legend. */
+export const STATUS_GROUPS = ['Flagship & active', 'Released software', 'Prototype & model', 'Earlier work'] as const;
+export type StatusGroup = (typeof STATUS_GROUPS)[number];
+
+export const STATUS_GROUP_OF: Record<ProjectStatus, StatusGroup> = {
+  'Flagship Research': 'Flagship & active',
+  'Active Research': 'Flagship & active',
+  Released: 'Released software',
+  'Research Software': 'Released software',
+  'Research Model': 'Prototype & model',
+  'Research Prototype': 'Prototype & model',
+  'Archived / Earlier Work': 'Earlier work',
+  'Educational / Earlier Work': 'Earlier work',
+  'Thesis / Earlier Work': 'Earlier work',
+};
+
+export const CONFERENCE_SECTIONS = ['upcoming', 'submitted', 'attended'] as const;
+export const CONFERENCE_STATUSES = [
+  'Planning to attend',
+  'Registered',
+  'Abstract submitted',
+  'Accepted',
+  'Presenting',
+  'Attended',
+] as const;
+/** Fields that must never be published for a conference (from check_site_data.rb). */
+export const PRIVATE_TRAVEL_FIELDS = [
+  'booking_reference',
+  'ticket_number',
+  'hotel',
+  'flight',
+  'itinerary',
+  'portal_credentials',
+  'invitation_link',
+] as const;

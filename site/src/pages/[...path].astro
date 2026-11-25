@@ -1,0 +1,29 @@
+---
+/**
+ * Generic route for the `pages` collection (about, impressum, biobaes, gallery, posters,
+ * presentations, earlier work …). Each entry declares its exact URL in `path:`.
+ * Section intros (`pages/sections/*`) are rendered by their own routes in src/pages/<section>/,
+ * so they are skipped here. Replace a page's generic rendering with a dedicated route when it
+ * needs data components (Phase 3).
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => !p.id.startsWith('sections/') && !p.data.draft);
+  return pages.map((entry) => ({
+    params: { path: entry.data.path.replace(/^\/+|\/+$/g, '') || undefined },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image={entry.data.image}>
+  <article class="prose">
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

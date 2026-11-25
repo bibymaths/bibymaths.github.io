@@ -92,3 +92,11 @@ builds and checks.
 At P0.1 the user approved two lines beyond the plan's `.gitignore` block: `/signal/public/` and
 `/signal/resources/`. They are Hugo build output of the `signal/` sub-site, which the root-anchored
 `/public/` and `/resources/` patterns do not match.
+
+## D-14 Integrity check deferred from BaseLayout until P1.4 — accepted (2026-11-25)
+With the kit installed (P0.4), `BaseLayout` called `assertIntegrity()`, and the build failed
+because `data/projects.yaml` links to `/research/phoskintime/` and `/research/tirzepatide-pbpk/`,
+whose write-ups are imported only in P1.3. The rule was not weakened. Instead the import and the
+call are removed from `site/src/layouts/BaseLayout.astro`, with a comment that shows the two lines
+to restore. P1.4 restores them and the build must pass with the check active.
+
