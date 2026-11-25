@@ -9,6 +9,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEDICATED_PAGE_PATHS, pageHead } from '../lib/pages';
+import { termTitle } from '../lib/feeds';
 
 export async function getStaticPaths() {
   const pages = await getCollection(
@@ -24,6 +25,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const head = await pageHead(entry);
+// tags in Title Case below the text, as Hugo showed them (e.g. /biobaes/); the tag pages redirect to /blog/ (D-U4)
+const tags = entry.data.tags ?? [];
 ---
 
 <BaseLayout
@@ -36,5 +39,41 @@ const head = await pageHead(entry);
   <article class="prose">
     <h1>{head.title}</h1>
     <Content />
+    {
+      tags.length > 0 && (
+        <footer class="page-tags">
+          <h2 class="visually-hidden">Tags</h2>
+          <ul>
+            {tags.map((t) => (
+              <li>{termTitle(t)}</li>
+            ))}
+          </ul>
+        </footer>
+      )
+    }
   </article>
 </BaseLayout>
+
+<style>
+  .page-tags {
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .page-tags ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-tags li {
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+</style>

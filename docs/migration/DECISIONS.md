@@ -545,3 +545,15 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - Right column: eyebrow "About", H1, serif body (first paragraph 22 px, the rest 20 px; 20/18 px on phones);
   "Reproducibility is part of the method" stays an <h2>, styled as an accent pull quote (34 px, accent rule).
 - No research connections (D-35). Fonts and tokens as D-24. User: "commit" after review.
+
+## D-37 P3.7c /gallery/ and /biobaes/ (kept as ported); summaries by whole paragraphs — accepted (2026-11-25)
+- /gallery/: own route, a port of layouts/_default/gallery.html: title, intro (verbatim), every file of
+  static/images/gallery/ (after cutover public/images/gallery/) in byte-wise file-name order like Hugo's
+  readDir, same URLs, same alt text, lazy-loaded; grid as Hugo's CSS (min 230 px tiles, cover, 1.015 hover
+  zoom, off with reduced motion). The originals stay as they are (≈ 96 MB; part of D-U2 "keep in git").
+- /biobaes/ and every generic page with tags: tags in Title Case below the text, as Hugo showed them (text,
+  not links; tag pages redirect, D-U4); `article:tag` in Title Case, keywords as written.
+- `hugoSummary()` now keeps whole paragraphs (every block up to the one in which the 70-word limit falls)
+  and strips blockquote markers, as Hugo ≥ 0.134 does. Before, it cut at the next sentence end, which made
+  /biobaes/'s description differ. Re-checked: `head_parity.py` on all 20 built HTML pages → 0 MISSING/DIFF
+  (before the change: 0 except /biobaes/); /research/ list text parity unchanged (0.989).

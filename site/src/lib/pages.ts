@@ -7,9 +7,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ArticleMeta, Crumb } from './seo';
 import { plainSummary } from './format';
+import { termTitle } from './feeds';
 
 /** `pages` entries rendered by their own route in src/pages/, not by src/pages/[...path].astro. */
-export const DEDICATED_PAGE_PATHS = new Set(['/presentations/', '/posters/', '/about/']);
+export const DEDICATED_PAGE_PATHS = new Set(['/presentations/', '/posters/', '/about/', '/gallery/']);
 
 export interface PageHead {
   title: string;
@@ -36,8 +37,8 @@ export async function pageHead(entry: CollectionEntry<'pages'>): Promise<PageHea
       section: sectionPath ? segments[0] : undefined,
       published: entry.data.date,
       modified: entry.data.updated,
-      tags: entry.data.tags,
-      keywords: entry.data.tags,
+      tags: entry.data.tags?.map(termTitle), // article:tag in Title Case, as Hugo printed it
+      keywords: entry.data.tags, // meta keywords as written
     },
   };
 }

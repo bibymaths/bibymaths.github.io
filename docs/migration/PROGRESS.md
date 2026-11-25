@@ -41,7 +41,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.6b Blog post "Article" layout (D-34, approved by the user)
 - [x] P3.7a About "Editorial" (D-36, approved by the user)
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
-- [ ] P3.7c Gallery, BioBaes (kept as ported)
+- [x] P3.7c Gallery, BioBaes (kept as ported)
 - [ ] P3.8 Search (Pagefind)
 - [ ] P3.9 Social cards
 - [x] P3.10 Research network (svelteplot component, kept but not rendered, D-35)
@@ -415,3 +415,10 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `head_parity.py /about/` → 0 MISSING/DIFF (og:locale intentional, RSS link added — unchanged);
   headless Chrome (about-check.mjs) → ALL PASS (14): JS/no-JS × 360/768/1280 × light/dark: one H1 = the headline, portrait loaded with 20 px radius (340 px wide from 60rem, 192 px below), pull-quote H2 34 px in the accent colour, body 22/20 px (20/18 px on phones), 4 links ≥ 44 px, side column sticky from 60rem, no overflow; scrolled: portrait column stays at 32 px; keyboard reaches Email, LinkedIn, GitHub, CV with a focus ring.
 2026-11-25 · P3.7a committed · user: "commit." (approval after review; the portrait tile was added before the approval) · docs/migration/DECISIONS.md (D-36).
+2026-11-25 · P3.7c (P3.7b skipped: waits for the user's CV details, D-28) · site/src/pages/gallery/index.astro, site/src/lib/photos.ts (new), site/src/pages/[...path].astro (Title Case tags below the text), site/src/lib/pages.ts (/gallery/ dedicated; article:tag Title Case), site/src/lib/format.ts (hugoSummary: whole paragraphs, blockquote markers), docs/migration/DECISIONS.md (D-37) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan: 103 files, no leakage patterns found;
+  gallery images (python over baseline vs dist): 38 vs 38, same URLs in the same order;
+  `text_parity.py` /gallery/ → 1.000; /biobaes/ → 0.969 (only Hugo's breadcrumb and date/author line differ; new: hidden "Tags" heading; the tag list now matches);
+  `head_parity.py` on all 20 built HTML pages (/, /about/, /projects/, /projects/earlier-work/, /research/ + 2, /software/, /publications/ + 3, /conferences/, /blog/ + 2 posts, /presentations/, /posters/, /gallery/, /biobaes/) → 0 MISSING/DIFF; /biobaes/ had description and article:tag DIFF before this task (generic route), now same;
+  `npm run parity` → present 114 · redirected 32 · dropped 1 · missing 57 (unchanged);
+  headless Chrome (gal-check.mjs) → ALL PASS (24): /gallery/ 38/38 photos decoded with the Hugo alt text, 1/2/4 columns at 360/768/1280, no overflow; /biobaes/ tags "Initiative, Bioinformatics, Community"; JS and no-JS, light and dark.

@@ -65,6 +65,7 @@ export function hugoSummary(body: string, words = 70): Summary {
     .replace(/<[^>]+>/g, ' ') // HTML/JSX tags
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1') // images → alt
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → text
+    .replace(/^\s*>\s?/gm, '') // blockquote markers
     .replace(/[*_`]/g, ''); // emphasis and code markers
   // Blocks are separated by blank lines; a heading runs into the next block, as in Hugo's output.
   const blocks = plain
@@ -73,13 +74,16 @@ export function hugoSummary(body: string, words = 70): Summary {
     .filter((b) => b.text);
   const full = blocks.map((b) => b.text + (b.heading ? ' ' : '\n')).join('').trim();
 
-  // word boundaries in the full text; cut after `words` words, at the next sentence end
-  const tokens = [...full.matchAll(/\S+/g)];
-  if (tokens.length <= words) return { text: full, truncated: false };
-  const from = tokens[words].index; // start of word words+1
-  const end = full.slice(from).search(/[.!?](\s|$)/);
-  if (end === -1) return { text: full, truncated: false };
-  const text = full.slice(0, from + end + 1);
+  // Hugo (≥ 0.134) keeps whole paragraphs: every block up to and including the one in which the
+  // word count reaches `words`.
+  let count = 0;
+  const kept: typeof blocks = [];
+  for (const block of blocks) {
+    kept.push(block);
+    count += block.text.split(/\s+/).filter(Boolean).length;
+    if (count >= words) break;
+  }
+  const text = kept.map((b) => b.text + (b.heading ? ' ' : '\n')).join('').trim();
   return { text, truncated: text.length < full.length };
 }
 
