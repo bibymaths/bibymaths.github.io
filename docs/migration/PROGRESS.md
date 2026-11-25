@@ -103,7 +103,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   - /blog/ H1 "Lab notebook";
   - /presentations/ H1 "Gallery";
   - /publications/ entry link "Details" (D-U27);
-  - /presentations/ section heading "Posters" and the report titles "Report: Implementing a search", "Report: Data Science" (from the PDFs' title metadata; P3.5b, D-31).
+  - /presentations/ section heading "Posters" (P3.5b, D-31); the three report names (D-32).
 - [x] D-U25 (decided 2026-11-25, D-28: yes) Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
 - [x] D-U26 (decided 2026-11-25, D-28: yes, add them back) /publications/ list links: PAGE-DESIGNS shows only kind · DOI per entry. Hugo's list cards also had Code (tirzepatide) and Code / Documentation / PyPI (phoskintime-software). Those links remain on the detail page, /software/index/ and /research/phoskintime/. Add them back to the list, or keep the spec?
 - [x] D-U27 (decided 2026-11-25, D-28: add a separate internal link) /publications/ list: the link to an output's page sits on its citation text, so in the BibTeX view the entry has no page link until Text is chosen again. Fine as is, or add a separate link?
@@ -379,3 +379,8 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `npm run parity` → present 81 · redirected 4 · dropped 1 · missing 118 (unchanged; both pages were already present);
   headless Chrome (gallery-check.mjs) → ALL PASS (29): JS and no-JS × 360/768/1280 × light/dark on both pages (3 thumbnails decoded, 14 talks with download links, 3 reports, no link under 44 px, no overflow); 4 anchor URLs land on their element; keyboard reaches 8 card links with a focus ring, frames skipped; screenshots checked (presentations 1280 light, posters 1280 dark);
   found during the task: getCollection() orders data entries by id → `inDataOrder()`; titles and "PDF ↓" ran together in text → separated. Note for later: OutputCatalog's "data order within a year" also relies on getCollection() order (same order today by coincidence).
+2026-11-25 · P3.5b follow-up (D-32): meaningful report names · site/src/lib/gallery.ts (3 titles), docs/migration/DECISIONS.md (D-32) ·
+  user: "Give meaningful names to the reports."; names taken from each report's abstract/introduction (`pdftotext -l 2`);
+  `npm run build` (site/) → exit 0, 0 errors / 0 warnings, privacy scan: 48 files, no leakage patterns found;
+  `text_parity.py` /posters/ → 0.881 (was 0.930: Hugo's heading "Report: Complex Systems in Bioinformatics" replaced as asked; anchor #report-complex-systems-in-bioinformatics present once); /presentations/ → 0.576;
+  headless Chrome (gallery-check.mjs) → ALL PASS (29), no overflow with the longer names at 360/768/1280.

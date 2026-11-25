@@ -2,8 +2,9 @@
  * Data for /presentations/ and /posters/ (P3.5b, PAGE-DESIGNS "Gallery").
  *
  * Reports: the three report PDFs linked on Hugo's /posters/ page (content/posters/index.md), listed once
- * here so both pages show the same list. `title` is the report's own title (PDF title metadata), except
- * the third, whose title is Hugo's heading on /posters/ ("Report: Complex Systems in Bioinformatics").
+ * here so both pages show the same list. Titles name what each report covers (user request, D-32; the
+ * PDFs' own titles are "Report: Implementing a search", "Report: Data Science", "Report: Complex Systems";
+ * Hugo's heading for the third was "Report: Complex Systems in Bioinformatics").
  * `id` keeps Hugo's heading anchor where one existed (#report-complex-systems-in-bioinformatics).
  * `poster` links a report to the poster section it was attached to on Hugo's page.
  *
@@ -23,19 +24,19 @@ export interface Report {
 export const REPORTS: Report[] = [
   {
     id: 'report-implementing-a-search',
-    title: 'Report: Implementing a search',
+    title: 'Searching DNA for patterns: naive search, suffix arrays and the FM-index',
     url: '/files/Advanced_Algorithms_IFA_2023.pdf',
     poster: 'poster-ifa-2023-fm-index',
   },
   {
     id: 'report-data-science',
-    title: 'Report: Data Science',
+    title: 'Classifying coronary artery disease and breast cancer tissue with machine learning',
     url: '/files/Data_Science_IFA_2023.pdf',
     poster: 'poster-ifa-2023-multiomics',
   },
   {
     id: 'report-complex-systems-in-bioinformatics',
-    title: 'Report: Complex Systems in Bioinformatics',
+    title: 'Within-host viral infection dynamics: ODE and stochastic simulation with parameter estimation',
     url: '/files/Complex_Systems_IFA_2023.pdf',
   },
 ];

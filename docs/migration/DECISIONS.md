@@ -463,3 +463,19 @@ The user's words are quoted; the line after each quote is how it is carried out.
 - `src/lib/data-order.ts`: getCollection() returns data entries sorted by id, so lists that must follow the YAML
   order (as Hugo's `range` did) sort with `inDataOrder()`. Without it, "Simulations of Prokaryotic…" came before
   "SARS-CoV-2…".
+
+## D-32 Meaningful report names — user request (2026-11-25)
+- User: "Give meaningful names to the reports." Names come from each report's abstract and introduction
+  (read with `pdftotext`), not from the course titles:
+  - Advanced_Algorithms_IFA_2023.pdf ("Report: Implementing a search"; exact and approximate pattern search
+    with naive search, suffix arrays and the FM index) → "Searching DNA for patterns: naive search, suffix
+    arrays and the FM-index";
+  - Data_Science_IFA_2023.pdf ("Report: Data Science"; project 1 classifies coronary artery disease, project 2
+    classifies breast cancer tissue images (BreaKHis) with neural networks) → "Classifying coronary artery
+    disease and breast cancer tissue with machine learning";
+  - Complex_Systems_IFA_2023.pdf ("Report: Complex Systems"; within-host viral infection model, ODE and SSA
+    simulation, parameter estimation) → "Within-host viral infection dynamics: ODE and stochastic simulation
+    with parameter estimation". This replaces Hugo's heading "Report: Complex Systems in Bioinformatics";
+    its anchor #report-complex-systems-in-bioinformatics is kept.
+- The names appear in the "Reports" lists on /presentations/ and /posters/ (src/lib/gallery.ts). The PDFs
+  and their URLs are unchanged. Supersedes the report-title point of D-31.
