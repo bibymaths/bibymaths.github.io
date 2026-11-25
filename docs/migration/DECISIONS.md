@@ -502,3 +502,17 @@ The user's words are quoted; the line after each quote is how it is carried out.
   printed the year 0001). Section list pages now link their own feed in `<head>`, as Hugo did (`rss` prop).
 - D-U4: 26 tag/category pages (+ page/1/) redirect to /blog/; their feeds are generated.
 - `.prose a { overflow-wrap: anywhere }`: a written-out GitHub URL widened the post to 385 px at 360 px.
+
+## D-34 P3.6b blog "Article" layout — user approved (2026-11-25)
+- PAGE-DESIGNS "Blog" Article structure in the site's existing look (D-U22 via D-28; D-24 fonts and tokens):
+  ≥ 76rem three columns (11rem contents rail · 45rem article · 11rem right rail); below, one column with the
+  contents in a closed `<details>` (open without JS) above the text and the right rail after it.
+- Contents: the post's H2s, only when there are at least two; sticky on wide screens; with JS the section being
+  read gets `aria-current="location"` (accent rule).
+- Article: serif body 21 px (18 px on phones), line height 1.7, sans headings; header = section link, H1, the
+  description as an italic serif lede, "date, N min read".
+- Right rail: tags (Title Case, text; tag pages redirect, D-U4), Share (Copy link with JS only; Email, LinkedIn
+  and X as plain share URLs, no third-party script), "Next post" = the next older post in the /blog/ list
+  (none on the oldest), "All posts" → /blog/.
+- Reading-progress bar: 3 px accent bar fixed at the top, JS only, aria-hidden.
+- User: "commit" after review.

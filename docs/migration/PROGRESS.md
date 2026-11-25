@@ -38,7 +38,7 @@ Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and 
 - [x] P3.5a Conferences "Boarding passes" (built with the CBC 3.0 entry, D-27; the empty state is in the code but not live, since the data now has an entry)
 - [x] P3.5b Talks & posters "Gallery" (thumbnails per D-U25)
 - [x] P3.6 Blog list "Lab notebook", feeds (post pages render with a plain layout until P3.6b)
-- [ ] P3.6b Blog post "Article" layout (D-U22 decided, D-28: existing site look; show before commit)
+- [x] P3.6b Blog post "Article" layout (D-34, approved by the user)
 - [ ] P3.7a About "Editorial"
 - [ ] P3.7b CV "Timeline" (data/cv.yaml) — waits for the user's CV details after the website is approved (D-U23)
 - [ ] P3.7c Gallery, BioBaes (kept as ported)
@@ -394,3 +394,11 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `validation_parity.py` → 31 PASS · 0 FAIL · 0 SKIP;
   headless Chrome (blog-check.mjs) → ALL PASS (45): /blog/ and both posts at JS/no-JS × 360/768/1280 × light/dark (rows, years, filter only with JS, 6 figures loaded with width/height, video, tags, no overflow); filter "#history", "network platform", "research funding" → 1 row, "zzz" → empty message and 0 years, "" → all; status text in the live region; keyboard reaches RSS, the filter and the posts; /tags/history/, /categories/projects/, /posts/ land on /blog/;
   found and fixed: separators marked aria-hidden made "Projects#network-science" and "5 October 20266 min read" for screen readers; a written-out URL overflowed the post at 360 px; site/public/blog/ was not gitignored (9.7 MB of synced media).
+2026-11-25 · P3.6b (built, not committed: shown to the user first, per D-28) · site/src/components/blog/PostPage.astro (Article layout), site/src/components/blog/{ArticleContents,ArticleAside}.astro (new) ·
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings, privacy scan clean;
+  `head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` → 0 MISSING/DIFF;
+  `text_parity.py` → 0.989 / 0.975: post text verbatim; only in new = section link, "date, N min read", the rail (Tags, Share, Email/LinkedIn/X, Next post, All posts) and the share URL;
+  `npm run parity` → unchanged (present 114 · redirected 32 · dropped 1 · missing 57);
+  headless Chrome (article-check.mjs) → ALL PASS (26): both posts at JS/no-JS × 360/768/1280 × light/dark: 3 columns from 76rem (1 below), body column 720 px with 21 px serif (18 px on phones), contents (11 H2s on the funding post; none on the short post) open on wide screens and closed under 76rem with JS, progress bar only with JS and aria-hidden, Copy link only with JS, next post → /posts/indian-struggle/, no overflow; scrolling to #institutions-form-another-network marks it in the rail (aria-current=location), progress 0.50, sticky rail at 32 px; 12 contents stops reachable by keyboard with a focus ring;
+  fixed during the task: title and date of the next-post card ran together in text.
+2026-11-25 · P3.6b committed · user: "commit." (approval after review) · docs/migration/DECISIONS.md (D-34).

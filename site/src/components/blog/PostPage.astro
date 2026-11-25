@@ -1,90 +1,184 @@
 ---
 /**
- * One blog post (P3.6). A plain prose page until P3.6b builds the "Article" layout (D-U22): section
- * link, title, the description as a lede, date and reading time, the body, then the tags in Title Case
- * (as Hugo showed them). The tag pages redirect to /blog/ (D-U4), so tags are text, not links.
+ * One blog post: the "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C; P3.6b, D-U22 decided in
+ * D-28: the structure of the canvas in the site's existing look, D-24 fonts and tokens).
+ *
+ * Wide screens (≥ 76rem): contents rail from the H2s · article column (45rem, serif body) · right rail
+ * (tags, share, next post). Narrower: one column; the contents fold into a closed <details> above the
+ * text and the right rail follows the article.
+ * A reading-progress bar at the top appears only with JS and is decorative (aria-hidden).
+ * Head props: HEAD-PARITY "P3.6" (postHead); the page links its section feed.
  */
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleContents from './ArticleContents.astro';
+import ArticleAside from './ArticleAside.astro';
 import { postHead, postSection, readingMinutes, type Post } from '../../lib/blog';
 import { formatLongDate } from '../../lib/format';
-import { termTitle } from '../../lib/feeds';
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const head = postHead(post);
 const minutes = readingMinutes(post);
 const date = post.data.date.toISOString().slice(0, 10);
 ---
 
 <BaseLayout {...head} rss={`/${postSection(post)}/index.xml`}>
-  <article class="prose post">
-    <p class="eyebrow"><a href="/blog/">{head.breadcrumbs[0].name}</a></p>
-    <h1>{post.data.title}</h1>
-    {post.data.description && <p class="post__lede">{post.data.description}</p>}
-    <p class="post__meta">
-      <time datetime={date}>{formatLongDate(post.data.date)}</time>
-      <span> · </span>
-      <span>{minutes} min read</span>
-    </p>
-    <Content />
-    {
-      post.data.tags.length > 0 && (
-        <footer class="post__tags">
-          <h2 class="visually-hidden">Tags</h2>
-          <ul>
-            {post.data.tags.map((t) => (
-              <li>{termTitle(t)}</li>
-            ))}
-          </ul>
-        </footer>
-      )
-    }
-  </article>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+  <div class="post">
+    <header class="post__head">
+      <p class="post__section"><a href="/blog/">{head.breadcrumbs[0].name}</a></p>
+      <h1>{post.data.title}</h1>
+      {post.data.description && <p class="post__lede">{post.data.description}</p>}
+      <p class="post__meta">
+        <time datetime={date}>{formatLongDate(post.data.date)}</time>
+        <span>, </span>
+        <span>{minutes} min read</span>
+      </p>
+    </header>
+    <div class="post__contents"><ArticleContents headings={headings} /></div>
+    <article class="post__body prose" aria-labelledby="post-title-ref">
+      <span id="post-title-ref" hidden>{post.data.title}</span>
+      <Content />
+    </article>
+    <div class="post__aside"><ArticleAside post={post} /></div>
+  </div>
 </BaseLayout>
 
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const body = document.querySelector<HTMLElement>('.post__body');
+  if (bar && body) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const r = body.getBoundingClientRect();
+      const total = r.height - innerHeight;
+      const done = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.transform = `scaleX(${done})`;
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  }
+</script>
+
 <style>
-  .post .eyebrow {
+  .progress {
+    display: none;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    height: 3px;
+    pointer-events: none;
+  }
+  :global(html.js) .progress {
+    display: block;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  @media (min-width: 76rem) {
+    .post {
+      grid-template-columns: 11rem minmax(0, 45rem) 11rem;
+      grid-template-areas:
+        '. head .'
+        'contents body aside';
+      column-gap: var(--space-6);
+      row-gap: var(--space-6);
+    }
+    .post__head {
+      grid-area: head;
+    }
+    .post__contents {
+      grid-area: contents;
+    }
+    .post__body {
+      grid-area: body;
+    }
+    .post__aside {
+      grid-area: aside;
+    }
+  }
+
+  .post__head {
+    max-width: 45rem;
+  }
+  .post__section {
     margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
   }
-  .post .eyebrow a {
-    color: inherit;
+  .post__section a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-muted);
   }
-  .post h1 {
-    margin-top: var(--space-2);
+  .post__head h1 {
+    margin: var(--space-1) 0 var(--space-4);
+    font-size: var(--step-4);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
   .post__lede {
-    color: var(--color-muted);
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-serif);
     font-size: var(--step-1);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-muted);
   }
   .post__meta {
+    margin: 0;
+    padding-block-end: var(--space-5);
+    border-block-end: var(--border-width) solid var(--color-border);
     color: var(--color-muted);
     font-family: var(--font-mono);
     font-size: var(--step--1);
   }
-  .post__tags {
-    margin-top: var(--space-7);
-    padding-top: var(--space-4);
-    border-top: var(--border-width) solid var(--color-border);
+
+  /* the article column: serif body at 21 px from 48rem, sans headings */
+  .post__body {
+    max-width: 45rem;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.7;
   }
-  .post__tags ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  @media (min-width: 48rem) {
+    .post__body {
+      font-size: 1.3125rem;
+    }
   }
-  .post__tags li {
-    margin: 0;
-    padding: var(--space-1) var(--space-3);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
+  .post__body :global(:is(h2, h3, h4)) {
+    font-family: var(--font-sans);
+    line-height: 1.25;
+    scroll-margin-top: var(--space-5);
+  }
+  .post__body :global(h2) {
+    font-size: var(--step-2);
+  }
+  .post__body :global(figcaption) {
+    font-family: var(--font-sans);
   }
 </style>
