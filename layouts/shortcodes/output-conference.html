@@ -1,3 +1,0 @@
-{{- $id := .Get "id" -}}{{- $entities := where site.Data.conference_outputs.outputs "id" $id -}}{{- with index $entities 0 -}}{{- with .conference -}}{{- $events := where site.Data.conferences.conferences "id" . -}}{{- with index $events 0 -}}
-<aside class="presented-at"><p class="eyebrow">Presented at</p><p><a href="/conferences/#{{ .id }}">{{ .name }}</a> · {{ partial "conference-date.html" . }} · {{ with .city }}{{ . }}, {{ end }}{{ .country }}</p></aside>
-{{- end }}{{- end }}{{- end }}

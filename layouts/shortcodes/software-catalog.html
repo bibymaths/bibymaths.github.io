@@ -1,7 +1,0 @@
-<div class="software-intro-callout"><strong>Resource links are independent.</strong> Each entry points only to resources that are publicly accessible: source, documentation, package or archived output.</div>
-<div class="research-grid software-grid">
-{{ range sort site.Data.projects "order" }}
-  {{ if and (not .archived) (or .repo .docs .pypi) }}{{ partial "project-card.html" . }}{{ end }}
-{{ end }}
-</div>
-{{ partial "metrics-note.html" . }}

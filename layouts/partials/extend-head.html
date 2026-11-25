@@ -1,2 +1,0 @@
-{{ $signalCSS := resources.Get "css/signal.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $signalCSS.RelPermalink }}">

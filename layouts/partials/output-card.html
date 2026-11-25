@@ -1,8 +1,0 @@
-{{- $output := . -}}
-<article class="output-card" id="{{ $output.id }}">
-  <p class="eyebrow">{{ $output.type }}</p>
-  <h3>{{ if $output.canonical }}<a href="{{ $output.canonical }}">{{ $output.title }}</a>{{ else }}{{ $output.title }}{{ end }}</h3>
-  <p class="output-authors">{{ delimit $output.authors ", " }} · {{ $output.year }}</p>
-  {{ with $output.journal }}<p class="output-venue">{{ . }}{{ with $output.volume }}, {{ . }}{{ end }}{{ with $output.issue }}({{ . }}){{ end }}</p>{{ end }}
-  {{ partial "output-actions.html" $output }}
-</article>
