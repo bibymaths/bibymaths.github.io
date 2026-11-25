@@ -6,7 +6,8 @@ Abhinav's research software projects. Each one links to its write-up, docs or re
 
 ## Placement
 
-- `/software/`: full map above the software catalogue, with the static table below it.
+- `/software/index/`: full map at the top of the full package index, with the static table below it.
+  (Moved from `/software/` on 2026-11-25: `/software/` is now the methods transit map, P3.3b, D-23.)
 - Home page: optional compact teaser (P4.6, user decides).
 
 ## Data contract

@@ -141,32 +141,95 @@ Read `CLAUDE.md` for the hard rules. Task IDs (`P<phase>.<n>`) are mirrored as c
 
 ## Phase 3 — Pages and shortcodes
 
-One task per page family. Use the `content-porter` agent, one dispatch per page.
-For each page: same URL, text parity 1.00 (or explained), shortcodes converted, no console errors.
+**Visual spec: `PAGE-DESIGNS.md`** (approved designs, 2026-11-25). **`DECISIONS.md` D-24 overrides it**:
+home, header, footer, Impressum, fonts, colour tokens, the light/dark toggle on every page, and /projects/
+stay as already built. Each page task below names its section there. One page per `/migrate-next`. The
+`content-porter` agent may do the porting work, one dispatch per page.
 
-- **P3.1** `/projects/` research catalogue (grouped by theme, cards, status labels, method tags,
-  `ResearchFilter` enhancement), `/projects/earlier-work/`
-- **P3.2** `/research/<id>/` write-ups (`ProjectResources`, `RelatedWriting`, `ResearchWorkflow`).
-  Head: meets the P3.2 spec in `HEAD-PARITY.md`; `python3 migration/tools/head_parity.py /research/phoskintime/ --strict` passes.
-- **P3.3** `/software/` catalogue (the map is added in Phase 4; leave a slot)
-- **P3.4** `/publications/` and `/publications/<id>/` (`OutputDetail` with Cite/BibTeX copy,
-  `RelatedCommentary`, JSON-LD). Head: meets the P3.4 spec in `HEAD-PARITY.md` (D-U11 for authors);
-  `python3 migration/tools/head_parity.py /publications/mishra-koenig-2025-tirzepatide/ --strict` passes.
-- **P3.5** `/conferences/`, `/presentations/`, `/posters/` (`OutputConference`, `ResourceLink`, PDFs
-  at the same URLs)
-- **P3.6** `/blog/`, `/blog/<slug>/`, `/posts/<slug>/`, RSS feeds at the baseline paths; decide
-  tags/categories pages (user decision D-U4). Head: meets the P3.6 spec in `HEAD-PARITY.md`;
-  `python3 migration/tools/head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` passes.
-- **P3.7** `/about/`, `/portfolio/`, `/gallery/`, `/biobaes/`, `/impressum/`
-- **P3.8** `/search/` with Pagefind UI (indexes `<main>` only; excludes nav/footer)
+Every page task is accepted only with all of these, each logged with the command and its result:
+- **text parity:** `text_parity.py` against the Hugo baseline is 1.00, or every difference is explained
+  (Hugo chrome, or a label marked *(draft label)* in PAGE-DESIGNS.md);
+- **URL parity:** `npm run parity` shows the page's URLs present or redirected, including anchors used in
+  data, with no new gaps;
+- **no-JS check:** headless Chrome with JS disabled shows all content, and islands only enhance;
+- **always:** build, astro check (0 errors / 0 warnings / 0 hints), privacy scan clean, keyboard
+  walkthrough, no overflow at 360 / 768 / 1280 px.
+Pages with no section in PAGE-DESIGNS.md keep their current porting.
+
+- **P3.0** ~~Global styles from PAGE-DESIGNS.md "Global"~~ not needed (D-24: header, footer, fonts, tokens
+  and toggle stay). Status-group and output-kind colour tokens (light + dark, AA) are added in the first
+  task that uses them.
+- **P3.H** Home `/`: keep the D-19 home and add the "Latest" feed from PAGE-DESIGNS.md "Home".
+  - Up to 5 items, newest first, merged from published blog posts (date) and `outputs` (year only;
+    never invent a month).
+  - Row: date, kind (mono, kind colour), title, one-line description; then "All publications & outputs →".
+  - Accept: the checks above. Text parity on `/` equals the D-19 home plus the Latest rows; no other change.
+- **P3.1** `/projects/` catalogue and `/projects/earlier-work/`: done and kept as committed, with the theme
+  anchors (D-24). The PAGE-DESIGNS "Dossier spreads" design (P3.1b) is not built.
+- **P3.2** `/research/<id>/` write-ups: done; no section in PAGE-DESIGNS.md, kept as ported.
+  Head: meets the P3.2 spec in `HEAD-PARITY.md`.
+- **P3.3** ~~`/software/` catalogue~~ superseded by P3.3b (user, D-23).
+- **P3.3b** `/software/` and `/software/index/`: PAGE-DESIGNS.md "Software" (= the P3.3b spec, unchanged).
+  Methods transit map (server-rendered) + quick-search dialog (Svelte island, client:idle);
+  `/software/index/` = full package index (server-rendered rows, filter island). Data comes from the
+  projects collection only; no repo link for private projects; no invented numbers. Hugo's /software/
+  wording moves verbatim to /software/index/. `/software/index/` is a required new URL
+  (`migration/urls/added.txt`). **Accept:** build, astro check and privacy scan pass; keyboard-only and
+  no-JS walkthroughs pass; the user approves the result before commit. Built; review round 1 done;
+  waiting for the user's "commit". It follows the light/dark toggle (D-24).
+- **P3.4** `/publications/` and `/publications/<id>/`: PAGE-DESIGNS.md "Publications `/publications/`:
+  References".
+  - Numbered list; `citation` verbatim, never generated; Text/BibTeX toggle showing only the formats
+    present; "Copy citation".
+  - The `/publications/<id>/` pages keep `OutputDetail` and `RelatedCommentary`.
+  - Head: meets the P3.4 spec in `HEAD-PARITY.md` (D-U11: all authors);
+    `python3 migration/tools/head_parity.py /publications/mishra-koenig-2025-tirzepatide/ --strict` passes.
+  - Draft label: H1 "References".
+- **P3.5a** `/conferences/`: PAGE-DESIGNS.md "Conferences `/conferences/`: Boarding passes". Groups:
+  Upcoming, Submitted, Attended. Pass cards; no event codes; no travel fields. The empty state goes live
+  today because `conferences.yaml` is empty. Draft labels: the H1 and the empty-state heading.
+- **P3.5b** `/presentations/` and `/posters/`: PAGE-DESIGNS.md "Talks `/presentations/` and `/posters/`:
+  Gallery".
+  - Every `#talk-…` and `#poster-…` anchor from `conference_outputs.url` keeps working.
+  - PDFs keep their URLs and are not re-encoded.
+  - Poster thumbnails via `pdftoppm` only after the user's OK.
+  - Draft label: H1 "Gallery".
+- **P3.6** `/blog/` list: PAGE-DESIGNS.md "Blog `/blog/`: Lab notebook" (follows the light/dark toggle, D-24).
+  - Year groups; reading time `ceil(words / 220)`; a grep-style filter field (a real search input with
+    a label, island-enhanced).
+  - Includes `/posts/…`. RSS feeds at the baseline paths. Tags/categories pages per D-U4.
+  - Draft labels: the prompt line and the H1.
+  - Head: meets the P3.6 spec in `HEAD-PARITY.md`;
+    `python3 migration/tools/head_parity.py /blog/funding-collaboration-networks/ /posts/indian-struggle/ --strict` passes.
+- **P3.6b** Blog post pages `/blog/<slug>/` and `/posts/<slug>/`: the "Article" layout in PAGE-DESIGNS.md
+  "Blog" (contents rail, 720 px serif article, right rail, decorative progress bar with JS only).
+  **Blocked on D-U22**: ask the user before building this layout.
+- **P3.7a** `/about/`: PAGE-DESIGNS.md "About `/about/`: Editorial".
+  - Sticky portrait column; "Reproducibility is part of the method" stays an `<h2>`, styled as a pull
+    quote.
+  - Research connections (P3.10) from `research_network.yaml` only, with the text fallback.
+  - "Beyond research" and "Collaboration" verbatim.
+- **P3.7b** `/portfolio/`: PAGE-DESIGNS.md "CV `/portfolio/`: Timeline".
+  - New additive `data/cv.yaml` plus a schema, filled verbatim from `content/portfolio/_index.md`. The
+    markdown stays the source until the user approves the YAML (D-U23).
+  - `SITE.cvUpdated`; kind filter chips; timeline; then "Research profile", "Selected outputs" and
+    "Technical competencies" verbatim.
+- **P3.7c** `/gallery/`, `/biobaes/`: no section in PAGE-DESIGNS.md, so they keep their current porting.
+  `/impressum/` is not rendered (D-21; see D-U18).
+- **P3.8** `/search/`: PAGE-DESIGNS.md "Search": the Pagefind UI styled with the tokens. It indexes
+  `<main>` only, excluding nav and footer. The header search box submits here (`?q=`).
 - **P3.9** Social cards: `site/scripts/social_cards.py` (port of the Ruby generator) and per-page
-  `image` selection; the fallback is `/images/social/site.png`
-- **P3.10** `ResearchNetwork` component (only confirmed data; text fallback)
-- **P3.11** Parity sweep: `npm run parity` = 0 missing (ported or redirected; drops only with user
-  approval), privacy auditor CLEAN, `lychee --offline` clean, 404 page exists. Then create the
-  empty file `migration/urls/parity-enforced` so CI enforces parity and internal links from now on.
+  `image` selection. The fallback is `/images/social/site.png`.
+- **P3.10** `ResearchNetwork` component (only confirmed data, with a text fallback), used by P3.7a.
+- **P3.11** Parity sweep:
+  - `npm run parity` = 0 missing (ported or redirected; drops only with user approval);
+  - privacy auditor CLEAN;
+  - `lychee --offline` clean;
+  - a 404 page exists.
+  Then create the empty file `migration/urls/parity-enforced` so CI enforces parity and internal links
+  from now on. All *(draft label)* items (D-U24) are settled before cutover.
 
-**Phase gate 3:** P3.1–P3.11 done; auditors report PASS/CLEAN.
+**Phase gate 3:** P3.H, P3.1, P3.2, P3.3b and P3.4–P3.11 done; auditors report PASS/CLEAN.
 
 ---
 

@@ -236,3 +236,67 @@ bottom center, keeping it small."
   summary appears.
 - `/research/page/1/` → `/research/` in `src/redirects.json` (pagination alias).
 
+## D-23 /software/ = methods transit map + quick search; /software/index/ = full index — user spec (2026-11-25, P3.3b)
+User task P3.3b. It replaces P3.3's catalogue design for /software/.
+- `/software/`: server-rendered transit map (`src/components/software/TransitMap.astro`). Rows are the
+  research tags in the order ODE/PDE, Optimization, Bayesian, Proteomics, Networks, HPC, Workflow, each
+  with its own `--line-*` token (≥ 5.09:1 on bg and surface in both themes). Columns are projects
+  grouped under theme bands, then by `order`. Interchange connectors and larger stops mark projects on
+  several lines; private projects have dashed stops; untagged projects have grey names.
+  Every stop is `<a href="/software/index/#<id>" aria-label="<title> — <tag>">`, 44 × 44 px. The map
+  scrolls sideways inside its own box, with sticky method labels.
+- Quick search: Svelte island `src/components/software/QuickSearch.svelte` (client:idle).
+  - The trigger opens a modal `<dialog>` (showModal: background inert, Esc closes, blurred backdrop
+    with no transition under reduced motion). Focus returns to the opener.
+  - "/" opens it unless focus is in a text field. A click on a map stop opens it filtered to that
+    project.
+  - Data comes from `/software/tools.json`, built from the projects collection. `repo` is included
+    only for public, non-protected repositories. No runtime API calls.
+- `/software/index/`: hero sentence, "← Back to the methods map", counts computed from the data,
+  Hugo's /software/ wording verbatim (user choice), server-rendered `<li id>` rows (works without
+  JS), the same island in filter-only mode, the statistics note from Hugo's partial, and badges per
+  D-18/D-19. It is a new required URL in `migration/urls/added.txt`; `url_parity.py` now checks that
+  list too, so `hugo.txt` stays an exact Hugo inventory.
+- The Phase 4 stars-over-time map (SOFTWARE-MAP-SPEC.md) moves to the top of /software/index/
+  (user choice).
+- Fonts (user choice): `@fontsource-variable/space-grotesk` 5.3.0, `@fontsource-variable/inter`
+  5.3.0, `@fontsource-variable/jetbrains-mono` 5.3.0 (OFL-1.1, from package-lock.json).
+  They are loaded only on the two software pages through `src/layouts/SoftwareLayout.astro`, with
+  tokens `--font-display`, `--font-ui` and `--font-code`. The header and footer keep the site fonts.
+- `MetricBadges.astro` was taken out of ProjectCard, unchanged, so the index rows can reuse it.
+- `/software/page/1/` → `/software/` (pagination alias).
+Review round 1 (user, 2026-11-25):
+- The rotated project names above the map are gone; each stop carries "<title> — <tag>" as its accessible
+  name and as a tooltip on hover and keyboard focus. Projects without a method tag (2) have no stop, so
+  they no longer get an empty column; they stay on /software/index/. The caption was updated to match.
+- Dialog: 64rem wide from 64rem viewports (was 44rem). A "Read more" / "Show less" button
+  (aria-expanded) appears only when a summary is actually cut off at two lines; it is re-measured on
+  every result or size change. The footer's "Open the full index →" link is replaced by an
+  "Expand" / "Collapse" toggle button (aria-pressed) that switches the dialog to full screen (user's
+  choice). The /software/ page keeps its "Open the full index →" link below the map.
+- /software/index/ rows: no Methods line; resource links are 44 px icon buttons (write-up arrow, docs
+  book, DOI link, GitHub code, PyPI package) with tooltip and hidden name, at the end of the tags row
+  (user: "minimal icons … in a better position than above or before the tags").
+
+## D-24 PAGE-DESIGNS.md adopted, with user overrides — user decision (2026-11-25)
+`docs/migration/PAGE-DESIGNS.md` (written by the user) is the visual spec for the Phase 3 pages. Where it
+conflicts with the earlier decisions below, the user chose to keep the earlier ones, and this entry wins
+over PAGE-DESIGNS.md:
+- **Home** stays as in D-19 (slim hero), plus the new "Latest" feed from PAGE-DESIGNS "Home" (up to 5 items,
+  newest first, published blog posts and outputs, outputs dated by year only). (D-U17)
+- **Header** stays as in D-19/D-U13: home icon, menu, search box in the menu row, theme toggle. (D-U16)
+- **Footer and Impressum** stay as in D-U10/D-21. (D-U18)
+- **Light/dark toggle on every page.** The pages PAGE-DESIGNS calls dark (Software map, Blog list)
+  follow the toggle like every other page. (D-U19)
+- **Fonts** stay as they are now: system fonts site-wide; Space Grotesk, Inter and JetBrains Mono
+  (@fontsource-variable 5.3.0) on the software pages only. Newsreader is not installed. Where PAGE-DESIGNS
+  asks for Newsreader or its site-wide families, use the existing tokens (`--font-serif`, `--font-sans`,
+  `--font-mono`). (D-U20)
+- **`/projects/`** stays as committed in P3.1 (theme-grouped cards), with the theme anchors. The
+  "Dossier spreads" design (P3.1b) is not built. (D-U21)
+- **Colour tokens** stay as in P2.1 (the user said "remains the same" for every global item). The
+  PAGE-DESIGNS status-group and output-kind colours are added as extra tokens, in light and dark variants
+  checked for AA, only when a page uses them.
+Still open: the draft labels (D-U24), the blog post layout (D-U22), cv.yaml approval (D-U23), poster
+thumbnails (D-U25).
+

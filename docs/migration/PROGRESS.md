@@ -26,16 +26,25 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P2.4 Visual approval (USER) — approved by the user 2026-11-25 after review round 1 (D-19)
 
 ## Phase 3 — Pages and shortcodes
-- [x] P3.1 /projects/ catalogue and earlier work
-- [x] P3.2 /research/<id>/ write-ups
-- [ ] P3.3 /software/ catalogue
-- [ ] P3.4 Publications list and output pages
-- [ ] P3.5 Conferences, presentations, posters
-- [ ] P3.6 Blog, posts, RSS
-- [ ] P3.7 About, portfolio, gallery, BioBaes, Impressum
+Visual spec: PAGE-DESIGNS.md. Every page task needs text parity, URL parity and a no-JS check.
+- [x] P3.0 Global styles — not needed (D-24: header, footer, fonts, tokens, toggle stay)
+- [ ] P3.H Home: keep the D-19 home, add the "Latest" feed (D-24)
+- [x] P3.1 /projects/ catalogue and earlier work (theme-grouped cards; earlier-work stays)
+- [x] P3.1b /projects/ "Dossier spreads" — not built (D-24: committed catalogue and anchors stay)
+- [x] P3.2 /research/<id>/ write-ups (no PAGE-DESIGNS section; kept)
+- [x] P3.3 /software/ catalogue — superseded by P3.3b (user, D-23)
+- [ ] P3.3b /software/ methods transit map + quick search; /software/index/ full index (PAGE-DESIGNS "Software"; built, review round 1 done, waiting for the user's "commit")
+- [ ] P3.4 Publications "References" + /publications/<id>/
+- [ ] P3.5a Conferences "Boarding passes"
+- [ ] P3.5b Talks & posters "Gallery"
+- [ ] P3.6 Blog list "Lab notebook", feeds
+- [ ] P3.6b Blog post "Article" layout — blocked on D-U22 (ask before building)
+- [ ] P3.7a About "Editorial"
+- [ ] P3.7b CV "Timeline" (data/cv.yaml)
+- [ ] P3.7c Gallery, BioBaes (kept as ported)
 - [ ] P3.8 Search (Pagefind)
 - [ ] P3.9 Social cards
-- [ ] P3.10 Research network
+- [ ] P3.10 Research network (used by P3.7a)
 - [ ] P3.11 Parity sweep (URLs, privacy, links, 404)
 
 ## Phase 4 — Research-software map
@@ -77,6 +86,23 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U13 (decided 2026-11-25: a small home icon left of "Research", in the theme colours — done) Home link: since D-19 the header has no site name, so inner pages have no link back to the home page. Options: link the footer "2026 © Abhinav Mishra" to /, add "Home" to the menu, or leave as is. (Asked at P2.4; the user approved the design without choosing.)
 - [x] D-U14 (decided 2026-11-25: yes, use data/metrics.json) Sign-off for D-18: the project cards show PyPI/Zenodo/GHCR counts read from `data/metrics.json` (the same file the live Hugo cards use). The kit's rule names only `data/*.yaml` and `github-snapshot.json` as number sources, so this needs the user's OK before P3.1 renders the cards. (Raised by the Phase 2 reviewer.)
 - [ ] D-U15 Before P4.7 starts (see the end of ZOTERO-SPEC.md): (1) confirm that publishing authors' names and their first-author institutions from the Zotero library is fine under CLAUDE.md rule 2 (facts about published works, no claimed relationship); (2) extend rule 3's number sources with site/src/data/zotero-snapshot.json; (3) keep contact_email in the tracked data/zotero.yaml, or read it from an environment variable.
+- [x] D-U16 (decided 2026-11-25, D-24: header stays (D-19/D-U13)) Header (PAGE-DESIGNS "Global"): an "AM" monogram and the name on the left, and a search *button* with a "/" hint linking to /search/. This reverses D-19/D-U13 (no name, a home icon, a search *box* in the menu row, all approved in P2.4). Follow PAGE-DESIGNS, or keep the approved header?
+- [x] D-U17 (decided 2026-11-25, D-24: home stays (D-19) plus the "Latest" feed) Home (PAGE-DESIGNS "Home: Index feed") brings back the hero headline, the Explore and secondary buttons, the full identity links, Research focus, Selected work, Questions and Working approach (text parity 1.00), plus a new "Latest" section. D-19 removed all of these at the user's request in P2.4. Follow PAGE-DESIGNS (reverse D-19), or keep the slim home?
+- [x] D-U18 (decided 2026-11-25, D-24: footer and Impressum stay (D-U10/D-21)) Footer and Impressum: PAGE-DESIGNS says "Footer as in P2.1 (copyright, Impressum, back to top)", and its font rule relies on "the site has a German Impressum". D-21 stopped rendering /impressum/ (approved URL drop), and D-U10 replaced the Hugo line with "Built with Astro". Restore the Impressum (page + footer link, and take /impressum/ off approved-drops), or keep D-21?
+- [x] D-U19 (decided 2026-11-25, D-24: every page keeps the light/dark toggle; colour tokens stay) Dark pages: PAGE-DESIGNS makes the Software map and the Blog list dark pages, with new light-page colours (ground #F3F4F1, ink #15171A, muted #4A4E55, line #D9DAD4). The site has a light/dark toggle (approved in P2.4). Should those two pages always be dark regardless of the toggle, or follow the toggle with dark as their look? Replace the P2.1 colour tokens with the PAGE-DESIGNS values (AA re-checked) — yes/no?
+- [x] D-U20 (decided 2026-11-25, D-24: fonts stay as they are; no Newsreader) Fonts: PAGE-DESIGNS wants four self-hosted families site-wide: Space Grotesk, Inter, JetBrains Mono and **Newsreader** (new). The first three are already installed as @fontsource-variable 5.3.0, used on the software pages only (D-23). OK to install Newsreader (@fontsource-variable/newsreader or @fontsource/newsreader) and load all four on every page? Keep the variable packages, or switch to static @fontsource/* weights as the spec names?
+- [x] D-U21 (decided 2026-11-25, D-24: committed /projects/ catalogue and its anchors stay) /projects/ redesign (PAGE-DESIGNS "Dossier spreads") replaces the committed P3.1 catalogue, including the D-19 project cards on that page. Hugo's theme anchors (e.g. /projects/#dynamic-signalling--regulatory-systems) would disappear; fragments cannot be redirected. Accept losing them, or keep a theme anchor per table section?
+- [ ] D-U22 Blog post "Article" layout (PAGE-DESIGNS "Blog", canvas Blog C): confirm before P3.6b is built (requested by PAGE-DESIGNS and by the user).
+- [ ] D-U23 data/cv.yaml (P3.7b): the user approves the YAML filled from content/portfolio/_index.md before it becomes the source.
+- [ ] D-U24 Draft labels in PAGE-DESIGNS.md, which need the user's OK before cutover (blocks cutover):
+  - /projects/ H1 "Two deep dives, N more projects";
+  - /publications/ H1 "References";
+  - /conferences/ H1 "Boarding passes";
+  - /conferences/ empty-state heading "Upcoming meetings appear here once participation is confirmed.";
+  - /blog/ prompt line "~/blog $ ls -lt";
+  - /blog/ H1 "Lab notebook";
+  - /presentations/ H1 "Gallery".
+- [ ] D-U25 Poster thumbnails (P3.5b, optional): generate first-page images once with pdftoppm (needs poppler installed) and commit them — yes/no?
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -277,4 +303,24 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   Resources links (skipped by text_parity) compared by the agent: same labels/hrefs/aria-labels as Hugo; private/protected repos: 0 links in dist/research;
   `npm run parity` → the 3 pages present, /research/page/1/ redirected; still missing here: /research/index.xml (P3.6);
   agent's headless Chrome: no overflow in 18 cases (3 pages × 360/768/1280 × light/dark); every link reachable by Tab with outline at 1280 (15/15, 16/16, 14/14); screenshot checked by me (phoskintime 1280 dark).
+2026-11-25 · P3.3b (built, not committed: waiting for the user) · site/src/pages/software/index.astro, site/src/pages/software/index/index.astro, site/src/pages/software/tools.json.ts, site/src/components/software/{TransitMap,ToolRow,MetricsNote}.astro, site/src/components/software/QuickSearch.svelte, site/src/components/catalog/MetricBadges.astro (from ProjectCard), site/src/layouts/SoftwareLayout.astro, site/src/lib/tools.ts, site/src/lib/metrics.ts (`metricsObservation`), site/src/lib/taxonomy.ts (MAP_LINES, LINE_TOKEN), site/src/styles/tokens.css (--line-*, --font-display/ui/code), site/src/content/pages/sections/software.md (shortcode lines removed; wording unchanged), site/src/redirects.json (/software/page/1/), site/package.json + package-lock.json (3 @fontsource-variable packages), migration/urls/added.txt (new), migration/tools/url_parity.py (required new URLs), docs (D-23, PLAN P3.3b, SOFTWARE-MAP-SPEC placement) ·
+  user answers (AskUserQuestion): old /software/ wording → /software/index/; Phase 4 map → top of /software/index/; fonts → @fontsource packages;
+  `npm install @fontsource-variable/{space-grotesk,inter,jetbrains-mono}` → 5.3.0 each, OFL-1.1, 0 vulnerabilities; @font-face rules only on the two software pages (16 each, 0 elsewhere);
+  line tokens: contrast ≥ 5.09:1 (light) / ≥ 7.60:1 (dark) on bg and surface;
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found;
+  map: 36 stops = 36 tags in data; every stop 44×44 px, href /software/index/#<id>, aria-label "<title> — <tag>"; rotated names clear the theme labels (top 415 px > band rule 401 px);
+  headless Chrome walkthrough (sw-check.mjs) → 42 PASS, 0 FAIL: no page overflow at 360/768/1280 in both themes (map scrolls in its own box); Tab order skip → header → trigger → map box → stops with visible focus; "/" opens the dialog with the input focused, dialog :modal; "nextflow" → 3 results; Space on a chip sets aria-pressed; Esc closes; focus returns to the trigger / the stop; Enter or a mouse click on a stop opens the dialog filtered to that project (no navigation); Copy writes "pip install phoskintime"; backdrop click closes; "/" in a text field types; dialog fits at 360 px; index filter: "/" focuses the input, "pynet" → 2 rows, HPC chip → 4 rows and 3 empty groups hidden; no JS: trigger and filter hidden, 36 stop links, clicking a stop lands on /software/index/#phoskintime with the row in view, 22 rows visible, copy buttons hidden, pip commands as text;
+  first runs found and fixed: index page 27 px too wide at 360 (filter grid column took the input's intrinsic width); rotated names overlapping theme labels; statistics-note sentences joined without spaces;
+  `text_parity.py` Hugo /software/ → /software/index/: every Hugo sentence present except chrome ("Home"), the h1/description (on /software/), the filter label (now the chips' accessible name), and the statistic lines (badges, D-19);
+  `npm run parity` → present 76 · redirected 3 · dropped 1 · missing 124 (later tasks); /software/index/ listed as a required added URL; /software/index.xml → P3.6;
+  `head_parity.py /software/` → same except og:locale (intentional) and RSS link (section feed → P3.6);
+  privacy: 0 private-project GitHub links in the two pages and tools.json; the protected names appear only inside docs URLs from projects.yaml and as one private project's id/title, all already public on the Hugo pages (baseline /projects/, /software/).
+2026-11-25 · P3.3b review round 1 (still not committed) · site/src/components/software/{TransitMap,ToolRow}.astro, site/src/components/software/QuickSearch.svelte, docs/migration/DECISIONS.md (D-23 addendum) ·
+  user: remove the names above the map; widen the dialog on big screens with "Read more" for cut-off descriptions; "Expand" (full-screen dialog) instead of "Open the full index"; index rows: links as minimal icons after the tags, no Methods line (two points clarified with AskUserQuestion);
+  `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 38 files, no leakage patterns found;
+  review checks (sw-review.mjs) → ALL PASS: no names; 20 project columns (22 − 2 untagged); focused stop shows its tooltip; dialog 1024 px wide at 1280 (was 704); "Read more" buttons = cut-off summaries (0 at 1280, 4 at 768, 22 at 360) and expanding works (aria-expanded true, full text); Expand → full screen (713×868 of 753×900), Collapse → 704 px; no "Open the full index" link in the dialog; index rows: no Methods line, 51 icon links (= data), all named, all ≥ 44×44 px, after the tags; no overflow at 1280 and 360;
+  full walkthrough (sw-check.mjs) re-run → 42 PASS, 0 FAIL;
+  fixed during the round: icons sat at the far right edge on wide screens (tags row limited to the text width); the expanded dialog showed a second scrollbar (dialog overflow hidden, only the results list scrolls).
+2026-11-25 · Plan update for PAGE-DESIGNS.md (not committed: shown to the user first) · docs/migration/PLAN.md (Phase 3 rewritten: every task points to its PAGE-DESIGNS section; text parity, URL parity and no-JS check for every page; new tasks P3.0, P3.H, P3.1b, P3.5a/b, P3.6b, P3.7a/b/c), docs/migration/PROGRESS.md (Phase 3 list; D-U16–D-U25) · user: "Read docs/migration/PAGE-DESIGNS.md … show me the updated plan first". PAGE-DESIGNS.md is untracked (written by the user). Conflicts with earlier decisions (D-19, D-U13, D-21, D-U10, the theme toggle, D-23 fonts, P3.1) are listed as D-U16–D-U21, not decided.
+2026-11-25 · PAGE-DESIGNS decisions · docs/migration/DECISIONS.md (D-24), docs/migration/PLAN.md (P3.0 and P3.1b not needed; P3.H = D-19 home + Latest feed; toggle on every page), docs/migration/PROGRESS.md (D-U16–D-U21 decided) · user: "Home remains the same, but with Latest feed displaying. Header remains the same. Footer & Impressum remains the same. All pages have dark/light toggle. Keep the existing fonts as they are right now. Comitted catalogue remains the same, anchors remains the same." Colour tokens kept as in P2.1 as well (recorded in D-24). Still open: D-U22, D-U23, D-U24, D-U25.
 
