@@ -1,6 +1,6 @@
 # Migration progress
 
-Current phase: 5 — CV download, talks as slides, no PDFs
+Current phase: 6 — Repository slimming and leftovers (prepare only; the user decides)
 Base commit on main: 0355b4f20543915a9a8582a76047aebde4728362 (Merge pull request #3 from bibymaths/feat/research-software-metrics)
 Hugo version used for the baseline: v0.146.0+extended (same as CI; local install is v0.149.0+extended, see P0.2 log)
 
@@ -677,3 +677,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `python3 talks/build_decks.py --check` → 14 decks, 443 slides (before the descriptions it failed listing exactly the 27 slides);
   `grep -rhoE 'alt="Slide [0-9]+ of [0-9]+"' site/dist/presentations | wc -l` → 0;
   `npm run build` → exit 0, 0 errors / 0 warnings / 0 hints, privacy scan clean; `npm run parity` → missing 0, broken 0.
+2026-11-25 · Phase gate 5: PASSED (second run, after P5.fix-1) · `npx astro check` 0 errors / 0 warnings / 0 hints; `npm run build` exit 0, Pagefind 19 pages, privacy scan 634 files clean; `validation_parity.py` 31 PASS · 0 FAIL; `npm run parity` present 102 · redirected 45 · dropped (approved) 57 · missing 0 · broken 0; lychee not installed locally (runs in CI); phase-reviewer PASS (all P5.1–P5.3 and P5.fix-1 criteria; 6 slide descriptions checked against renders); privacy-auditor CLEAN (notes only: protected names in data/ predate Phase 5 and stay out of the build; CV PDF keeps Research profile/Selected outputs as chosen in D-64; package-name hardening idea for fetch_ghcr_snapshot.py); url-parity-auditor PASS (204 Hugo URLs accounted for; 1,236 internal deck links resolve). Current phase → 6.
