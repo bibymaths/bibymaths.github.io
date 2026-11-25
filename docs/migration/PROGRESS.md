@@ -23,7 +23,7 @@ Legend: `- [ ]` open, `- [x]` done. `USER` = needs the user. Log entries go at t
 - [x] P2.1 Tokens, base layout, navigation
 - [x] P2.2 Head/SEO parity (home and /about/ now; research/publication/blog head spec carried into P3.2/P3.4/P3.6 by user decision)
 - [x] P2.3 Home page
-- [ ] P2.4 Visual approval (USER)
+- [x] P2.4 Visual approval (USER) — approved by the user 2026-11-25 after review round 1 (D-19)
 
 ## Phase 3 — Pages and shortcodes
 - [ ] P3.1 /projects/ catalogue and earlier work
@@ -73,6 +73,7 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
 - [x] D-U10 (decided 2026-11-25: no Hugo/PaperMod line; footer says "Built with Astro"; toggle symbol made font-independent — done) Footer wording (for P2.4): Hugo's footer reads "2026 © Abhinav Mishra · Impressum · Powered by Hugo & PaperMod" with a ▲ go-to-top button. The new footer has the copyright, Impressum and "Back to top ↑", with no "Powered by" line. Keep it that way, or add a line such as "Built with Astro"? The theme-toggle glyph ◐ also renders small in some system fonts.
 - [x] D-U11 (decided 2026-11-25: list all authors from outputs.yaml; spec updated in HEAD-PARITY.md, applied in P3.4) Publication JSON-LD authors: Hugo's extend_head.html was meant to list every author of an output (from data/outputs.yaml) in the CreativeWork `author`, but its `merge` order kept only "Abhinav Mishra", so the live jointly-authored tirzepatide output names one author. Keep Hugo's actual output (default, see HEAD-PARITY.md P3.4), or list all authors from outputs.yaml?
 - [ ] D-U12 Distribution statistics refresh (blocks cutover): the live Hugo deploy (`.github/workflows/hugo.yaml`) runs `scripts/update_metrics.py --github --deployed-snapshot` and `validate_metrics.py` before each build and publishes `/metrics/software.json`. The Astro site now shows the same numbers from the committed `data/metrics.json` (D-18). At cutover, should the new deploy workflow run the same collector, so the numbers stay current, or should the statistics be dropped? See also D-U7 (`/metrics/software.json` URL).
+- [ ] D-U13 Home link: since D-19 the header has no site name, so inner pages have no link back to the home page. Options: link the footer "2026 © Abhinav Mishra" to /, add "Home" to the menu, or leave as is. (Asked at P2.4; the user approved the design without choosing.)
 
 ## Session log
 <!-- YYYY-MM-DD · task · files · evidence -->
@@ -233,3 +234,4 @@ Use `- [ ]` for open, `- [x]` with the decision and date when settled. Mark "blo
   `python3 migration/tools/head_parity.py /` → 0 MISSING/DIFF; `text_parity.py` on / → 0.159 (intentional, D-19);
   `npm run build` (site/) → exit 0, astro check 0 errors / 0 warnings / 0 hints, privacy scan: 26 files, no leakage patterns found.
   Open for the user: with the name gone from the header, there is no link back to the home page on other pages (Hugo's header name was that link).
+2026-11-25 · P2.4 · docs/migration/PROGRESS.md · user: "approved." (visual approval of home, header, footer, both themes, after round 1 / D-19); the open home-link question moved to D-U13.
