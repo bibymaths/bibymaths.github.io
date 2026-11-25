@@ -1116,3 +1116,54 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - A "Colours" picker in the footer sets <html data-palette> and remembers the choice (localStorage, applied before
   first paint). Temporary: once the user picks a theme, its values replace the defaults in tokens.css and the picker
   and palettes.css go.
+
+## D-76 Machine-readable outputs and conference QR codes — user request (2026-11-26)
+- QR code on each conference card (ConferencePass) from `conference_url`, generated at build time as inline SVG with
+  qrcode 1.5.4 (npm, MIT; user approved), always dark on white; a small type declaration (src/types/qrcode.d.ts)
+  instead of an @types package. Verified: the SVG in the page equals the encoding of the stored URL.
+- Generated at build time from the collections (src/lib/machine.ts, src/lib/llms.ts; no data kept by hand; no
+  existing URL or data file changed): /api/index.json and /api/{publications,software,talks,conferences,posts,cv}.json
+  ({generated, count, items}, absolute URLs); /feeds/activity.xml (Atom; posts, news = conference participation per the
+  user, publications; newest first, max 50); /calendar.ics (RFC 5545, all-day, UID <id>@bibymaths.github.io;
+  conferences and the talks/posters linked to them; undated talks are not events); /bibtex.bib (citekeys
+  firstauthorYEARfirstword); /llms.txt and /llms-full.txt. Head: rel=alternate for the Atom feed, the JSON index and
+  llms.txt; footer: "Feeds & data" with the five outputs.
+- Dates: "updated"/"added" for data entries is the first git commit of the entry (src/lib/added.ts, shared with the
+  home feed); news falls back to the conference start date; nothing undated is given a date.
+- Privacy: private projects are left out entirely; repository links only for public, non-protected repositories; no
+  DOI for a private project's output; conference notes and travel fields are not output. scripts/check_public_build.py
+  now scans .ics and .bib, and checks the CV forbidden strings in api/cv.json, llms.txt and llms-full.txt too.
+- Tests on every build (postbuild): scripts/check_machine_outputs.py (Atom via xml.etree; ICS via icalendar 7.3.2;
+  BibTeX via bibtexparser 2.1.0, both user-approved and in scripts/requirements.txt; JSON counts; llms.txt sections;
+  every absolute site URL resolves in dist/, fragments to ids, except the projects' own documentation sites, which
+  share the domain but are published from each project's repository).
+- Content types are set by the endpoints (dev and preview); GitHub Pages serves files by extension, so .xml is served
+  as application/xml and .bib with a generic type there.
+
+## D-77 Six colour themes to test — user request (2026-11-26)
+- Replaces the four of D-75. The user's color-hex.com palettes 389 (Cappuccino), 4666 (Teal), 47836 (saythename),
+  240 (muted), 814 (ravenclaw), 13735 (pastel); the site refuses automated access, so the user pasted the hex codes.
+- Five colours are not a theme: each light and dark variant is generated from them (src/styles/palettes.css header),
+  tinting or shading a palette colour only as far as needed for WCAG AA (text ≥ 7:1 light / 11:1 dark, muted and links
+  ≥ 4.5:1, focus ≥ 3:1); every variant passes. Accent = the palette's signature colour, chosen by hand.
+
+## D-78 Home hero: name and links only — user request (2026-11-26)
+- User: remove the "Computational Systems Biologist" line and the line after the name from the home page. The hero is
+  now the name and the row of links (GitHub, LinkedIn, Email, CV), then "Latest".
+
+## D-79 Teal is the site's colour scheme — user decision (2026-11-26)
+- User: "Teal" (asked for a recommendation between Teal and Ravenclaw; recommended Teal for calm, readable, scientific
+  feel in both modes). The Teal light and dark values of D-77 are now the core colour tokens in src/styles/tokens.css
+  (light, explicit dark and system dark). The test themes (src/styles/palettes.css), the footer "Colours" picker and the
+  palette script in the head are removed. Chart, status, line and kind colours are unchanged and still meet their
+  contrast thresholds on the Teal backgrounds (map ≥ 3:1, lines and areas ≥ 4.5:1, kinds ≥ 5.5:1; checked).
+
+## D-80 Header search opens a dialog — user request (2026-11-26)
+- User: the search bar should not open another page but a popup like the software index or "Table view" dialog,
+  listing results on Enter without changing the URL. src/components/ui/SiteSearchDialog.astro (in BaseLayout): Enter in
+  the header box opens a modal <dialog> with the Pagefind UI (loaded on first use), searching for what was typed;
+  typing in it refines the results; Esc, the close button or a backdrop click closes it and returns focus to the header
+  box. Without JavaScript, or without a Pagefind index, the form still goes to /search/?q=… (URL kept).
+- Then (user: "Only keep the magnifier, remove the 'Search'"): the header search box is replaced by a round magnifier
+  button like the home button; it opens the dialog with its search box focused (results as you type). Without
+  JavaScript or a Pagefind index it is a link to /search/.

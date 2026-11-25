@@ -1,0 +1,148 @@
+---
+/**
+ * Site search in a dialog (user, 2026-11-26, D-80): the header has only a magnifier; clicking it opens a modal
+ * <dialog> over the page, like the software index quick search and the "Table view" dialog: blurred backdrop,
+ * Esc / close button / backdrop click to close, focus back to the magnifier. It holds the Pagefind UI (loaded on first
+ * open) with its search box focused; results update as you type. The URL does not change.
+ * Without JavaScript, or if Pagefind cannot be loaded (e.g. `npm run dev` before a build), the magnifier is a plain
+ * link to /search/.
+ */
+---
+
+<dialog class="ss-dialog" aria-labelledby="ss-title" data-site-search>
+  <div class="ss-panel">
+    <div class="ss-head">
+      <h2 id="ss-title">Search the site</h2>
+      <button type="button" class="ss-close" data-ss-close aria-label="Close search">Esc</button>
+    </div>
+    <div id="ss-pagefind" class="ss-results"></div>
+  </div>
+</dialog>
+
+<script>
+  type PagefindUIInstance = { triggerSearch(term: string): void };
+  type PagefindUICtor = new (opts: Record<string, unknown>) => PagefindUIInstance;
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-site-search]');
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-site-search-open]');
+  let loading: Promise<PagefindUIInstance | null> | null = null;
+
+  /** load the Pagefind UI stylesheet and script once; null if they are not available */
+  function loadPagefind(): Promise<PagefindUIInstance | null> {
+    loading ??= new Promise((resolve) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/pagefind/pagefind-ui.css';
+      document.head.append(css);
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        const Ctor = (window as unknown as { PagefindUI?: PagefindUICtor }).PagefindUI;
+        resolve(Ctor ? new Ctor({ element: '#ss-pagefind', showSubResults: true, showImages: false, excerptLength: 24, autofocus: true }) : null);
+      };
+      script.onerror = () => resolve(null);
+      document.head.append(script);
+    });
+    return loading;
+  }
+
+  if (dialog && trigger) {
+    trigger.addEventListener('click', async (event) => {
+      event.preventDefault();
+      const ui = await loadPagefind();
+      if (!ui) {
+        location.href = trigger.href; // no Pagefind here: the /search/ page
+        return;
+      }
+      if (!dialog.open) dialog.showModal();
+      const inner = dialog.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+      inner?.focus();
+      inner?.select();
+    });
+    dialog.querySelector('[data-ss-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close(); // a click on the backdrop
+    });
+    dialog.addEventListener('close', () => trigger.focus());
+  }
+</script>
+
+<style>
+  .ss-dialog {
+    width: min(100% - 2rem, 48rem);
+    max-height: min(100dvh - 4rem, 46rem);
+    margin: 2rem auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-2);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+  }
+  .ss-dialog::backdrop {
+    background: rgb(20 21 24 / 0.45);
+    backdrop-filter: blur(6px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ss-dialog[open]::backdrop {
+      animation: ss-fade 0.18s ease-out;
+    }
+  }
+  @keyframes ss-fade {
+    from {
+      backdrop-filter: blur(0);
+      opacity: 0;
+    }
+  }
+  .ss-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+  .ss-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .ss-head h2 {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ss-close {
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: transparent;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .ss-close:hover {
+    color: var(--color-text);
+  }
+  .ss-results {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--space-4);
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--color-accent);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-surface);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-bg);
+    --pagefind-ui-border-width: var(--border-width);
+    --pagefind-ui-border-radius: var(--radius-1);
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>

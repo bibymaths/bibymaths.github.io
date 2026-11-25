@@ -26,7 +26,7 @@ def find_repo_root() -> Path:
 
 
 REPO_ROOT = find_repo_root()
-TEXT_SUFFIXES = {".html", ".xml", ".json", ".js", ".mjs", ".css", ".txt", ".svg", ".webmanifest"}
+TEXT_SUFFIXES = {".html", ".xml", ".json", ".js", ".mjs", ".css", ".txt", ".svg", ".webmanifest", ".ics", ".bib"}  # .ics/.bib: D-76
 OWNER = "bibymaths"
 
 
@@ -52,7 +52,8 @@ def build_patterns(private_names: list[str]) -> dict[str, re.Pattern]:
 # out of git (D-44): one per line in config/cv-forbidden.local.txt (gitignored) or in the environment variable
 # CV_FORBIDDEN (CI: a repository secret). Without a list the check is skipped with a warning; the page must
 # still exist. /portfolio/ (the CV): personal and application details kept off the CV page (P3.7b).
-FORBIDDEN_PAGES = ["portfolio/index.html"]
+# the CV page and the machine-readable files that carry CV text (D-76)
+FORBIDDEN_PAGES = ["portfolio/index.html", "api/cv.json", "llms-full.txt", "llms.txt"]
 FORBIDDEN_FILE = "config/cv-forbidden.local.txt"
 
 

@@ -2,11 +2,14 @@
 /**
  * One conference as a "boarding pass" (PAGE-DESIGNS "Conferences", within D-24).
  * Main part: status, name, DATES, CITY (+ venue), PRESENTING (conference outputs with this conference id).
- * Stub: section label, short name, "Official site ↗". No event codes, no travel fields, no notes (user).
+ * Stub: section label, short name, a QR code of the official site (user, 2026-11-26, D-76: generated at build time
+ * from `conference_url` with qrcode, inline SVG, always dark on white so phone scanners read it), "Official site ↗".
+ * No event codes, no travel fields, no notes (user).
  * A poster without `file` shows "Poster PDF after the conference" (muted, no link); with `file`, a
  * "Poster PDF" link to /presentations/<file>.
  */
 import type { CollectionEntry } from 'astro:content';
+import QRCode from 'qrcode';
 import { formatDateRange } from '../../lib/format';
 
 interface Props {
@@ -27,6 +30,9 @@ const statusToken: Record<string, string> = {
 };
 const selfUrl = `/conferences/#${event.id}`;
 const fileHref = (file: string) => `/presentations/${encodeURIComponent(file)}`;
+const qr = e.conference_url
+  ? await QRCode.toString(e.conference_url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } })
+  : undefined;
 ---
 
 <article class="pass" id={event.id} aria-labelledby={`${event.id}-name`}>
@@ -75,6 +81,7 @@ const fileHref = (file: string) => `/presentations/${encodeURIComponent(file)}`;
   <div class="pass__stub">
     <p class="pass__section">{SECTION_LABEL[e.section]}</p>
     {e.short_name && <p class="pass__short">{e.short_name}</p>}
+    {qr && <span class="pass__qr" role="img" aria-label={`QR code of the official site of ${e.short_name ?? e.name}`} set:html={qr} />}
     {
       e.conference_url && (
         <a class="pass__site" href={e.conference_url} target="_blank" rel="noopener noreferrer">
@@ -194,6 +201,19 @@ const fileHref = (file: string) => `/presentations/${encodeURIComponent(file)}`;
     margin: 0;
     font-size: var(--step-1);
     font-weight: 700;
+  }
+  .pass__qr {
+    display: block;
+    width: 7.5rem;
+    margin-top: var(--space-2);
+    padding: 4px;
+    border-radius: var(--radius-1);
+    background: #ffffff; /* the code stays dark on white in every theme */
+  }
+  .pass__qr :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .pass__site {
     display: inline-flex;

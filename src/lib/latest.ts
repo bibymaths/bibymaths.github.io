@@ -9,11 +9,10 @@
  * Posts: their date. Data entries: the first commit that added `id: <id>` to their YAML file (git history; the deploy
  * checks out the full history). Without git history `added` is left out and no marker is shown.
  */
-import { execFileSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
 import { OUTPUT_KIND_OF } from './taxonomy';
 import { plainSummary } from './format';
-import { REPO_ROOT } from './paths';
+import { firstAdded } from './added';
 
 export interface LatestItem {
   kind: string;
@@ -25,20 +24,6 @@ export interface LatestItem {
   title: string;
   description: string;
   href: string;
-}
-
-/** Date (YYYY-MM-DD) of the first commit that added `id: <id>` to data/<file>, or undefined. */
-function firstAdded(file: string, id: string): string | undefined {
-  try {
-    const out = execFileSync('git', ['log', '--reverse', '--format=%cs', '-S', `id: ${id}`, '--', `data/${file}`], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    return out.split('\n').find(Boolean);
-  } catch {
-    return undefined;
-  }
 }
 
 const isoOf = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));

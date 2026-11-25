@@ -4,6 +4,7 @@
  * (D-19): the hero only, with one row of links for profiles, contact and the CV. The research
  * sections and project cards live on their own pages (/projects/, /software/, …).
  * P3.H (D-24): plus the "Latest" feed from PAGE-DESIGNS "Home".
+ * User, 2026-11-26 (D-78): the "Computational Systems Biologist" label and the sentence under the name are removed.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
@@ -14,12 +15,7 @@ const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
 
 <BaseLayout title={SITE.title}>
   <section class="hero" aria-labelledby="home-title">
-    <p class="eyebrow">Computational Systems Biologist</p>
     <h1 id="home-title">Abhinav Mishra</h1>
-    <p class="hero__support">
-      I combine mathematical modelling, optimization, Bayesian inference and reproducible scientific computing to study
-      dynamic biological systems, particularly cancer signalling, treatment response and pharmacological processes.
-    </p>
     <nav class="hero__links" aria-label="Professional profiles and contact">
       <a href={social('GitHub')} target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href={social('LinkedIn')} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -35,9 +31,6 @@ const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
   .hero {
     padding-block: var(--space-7) var(--space-6);
   }
-  .eyebrow {
-    margin: 0 0 var(--space-3);
-  }
   /* the one loud element: the name, in the serif face */
   .hero h1 {
     margin: 0;
@@ -46,13 +39,6 @@ const social = (name: string) => SITE.social.find((s) => s.name === name)?.url;
     font-weight: 600;
     line-height: 1.02;
     letter-spacing: -0.02em;
-  }
-  .hero__support {
-    margin: var(--space-5) 0 0;
-    max-width: 60ch;
-    color: var(--color-muted);
-    font-size: var(--step-1);
-    line-height: 1.5;
   }
   .hero__links {
     display: flex;

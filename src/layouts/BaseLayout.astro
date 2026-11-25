@@ -11,6 +11,7 @@ import { assertIntegrity } from '../lib/integrity';
 import { type ArticleMeta, type Crumb, blogPostingJsonLd, breadcrumbJsonLd, organizationJsonLd } from '../lib/seo';
 import ThemeToggle from '../components/ui/ThemeToggle.astro';
 import Icon from '../components/ui/Icon.astro';
+import SiteSearchDialog from '../components/ui/SiteSearchDialog.astro';
 
 interface Props {
   title: string;
@@ -106,6 +107,10 @@ const structuredData = [
     <link rel="mask-icon" href={SITE.favicons.maskIcon} color={SITE.themeColor} />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rss} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- machine-readable outputs (D-76) -->
+    <link rel="alternate" type="application/atom+xml" title="Activity (Atom)" href="/feeds/activity.xml" />
+    <link rel="alternate" type="application/json" title="Data API index" href="/api/index.json" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
     {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
@@ -115,9 +120,6 @@ const structuredData = [
       try {
         const stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
-        // colour theme being tested (footer picker, D-75); none = the site's own colours
-        const palette = localStorage.getItem('palette');
-        if (palette) document.documentElement.dataset.palette = palette;
       } catch (_) {}
     </script>
     <slot name="head" /><!-- page-specific head elements, e.g. the Pagefind UI stylesheet on /search/ -->
@@ -139,14 +141,15 @@ const structuredData = [
             <ul>{NAV.map((item) => <li><a href={item.href} aria-current={isActive(item.href, current) ? 'page' : undefined}>{item.label}</a></li>)}</ul>
           </nav>
         </details>
-        <form class="site-search" role="search" action="/search/" method="get">
-          <label class="visually-hidden" for="site-search-q">Search the site</label>
-          <input id="site-search-q" type="search" name="q" placeholder="Search" autocomplete="off" />
-          <button type="submit" title="Search"><Icon name="search" /><span class="visually-hidden">Search</span></button>
-        </form>
+        <!-- the magnifier only (user, 2026-11-26, D-80): opens the search dialog; without JS a link to /search/ -->
+        <a class="site-search" href="/search/" title="Search" aria-haspopup="dialog" data-site-search-open
+          ><Icon name="search" size={18} /><span class="visually-hidden">Search</span></a
+        >
         <ThemeToggle />
       </div>
     </header>
+
+    <SiteSearchDialog />
 
     <main id="main" class="container" data-pagefind-body={searchable ? '' : undefined}>
       <slot />
@@ -163,35 +166,13 @@ const structuredData = [
           ></span
         >
         <span>Built with <a href="https://astro.build/" rel="noopener noreferrer" target="_blank">Astro</a></span>
+        <span class="site-footer__data"
+          >Feeds &amp; data: <a href="/feeds/activity.xml">Atom</a> · <a href="/api/index.json">JSON</a> ·
+          <a href="/calendar.ics">Calendar</a> · <a href="/bibtex.bib">BibTeX</a> · <a href="/llms.txt">llms.txt</a></span
+        >
         <a href="#main">Back to top ↑</a>
-        <!-- colour themes to test (D-75); remove once one is chosen -->
-        <label class="palette-picker">
-          <span>Colours</span>
-          <select data-palette-picker>
-            <option value="">Site default</option>
-            <option value="catppuccin">Catppuccin</option>
-            <option value="nord">Nord (light accent below AA)</option>
-            <option value="rose-pine">Rosé Pine (Dawn muted text below AA)</option>
-            <option value="solarized">Solarized (accents below AA)</option>
-          </select>
-        </label>
       </div>
     </footer>
-    <script>
-      const picker = document.querySelector<HTMLSelectElement>('[data-palette-picker]');
-      if (picker) {
-        picker.value = document.documentElement.dataset.palette ?? '';
-        picker.addEventListener('change', () => {
-          const value = picker.value;
-          if (value) document.documentElement.dataset.palette = value;
-          else delete document.documentElement.dataset.palette;
-          try {
-            if (value) localStorage.setItem('palette', value);
-            else localStorage.removeItem('palette');
-          } catch (_) {}
-        });
-      }
-    </script>
   </body>
 </html>
 
@@ -257,46 +238,19 @@ const structuredData = [
     text-decoration-thickness: 2px;
   }
 
-  /* search box: in the menu row, right after CV (it replaces the "Search" menu item) */
+  /* search: a magnifier in the menu row, right after CV, styled like the home button (D-80) */
   .site-search {
-    display: flex;
-    flex: 0 1 16rem;
-    min-width: 0;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
     margin-inline-end: auto;
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
-    background: var(--color-surface);
-  }
-  .site-search:focus-within {
-    border-color: var(--color-accent);
-  }
-  .site-search input {
-    flex: 1 1 0;
-    width: 0; /* drop the input's intrinsic ~20ch width so the form can shrink */
-    min-width: 0;
-    padding: var(--space-1) var(--space-4);
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-    font-size: var(--step--1);
-  }
-  .site-search input::placeholder {
     color: var(--color-muted);
-    opacity: 1;
   }
-  .site-search button {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem;
-    border: 0;
-    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-  }
-  .site-search button:hover {
+  .site-search:hover {
     color: var(--color-text);
   }
 
@@ -318,15 +272,12 @@ const structuredData = [
   }
 
   @media (max-width: 60rem) {
-    /* phones: tighter row so the search box keeps room for its placeholder */
+    /* phones: tighter row; the magnifier sits right, before the theme toggle */
     .site-header__inner {
       gap: var(--space-2);
     }
     .site-home {
       margin-inline-end: 0;
-    }
-    .site-search input {
-      padding-inline: var(--space-3) 0;
     }
     .site-nav {
       display: none;
@@ -335,7 +286,7 @@ const structuredData = [
       display: block;
     }
     .site-search {
-      flex: 1 1 auto;
+      margin-inline-start: auto;
       margin-inline-end: 0;
     }
     .site-nav-mobile ul {
@@ -367,23 +318,6 @@ const structuredData = [
     gap: var(--space-1) var(--space-4);
     padding-block: var(--space-3);
     text-align: center;
-  }
-  .palette-picker {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-  }
-  :global(html:not(.js)) .palette-picker {
-    display: none;
-  }
-  .palette-picker select {
-    min-height: 2rem;
-    padding: 0 var(--space-2);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-1);
-    background: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
   }
   .site-footer a {
     color: inherit;
