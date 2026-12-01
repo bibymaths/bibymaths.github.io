@@ -143,7 +143,7 @@
     },
     {
       "area": "Other topics",
-      "n": 3,
+      "n": 4,
       "quarter": "2026-Q4"
     },
     {
@@ -227,7 +227,7 @@
       "quarter": "2026-Q4"
     }
   ],
-  "generated_at": "2026-11-25T10:46:36Z",
+  "generated_at": "2026-12-01T03:38:58Z",
   "items": [
     {
       "area": "Biophysics & imaging",
@@ -2342,6 +2342,16 @@
     {
       "area": "Other topics",
       "area_source": "openalex",
+      "author": "Karo et al.",
+      "doi": "10.1074/jbc.m111.332320",
+      "institution": "Tallinn University of Technology",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Lipid Membrane Structure and Behavior"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
       "author": "Strawbridge and Fletcher",
       "doi": "10.1016/j.isci.2026.118244",
       "institution": "Insigneo",
@@ -4000,15 +4010,15 @@
       "topic": "Complex Network Analysis Techniques"
     }
   ],
-  "library_version": "2788",
+  "library_version": "2790",
   "schema_version": 1,
   "source": "Zotero Web API v3 (personal library) + OpenAlex topics and first-author institutions",
   "totals": {
-    "assigned": 377,
+    "assigned": 378,
     "duplicates_merged": 18,
-    "items": 397,
+    "items": 398,
     "unassigned": 20,
-    "with_doi": 395,
-    "with_institution": 369
+    "with_doi": 396,
+    "with_institution": 370
   }
 }
