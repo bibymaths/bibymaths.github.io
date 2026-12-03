@@ -20,7 +20,7 @@ const sitemapAtHugoPath = {
 };
 
 /**
- * Dev server only: serve public/<path>/index.html for a folder URL such as /presentations/sugarcane/, as GitHub
+ * Dev server only: serve public/<path>/index.html for a folder URL such as /presentations/linear-models/, as GitHub
  * Pages and the built site do. Astro's dev server returns 404 for these (the talk decks are plain HTML in
  * public/presentations/<slug>/, built by talks/build_decks.py, P5.2). No effect on the build.
  */

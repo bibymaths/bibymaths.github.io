@@ -19,7 +19,13 @@ export interface Report {
   title: string;
   url: string;
   poster?: string;
+  event: string;
+  location: string;
+  year: number;
 }
+
+/** All three reports are from the same place and year (user, 2026-12-03). */
+const FOCUS_AREA = { event: 'Focus Area', location: 'FU Berlin', year: 2023 };
 
 export const REPORTS: Report[] = [
   {
@@ -27,17 +33,20 @@ export const REPORTS: Report[] = [
     title: 'Searching DNA for patterns: naive search, suffix arrays and the FM-index',
     url: '/files/Advanced_Algorithms_IFA_2023.pdf',
     poster: 'poster-ifa-2023-fm-index',
+    ...FOCUS_AREA,
   },
   {
     id: 'report-data-science',
     title: 'Classifying coronary artery disease and breast cancer tissue with machine learning',
     url: '/files/Data_Science_IFA_2023.pdf',
     poster: 'poster-ifa-2023-multiomics',
+    ...FOCUS_AREA,
   },
   {
     id: 'report-complex-systems-in-bioinformatics',
     title: 'Within-host viral infection dynamics: ODE and stochastic simulation with parameter estimation',
     url: '/files/Complex_Systems_IFA_2023.pdf',
+    ...FOCUS_AREA,
   },
 ];
 

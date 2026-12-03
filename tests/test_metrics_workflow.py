@@ -17,11 +17,16 @@ class WorkflowTests(unittest.TestCase):
     def test_schedule_and_existing_deployment_preserved(self):
         # BaseLoader preserves the YAML 'on' key instead of YAML 1.1 boolean coercion.
         d=yaml.load(WORKFLOW.read_text(),Loader=yaml.BaseLoader)
-        # monthly (D-71): no schedule of its own; it runs after the monthly snapshot workflow and on push
+        # monthly (D-71): no schedule of its own; the monthly snapshot workflow starts it, and it runs on push
         self.assertNotIn('schedule',d['on'])
-        self.assertEqual(d['on']['workflow_run']['workflows'],['Refresh GitHub snapshot'])
+        # gitleaks-action fails on any other event (a workflow_run deploy broke on 2026-12-01)
+        self.assertLessEqual(set(d['on']),{'push','pull_request','workflow_dispatch','schedule'})
         snap=yaml.load((ROOT/'.github/workflows/github-snapshot.yml').read_text(),Loader=yaml.BaseLoader)
         self.assertEqual(snap['on']['schedule'],[{'cron':'17 3 1 * *'}])
+        self.assertEqual(snap['permissions']['actions'],'write')
+        last=snap['jobs']['snapshot']['steps'][-1]
+        self.assertIn('gh workflow run deploy.yml --ref main',last['run'])
+        self.assertNotIn('if',last)
         self.assertIn('push',d['on']); self.assertIn('workflow_dispatch',d['on'])
         self.assertEqual(d['permissions'],{'contents':'read','pages':'write','id-token':'write'})
         self.assertEqual(d['jobs']['deploy']['needs'],'build')

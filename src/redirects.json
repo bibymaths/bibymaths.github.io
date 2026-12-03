@@ -43,5 +43,7 @@
   "/signal/tags/": "/",
   "/research/": "/software/index/",
   "/research/phoskintime/": "/software/index/#phoskintime",
-  "/research/tirzepatide-pbpk/": "/software/index/#tirzepatide-pbpk"
+  "/research/tirzepatide-pbpk/": "/software/index/#tirzepatide-pbpk",
+  "/presentations/castor-oil/": "/presentations/",
+  "/presentations/sugarcane/": "/presentations/"
 }

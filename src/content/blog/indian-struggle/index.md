@@ -6,6 +6,7 @@ tags:
 - history
 - colonialism
 draft: false
+archive: true
 path: /posts/indian-struggle/
 hugo_source: content/posts/indian-struggle/index.md
 ---

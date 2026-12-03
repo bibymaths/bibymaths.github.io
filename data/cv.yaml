@@ -2,7 +2,8 @@
 # date_label: a spaced en dash when either end has a space ("Mar 2025 – present"), closed otherwise ("Jan–Mar 2025").
 # Wording: docs/migration/CV-CONTEXT.md §3–§9 (canonical text), copied exactly. Choices for lines marked
 # DECIDE use the §12 defaults and are listed in docs/CV-DECISIONS.md. Never add referees, personal
-# history, job-specific framing, grades, city, languages or unverified links (CV-CONTEXT §1).
+# history, job-specific framing, grades, city or unverified links (CV-CONTEXT §1). Languages: one line on the
+# page, from src/content/pages/sections/portfolio.md (user, 2026-12-03).
 #
 # entries: kind = education | research | community | award | teaching
 #   date_label  shown as written

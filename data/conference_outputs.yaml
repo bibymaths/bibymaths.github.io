@@ -1,83 +1,118 @@
 # Stable public presentation/poster entities. Add `conference: <id>` only after event participation is approved.
 outputs:
   - id: poster-nscsb-2016-docking
+    event: "Computer Aided Drug Discovery course"
+    location: "JUIT Solan, India"
+    year: 2016
     type: Poster
     title: Molecular Docking for Schizophrenia
     url: /posters/#poster-nscsb-2016-docking
   - id: poster-ifa-2023-fm-index
+    event: "Advanced Algorithms course"
+    location: "FU Berlin"
+    year: 2023
     type: Poster
     title: FM-Index for Error-Tolerant Sequence Search
     url: /posters/#poster-ifa-2023-fm-index
   - id: poster-ifa-2023-multiomics
+    event: "Data Science in Life Sciences course"
+    location: "FU Berlin"
+    year: 2023
     type: Poster
     title: Deep Learning-based Cancer Patient Stratification
     url: /posters/#poster-ifa-2023-multiomics
   - id: talk-bayesian-cancer-classification
+    event: "Computational Cancer Research seminar"
+    location: "FU Berlin"
+    year: 2022
     type: Presentation
     title: Bayesian Cancer Classification using Machine Learning
     file: Bayesian Cancer Classification using Machine Learning.pdf
     url: /presentations/#talk-bayesian-cancer-classification
-  - id: talk-castor-oil
-    type: Presentation
-    title: Castor Oil
-    file: Castor Oil.pdf
-    url: /presentations/#talk-castor-oil
   - id: talk-clinical-data-prostate-cancer
+    event: "Clinical Database Management course"
+    location: "JUIT"
+    year: 2015
     type: Presentation
     title: Clinical Data Management of Prostate Cancer
     file: Clinical Data Management of Prostate Cancer.pdf
     url: /presentations/#talk-clinical-data-prostate-cancer
   - id: talk-dynamic-programming
+    event: "Seminar"
+    location: "FU Berlin"
+    year: 2020
     type: Presentation
     title: Dynamic Programming
     file: Dynamic Programming.pdf
     url: /presentations/#talk-dynamic-programming
   - id: talk-eda-machine-learning
+    event: "Data Science in Life Sciences course"
+    location: "FU Berlin"
+    year: 2022
     type: Presentation
     title: Exploratory Data Analysis & Machine Learning in Data Science
     file: Exploratory Data Analysis & Machine Learning in Data Science.pdf
     url: /presentations/#talk-eda-machine-learning
   - id: talk-genomic-circuits
+    event: "Seminar"
+    location: "IIIT-H"
+    year: 2018
     type: Presentation
     title: Genomic Circuits (Advances & Prospects)
     file: Genomic Circuits (Advances & Prospects).pdf
     url: /presentations/#talk-genomic-circuits
   - id: talk-human-evolution
+    event: "Human Evolution course"
+    location: "FU Berlin"
+    year: 2023
     type: Presentation
     title: Human Evolution
     file: Human Evolution.pdf
     url: /presentations/#talk-human-evolution
   - id: talk-linear-models
+    event: "Data Science in Life Sciences course"
+    location: "FU Berlin"
+    year: 2023
     type: Presentation
     title: Linear Models
     file: Linear Models.pdf
     url: /presentations/#talk-linear-models
   - id: talk-liver-prediction
+    event: "Data Science in Life Sciences course"
+    location: "FU Berlin"
+    year: 2023
     type: Presentation
     title: Liver Prediction
     file: Liver Prediction.pdf
     url: /presentations/#talk-liver-prediction
   - id: talk-nucleic-acid-matrices
+    event: "Seminar"
+    location: "IIIT-H"
+    year: 2018
     type: Presentation
     title: Nucleic Acid Matrices
     file: Nucleic Acid Matrices.pdf
     url: /presentations/#talk-nucleic-acid-matrices
   - id: talk-sars-cov-2-assembly
+    event: "SARS-2 Bioinformatics & Data Science course"
+    location: "FU Berlin"
+    year: 2023
     type: Presentation
     title: SARS-CoV-2 Genome Assembly
     file: SARS-CoV-2 genome assembly.pdf
     url: /presentations/#talk-sars-cov-2-assembly
   - id: talk-prokaryotic-genetic-circuits
+    event: "Seminar"
+    location: "JUIT"
+    year: 2016
     type: Presentation
     title: Simulations of Prokaryotic Genetic Circuits
     file: Simulations of Prokaryotic Genetic Circuits.pdf
     url: /presentations/#talk-prokaryotic-genetic-circuits
-  - id: talk-sugarcane
-    type: Presentation
-    title: Sugarcane
-    file: Sugarcane.pdf
-    url: /presentations/#talk-sugarcane
   - id: talk-support-vector-machines
+    event: "Seminar"
+    location: "FU Berlin"
+    year: 2022
     type: Presentation
     title: Support Vector Machines
     file: Support Vector Machines.pdf

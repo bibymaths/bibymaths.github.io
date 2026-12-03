@@ -17,7 +17,7 @@ Check (always): SVG count = PDF page count and one slide section per page in the
   python3 talks/build_decks.py              # convert what is missing or outdated, render, copy, check
   python3 talks/build_decks.py --force      # convert every PDF again
   python3 talks/build_decks.py --check      # only the check
-  python3 talks/build_decks.py --only sugarcane
+  python3 talks/build_decks.py --only linear-models
 
 Needs: poppler (pdftocairo, pdftotext, pdfinfo), mutool (fallback), Quarto 1.9.36 (D-63), Python with PyYAML and
 Pillow (12.3.0 when set up; only this script uses it).

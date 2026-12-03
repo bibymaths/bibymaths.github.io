@@ -20,6 +20,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
 const rows = posts.map((p) => {
   const tags = p.data.tags.map(termSlug);
   return {
+    archive: p.data.archive,
     href: postPath(p),
     title: p.data.title,
     year: p.data.date.getUTCFullYear(),
@@ -31,8 +32,14 @@ const rows = posts.map((p) => {
     haystack: [p.data.title, p.data.description ?? '', ...p.data.tags, ...tags.map((t) => `#${t}`)].join(' ').toLowerCase(),
   };
 });
+// year groups, newest first; posts marked `archive: true` are behind the "Archive" button at the bottom
 const years = new Map<number, typeof rows>();
-for (const r of rows) years.set(r.year, [...(years.get(r.year) ?? []), r]);
+for (const r of rows.filter((r) => !r.archive)) years.set(r.year, [...(years.get(r.year) ?? []), r]);
+const archived = rows.filter((r) => r.archive);
+const groups = [
+  ...[...years].map(([year, list]) => ({ id: `year-${year}`, label: String(year), list, archive: false })),
+  ...(archived.length ? [{ id: 'archive', label: 'Archive', list: archived, archive: true }] : []),
+];
 ---
 
 <div class="notebook" data-notebook>
@@ -43,27 +50,37 @@ for (const r of rows) years.set(r.year, [...(years.get(r.year) ?? []), r]);
   <p class="visually-hidden" aria-live="polite" data-notebook-status></p>
 
   {
-    [...years].map(([year, list]) => (
-      <section class="year" aria-labelledby={`year-${year}`} data-year>
-        <h2 class="year__label" id={`year-${year}`}>{year}</h2>
-        <ol class="year__rows">
-          {list.map((r) => (
-            <li class="row" data-haystack={r.haystack}>
-              <time class="row__date" datetime={r.iso}>{r.day}</time>
-              <div class="row__main">
-                <a class="row__title" href={r.href}>{r.title}</a>
-                <p class="row__meta">
-                  {r.category && <span>{r.category}</span>}
-                  {r.category && r.tags.length > 0 && <span> · </span>}
-                  {r.tags.map((t, i) => <span>{i > 0 && ' '}#{t}</span>)}
-                </p>
-              </div>
-              <span class="row__time">{r.minutes} min</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-    ))
+    groups.map(({ id, label, list, archive }) => {
+      const section = (
+        <section class:list={['year', archive && 'year--archive']} aria-labelledby={id} data-year>
+          <h2 class:list={['year__label', archive && 'visually-hidden']} id={id}>{label}</h2>
+          <ol class="year__rows">
+            {list.map((r) => (
+              <li class="row" data-haystack={r.haystack}>
+                <time class="row__date" datetime={r.iso}>{archive ? `${r.day} ${r.year}` : r.day}</time>
+                <div class="row__main">
+                  <a class="row__title" href={r.href}>{r.title}</a>
+                  <p class="row__meta">
+                    {r.category && <span>{r.category}</span>}
+                    {r.category && r.tags.length > 0 && <span> · </span>}
+                    {r.tags.map((t, i) => <span>{i > 0 && ' '}#{t}</span>)}
+                  </p>
+                </div>
+                <span class="row__time">{r.minutes} min</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+      return archive ? (
+        <details class="notebook__archive" data-archive>
+          <summary>Archive ({list.length})</summary>
+          {section}
+        </details>
+      ) : (
+        section
+      );
+    })
   }
   <p class="notebook__empty" hidden data-notebook-empty>No post matches this filter.</p>
 </div>
@@ -85,6 +102,13 @@ for (const r of rows) years.set(r.year, [...(years.get(r.year) ?? []), r]);
       }
       for (const year of root.querySelectorAll<HTMLElement>('[data-year]')) {
         year.hidden = !year.querySelector('[data-haystack]:not([hidden])');
+      }
+      // a match behind the "Archive" button opens it
+      const archive = root.querySelector<HTMLDetailsElement>('[data-archive]');
+      if (archive) {
+        const hit = !!archive.querySelector('[data-haystack]:not([hidden])');
+        archive.hidden = !hit;
+        if (words.length && hit) archive.open = true;
       }
       if (empty) empty.hidden = shown > 0;
       if (status) status.textContent = words.length ? `${shown} of ${rows.length} posts shown` : '';
@@ -150,6 +174,34 @@ for (const r of rows) years.set(r.year, [...(years.get(r.year) ?? []), r]);
     font-size: var(--step-3);
     font-weight: 400;
     line-height: 1;
+  }
+  .notebook__archive {
+    padding-block-start: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .notebook__archive summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-1);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    list-style: none;
+    cursor: pointer;
+  }
+  .notebook__archive summary::-webkit-details-marker {
+    display: none;
+  }
+  .notebook__archive summary:hover {
+    color: var(--color-accent);
+  }
+  .notebook__archive .year {
+    display: block;
+    margin-block-start: var(--space-4);
+    border-top: 0;
   }
   .year__rows {
     margin: 0;

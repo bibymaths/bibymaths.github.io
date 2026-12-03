@@ -6,6 +6,7 @@
  */
 import Icon from '../ui/Icon.astro';
 import { REPORTS } from '../../lib/gallery';
+import EventLine from './EventLine.astro';
 
 interface Props {
   withIds?: boolean;
@@ -22,6 +23,7 @@ const { withIds = false } = Astro.props;
           <Icon name="report" />
           <span>{r.title}</span>
         </a>
+        <EventLine event={r.event} location={r.location} year={r.year} />
       </li>
     ))
   }
@@ -42,6 +44,9 @@ const { withIds = false } = Astro.props;
   }
   .reports li:target {
     background: var(--color-surface);
+  }
+  .reports li > :global(.event-line) {
+    margin: calc(-1 * var(--space-2)) 0 var(--space-3) var(--space-2);
   }
   .reports a {
     display: flex;

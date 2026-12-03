@@ -122,7 +122,7 @@
   research_tags:
   - ODE/PDE
   - Optimization
-- title: CETSAxNADPH
+- title: CETSAx
   slug: cetsax
   theme: Proteomics & Multi-Omics Inference
   status: Research Software
@@ -282,7 +282,7 @@
   slug: liver-prediction
   theme: Earlier Work
   status: Archived / Earlier Work
-  summary: Coursework project exploring liver-cancer tissue classification with transcriptomic and epigenomic data.
+  summary: Integrated transcriptomic and DNA-methylation data from liver-cancer cohorts for statistical learning, exploratory biomarker analysis and clinical-outcome investigation.
   methods: machine learning · transcriptomics · epigenomics
   repo_visibility: public
   repo: https://github.com/bibymaths/liver_prediction
@@ -290,7 +290,8 @@
   archived: true
   order: 20
   id: liver-prediction
-  research_tags: []
+  research_tags:
+  - Workflow
 - title: Prostate Cancer Biomarker Discovery
   slug: bachelor-thesis
   theme: Earlier Work
@@ -316,7 +317,8 @@
   archived: true
   order: 22
   id: perl-snippets
-  research_tags: []
+  research_tags:
+  - Workflow
 - title: KinOpt
   slug: kinopt
   theme: Dynamic Signalling & Regulatory Systems
@@ -371,4 +373,5 @@
   repo: https://github.com/bibymaths/noisecov
   order: 26
   id: noisecov
-  research_tags: []
+  research_tags:
+  - Optimization
