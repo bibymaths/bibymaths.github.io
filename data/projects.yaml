@@ -26,7 +26,6 @@
   summary: Systems-level phospho-network modelling that integrates post-translational crosstalk, kinase–substrate networks and phosphosite time series with multi-objective evolutionary optimization.
   methods: ODE networks · PTM crosstalk · multi-objective optimization
   repo_visibility: private
-#  repo: https://github.com/bibymaths/phoscrosstalk
   featured: true
   order: 2
   id: phoscrosstalk

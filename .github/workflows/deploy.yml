@@ -91,6 +91,9 @@ jobs:
 
       - name: Scan repository with Gitleaks
         uses: gitleaks/gitleaks-action@v2
+        env:
+          # without it the action looks up the owner anonymously; when rate limited it demands a licence
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Check links
         uses: lycheeverse/lychee-action@v2
