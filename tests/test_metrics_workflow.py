@@ -38,6 +38,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(names.index('Collect and validate research metrics'),names.index(BUILD))
         self.assertFalse(any('git push' in s.get('run','') or 'git commit' in s.get('run','') for s in steps))
 
+    def test_gitleaks_is_authenticated(self):
+        # without the token the action's owner lookup is anonymous; when it is rate limited it demands a licence
+        for name in ('deploy.yml','ci.yml'):
+            d=yaml.load((ROOT/'.github/workflows'/name).read_text(),Loader=yaml.BaseLoader)
+            steps=[s for j in d['jobs'].values() for s in j['steps'] if s.get('uses','').startswith('gitleaks/')]
+            self.assertEqual(len(steps),1,name)
+            self.assertEqual(steps[0].get('env',{}).get('GITHUB_TOKEN'),'${{ github.token }}',name)
+
     def test_cache_and_export_do_not_publish_candidates(self):
         d=yaml.load(WORKFLOW.read_text(),Loader=yaml.BaseLoader)
         steps=d['jobs']['build']['steps']

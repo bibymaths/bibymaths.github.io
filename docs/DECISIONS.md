@@ -1245,3 +1245,9 @@ The user's list before merging PR #4, with the answers to the follow-up question
   `workflow_run` trigger is removed. Replaces that part of D-71; the schedule stays monthly.
 - A dispatched run scans the whole history: 10 findings, all one public demo key from the Blowfish example site
   (history only). Their fingerprints are in `.gitleaksignore`.
+
+## D-87 Gitleaks gets the workflow token; shorter README (2026-12-03)
+
+- The deploy after #7 (run 47005633840) failed at Gitleaks: deploy.yml passed no GITHUB_TOKEN, so the action's owner
+  lookup was anonymous, hit the rate limit and demanded a licence. The token is now passed, as in ci.yml.
+- README shortened (user: the repository is public).
