@@ -10,14 +10,16 @@
  */
 import { getCollection } from 'astro:content';
 import { inDataOrder } from '../../lib/data-order';
+import EventLine from './EventLine.astro';
 import PresentedAt from '../content/PresentedAt.astro';
 import { resolvePublicFile } from '../../lib/paths';
 
+// newest year first; talks of the same year keep the data order
 const talks = inDataOrder(
   await getCollection('conferenceOutputs', (o) => o.data.type === 'Presentation'),
   'conference_outputs.yaml',
   'outputs',
-);
+).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
 const deckOf = (id: string) => `/presentations/${id.replace(/^talk-/, '')}/`;
 const hasDeck = (id: string) => resolvePublicFile(`${deckOf(id)}index.html`) !== null;
 // every talk is a deck (talks/README.md); PDFs are not published any more (D-67)
@@ -34,6 +36,7 @@ if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: pr
             {t.data.title}
             <span class="visually-hidden"> (slides, open in a new window)</span>
           </a>
+          <EventLine {...t.data} />
           {t.data.conference && <PresentedAt conference={t.data.conference} />}
         </li>
       );
@@ -61,6 +64,9 @@ if (missing.length) throw new Error(`[TalkList] data/conference_outputs.yaml: pr
   .talks li:target {
     background: var(--color-surface);
     box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  .talks li > :global(.event-line) {
+    margin: calc(-1 * var(--space-2)) 0 var(--space-3) var(--space-2);
   }
   .talks li > :global(.presented-at) {
     grid-column: 1 / -1;

@@ -23,6 +23,8 @@ export interface FeedItem {
   section: string;
   tags: string[];
   categories: string[];
+  /** an archived post: kept in its terms (so their feed URLs stay) but not listed in any feed */
+  archive?: boolean;
 }
 
 export const TAXONOMIES = ['tags', 'categories'] as const;
@@ -65,7 +67,7 @@ export async function feedItems(): Promise<FeedItem[]> {
   const items: FeedItem[] = [
     ...blog.map((e) => {
       const path = e.data.path ?? `/blog/${e.id}/`;
-      return { title: e.data.title, path, date: e.data.date, description: describe(e.data.description, e.body), section: sectionOf(path), tags: e.data.tags, categories: e.data.categories };
+      return { title: e.data.title, path, date: e.data.date, description: describe(e.data.description, e.body), section: sectionOf(path), tags: e.data.tags, categories: e.data.categories, archive: e.data.archive };
     }),
     ...pages.map((e) => ({
       title: e.data.title,
@@ -98,8 +100,9 @@ export async function taxonomyTerms(taxonomy: Taxonomy): Promise<Array<{ slug: s
 }
 
 /** An RSS 2.0 response with Hugo's channel fields. `name` undefined = the site feed. */
-export function feedResponse(opts: { name?: string; path: string; items: Array<{ title: string; path: string; date?: Date; description?: string }> }) {
-  const { name, path, items } = opts;
+export function feedResponse(opts: { name?: string; path: string; items: Array<{ title: string; path: string; date?: Date; description?: string; archive?: boolean }> }) {
+  const { name, path } = opts;
+  const items = opts.items.filter((i) => !i.archive);
   const site = SITE.url;
   const newest = items.map((i) => i.date).filter((d): d is Date => !!d).sort((a, b) => b.getTime() - a.getTime())[0];
   const imageUrl = new URL(SITE.defaultImage, site).href;

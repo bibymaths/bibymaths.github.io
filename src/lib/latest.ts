@@ -1,6 +1,6 @@
 /**
  * "Latest" feed for the home page (P3.H; PAGE-DESIGNS "Home", kept within D-24).
- * Up to `limit` items, newest first, merged from published blog posts (full date), upcoming conferences from
+ * Up to `limit` items, newest first, merged from published blog posts (full date; not those marked `archive: true`), upcoming conferences from
  * data/conferences.yaml (section "upcoming"; start date; user, 2026-11-26, D-74) and outputs (year only — a month is
  * never invented). Within a year, dated items come before year-only outputs; outputs keep their order in
  * data/outputs.yaml. Every field comes from the collections.
@@ -30,7 +30,7 @@ const isoOf = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) 
 
 export async function getLatest(limit = 5): Promise<LatestItem[]> {
   const [posts, outputs, publications, projects, conferences] = await Promise.all([
-    getCollection('blog', (p) => !p.data.draft),
+    getCollection('blog', (p) => !p.data.draft && !p.data.archive),
     getCollection('outputs'),
     getCollection('publications', (p) => !p.data.draft),
     getCollection('projects'),

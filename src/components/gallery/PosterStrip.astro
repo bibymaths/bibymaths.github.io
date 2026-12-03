@@ -5,13 +5,15 @@
  */
 import { getCollection } from 'astro:content';
 import { inDataOrder } from '../../lib/data-order';
+import EventLine from './EventLine.astro';
 import PosterFrame from './PosterFrame.astro';
 
+// newest year first; posters of the same year keep the data order
 const posters = inDataOrder(
   await getCollection('conferenceOutputs', (o) => o.data.type === 'Poster' && o.data.url.startsWith('/posters/#')),
   'conference_outputs.yaml',
   'outputs',
-);
+).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
 ---
 
 <ul class="strip">
@@ -22,6 +24,7 @@ const posters = inDataOrder(
           <PosterFrame id={p.id} title={p.data.title} width={240} />
           <span class="strip__title">{p.data.title}</span>
         </a>
+        <EventLine {...p.data} />
       </li>
     ))
   }
@@ -40,6 +43,9 @@ const posters = inDataOrder(
     .strip {
       grid-template-columns: repeat(3, minmax(0, 15rem));
     }
+  }
+  .strip li > :global(.event-line) {
+    margin-top: var(--space-1);
   }
   .strip a {
     display: grid;

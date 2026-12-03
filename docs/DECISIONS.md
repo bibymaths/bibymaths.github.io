@@ -1220,3 +1220,28 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - Fix: the build time, the JSON "generated" fields and the Atom fallback "updated" are written to the second
   (isoNow in src/lib/machine.ts), so they hold no decimal point. scripts/check_machine_outputs.py now fails the build
   if any machine-readable output has a sub-second timestamp, so the failure cannot come back by chance.
+
+## D-85 Content consistency with the CV (user, 2026-12-03)
+
+- /portfolio/: dates in the unrendered section body now match data/cv.yaml; one "Languages: English, Hindi" line
+  (pages front-matter `languages`), also in /api/cv.json and /llms-full.txt.
+- /software/: tools without a research tag were counted and in llms.txt but had no map stop. Tags proposed by Claude and
+  accepted by the user: noisecov Optimization (maximum-likelihood estimation), liver-prediction and perl-snippets
+  Workflow (analysis scripts). Supersedes the untagged noisecov of D-48.
+- /presentations/, the poster strip and /api/talks.json are ordered by year, newest first.
+- CETSAxNADPH renamed CETSAx (slug and anchor `cetsax` unchanged). Liver Prediction summary now the CV's project text.
+- Blog front-matter `archive: true`: behind an "Archive" button at the bottom of /blog/, left out of the home "Latest"
+  feed, the RSS feeds and /feeds/activity.xml; URL, term feeds' URLs, search and posts.json (marked) stay. Applied to
+  indian-struggle only.
+- The three reports show "Focus Area, FU Berlin, 2023". PhosKinTime publication entry: left unchanged (user).
+- Conference outputs: optional `event`, `location`, `year`, shown on /presentations/, from the user only.
+- Talks "Castor Oil" and "Sugarcane" removed (user): data entries, deck sources and published decks
+  deleted (in git history); their deck URLs redirect to /presentations/.
+
+## D-86 Monthly deploy is started by dispatch — fix (2026-12-03)
+
+- Run 46570070913 (2026-12-01) built, then failed: gitleaks-action does not support the `workflow_run` event.
+- The snapshot workflow now starts deploy.yml with `gh workflow run` (`actions: write`) as its last step; the
+  `workflow_run` trigger is removed. Replaces that part of D-71; the schedule stays monthly.
+- A dispatched run scans the whole history: 10 findings, all one public demo key from the Blowfish example site
+  (history only). Their fingerprints are in `.gitleaksignore`.

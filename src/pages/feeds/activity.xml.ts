@@ -25,7 +25,7 @@ interface Entry {
 export const GET: APIRoute = async () => {
   const [ps, cs, pubs] = await Promise.all([posts(), conferences(), publications()]);
   const entries: Entry[] = [
-    ...ps.map((p) => ({ id: p.url, updated: stamp(p.updated ?? p.date), title: p.title, link: p.url, summary: p.summary, category: 'post' as const })),
+    ...ps.filter((p) => !p.archive).map((p) =>({ id: p.url, updated: stamp(p.updated ?? p.date), title: p.title, link: p.url, summary: p.summary, category: 'post' as const })),
     ...cs.map((c) => ({
       id: c.url,
       updated: stamp(c.added ?? c.start_date),

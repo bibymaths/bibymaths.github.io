@@ -96,7 +96,8 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       archived: z.boolean().default(false),
       order: z.number().int(),
-      research_tags: z.array(z.enum(RESEARCH_TAGS)).default([]),
+      // at least one: a project without a tag gets no stop on the /software/ map but is still counted
+      research_tags: z.array(z.enum(RESEARCH_TAGS)).min(1, 'give the project at least one research tag (its line on the /software/ map)'),
       detail_url: z
         .string()
         .regex(/^\/research\/[a-z0-9-]+\/$/, { message: 'detail_url must be /research/<id>/' })
@@ -204,6 +205,10 @@ const conferenceOutputs = defineCollection({
       file: z.string().min(1).optional(),
       conference: z.string().min(1).optional(),
       project: z.string().min(1).optional(), // must name an existing project (integrity.ts)
+      // where and when it was presented (shown on /presentations/); from the user only, never inferred
+      event: z.string().min(1).optional(),
+      location: z.string().min(1).optional(),
+      year: z.number().int().optional(),
     })
     .strict(),
 });
@@ -265,6 +270,7 @@ const pages = defineCollection({
       tags: z.array(z.string()).default([]),
       categories: z.array(z.string()).default([]),
       image: z.string().optional(),
+      languages: z.array(z.string().min(1)).optional(), // /portfolio/ only: the "Languages:" line
       ...hugoTrace,
     })
     .strict(),
@@ -302,6 +308,8 @@ const blog = defineCollection({
       categories: z.array(z.string()).default([]),
       kind: z.string().optional(),
       featured: z.boolean().default(false),
+      // non-research post: listed under "Archive" on /blog/ and left out of the home "Latest" feed
+      archive: z.boolean().default(false),
       image: z.string().optional(),
       path: sitePath.optional(), // legacy URL, e.g. /posts/<slug>/ ; default /blog/<id>/
       related_projects: idList,

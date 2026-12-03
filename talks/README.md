@@ -26,7 +26,7 @@ third-party requests. Re-apply that patch after `quarto update` of the extension
 
 ## Decks made from the old PDFs
 
-The 14 older talks were converted from their PDFs: one SVG per page (`public/presentations/<slug>/slides/`),
+The older talks were converted from their PDFs: one SVG per page (`public/presentations/<slug>/slides/`),
 shown full-slide, with each page's text as the slide's heading and text alternative. Pages that are only an image
 (no text layer) take their text from `talks/slide-text.yaml` (written by hand, describing only what the slide shows);
 `build_decks.py --check` fails while any slide has no text alternative. Their `index.qmd` files are

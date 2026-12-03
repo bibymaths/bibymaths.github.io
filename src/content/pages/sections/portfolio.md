@@ -3,6 +3,7 @@ title: CV & Portfolio
 description: Education, research experience, selected outputs and technical competencies of Abhinav Mishra.
 date: 2026-04-04
 path: /portfolio/
+languages: [English, Hindi]
 hugo_source: content/portfolio/_index.md
 ---
 {{< portfolio-photo >}}
@@ -22,9 +23,9 @@ Computational systems biologist developing mechanistic models and scientific sof
 
 ## Research experience
 
-- **Research Intern — Institute for Biology, Humboldt-Universität zu Berlin** *(Jan–Feb 2025)*\
+- **Research Intern — Institute for Biology, Humboldt-Universität zu Berlin** *(Jan–Mar 2025)*\
   Developed a physiologically based pharmacokinetic model for tirzepatide using curated clinical data and parameter optimization. [Public model repository](https://github.com/matthiaskoenig/tirzepatide-model)
-- **Master’s Thesis Student — Theoretical Biophysics, Humboldt-Universität zu Berlin** *(May 2024–Jan 2025)*\
+- **Master’s Thesis Student — Theoretical Biophysics, Humboldt-Universität zu Berlin** *(May 2024 – Apr 2025)*\
   Developed an optimization framework for reconstructing triple-negative breast-cancer phosphorylation networks from LC–MS and kinase–substrate data using differential evolution and sequential least-squares programming. [PhosKinTime](https://github.com/bibymaths/phoskintime)
 - **Bachelor’s Thesis Student — JUIT, India** *(Feb 2016–Mar 2017)*\
   Implemented a gene-expression and pathway-analysis workflow for prostate-cancer biomarker discovery. [Project repository](https://github.com/bibymaths/bachelor_thesis)

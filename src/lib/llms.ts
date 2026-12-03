@@ -4,7 +4,7 @@
  */
 import { getCollection } from 'astro:content';
 import { SITE } from './site';
-import { ENDPOINTS, abs, conferences, cv, posts, publications, software, talks } from './machine';
+import { ENDPOINTS, abs, conferences, cv, languages, posts, publications, software, talks } from './machine';
 import { provenance } from './provenance';
 
 async function pageNote(path: string): Promise<{ title: string; note: string }> {
@@ -94,7 +94,7 @@ function plain(body: string): string {
 export async function llmsFullTxt(): Promise<string> {
   const allPages = await getCollection('pages');
   const body = (path: string) => plain(allPages.find((p) => p.data.path === path)?.body ?? '');
-  const [tools, outs, tk, confs, entries, ps] = await Promise.all([software(), publications(), talks(), conferences(), cv(), posts()]);
+  const [tools, outs, tk, confs, entries, ps, langs] = await Promise.all([software(), publications(), talks(), conferences(), cv(), posts(), languages()]);
   const section = (title: string, url: string, lines: string[]) => [`## ${title}`, `URL: ${url}`, '', ...lines, ''].join('\n');
   return [
     `# ${SITE.title}`,
@@ -104,9 +104,12 @@ export async function llmsFullTxt(): Promise<string> {
     section('About', abs('/about/'), [body('/about/')]),
     section('Software', abs('/software/index/'), tools.map((t) => `- ${t.title} (${t.status}): ${t.summary} Methods: ${t.methods}. ${t.url}`)),
     section('Publications and outputs', abs('/publications/'), outs.map((p) => `- ${p.citation ?? `${p.authors.join(', ')} (${p.year}). ${p.title}.`}${p.doi_url ? ` ${p.doi_url}` : ''}`)),
-    section('Talks and posters', abs('/presentations/'), tk.map((t) => `- ${t.type}: ${t.title}. ${t.slides ?? t.url}`)),
+    section('Talks and posters', abs('/presentations/'), tk.map((t) => `- ${t.type}: ${t.title}.${t.event ? ` ${[t.event, t.location, t.year].filter(Boolean).join(', ')}.` : ''} ${t.slides ?? t.url}`)),
     section('Conferences', abs('/conferences/'), confs.map((c) => `- ${c.name}, ${c.start_date}${c.end_date && c.end_date !== c.start_date ? ` to ${c.end_date}` : ''}, ${c.city}, ${c.country}. Status: ${c.status}.`)),
-    section('CV', abs('/portfolio/'), entries.map((e) => `- ${e.date ? `${e.date}: ` : ''}${e.title}${e.org ? `, ${e.org}` : ''}.${e.detail.length ? ` ${e.detail.join(' ')}` : ''}`)),
-    section('Blog', abs('/blog/'), ps.map((p) => `- ${p.date}: ${p.title}. ${p.summary} ${p.url}`)),
+    section('CV', abs('/portfolio/'), [
+      ...entries.map((e) => `- ${e.date ? `${e.date}: ` : ''}${e.title}${e.org ? `, ${e.org}` : ''}.${e.detail.length ? ` ${e.detail.join(' ')}` : ''}`),
+      ...(langs.length ? [`Languages: ${langs.join(', ')}`] : []),
+    ]),
+    section('Blog', abs('/blog/'), ps.map((p) => `- ${p.date}: ${p.title}${p.archive ? ' (archive)' : ''}. ${p.summary} ${p.url}`)),
   ].join('\n');
 }

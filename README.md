@@ -78,8 +78,8 @@ A talk is a Quarto deck: `python3 talks/new_talk.py <slug> "<title>"`, then foll
 
 ## Deploys
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main` and once a month, right after the
-monthly snapshot workflow (`.github/workflows/github-snapshot.yml`, 1st of the month) succeeds. It collects the
+`.github/workflows/deploy.yml` builds and deploys on every push to `main` and once a month, started by the last
+step of the monthly snapshot workflow (`.github/workflows/github-snapshot.yml`, 1st of the month). It collects the
 distribution statistics, builds the site, scans the repository with Gitleaks and checks links before
 publishing. Repository secrets used: `CV_FORBIDDEN` (privacy scan of the CV), `ZOTERO_API_KEY`, and
 optionally `GHCR_READ_TOKEN`.

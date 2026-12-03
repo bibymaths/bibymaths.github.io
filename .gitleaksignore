@@ -1,0 +1,13 @@
+# Reviewed false positives (D-86). One public demo Firebase key from the example site of the Blowfish theme
+# (also in github.com/nunocoracao/blowfish), vendored once under signal/ and now only in history.
+# Add a fingerprint here only after checking the finding.
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/config/_default/params.toml:gcp-api-key:137
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.de.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.es.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.fr.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.it.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.ja.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.pt-br.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.pt-pt.md:gcp-api-key:29
+3f911471e7c50f9f713aa624304f591e6e40bec4:signal/themes/blowfish/exampleSite/content/docs/firebase-views/index.zh-cn.md:gcp-api-key:29

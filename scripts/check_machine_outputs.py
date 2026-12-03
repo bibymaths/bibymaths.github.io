@@ -7,7 +7,7 @@
   DESCRIPTION; UIDs are unique and end in @bibymaths.github.io; all-day events (dates, not times).
 - /bibtex.bib: parses with bibtexparser (no failed blocks); citekeys unique and of the form firstauthorYEARfirstword.
 - /api/*.json: parse; {generated, count, items} with count == len(items); index.json lists every endpoint and each
-  exists in dist/.
+  exists in dist/. index.json also has "source", cv.json "languages".
 - /llms.txt: an H1, a "> " summary line and the sections About, Research, Software, Publications, Talks, Contact.
 - Every absolute URL on this site in the outputs resolves to a file in dist/ (and a #fragment to an id on the page),
   except the projects' own documentation sites (the `docs` URLs in data/projects.yaml and data/outputs.yaml): they
@@ -109,7 +109,7 @@ def check_json(dist: Path, problems: list[str]) -> str:
     counts = []
     for name in API:
         data = json.loads((dist / "api" / f"{name}.json").read_text(encoding="utf-8"))
-        expected = {"generated", "count", "items"} | ({"source"} if name == "index" else set())
+        expected = {"generated", "count", "items"} | {"index": {"source"}, "cv": {"languages"}}.get(name, set())
         if set(data) != expected:
             problems.append(f"api/{name}.json: keys {sorted(data)}")
             continue

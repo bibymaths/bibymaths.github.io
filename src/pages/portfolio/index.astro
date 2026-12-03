@@ -76,6 +76,7 @@ const profileLinks = [
     <section aria-labelledby="cv-timeline">
       <h2 id="cv-timeline" class="visually-hidden">Timeline</h2>
       <CvTimeline />
+      {entry.data.languages && <p>Languages: {entry.data.languages.join(', ')}</p>}
     </section>
 
     <section class="cv__section" aria-labelledby="cv-places">

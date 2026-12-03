@@ -8,7 +8,7 @@
  * - drafts are left out; conference entries carry no travel or booking data (the schema forbids those fields) and
  *   their notes stay out, as on the page; statuses are passed through exactly as stored.
  */
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { SITE } from './site';
 import { getTools } from './tools';
 import { isHiddenRepo } from './privacy';
@@ -24,8 +24,8 @@ const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10
 export const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 /** {generated, count, items} — the envelope of every /api/*.json file */
-export function envelope<T>(items: T[]) {
-  return { generated: isoNow(), count: items.length, items };
+export function envelope<T, E extends object = object>(items: T[], extra?: E) {
+  return { generated: isoNow(), count: items.length, ...extra, items };
 }
 
 async function privateProjects(): Promise<Set<string>> {
@@ -111,7 +111,12 @@ export async function software() {
 
 export async function talks() {
   const [items, confs] = await Promise.all([getCollection('conferenceOutputs'), getCollection('conferences')]);
-  return items.map(({ id, data: t }) => {
+  // newest year first, as on /presentations/; a conference output takes its conference's year
+  const yearOf = ({ data: t }: (typeof items)[number]) => {
+    const start = confs.find((c) => c.id === t.conference)?.data.start_date;
+    return t.year ?? (start ? Number(isoDate(start).slice(0, 4)) : 0);
+  };
+  return [...items].sort((a, b) => yearOf(b) - yearOf(a)).map(({ id, data: t }) => {
     const deckPath = `/presentations/${id.replace(/^talk-/, '')}/`;
     const deck = t.type === 'Presentation' && resolvePublicFile(`${deckPath}index.html`) ? abs(deckPath) : undefined;
     const conf = t.conference ? confs.find((c) => c.id === t.conference) : undefined;
@@ -120,6 +125,9 @@ export async function talks() {
       type: t.type,
       title: t.title,
       url: abs(t.url),
+      ...(t.event && { event: t.event }),
+      ...(t.location && { location: t.location }),
+      ...(t.year && { year: t.year }),
       ...(deck && { slides: deck }),
       ...(conf && { conference: conf.id, conference_url: abs(`/conferences/#${conf.id}`) }),
     };
@@ -159,6 +167,7 @@ export async function posts() {
       summary: p.data.description ?? plainSummary(p.body ?? ''),
       tags: p.data.tags,
       categories: p.data.categories,
+      ...(p.data.archive && { archive: true }),
       url: abs(p.data.path ?? `/blog/${p.id}/`),
     }));
 }
@@ -181,6 +190,11 @@ export async function cv() {
       ...(link && { link: { label: link.label, url: link.href.startsWith('/') ? abs(link.href) : link.href } }),
     };
   });
+}
+
+/** the languages listed on /portfolio/ */
+export async function languages(): Promise<string[]> {
+  return (await getEntry('pages', 'sections/portfolio'))?.data.languages ?? [];
 }
 
 /* ---------- the endpoint list (/api/index.json, footer, llms.txt) ---------- */

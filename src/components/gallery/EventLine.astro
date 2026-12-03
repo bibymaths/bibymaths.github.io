@@ -1,0 +1,20 @@
+---
+/** "event, location, year" under a talk or poster on /presentations/; nothing if the data has none. */
+interface Props {
+  event?: string;
+  location?: string;
+  year?: number;
+}
+const { event, location, year } = Astro.props;
+const text = [event, location, year].filter(Boolean).join(', ');
+---
+
+{text && <p class="event-line">{text}</p>}
+
+<style>
+  .event-line {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+</style>
