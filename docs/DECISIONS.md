@@ -1288,3 +1288,9 @@ The user's list before merging PR #4, with the answers to the follow-up question
 
 - The deploy after #9 (run 50059275417) failed on one link: ashoka.edu.in answered 403 to the runner (200 locally).
   The host is excluded in .lychee.toml, like the other sites that block automated requests.
+
+## D-92 External links no longer block the deploy (user, 2026-12-17)
+
+- Two deploys in one day failed on other sites (ashoka.edu.in 403, zenodo.org 500; runs 50059275417, 50061195344).
+- deploy.yml and ci.yml check internal links offline (blocking). External links moved to links.yml: monthly and by
+  hand, never deploys; a failed run is the notice. Replaces the link check of D-82/D-83 in the deploy.

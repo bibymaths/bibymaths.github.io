@@ -1,8 +1,8 @@
 # Checks every pull request into main (user, 2026-11-26, D-82). Never deploys. Its job "Build and check" is a
 # required status check of the main branch protection, so a pull request can only be merged when it passes.
 # The same build as .github/workflows/deploy.yml, minus deploying and minus collecting fresh download statistics
-# (the PR builds from the committed data/metrics.json). Links: internal only (offline); external links are checked
-# by the deploy, so a slow third-party site cannot block a merge.
+# (the PR builds from the committed data/metrics.json). Links: internal only (offline), as in the deploy; external links are
+# checked monthly by links.yml, so a third-party site cannot block a merge or a publish.
 name: CI
 
 on:

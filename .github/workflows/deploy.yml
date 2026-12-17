@@ -95,11 +95,12 @@ jobs:
           # without it the action looks up the owner anonymously; when rate limited it demands a licence
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Check links
+      # Internal links only: another site's outage must not hold back a publish. External links: links.yml (D-92).
+      - name: Check internal links
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --config .lychee.toml
+            --offline
             --root-dir '${{ github.workspace }}/dist'
             --index-files index.html
             --no-progress

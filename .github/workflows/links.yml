@@ -1,0 +1,60 @@
+# External links, checked apart from the deploy so another site's outage or bot blocking never holds back a publish
+# (D-92). Monthly, the day after the snapshot and deploy, and by hand. A failed run means a link to look at: the run
+# summary lists it. Fix it, or exclude a site that refuses automated requests in .lychee.toml.
+# Broken links inside the site still block: ci.yml and deploy.yml check them offline.
+name: Check external links
+
+on:
+  schedule:
+    - cron: "17 4 2 * *" # 2nd of each month, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-links
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the "added" dates (src/lib/added.ts) read the history
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin poppler-utils
+          python3 -m pip install -r scripts/requirements.txt
+          python3 -m pip install -r scripts/requirements-metrics.txt
+
+      - run: npm ci
+
+      - name: Build the site
+        run: npm run build
+        env:
+          CV_FORBIDDEN: ${{ secrets.CV_FORBIDDEN }}
+
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config .lychee.toml
+            --root-dir '${{ github.workspace }}/dist'
+            --index-files index.html
+            --no-progress
+            'dist/**/*.html'
+          fail: true

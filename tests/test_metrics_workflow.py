@@ -33,10 +33,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(d['jobs']['deploy']['steps'][0]['uses'],'actions/deploy-pages@v4')
         steps=d['jobs']['build']['steps']; names=[s.get('name') for s in steps]
         for name in ['Install and test research metrics tools','Collect and validate research metrics',
-                     'Scan repository with Gitleaks',BUILD,'Check links']:
+                     'Scan repository with Gitleaks',BUILD,'Check internal links']:
             self.assertIn(name,names)
         self.assertLess(names.index('Collect and validate research metrics'),names.index(BUILD))
         self.assertFalse(any('git push' in s.get('run','') or 'git commit' in s.get('run','') for s in steps))
+
+    def test_external_sites_cannot_block_a_deploy(self):
+        load=lambda n: yaml.load((ROOT/'.github/workflows'/n).read_text(),Loader=yaml.BaseLoader)
+        lychee=lambda d: [s['with'] for j in d['jobs'].values() for s in j['steps'] if s.get('uses','').startswith('lycheeverse/')]
+        for name in ('deploy.yml','ci.yml'):
+            steps=lychee(load(name))
+            self.assertEqual(len(steps),1,name)
+            self.assertIn('--offline',steps[0]['args'],name)
+            self.assertEqual(steps[0]['fail'],'true',name)
+        links=load('links.yml')
+        self.assertEqual(set(links['on']),{'schedule','workflow_dispatch'})
+        self.assertEqual(links['on']['schedule'],[{'cron':'17 4 2 * *'}])
+        self.assertEqual(links['permissions'],{'contents':'read'})
+        steps=lychee(links)
+        self.assertNotIn('--offline',steps[0]['args'])
+        self.assertIn('--config .lychee.toml',steps[0]['args'])
+        self.assertEqual(steps[0]['fail'],'true')
 
     def test_gitleaks_is_authenticated(self):
         # without the token the action's owner lookup is anonymous; when it is rate limited it demands a licence
