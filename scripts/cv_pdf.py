@@ -24,6 +24,9 @@ Needs: rendercv (uv tool install "rendercv[full]", version in DECISIONS.md D-62)
 from __future__ import annotations
 
 import argparse
+import hashlib
+import html
+import json
 import re
 import shutil
 import subprocess
@@ -40,6 +43,7 @@ BUILD = SITE_ROOT / ".cv-build"
 PDF = SITE_ROOT / "public" / "files" / "Abhinav_Mishra_CV_03_04_2026.pdf"
 SECTION = SITE_ROOT / "src" / "content" / "pages" / "sections" / "portfolio.md"
 SITE_URL = "https://bibymaths.github.io"
+DIGEST = SITE_ROOT / "data" / "cv_pdf.sha256"
 
 # Header facts, all public on the site already; each must still be found in one of these files.
 HEADER = {
@@ -74,6 +78,8 @@ def design(theme: str = THEME) -> dict:
     }
 
 
+# as PUBLICATION_TYPES in src/lib/taxonomy.ts: only these are "Publications"
+PUBLICATION_TYPES = ("Peer-reviewed publication", "Preprint")
 KIND_SECTION = {"research": "Research experience", "teaching": "Teaching", "community": "Open science & community", "award": "Awards & honours"}
 
 
@@ -110,6 +116,81 @@ def detail_lines(entry: dict) -> list[str]:
     if entry.get("link"):
         lines.append(f"[{entry['link']['label']}]({absolute(entry['link']['href'])})")
     return lines
+
+
+def record_sections(cv: dict, outputs: dict, body: str) -> tuple[dict, list[str]]:
+    """Every output, public project, conference, poster, talk and the languages: the same records, with the same
+    wording, as src/components/cv/CvRecords.astro shows on /portfolio/. Private projects are left out."""
+    projects = load_yaml(REPO_ROOT / "data" / "projects.yaml")
+    private = {p["id"] for p in projects if p["repo_visibility"] == "private"}
+    overrides = {o["id"]: o for o in cv.get("selected_outputs", [])}
+    sections: dict[str, list] = {}
+    expected: list[str] = []
+    links = lambda pairs: " · ".join(f"[{label}]({absolute(url)})" for label, url in pairs if url)  # noqa: E731
+
+    split: dict[bool, list] = {True: [], False: []}
+    for o in sorted(outputs.values(), key=lambda o: -o["year"]):
+        extra = overrides.get(o["id"], {})
+        hidden = o.get("project") in private
+        citation = o.get("citation") or extra.get("citation") or f"{o['title']}. {o['type']}, {o['year']}."
+        doi = None if hidden else (extra.get("doi") or o.get("doi"))
+        more = [] if hidden else [("DOI", f"https://doi.org/{doi}" if doi else None),
+                                  ("GitHub", None if doi else o.get("code")), ("PyPI", None if doi else o.get("pypi"))]
+        note = f" {extra['note']}" if extra.get("note") else ""
+        split[o["type"] in PUBLICATION_TYPES].append(f"{citation}{note} {links(more)}".strip())
+        expected += [citation, *([extra["note"]] if extra.get("note") else [])]
+    sections["Publications"] = split[True]
+    sections["Theses, software and models"] = split[False]
+
+    rows = []
+    for p in sorted((p for p in projects if p["id"] not in private), key=lambda p: p["order"]):
+        pairs = [("GitHub", p.get("repo")), ("Docs", p.get("docs")),
+                 ("DOI", f"https://doi.org/{p['doi']}" if p.get("doi") else None),
+                 ("PyPI", f"https://pypi.org/project/{p['pypi']}/" if p.get("pypi") else None)]
+        # a normal entry each: RenderCV keeps a section of plain paragraphs on one page, which overflows
+        rows.append({"name": p["title"], "summary": f"{p['status']}. {p['summary']}", "highlights": [links(pairs)]}
+                    if links(pairs) else {"name": p["title"], "summary": f"{p['status']}. {p['summary']}"})
+        expected += [p["title"], p["summary"]]
+    sections["Software"] = rows
+
+    rows = []
+    for c in sorted(load_yaml(REPO_ROOT / "data" / "conferences.yaml")["conferences"], key=lambda c: str(c["start_date"]), reverse=True):
+        where = f"{c['city']}, {c['country']} · {str(c['start_date'])[:4]} · {c['status']}"
+        rows.append(f"**{c['name']}**, {where}")
+        expected += [c["name"], where]
+    sections["Conferences"] = rows
+
+    shown = load_yaml(REPO_ROOT / "data" / "conference_outputs.yaml")["outputs"]
+    for heading, kind in (("Posters", "Poster"), ("Talks", "Presentation")):
+        rows = []
+        for t in sorted((t for t in shown if t["type"] == kind), key=lambda t: -t.get("year", 0)):
+            where = ", ".join(str(t[k]) for k in ("event", "location", "year") if t.get(k))
+            award = f" {t['award']}." if t.get("award") else ""
+            rows.append(f"**{t['title']}**.{award} {where}")
+            expected += [t["title"], where, *([t["award"]] if t.get("award") else [])]
+        sections[heading] = rows
+
+    languages = yaml.safe_load(body.split("---")[1]).get("languages", [])
+    sections["Languages"] = [", ".join(languages)]
+    expected.append(", ".join(languages))
+    return sections, expected
+
+
+def digest(data: dict) -> str:
+    """Fingerprint of everything the PDF was rendered from: a removed or changed record shows up too."""
+    return hashlib.sha256(json.dumps(data["cv"], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+def check_page(expected: list[str], data: dict, site_dir: Path) -> list[str]:
+    """Every record of the PDF is also on the built /portfolio/ page."""
+    page = (site_dir / "portfolio" / "index.html").read_text(encoding="utf-8")
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)
+    squash = lambda t: re.sub(r"\s", "", norm(t))  # noqa: E731
+    flat = squash(html.unescape(re.sub(r"<[^>]+>", "", text)))
+    _, records = record_sections(load_yaml(REPO_ROOT / "data" / "cv.yaml"),
+                                 {o["id"]: o for o in load_yaml(REPO_ROOT / "data" / "outputs.yaml")},
+                                 SECTION.read_text(encoding="utf-8"))
+    return [f"missing on /portfolio/: {plain(x)!r}" for x in records if squash(plain(x)) not in flat]
 
 
 def build_input(theme: str = THEME) -> tuple[dict, list[str], list[str]]:
@@ -157,29 +238,19 @@ def build_input(theme: str = THEME) -> tuple[dict, list[str], list[str]]:
         if items:
             sections[title] = items
 
-    selected = []
-    for s in cv.get("selected_outputs", []):
-        o = outputs[s["id"]]
-        citation = s.get("citation") or o.get("citation")
-        doi = s.get("doi") or o.get("doi")
-        text = citation + (f" [doi:{doi}](https://doi.org/{doi})" if doi else "")
-        if not doi:
-            links = [f"[GitHub]({o['code']})"] if o.get("code") else []
-            links += [f"[PyPI]({o['pypi']})"] if o.get("pypi") else []
-            text += " " + " · ".join(links) if links else ""
-        if s.get("note"):
-            text += f" {s['note']}"
-        selected.append(text)
-        expected += [citation, *([f"doi:{doi}"] if doi else []), *([s["note"]] if s.get("note") else [])]
-    sections["Selected outputs"] = selected
+    records, record_strings = record_sections(cv, outputs, body)
+    sections |= records
+    expected += record_strings
 
     comps = competencies(body)
     sections["Technical competencies"] = [{"label": t, "details": " · ".join(items)} for t, items in comps]
     for t, items in comps:
         expected += [t, *items]
 
-    order = ["Research profile", "Education", "Research experience", "Selected outputs", "Technical competencies",
-             "Teaching", "Open science & community", "Awards & honours"]
+    order = ["Research profile", "Education", "Research experience", "Publications", "Theses, software and models",
+             "Software",
+             "Conferences", "Posters", "Talks", "Technical competencies", "Teaching", "Open science & community",
+             "Awards & honours", "Languages"]
     data = {
         "cv": {**HEADER, "sections": {k: sections[k] for k in order if k in sections}},
         "design": design(theme),
@@ -225,6 +296,7 @@ def check_pdf(expected: list[str], dates: list[str], pdf: Path = PDF) -> list[st
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--site-dir", type=Path, help="also check that the built /portfolio/ page lists the same records")
     ap.add_argument("--check", action="store_true", help="only check the committed PDF")
     ap.add_argument("--theme", default=THEME, help=f"RenderCV theme, for samples (default: {THEME})")
     ap.add_argument("--out", type=Path, help="write the PDF here instead of the committed path (samples)")
@@ -244,8 +316,14 @@ def main() -> int:
         PDF.parent.mkdir(parents=True, exist_ok=True)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(out, target)
+        if not args.out:
+            DIGEST.write_text(digest(data) + "\n", encoding="utf-8")
         print(f"cv_pdf: rendered {target}")
     problems = check_pdf(expected, dates, target)
+    if target == PDF and (not DIGEST.is_file() or DIGEST.read_text().strip() != digest(data)):
+        problems.append("the CV data changed since the PDF was rendered: run python3 scripts/cv_pdf.py and commit")
+    if args.site_dir:
+        problems += check_page(expected, data, args.site_dir.resolve())
     if problems:
         print("cv_pdf: check failed:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 1

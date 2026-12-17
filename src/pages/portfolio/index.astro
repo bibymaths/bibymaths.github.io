@@ -13,6 +13,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CvRecords from '../../components/cv/CvRecords.astro';
 import CvTimeline from '../../components/cv/CvTimeline.astro';
 import DottedMap from '../../components/cv/DottedMap.svelte';
 import { placesFromCv } from '../../lib/cv';
@@ -76,8 +77,9 @@ const profileLinks = [
     <section aria-labelledby="cv-timeline">
       <h2 id="cv-timeline" class="visually-hidden">Timeline</h2>
       <CvTimeline />
-      {entry.data.languages && <p>Languages: {entry.data.languages.join(', ')}</p>}
     </section>
+
+    <CvRecords />
 
     <section class="cv__section" aria-labelledby="cv-places">
       <h2 id="cv-places">Locations</h2>

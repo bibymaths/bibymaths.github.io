@@ -100,10 +100,18 @@ export const LINE_TOKEN: Record<ResearchTag, string> = {
 /** Output kinds (PAGE-DESIGNS "Global"), mapped from `type` in data/outputs.yaml; colours in tokens.css. */
 export const OUTPUT_KIND_OF: Record<string, 'Article' | 'Thesis' | 'Model' | 'Software'> = {
   'Peer-reviewed publication': 'Article',
+  Preprint: 'Article',
   Thesis: 'Thesis',
   'Model / Zenodo output': 'Model',
   'Research software': 'Software',
 };
+/** Only these are "Publications" (user, 2026-12-17); every other output is listed apart. Same split in scripts/cv_pdf.py. */
+export const PUBLICATION_TYPES: readonly string[] = ['Peer-reviewed publication', 'Preprint'];
+export const OUTPUT_GROUPS = [
+  { id: 'publications', heading: 'Publications', publication: true },
+  { id: 'other-outputs', heading: 'Theses, software and models', publication: false },
+] as const;
+
 /** Kind of an output; an unknown `type` fails the build and says where to add it. */
 export function outputKindOf(id: string, type: string): 'Article' | 'Thesis' | 'Model' | 'Software' {
   const kind = OUTPUT_KIND_OF[type];
@@ -116,6 +124,7 @@ export const KIND_TOKEN: Record<string, string> = {
   Model: '--kind-model',
   Software: '--kind-software',
   Post: '--color-muted',
+  Award: '--kind-model',
   Event: '--area-9', // upcoming conferences in the home feed (D-74); AA on light and dark surfaces
 };
 

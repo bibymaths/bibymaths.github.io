@@ -5,12 +5,12 @@
  * Stub: section label, short name, a QR code of the official site (user, 2026-11-26, D-76: generated at build time
  * from `conference_url` with qrcode, inline SVG, always dark on white so phone scanners read it), "Official site ↗".
  * No event codes, no travel fields, no notes (user).
- * A poster without `file` shows "Poster PDF after the conference" (muted, no link); with `file`, a
- * "Poster PDF" link to /presentations/<file>.
+ * An output with a `file` gets a PDF link to /presentations/<file>.
  */
 import type { CollectionEntry } from 'astro:content';
 import QRCode from 'qrcode';
 import { formatDateRange } from '../../lib/format';
+import { albumPath } from '../../lib/albums';
 
 interface Props {
   event: CollectionEntry<'conferences'>;
@@ -29,6 +29,7 @@ const statusToken: Record<string, string> = {
   'Planning to attend': '--color-muted',
 };
 const selfUrl = `/conferences/#${event.id}`;
+const photos = albumPath(event.id);
 const fileHref = (file: string) => `/presentations/${encodeURIComponent(file)}`;
 const qr = e.conference_url
   ? await QRCode.toString(e.conference_url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } })
@@ -62,18 +63,18 @@ const qr = e.conference_url
                 {outputs.map((o) => (
                   <li>
                     {o.data.url && o.data.url !== selfUrl ? <a href={o.data.url}>{o.data.title}</a> : <span>{o.data.title}</span>}{' '}
-                    {o.data.file ? (
+                    {o.data.file && (
                       <a class="pass__pdf" href={fileHref(o.data.file)}>
                         {o.data.type === 'Poster' ? 'Poster PDF' : 'PDF'}
                       </a>
-                    ) : (
-                      o.data.type === 'Poster' && <span class="pass__pending">Poster PDF after the conference</span>
                     )}
+                    {o.data.award && <span class="pass__award">{o.data.award}</span>}
                   </li>
                 ))}
               </ul>
             )
           }
+          {photos && <a class="pass__pdf" href={photos}>Photos</a>}
         </dd>
       </div>
     </dl>
@@ -163,9 +164,10 @@ const qr = e.conference_url
     min-height: 2.75rem;
     font-size: var(--step--1);
   }
-  .pass__pending {
-    color: var(--color-muted);
+  .pass__award {
+    color: var(--color-accent);
     font-size: var(--step--1);
+    font-weight: 600;
   }
   /* stub, behind a dashed tear line with notches */
   .pass__stub {

@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "prebuild": "python3 scripts/social_cards.py --png --allow-missing-png",
-    "postbuild": "pagefind --site dist && python3 scripts/check_public_build.py --site-dir dist && python3 scripts/check_machine_outputs.py --site-dir dist",
+    "postbuild": "pagefind --site dist && python3 scripts/check_public_build.py --site-dir dist && python3 scripts/check_machine_outputs.py --site-dir dist && python3 scripts/cv_pdf.py --check --site-dir dist",
     "check": "astro check",
     "snapshot": "python3 scripts/fetch_github_snapshot.py",
     "cards": "python3 scripts/social_cards.py --png"

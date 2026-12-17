@@ -1,0 +1,59 @@
+---
+/**
+ * One conference photo inside a `pages` MDX file. `side="left|right"` floats it beside the following text
+ * (full width on phones); without `side` it fills its grid cell. A click opens it with FitViewer.
+ */
+import { Image, getImage } from 'astro:assets';
+import { photo } from '../../lib/albums';
+
+interface Props {
+  conference: string;
+  name: string;
+  alt: string;
+  side?: 'left' | 'right';
+}
+
+const { conference, name, alt, side } = Astro.props;
+const source = photo(conference, name);
+const full = await getImage({ src: source, width: Math.min(source.width, 2000), format: 'webp' });
+---
+
+<figure class:list={['photo', side && `photo--${side}`]}>
+  <a href={full.src} data-fit={alt} target="_blank" rel="noopener noreferrer">
+    <Image src={source} alt={alt} widths={[400, 800]} sizes="(min-width: 40rem) 22rem, 90vw" loading="lazy" />
+  </a>
+</figure>
+
+<style>
+  /* a floated photo never runs into the next section */
+  :global(.prose h2) {
+    clear: both;
+  }
+  .photo {
+    margin: 0;
+  }
+  .photo a {
+    display: block;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-2);
+  }
+  @media (min-width: 40rem) {
+    .photo--left,
+    .photo--right {
+      width: 45%;
+      margin-block: var(--space-2) var(--space-4);
+    }
+    .photo--left {
+      float: left;
+      margin-inline-end: var(--space-5);
+    }
+    .photo--right {
+      float: right;
+      margin-inline-start: var(--space-5);
+    }
+  }
+</style>

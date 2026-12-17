@@ -12,6 +12,8 @@
  */
 import { getEntry } from 'astro:content';
 import PosterFrame from './PosterFrame.astro';
+import EventLine from './EventLine.astro';
+import { albumPath } from '../../lib/albums';
 import PresentedAt from '../content/PresentedAt.astro';
 import Icon from '../ui/Icon.astro';
 import { REPORTS } from '../../lib/gallery';
@@ -27,28 +29,52 @@ interface Props {
   /** the poster as one SVG (scripts/poster_svgs.py), e.g. /posters/<id>.svg */
   svg: string;
   github?: string;
+  /** certificates as SVG, shown stacked under a "Certificates" link */
+  certificates?: { src: string; label: string }[];
 }
 
-const { id, venue, svg, github } = Astro.props;
+const { id, venue, svg, github, certificates = [] } = Astro.props;
 const output = await getEntry('conferenceOutputs', id);
 if (!output) throw new Error(`[PosterCard] ${Astro.url.pathname}: no conference output "${id}" in data/conference_outputs.yaml.`);
 const repo = github && !isHiddenRepo(github, await privateProjectIds()) ? github : undefined;
 const reports = REPORTS.filter((r) => r.poster === id);
+const photos = output.data.conference ? albumPath(output.data.conference) : undefined;
 ---
 
 <article class="poster" id={id}>
-  <a class="poster__frame" href={svg} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+  <a class="poster__frame" href={svg} data-fit={output.data.title} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
     <PosterFrame id={id} title={output.data.title} width={360} />
   </a>
   <p class="poster__venue">{venue}</p>
+  {output.data.award && <EventLine award={output.data.award} />}
   <div class="poster__text">
     <slot />
   </div>
   {output.data.conference && <PresentedAt conference={output.data.conference} />}
   <nav class="poster__links" aria-label={`Links for ${output.data.title}`}>
-    <a href={svg} target="_blank" rel="noopener noreferrer"><Icon name="article" />Poster</a>
+    <a href={svg} data-fit={output.data.title} target="_blank" rel="noopener noreferrer"><Icon name="article" />Poster</a>
     {repo && <a href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" />GitHub ↗</a>}
     {reports.map((r) => <a href={r.url} target="_blank" rel="noopener noreferrer"><Icon name="report" />Report</a>)}
+    {photos && <a href={photos}><Icon name="photos" />Photos</a>}
+    {
+      certificates.length > 0 && (
+        <details class="poster__certificates">
+          <summary>
+            <Icon name="certificate" />
+            Certificates
+          </summary>
+          <ul>
+            {certificates.map((c) => (
+              <li>
+                <a href={c.src} data-fit={c.label} target="_blank" rel="noopener noreferrer">
+                  <img src={c.src} alt={c.label} loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
   </nav>
 </article>
 
@@ -113,5 +139,42 @@ const reports = REPORTS.filter((r) => r.poster === id);
   }
   .poster__links a:hover {
     text-decoration: underline;
+  }
+  .poster__certificates[open] {
+    flex-basis: 100%;
+  }
+  .poster__certificates summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    list-style: none;
+    cursor: pointer;
+  }
+  .poster__certificates summary::-webkit-details-marker {
+    display: none;
+  }
+  .poster__certificates summary:hover {
+    text-decoration: underline;
+  }
+  .poster__certificates ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .poster__certificates li a {
+    display: block;
+  }
+  .poster__certificates img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+    box-shadow: var(--shadow-paper);
   }
 </style>

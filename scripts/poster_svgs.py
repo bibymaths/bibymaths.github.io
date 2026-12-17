@@ -42,12 +42,18 @@ OLD_PDF = {
 }
 
 
+# posters added after cutover: source PDF handed over in incoming/ (git-ignored); they have no old URL, so no stub
+NEW_PDF = {
+    "poster-cbc-2026-phoskintime": REPO / "incoming" / "cbc-2026" / "poster.pdf",
+}
+
+
 def posters() -> list[dict]:
     """Posters shown on /posters/ (conference outputs of type Poster with a /posters/ URL), with their old PDF."""
     outputs = yaml.safe_load((REPO / "data" / "conference_outputs.yaml").read_text())["outputs"]
     found = [{"id": o["id"], "title": o["title"], "pdf": OLD_PDF.get(o["id"])}
              for o in outputs if o.get("type") == "Poster" and str(o.get("url", "")).startswith("/posters/#")]
-    missing = [p["id"] for p in found if not p["pdf"]]
+    missing = [p["id"] for p in found if not p["pdf"] and p["id"] not in NEW_PDF]
     if missing:
         raise SystemExit(f"posters without an old PDF name in OLD_PDF: {missing}")
     return found
@@ -102,6 +108,14 @@ def main() -> int:
     for p in posters():
         name = p["pdf"]
         svg = SVG_DIR / f"{p['id']}.svg"
+        if not name:
+            src = NEW_PDF[p["id"]]
+            if not args.check and src.is_file() and not complete_svg(svg):
+                convert_page(src, 1, svg)
+                shrink_images(svg)
+            if not complete_svg(svg):
+                problems.append(f"{p['id']}: {svg.relative_to(SITE)} missing or incomplete")
+            continue
         stub = STUB_DIR / name
         if not args.check:
             src = next((d / name for d in SOURCES if (d / name).is_file()), None)
@@ -123,7 +137,7 @@ def main() -> int:
     if problems:
         print("poster_svgs: check failed:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 1
-    print(f"poster_svgs: {len(posters())} posters as SVG; old PDF URLs serve stubs linking to /posters/#<id>")
+    print(f"poster_svgs: {len(posters())} posters as SVG; the old PDF URLs serve stubs linking to /posters/#<id>")
     return 0
 
 

@@ -119,8 +119,11 @@ outputs:
     url: /presentations/#talk-support-vector-machines
   - id: poster-cbc-2026-phoskintime
     type: Poster
-    title: "From Kinase-Network Optimization to Mechanistic ODE Modelling: PhosKinTime for Temporal Phosphorylation Signalling"
-    url: /conferences/#cbc-2026
+    title: "From Kinase-Network Weights to Mechanistic ODEs: A Reproducible SBML Pipeline"
+    url: /posters/#poster-cbc-2026-phoskintime
     conference: cbc-2026
     project: phoskintime
-    # no `file` yet: the poster PDF will be added after the conference
+    event: "Computational Biology Conference 3.0"
+    location: "Faridabad, India"
+    year: 2026
+    award: "Best Poster Award"

@@ -38,7 +38,7 @@ jobs:
       - name: Install system and Python dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y librsvg2-bin
+          sudo apt-get install -y librsvg2-bin poppler-utils
           python3 -m pip install -r scripts/requirements.txt
 
       # Distribution statistics on every deploy (D-30), as in Hugo's .github/workflows/hugo.yaml:

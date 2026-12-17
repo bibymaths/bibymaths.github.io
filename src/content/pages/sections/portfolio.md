@@ -50,7 +50,7 @@ Computational systems biologist developing mechanistic models and scientific sof
 
 ## Open science & community
 
-- **Administrator, BioBaes** (since 2020) — community initiative for bioinformatics learning, mentoring and open knowledge.
+- **Administrator, BioBaes** (2020–2021) — community initiative for bioinformatics learning, mentoring and open knowledge.
 - **Member, International Society for Computational Biology** — one-year membership.
 
 ## Awards & honours

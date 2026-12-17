@@ -6,6 +6,7 @@
  */
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FitViewer from '../../components/gallery/FitViewer.astro';
 import ReportList from '../../components/gallery/ReportList.astro';
 import { pageByPath, pageHead } from '../../lib/pages';
 
@@ -29,6 +30,7 @@ const { Content } = await render(entry);
     <h2 id="reports-heading">Reports</h2>
     <ReportList withIds />
   </section>
+  <FitViewer />
 </BaseLayout>
 
 <style>

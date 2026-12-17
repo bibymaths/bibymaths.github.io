@@ -29,13 +29,38 @@ export interface LatestItem {
 const isoOf = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
 export async function getLatest(limit = 5): Promise<LatestItem[]> {
-  const [posts, outputs, publications, projects, conferences] = await Promise.all([
+  const [posts, outputs, publications, projects, conferences, awarded, allConferences] = await Promise.all([
     getCollection('blog', (p) => !p.data.draft && !p.data.archive),
     getCollection('outputs'),
     getCollection('publications', (p) => !p.data.draft),
     getCollection('projects'),
     getCollection('conferences', (c) => c.data.section === 'upcoming'),
+    getCollection('conferenceOutputs', (o) => !!o.data.award),
+    getCollection('conferences'),
   ]);
+
+  const awardItems = awarded.flatMap((o) => {
+    const c = allConferences.find((x) => x.id === o.data.conference);
+    if (!c) return [];
+    const iso = isoOf(c.data.end_date ?? c.data.start_date);
+    return [
+      {
+        year: Number(iso.slice(0, 4)),
+        dated: true,
+        time: Date.parse(iso),
+        seq: 0,
+        item: {
+          kind: 'Award',
+          added: firstAdded('conference_outputs.yaml', o.id),
+          dateLabel: iso,
+          datetime: iso,
+          title: `${o.data.award}: ${o.data.title}`,
+          description: `${c.data.short_name ?? c.data.name} · ${c.data.city}, ${c.data.country}`,
+          href: o.data.url,
+        },
+      },
+    ];
+  });
 
   const postItems = posts.map((p) => {
     const iso = p.data.date.toISOString().slice(0, 10);
@@ -103,7 +128,7 @@ export async function getLatest(limit = 5): Promise<LatestItem[]> {
     };
   });
 
-  return [...eventItems, ...postItems, ...outputItems]
+  return [...awardItems, ...eventItems, ...postItems, ...outputItems]
     .sort(
       (a, b) =>
         b.year - a.year || Number(b.dated) - Number(a.dated) || b.time - a.time || a.seq - b.seq,

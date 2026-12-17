@@ -128,6 +128,7 @@ export async function talks() {
       ...(t.event && { event: t.event }),
       ...(t.location && { location: t.location }),
       ...(t.year && { year: t.year }),
+      ...(t.award && { award: t.award }),
       ...(deck && { slides: deck }),
       ...(conf && { conference: conf.id, conference_url: abs(`/conferences/#${conf.id}`) }),
     };
