@@ -1283,3 +1283,8 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - Dependabot: 3 moderate alerts for css-what < 8.1.0 (astro → svgo 4.1.0, no fixed svgo release yet).
   `overrides.svgo`: css-what ^8.1.0 and css-select ^7.0.0 (the version that accepts it). SVGO output on test input is
   unchanged. Remove the override once svgo requires these itself.
+
+## D-91 Link check: skip ashoka.edu.in (2026-12-17)
+
+- The deploy after #9 (run 50059275417) failed on one link: ashoka.edu.in answered 403 to the runner (200 locally).
+  The host is excluded in .lychee.toml, like the other sites that block automated requests.

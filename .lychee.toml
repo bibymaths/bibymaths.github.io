@@ -23,6 +23,8 @@ exclude = [
   "^https://bibymaths\\.github\\.io/(?:404|about|api|_astro|bibtex|biobaes|blog|calendar|categories|conferences|favicon|feeds|files|gallery|images|index|llms|llms-full|metrics|pagefind|photo|portfolio|posters|posts|presentations|projects|publications|research|search|signal|sitemap|sitemap-0|sitemap-index|software|tags)(?:[/.?#].*)?$",
   "^https://www.linkedin.com/",
   "^https://www.researchgate.net/",
+  # answers 403 to the GitHub runner although the page loads in a browser (deploy of 2026-12-17)
+  "^https://www\\.ashoka\\.edu\\.in/",
   "^https://x.com/",
   "^https://(?:www\\.)?reddit\\.com/submit",
   "^https://join\\.slack\\.com/",
