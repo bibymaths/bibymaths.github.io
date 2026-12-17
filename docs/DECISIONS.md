@@ -1251,3 +1251,35 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - The deploy after #7 (run 47005633840) failed at Gitleaks: deploy.yml passed no GITHUB_TOKEN, so the action's owner
   lookup was anonymous, hit the rate limit and demanded a licence. The token is now passed, as in ci.yml.
 - README shortened (user: the repository is public).
+
+## D-88 Releases, new projects, CBC 3.0 attended, poster viewer (user, 2026-12-17)
+
+- Software: noisecov and neuralopt are Released; KinOpt and TFOpt have their releases; added TFOpt, ChronosPTM and
+  PhosKinTime Models (the last two "Research Prototype", as ChronosPTM's README says). Concept DOIs, so links follow
+  new releases. The /publications/ PhosKinTime entry is unchanged.
+- CBC 3.0 is "Attended"; the "Poster PDF after the conference" note is removed.
+- Poster SVG links open in a fit-to-screen dialog (FitViewer.astro); without JavaScript they open the file.
+- `incoming/` (git-ignored) is where the user puts PDFs and photos for conversion.
+- CBC 3.0 poster (user): SVG, three certificates (public/certificates/cbc-2026/), "Best Poster Award" (`award` on the
+  conference output), home "Latest" entry, photo page /conferences/cbc-2026/ (photos in src/assets/conferences/,
+  metadata stripped, delegate badges blurred). The user asked for the early-morning New Delhi street photo.
+- Best Poster Award added to the CV awards (data/cv.yaml); the CV PDF is not re-rendered yet.
+- /publications/ PhosKinTime entry: v0.7.0, 2026, version DOI, with citation and BibTeX (user).
+- CV page and CV PDF agree (user): both list every output, public project, conference, poster, talk and the
+  languages from data/ (replaces the hidden "Selected outputs"); private projects are left out. The build fails when the
+  PDF is stale or the page lacks a record (cv_pdf.py --check --site-dir; data/cv_pdf.sha256). CI needs poppler-utils.
+  "Research profile" and "Technical competencies" are still only in the PDF (D-64).
+
+## D-89 Site check fixes (user, 2026-12-17)
+
+- SequenceMSAligner removed from data/projects.yaml until its documentation is published (restore from git history).
+- PyPI, docs and DOI links added where confirmed; CNA-ResistDynamics is "Released".
+- BioBaes page: co-founded with Pawan Verma, no longer active; "revive in 2025" and the dead Slack invite removed.
+- "Publications" holds only peer-reviewed papers and preprints; theses, software and models are listed apart
+  (/publications/, CV page and CV PDF).
+
+## D-90 css-what security update through npm overrides (user, 2026-12-17)
+
+- Dependabot: 3 moderate alerts for css-what < 8.1.0 (astro → svgo 4.1.0, no fixed svgo release yet).
+  `overrides.svgo`: css-what ^8.1.0 and css-select ^7.0.0 (the version that accepts it). SVGO output on test input is
+  unchanged. Remove the override once svgo requires these itself.

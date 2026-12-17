@@ -43,3 +43,6 @@ config/cv-forbidden.local.txt
 docs/migration/CV-CONTEXT.md
 # Quarto cache (talks/, P5.2)
 /.quarto/
+
+# files handed over for conversion (PDFs, photos); only the converted copies are committed
+incoming/

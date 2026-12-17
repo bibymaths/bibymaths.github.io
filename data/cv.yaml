@@ -105,7 +105,7 @@ entries:
   # --- Community (§9) ---
   - id: biobaes
     kind: community
-    date_label: "2020–present"
+    date_label: "2020–2021"
     sort_date: "2020-01"
     title: Co-founder, administrator & mentor
     org: BioBaes
@@ -142,6 +142,17 @@ entries:
     date_label: "2018"
     sort_date: "2018-01"
     title: GATE qualified (Biotechnology), All India Rank 681
+  - id: cbc-2026-best-poster-award
+    kind: award
+    date_label: "2026"
+    sort_date: "2026-12"
+    title: Best Poster Award
+    org: Computational Biology Conference 3.0 (CBC 3.0), Faridabad, India
+    detail:
+      - "*From Kinase-Network Weights to Mechanistic ODEs: A Reproducible SBML Pipeline*"
+    link:
+      label: Poster
+      href: /posters/#poster-cbc-2026-phoskintime
   - id: nscsb-2016-poster-prize
     kind: award
     date_label: "2016"
@@ -157,8 +168,6 @@ selected_outputs:
     # PMC6798856 (publisher JATS): Asati, Mishra and Shukla carry footnote a, "Joint First Authors."
     note: "Joint first authors: N. Asati, A. Mishra and A. Shukla."
   - id: phoskintime-software
-    citation: "Mishra, A. PhosKinTime: Framework for Modelling Phosphorylation Dynamics and Signalling Networks. Versioned open-source research software (2026)."
-    doi: 10.5281/zenodo.15334702
   - id: mishra-2025-masters-thesis
   - id: mishra-koenig-2025-tirzepatide
     doi: 10.5281/zenodo.14976788

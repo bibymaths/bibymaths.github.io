@@ -4,11 +4,13 @@ interface Props {
   event?: string;
   location?: string;
   year?: number;
+  award?: string;
 }
-const { event, location, year } = Astro.props;
+const { event, location, year, award } = Astro.props;
 const text = [event, location, year].filter(Boolean).join(', ');
 ---
 
+{award && <p class="event-line event-line--award">{award}</p>}
 {text && <p class="event-line">{text}</p>}
 
 <style>
@@ -16,5 +18,9 @@ const text = [event, location, year].filter(Boolean).join(', ');
     margin: 0;
     color: var(--color-muted);
     font-size: var(--step--1);
+  }
+  .event-line--award {
+    color: var(--color-accent);
+    font-weight: 600;
   }
 </style>

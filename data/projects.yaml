@@ -8,7 +8,7 @@
   repo: https://github.com/bibymaths/phoskintime
   docs: https://bibymaths.github.io/phoskintime/
   pypi: phoskintime
-  doi: 10.5281/zenodo.15351017
+  doi: 10.5281/zenodo.15334702
   featured: true
   order: 1
   id: phoskintime
@@ -58,6 +58,7 @@
   repo: https://github.com/bibymaths/tirzepatide-model
   doi: 10.5281/zenodo.14976788
   featured: true
+  docs: https://matthiaskoenig.github.io/tirzepatide-model/
   order: 4
   id: tirzepatide-pbpk
   started: "2025-01"  # D-U37: when the work began (data/cv.yaml), not the repository date
@@ -109,7 +110,7 @@
 - title: CNA-ResistDynamics
   slug: cna-resistdynamics
   theme: Mechanistic Cancer & Drug-Response Modelling
-  status: Research Prototype
+  status: Released
   summary: Dynamical modelling of chemotherapy-resistance trajectories from longitudinal liquidCNA measurements.
   methods: dynamical systems · liquid biopsy · treatment response
   repo_visibility: public
@@ -131,6 +132,7 @@
   repo: https://github.com/bibymaths/CETSAx
   docs: https://bibymaths.github.io/CETSAx/
   doi: 10.5281/zenodo.19634908
+  pypi: cetsax
   order: 9
   id: cetsax
   research_tags:
@@ -188,6 +190,7 @@
   repo_visibility: public
   repo: https://github.com/bibymaths/ode2sbml
   pypi: ode2sbml
+  docs: https://bibymaths.github.io/ode2sbml/
   order: 13
   id: ode2sbml
   research_tags:
@@ -205,19 +208,6 @@
   doi: 10.5281/zenodo.15414690
   order: 14
   id: sequence-aligner
-  research_tags:
-  - HPC
-- title: SequenceMSAligner
-  slug: sequence-ms-aligner
-  theme: Scientific Computing & Research Infrastructure
-  status: Research Prototype
-  summary: Multiple-sequence alignment implementation combining AVX2 acceleration with affine-gap scoring.
-  methods: C++ · AVX2 · sequence alignment
-  repo_visibility: public
-  repo: https://github.com/bibymaths/SequenceMSAligner
-  docs: https://bibymaths.github.io/SequenceMSAligner/
-  order: 15
-  id: sequence-ms-aligner
   research_tags:
   - HPC
 - title: PyNetPhorest
@@ -245,6 +235,7 @@
   repo: https://github.com/bibymaths/pynetworkin
   docs: https://bibymaths.github.io/pynetworkin/
   pypi: pynetworkin-bio
+  doi: 10.5281/zenodo.19433561
   order: 17
   id: pynetworkin
   research_tags:
@@ -260,6 +251,7 @@
   repo: https://github.com/bibymaths/bio-sea-pearl
   docs: https://bibymaths.github.io/bio-sea-pearl/
   doi: 10.5281/zenodo.19435099
+  pypi: bio-sea-pearl
   order: 18
   id: bio-sea-pearl
   research_tags:
@@ -321,13 +313,15 @@
 - title: KinOpt
   slug: kinopt
   theme: Dynamic Signalling & Regulatory Systems
-  status: Research Software
+  status: Released
   summary: Optimization-based estimation of cumulative kinase effects on substrate phosphorylation, including the effects of kinase autophosphorylation on its own activity.
   methods: constrained optimization · phosphorylation time series · kinase–substrate networks
   repo_visibility: public
   repo: https://github.com/bibymaths/KinOpt
   docs: https://bibymaths.github.io/KinOpt/
   started: 2024-05
+  pypi: kinopt
+  doi: 10.5281/zenodo.24676890
   order: 23
   id: kinopt
   research_tags:
@@ -344,6 +338,7 @@
   repo: https://github.com/bibymaths/curvefit-stats
   docs: https://bibymaths.github.io/curvefit-stats/
   pypi: curvefit-stats
+  doi: 10.5281/zenodo.23353526
   order: 24
   id: curvefit-stats
   research_tags:
@@ -351,13 +346,14 @@
 - title: NeuralOpt
   slug: neuralopt
   theme: Scientific Computing & Research Infrastructure
-  status: Research Prototype
+  status: Released
   summary: JAX research package for learned optimization, with replayable interval certification.
   methods: JAX · learned optimizers · interval branch-and-bound
   repo_visibility: public
   repo: https://github.com/bibymaths/neuralopt
   docs: https://bibymaths.github.io/neuralopt/
   pypi: neuralopt
+  doi: 10.5281/zenodo.24444016
   order: 25
   id: neuralopt
   research_tags:
@@ -365,12 +361,59 @@
 - title: noisecov
   slug: noisecov
   theme: Proteomics & Multi-Omics Inference
-  status: Research Prototype
+  status: Released
   summary: Covariance estimation that separates known per-measurement uncertainty from latent biological variation.
   methods: heteroscedastic Gaussian model · measurement-error correction · AnnData
   repo_visibility: public
   repo: https://github.com/bibymaths/noisecov
+  pypi: noisecov
+  docs: https://bibymaths.github.io/noisecov/
+  doi: 10.5281/zenodo.25186266
   order: 26
   id: noisecov
   research_tags:
   - Optimization
+- title: TFOpt
+  slug: tfopt
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Released
+  summary: Estimation of cumulative transcription-factor effects on target-gene expression.
+  methods: constrained optimization · expression time series · TF–target networks
+  repo_visibility: public
+  repo: https://github.com/bibymaths/TFOpt
+  docs: https://bibymaths.github.io/TFOpt/
+  pypi: tfopt
+  doi: 10.5281/zenodo.24690567
+  order: 27
+  id: tfopt
+  research_tags:
+  - Optimization
+  - Networks
+- title: ChronosPTM
+  slug: chronosptm
+  theme: Proteomics & Multi-Omics Inference
+  status: Research Prototype
+  summary: A database and API for time-resolved post-translational modification (PTM) data.
+  methods: FastAPI · PostgreSQL · ETL
+  repo_visibility: public
+  repo: https://github.com/bibymaths/chronosptm
+  docs: https://bibymaths.github.io/chronosptm/
+  order: 28
+  id: chronosptm
+  research_tags:
+  - Proteomics
+  - Workflow
+- title: PhosKinTime Models
+  slug: phoskintime-models
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Research Prototype
+  summary: Fitted PhosKinTime models, each tied to the ChronosPTM data it was fitted to (bundles, run cards, licences).
+  methods: model bundles · run cards · provenance
+  repo_visibility: public
+  repo: https://github.com/bibymaths/phoskintime-models
+  docs: https://bibymaths.github.io/phoskintime-models/
+  order: 29
+  id: phoskintime-models
+  research_tags:
+  - ODE/PDE
+  - Proteomics

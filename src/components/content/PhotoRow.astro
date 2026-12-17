@@ -1,0 +1,17 @@
+<div class="photo-row"><slot /></div>
+
+<style>
+  .photo-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: var(--space-4);
+    align-items: start;
+    clear: both;
+    margin-block: var(--space-4);
+  }
+  /* one shape per row; the whole photo opens on click */
+  .photo-row :global(img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+/**
+ * Every output, public project, conference, poster, talk and the languages on /portfolio/. The CV PDF lists the same
+ * records with the same wording (scripts/cv_pdf.py record_sections); the build fails if they differ.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import { inDataOrder } from '../../lib/data-order';
+import { OUTPUT_GROUPS, PUBLICATION_TYPES } from '../../lib/taxonomy';
+
+const [outputs, overrideList, projects, conferences, shown, section] = await Promise.all([
+  getCollection('outputs'),
+  getCollection('cvOutputs'),
+  getCollection('projects'),
+  getCollection('conferences'),
+  getCollection('conferenceOutputs'),
+  getEntry('pages', 'sections/portfolio'),
+]);
+const hidden = new Set(projects.filter((p) => p.data.repo_visibility === 'private').map((p) => p.id));
+const overrides = new Map(overrideList.map((o) => [o.id, o.data]));
+type Link = [string, string | undefined];
+interface Row {
+  name?: string;
+  text: string;
+  links?: Link[];
+}
+const doiUrl = (doi?: string) => (doi ? `https://doi.org/${doi}` : undefined);
+
+// records of the same year keep the order of the data file, as in the PDF
+const outputRows = (publication: boolean): Row[] => inDataOrder(outputs, 'outputs.yaml')
+  .filter((o) => PUBLICATION_TYPES.includes(o.data.type) === publication)
+  .sort((a, b) => b.data.year - a.data.year)
+  .map(({ id, data: o }) => {
+    const extra = overrides.get(id);
+    const secret = !!o.project && hidden.has(o.project);
+    const doi = secret ? undefined : (extra?.doi ?? o.doi);
+    const citation = o.citation ?? extra?.citation ?? `${o.title}. ${o.type}, ${o.year}.`;
+    return {
+      text: extra?.note ? `${citation} ${extra.note}` : citation,
+      links: secret ? [] : [['DOI', doiUrl(doi)], ['GitHub', doi ? undefined : o.code], ['PyPI', doi ? undefined : o.pypi]],
+    };
+  });
+
+const software: Row[] = projects
+  .filter((p) => !hidden.has(p.id))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data: p }) => ({
+    name: p.title,
+    text: `(${p.status}): ${p.summary}`,
+    links: [['GitHub', p.repo], ['Docs', p.docs], ['DOI', doiUrl(p.doi)], ['PyPI', p.pypi ? `https://pypi.org/project/${p.pypi}/` : undefined]],
+  }));
+
+const meetings: Row[] = [...conferences]
+  .sort((a, b) => b.data.start_date.localeCompare(a.data.start_date))
+  .map(({ data: c }) => ({ name: c.name, text: `, ${c.city}, ${c.country} · ${c.start_date.slice(0, 4)} · ${c.status}` }));
+
+const records = (type: string): Row[] =>
+  inDataOrder(shown, 'conference_outputs.yaml', 'outputs')
+    .filter((t) => t.data.type === type)
+    .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0))
+    .map(({ data: t }) => ({
+      name: t.title,
+      text: `.${t.award ? ` ${t.award}.` : ''} ${[t.event, t.location, t.year].filter(Boolean).join(', ')}`,
+    }));
+
+const groups = [
+  ...OUTPUT_GROUPS.map((g) => ({ id: `cv-${g.id}`, heading: g.heading, rows: outputRows(g.publication) })),
+  { id: 'cv-software', heading: 'Software', rows: software },
+  { id: 'cv-conferences', heading: 'Conferences', rows: meetings },
+  { id: 'cv-posters', heading: 'Posters', rows: records('Poster') },
+  { id: 'cv-talks', heading: 'Talks', rows: records('Presentation') },
+];
+const languages = section?.data.languages ?? [];
+---
+
+{
+  groups.map((g) => (
+    <section class="records" aria-labelledby={g.id}>
+      <h2 id={g.id}>{g.heading}</h2>
+      <ul>
+        {g.rows.map((r) => (
+          <li>
+            {r.name && <strong>{r.name}</strong>}
+            {r.name && !/^[.,]/.test(r.text) && ' '}
+            {r.text}
+            {(r.links ?? []).filter((l) => l[1]).map(([label, url]) => <>{' '}<a href={url} target="_blank" rel="noopener noreferrer">{label}</a></>)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+{languages.length > 0 && <p>Languages: {languages.join(', ')}</p>}
+
+<style>
+  .records h2 {
+    margin: 0 0 var(--space-3);
+  }
+  .records ul {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+    margin: 0;
+    padding-inline-start: var(--space-4);
+  }
+  .records a {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+</style>

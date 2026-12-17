@@ -209,6 +209,7 @@ const conferenceOutputs = defineCollection({
       event: z.string().min(1).optional(),
       location: z.string().min(1).optional(),
       year: z.number().int().optional(),
+      award: z.string().min(1).optional(), // a prize this output won, as worded on the certificate
     })
     .strict(),
 });

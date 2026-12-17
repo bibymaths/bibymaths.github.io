@@ -19,14 +19,17 @@
 import { getCollection } from 'astro:content';
 import CopyButton from '../ui/CopyButton.astro';
 import Icon from '../ui/Icon.astro';
-import { KIND_TOKEN, outputKindOf } from '../../lib/taxonomy';
+import { KIND_TOKEN, OUTPUT_GROUPS, PUBLICATION_TYPES, outputKindOf } from '../../lib/taxonomy';
 import { outputResources, privateProjectIds } from '../../lib/outputs';
 
 // stable sort: within a year the data order of outputs.yaml is kept
-const outputs = (await getCollection('outputs')).sort((a, b) => b.data.year - a.data.year);
+const isPublication = (type: string) => PUBLICATION_TYPES.includes(type);
+const outputs = (await getCollection('outputs')).sort(
+  (a, b) => Number(isPublication(b.data.type)) - Number(isPublication(a.data.type)) || b.data.year - a.data.year,
+);
 
 const privateIds = await privateProjectIds();
-const entries = outputs.map((o, i) => {
+const all = outputs.map((o, i) => {
   const kind = outputKindOf(o.id, o.data.type);
   const formats = [
     ...(o.data.citation ? [{ key: 'text', label: 'Text', sourceId: `cite-text-${o.id}` }] : []),
@@ -36,12 +39,18 @@ const entries = outputs.map((o, i) => {
   const resources = outputResources(o.data, privateIds).filter((r) => r.label !== 'DOI');
   return { ...o.data, n: i + 1, kind, kindToken: KIND_TOKEN[kind], formats, resources };
 });
+const groups = OUTPUT_GROUPS.map((g) => ({ ...g, entries: all.filter((e) => isPublication(e.type) === g.publication) })).filter(
+  (g) => g.entries.length > 0,
+);
 ---
 
 <div class="references">
-  <ol class="references__list">
-    {
-      entries.map((e) => (
+  {
+    groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 class="references__heading" id={g.id}>{g.heading}</h2>
+        <ol class="references__list">
+          {g.entries.map((e) => (
         <li id={e.id} class="ref" data-ref data-shown={e.formats[0]?.key} style={`--ref-kind: var(${e.kindToken})`}>
           <span class="ref__num">[{e.n}]</span>
           <div class="ref__body">
@@ -92,9 +101,11 @@ const entries = outputs.map((o, i) => {
             {e.doi && <a href={`https://doi.org/${e.doi}`}>doi:{e.doi}</a>}
           </p>
         </li>
-      ))
-    }
-  </ol>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
   <p class="references__note">Citation text and BibTeX appear only when the bibliographic record is complete.</p>
 </div>
 
@@ -116,6 +127,10 @@ const entries = outputs.map((o, i) => {
 </script>
 
 <style>
+  .references__heading {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--step-2);
+  }
   .references__list {
     margin: var(--space-6) 0 0;
     padding: 0;
