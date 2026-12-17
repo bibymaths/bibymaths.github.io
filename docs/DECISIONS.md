@@ -1277,3 +1277,9 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - BioBaes page: co-founded with Pawan Verma, no longer active; "revive in 2025" and the dead Slack invite removed.
 - "Publications" holds only peer-reviewed papers and preprints; theses, software and models are listed apart
   (/publications/, CV page and CV PDF).
+
+## D-90 css-what security update through npm overrides (user, 2026-12-17)
+
+- Dependabot: 3 moderate alerts for css-what < 8.1.0 (astro → svgo 4.1.0, no fixed svgo release yet).
+  `overrides.svgo`: css-what ^8.1.0 and css-select ^7.0.0 (the version that accepts it). SVGO output on test input is
+  unchanged. Remove the override once svgo requires these itself.
