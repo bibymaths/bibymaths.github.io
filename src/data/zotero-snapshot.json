@@ -53,7 +53,7 @@
     },
     {
       "area": "Cancer biology & tumour modelling",
-      "n": 5,
+      "n": 7,
       "quarter": "2026-Q4"
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "area": "Machine learning, inference & numerics",
-      "n": 3,
+      "n": 4,
       "quarter": "2026-Q4"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "area": "Other topics",
-      "n": 4,
+      "n": 6,
       "quarter": "2026-Q4"
     },
     {
@@ -223,11 +223,11 @@
     },
     {
       "area": "Signalling & regulatory networks",
-      "n": 16,
+      "n": 17,
       "quarter": "2026-Q4"
     }
   ],
-  "generated_at": "2026-12-01T03:38:58Z",
+  "generated_at": "2026-12-21T09:31:38Z",
   "items": [
     {
       "area": "Biophysics & imaging",
@@ -992,6 +992,16 @@
     {
       "area": "Cancer biology & tumour modelling",
       "area_source": "openalex",
+      "author": "Koshizuka et al.",
+      "doi": "10.1016/j.celrep.2026.118460",
+      "institution": "Chiba University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "PI3K/AKT/mTOR signaling in cancer"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
       "author": "Roadnight Sheehan et al.",
       "doi": "10.1371/journal.pcbi.1012570",
       "institution": "Norwegian University of Science and Technology",
@@ -1008,6 +1018,16 @@
       "institution_source": "openalex",
       "quarter": "2026-Q4",
       "topic": "Chronic Myeloid Leukemia Treatments"
+    },
+    {
+      "area": "Cancer biology & tumour modelling",
+      "area_source": "openalex",
+      "author": "Sánchez-Belmonte et al.",
+      "doi": "10.1016/j.celrep.2026.118458",
+      "institution": "Instituto de Salud Carlos III",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Cancer-related Molecular Pathways"
     },
     {
       "area": "Cancer biology & tumour modelling",
@@ -1812,6 +1832,16 @@
     {
       "area": "Machine learning, inference & numerics",
       "area_source": "openalex",
+      "author": "Fritsch and Butland",
+      "doi": "10.1137/0905021",
+      "institution": null,
+      "institution_source": null,
+      "quarter": "2026-Q4",
+      "topic": "Mathematical functions and polynomials"
+    },
+    {
+      "area": "Machine learning, inference & numerics",
+      "area_source": "openalex",
       "author": "Louail et al.",
       "doi": "10.1007/s11306-026-02538-x",
       "institution": "Eurac Research",
@@ -2352,12 +2382,32 @@
     {
       "area": "Other topics",
       "area_source": "openalex",
+      "author": "Maidstone et al.",
+      "doi": "10.1007/s11222-016-9636-3",
+      "institution": "Lancaster University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Advanced Statistical Process Monitoring"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
       "author": "Strawbridge and Fletcher",
       "doi": "10.1016/j.isci.2026.118244",
       "institution": "Insigneo",
       "institution_source": "openalex",
       "quarter": "2026-Q4",
       "topic": "Pluripotent Stem Cells Research"
+    },
+    {
+      "area": "Other topics",
+      "area_source": "openalex",
+      "author": "Vujanac et al.",
+      "doi": "10.1126/scisignal.aeb3869",
+      "institution": "University of Miami",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "T-cell and B-cell Immunology"
     },
     {
       "area": "Pharmacology & drug discovery",
@@ -4008,17 +4058,27 @@
       "institution_source": "openalex",
       "quarter": "2026-Q4",
       "topic": "Complex Network Analysis Techniques"
+    },
+    {
+      "area": "Signalling & regulatory networks",
+      "area_source": "openalex",
+      "author": "Zhou et al.",
+      "doi": "10.1016/j.isci.2026.118489",
+      "institution": "University of Science and Technology of China",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Gene Regulatory Network Analysis"
     }
   ],
-  "library_version": "2790",
+  "library_version": "2862",
   "schema_version": 1,
   "source": "Zotero Web API v3 (personal library) + OpenAlex topics and first-author institutions",
   "totals": {
-    "assigned": 378,
+    "assigned": 384,
     "duplicates_merged": 18,
-    "items": 398,
-    "unassigned": 20,
-    "with_doi": 396,
-    "with_institution": 370
+    "items": 405,
+    "unassigned": 21,
+    "with_doi": 402,
+    "with_institution": 375
   }
 }

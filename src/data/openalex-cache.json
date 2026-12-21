@@ -263,6 +263,14 @@
     "score": 0.9990000128746033,
     "inst": "University of Zurich"
   },
+  "10.1007/s11222-016-9636-3": {
+    "topic": "Advanced Statistical Process Monitoring",
+    "subfield": "Statistics, Probability and Uncertainty",
+    "field": "Decision Sciences",
+    "domain": "Social Sciences",
+    "score": 0.8130000233650208,
+    "inst": "Lancaster University"
+  },
   "10.1007/s11222-019-09900-1": {
     "topic": "Gaussian Processes and Bayesian Inference",
     "subfield": "Artificial Intelligence",
@@ -526,6 +534,22 @@
     "domain": "Life Sciences",
     "score": 0.6615999937057495,
     "inst": "University of Vienna"
+  },
+  "10.1016/j.celrep.2026.118458": {
+    "topic": "Cancer-related Molecular Pathways",
+    "subfield": "Oncology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.5038999915122986,
+    "inst": "Instituto de Salud Carlos III"
+  },
+  "10.1016/j.celrep.2026.118460": {
+    "topic": "PI3K/AKT/mTOR signaling in cancer",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9994999766349792,
+    "inst": "Chiba University"
   },
   "10.1016/j.cels.2024.06.003": {
     "topic": "Gene Regulatory Network Analysis",
@@ -902,6 +926,14 @@
     "domain": "Life Sciences",
     "score": 0.9945999979972839,
     "inst": "University of Helsinki"
+  },
+  "10.1016/j.isci.2026.118489": {
+    "topic": "Gene Regulatory Network Analysis",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.8999000191688538,
+    "inst": "University of Science and Technology of China"
   },
   "10.1016/j.jab.2015.04.002": {
     "topic": "Pharmacogenetics and Drug Metabolism",
@@ -2431,6 +2463,14 @@
     "score": 0.7598000168800354,
     "inst": "National Institutes of Health"
   },
+  "10.1126/scisignal.aeb3869": {
+    "topic": "T-cell and B-cell Immunology",
+    "subfield": "Immunology",
+    "field": "Immunology and Microbiology",
+    "domain": "Life Sciences",
+    "score": 0.9785000085830688,
+    "inst": "University of Miami"
+  },
   "10.1126/scisignal.aeh6852": {
     "topic": "Pain Mechanisms and Treatments",
     "subfield": "Physiology (medical)",
@@ -2461,6 +2501,14 @@
     "field": "Mathematics",
     "domain": "Physical Sciences",
     "score": 0.9984999895095825,
+    "inst": null
+  },
+  "10.1137/0905021": {
+    "topic": "Mathematical functions and polynomials",
+    "subfield": "Applied Mathematics",
+    "field": "Mathematics",
+    "domain": "Physical Sciences",
+    "score": 0.7759000062942505,
     "inst": null
   },
   "10.1145/3772318.3790657": {

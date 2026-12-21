@@ -1,7 +1,7 @@
 {
   "commits_window_days": 365,
   "errors": {},
-  "generated_at": "2026-12-17T11:20:09Z",
+  "generated_at": "2026-12-21T09:29:17Z",
   "repos": {
     "acthermal-tumor": {
       "archived": false,
@@ -126,7 +126,7 @@
           1372
         ]
       ],
-      "commits_recent": 43,
+      "commits_recent": 42,
       "commits_total": 106,
       "created_at": "2025-11-17T02:07:39Z",
       "forks": 0,
@@ -156,12 +156,12 @@
         ],
         [
           "2026-12",
-          10398,
-          3144
+          11374,
+          3287
         ]
       ],
-      "commits_recent": 67,
-      "commits_total": 67,
+      "commits_recent": 72,
+      "commits_total": 72,
       "created_at": "2026-12-16T15:58:11Z",
       "forks": 0,
       "language": "Python",
@@ -170,12 +170,15 @@
         "Dockerfile": 1415,
         "JavaScript": 428,
         "Mako": 704,
-        "Python": 95059,
-        "TypeScript": 14919
+        "Python": 131747,
+        "TypeScript": 15509
       },
-      "latest_release": null,
+      "latest_release": {
+        "published_at": "2026-12-18T20:37:11Z",
+        "tag": "v0.1.0"
+      },
       "name_with_owner": "bibymaths/chronosptm",
-      "pushed_at": "2026-12-16T18:26:10Z",
+      "pushed_at": "2026-12-20T11:17:35Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/chronosptm"
     },
@@ -271,6 +274,32 @@
       "pushed_at": "2026-05-12T22:40:13Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/fastdpplot"
+    },
+    "jumpax": {
+      "archived": false,
+      "code_frequency": [
+        [
+          "2026-12",
+          15226,
+          222
+        ]
+      ],
+      "commits_recent": 8,
+      "commits_total": 8,
+      "created_at": "2026-12-19T17:16:44Z",
+      "forks": 0,
+      "language": "Python",
+      "languages": {
+        "Python": 264868
+      },
+      "latest_release": {
+        "published_at": "2026-12-19T18:34:43Z",
+        "tag": "v0.1.0"
+      },
+      "name_with_owner": "bibymaths/jumpax",
+      "pushed_at": "2026-12-19T18:47:10Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/jumpax"
     },
     "kinopt": {
       "archived": false,
@@ -671,29 +700,35 @@
         ],
         [
           "2026-11",
-          207562,
-          194744
+          214751,
+          195277
+        ],
+        [
+          "2026-12",
+          42471,
+          22663
         ]
       ],
-      "commits_recent": 745,
-      "commits_total": 1120,
+      "commits_recent": 852,
+      "commits_total": 1227,
       "created_at": "2025-03-26T14:40:42Z",
       "forks": 0,
       "language": "Python",
       "languages": {
-        "CSS": 12629,
-        "HTML": 9382,
-        "JavaScript": 44644,
-        "Jupyter Notebook": 310299,
-        "Python": 2549584,
-        "Shell": 859
+        "CSS": 45132,
+        "HTML": 12604,
+        "JavaScript": 177891,
+        "Jupyter Notebook": 336700,
+        "Python": 3420720,
+        "Rust": 15999,
+        "Shell": 3569
       },
       "latest_release": {
-        "published_at": "2026-12-03T14:19:20Z",
-        "tag": "v0.7.0"
+        "published_at": "2026-12-18T23:40:15Z",
+        "tag": "v0.7.1"
       },
       "name_with_owner": "bibymaths/phoskintime",
-      "pushed_at": "2026-12-16T20:01:37Z",
+      "pushed_at": "2026-12-21T09:18:42Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/phoskintime"
     },
@@ -702,23 +737,147 @@
       "code_frequency": [
         [
           "2026-12",
-          6535,
-          345
+          8004,
+          580
         ]
       ],
-      "commits_recent": 33,
-      "commits_total": 33,
+      "commits_recent": 41,
+      "commits_total": 41,
       "created_at": "2026-12-16T16:02:50Z",
       "forks": 0,
       "language": "Python",
       "languages": {
-        "Python": 118511
+        "Python": 158485
       },
-      "latest_release": null,
+      "latest_release": {
+        "published_at": "2026-12-19T00:02:23Z",
+        "tag": "v0.1.0"
+      },
       "name_with_owner": "bibymaths/phoskintime-models",
-      "pushed_at": "2026-12-16T17:17:14Z",
+      "pushed_at": "2026-12-20T11:17:36Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/phoskintime-models"
+    },
+    "phoskintime-ude": {
+      "archived": false,
+      "code_frequency": [
+        [
+          "2025-11",
+          13243,
+          6194
+        ],
+        [
+          "2025-12",
+          1291,
+          2661
+        ],
+        [
+          "2026-02",
+          12520,
+          7129
+        ],
+        [
+          "2026-03",
+          268,
+          15
+        ],
+        [
+          "2026-05",
+          99316,
+          44662
+        ],
+        [
+          "2026-12",
+          29728,
+          84902
+        ]
+      ],
+      "commits_recent": 331,
+      "commits_total": 366,
+      "created_at": "2025-11-27T23:05:09Z",
+      "forks": 0,
+      "language": "Python",
+      "languages": {
+        "Python": 49310
+      },
+      "latest_release": {
+        "published_at": "2026-12-20T11:12:55Z",
+        "tag": "v0.1.0"
+      },
+      "name_with_owner": "bibymaths/phoskintime-ude",
+      "pushed_at": "2026-12-20T11:15:08Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/phoskintime-ude"
+    },
+    "ptmcurve": {
+      "archived": false,
+      "code_frequency": [
+        [
+          "2025-11",
+          2381,
+          1392
+        ],
+        [
+          "2026-03",
+          13502,
+          2501
+        ],
+        [
+          "2026-04",
+          525,
+          361
+        ],
+        [
+          "2026-12",
+          94252,
+          29477
+        ]
+      ],
+      "commits_recent": 128,
+      "commits_total": 138,
+      "created_at": "2025-11-11T00:19:35Z",
+      "forks": 0,
+      "language": "Rust",
+      "languages": {
+        "JavaScript": 14436,
+        "Python": 10379,
+        "Rust": 655255,
+        "Shell": 3870
+      },
+      "latest_release": {
+        "published_at": "2026-12-20T21:08:43Z",
+        "tag": "v0.3.0"
+      },
+      "name_with_owner": "bibymaths/ptmcurve",
+      "pushed_at": "2026-12-21T09:07:07Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/ptmcurve"
+    },
+    "ptmweave": {
+      "archived": false,
+      "code_frequency": [
+        [
+          "2026-12",
+          10795,
+          414
+        ]
+      ],
+      "commits_recent": 24,
+      "commits_total": 24,
+      "created_at": "2026-12-20T08:53:59Z",
+      "forks": 0,
+      "language": "Python",
+      "languages": {
+        "Python": 256299
+      },
+      "latest_release": {
+        "published_at": "2026-12-20T10:59:30Z",
+        "tag": "v0.1.0"
+      },
+      "name_with_owner": "bibymaths/ptmweave",
+      "pushed_at": "2026-12-20T20:33:17Z",
+      "stars": 0,
+      "url": "https://github.com/bibymaths/ptmweave"
     },
     "pynetphorest": {
       "archived": false,
@@ -893,49 +1052,6 @@
       "pushed_at": "2026-05-08T13:09:52Z",
       "stars": 0,
       "url": "https://github.com/bibymaths/SequenceAligner"
-    },
-    "sequence-ms-aligner": {
-      "archived": false,
-      "code_frequency": [
-        [
-          "2025-06",
-          4837,
-          2987
-        ],
-        [
-          "2026-03",
-          8585,
-          3325
-        ],
-        [
-          "2026-04",
-          830,
-          594
-        ],
-        [
-          "2026-05",
-          1433,
-          584
-        ]
-      ],
-      "commits_recent": 15,
-      "commits_total": 29,
-      "created_at": "2025-06-06T23:39:41Z",
-      "forks": 0,
-      "language": "C++",
-      "languages": {
-        "C": 6977,
-        "C++": 137143,
-        "CMake": 2041
-      },
-      "latest_release": {
-        "published_at": "2026-05-02T23:30:27Z",
-        "tag": "v0.9.0"
-      },
-      "name_with_owner": "bibymaths/SequenceMSAligner",
-      "pushed_at": "2026-05-02T23:43:46Z",
-      "stars": 1,
-      "url": "https://github.com/bibymaths/SequenceMSAligner"
     },
     "tfopt": {
       "archived": false,
