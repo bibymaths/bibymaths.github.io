@@ -1303,3 +1303,9 @@ The user's list before merging PR #4, with the answers to the follow-up question
   and CV PDF. No dependency added.
 - /publications/ PhosKinTime entry moved to v0.7.1 (version DOI 10.5281/zenodo.25401056, from the Zenodo record and
   CITATION.cff); the other entries are unchanged (acthermal-tumor is still v0.4.0).
+- /publications/ software list (user, 2026-12-21): every public project with a Zenodo DOI, at its latest Zenodo version
+  (title, version, version DOI from the Zenodo record): CNA-ResistDynamics, CETSAx, nf-illumina2lineage,
+  nf-codonanalyzer, pynetphorest, pynetworkin, Bio Sea Pearl, KinOpt, curvefit-stats, NeuralOpt, noisecov,
+  phoskintime-models, ptmweave, phoskintime-ude, jumpax. Left out: TFOpt (its Zenodo record names a co-author the site
+  has not confirmed), nf-grmap (the Zenodo title is an automatic "bibymaths/grmap: v0.2") and SequenceMSAligner
+  (removed until its documentation is published).
