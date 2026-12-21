@@ -19,6 +19,7 @@ export interface Tool {
   order: number;
   private: boolean;
   pypi?: string;
+  crate?: string;
   doi?: string;
   docs?: string;
   repo?: string;
@@ -41,6 +42,7 @@ export async function getTools(): Promise<Tool[]> {
       order: p.order,
       private: p.repo_visibility === 'private',
       ...(p.pypi && { pypi: p.pypi }),
+      ...(p.crate && { crate: p.crate }),
       ...(p.doi && p.repo_visibility === 'public' && { doi: p.doi }), // no DOI for private projects (D-58)
       ...(p.docs && p.repo_visibility === 'public' && { docs: p.docs }), // no docs link for private projects (D-42)
       ...(p.repo_visibility === 'public' && p.repo && !isHiddenRepo(p.repo, privateIds) && { repo: p.repo }),

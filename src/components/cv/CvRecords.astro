@@ -46,7 +46,7 @@ const software: Row[] = projects
   .map(({ data: p }) => ({
     name: p.title,
     text: `(${p.status}): ${p.summary}`,
-    links: [['GitHub', p.repo], ['Docs', p.docs], ['DOI', doiUrl(p.doi)], ['PyPI', p.pypi ? `https://pypi.org/project/${p.pypi}/` : undefined]],
+    links: [['GitHub', p.repo], ['Docs', p.docs], ['DOI', doiUrl(p.doi)], ['PyPI', p.pypi ? `https://pypi.org/project/${p.pypi}/` : undefined], ['crates.io', p.crate ? `https://crates.io/crates/${p.crate}` : undefined]],
   }));
 
 const meetings: Row[] = [...conferences]

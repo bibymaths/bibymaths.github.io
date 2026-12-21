@@ -92,6 +92,7 @@ const projects = defineCollection({
       publication: httpsUrl.optional(),
       report: httpsUrl.optional(),
       pypi: z.string().min(1).optional(),
+      crate: z.string().min(1).optional(), // crates.io crate name
       doi: doi.optional(),
       featured: z.boolean().default(false),
       archived: z.boolean().default(false),

@@ -30,6 +30,7 @@ const links = [
   t.doi && { label: 'Cite · DOI', href: `https://doi.org/${t.doi}`, icon: 'link', external: true },
   t.repo && { label: 'GitHub', href: t.repo, icon: 'code', external: true },
   t.pypi && { label: 'PyPI', href: `https://pypi.org/project/${t.pypi}/`, icon: 'package', external: true },
+  t.crate && { label: 'crates.io', href: `https://crates.io/crates/${t.crate}`, icon: 'package', external: true },
 ].filter((l): l is ToolLink => Boolean(l));
 /** metrics are keyed by the real project id; a private tool shows its alias (D-42) */
 const metricsId = await realProjectId(t.id);
@@ -74,6 +75,16 @@ links.push(...images.map((c) => ({ label: 'Container image (GHCR)', href: c.url,
       <div class="tool__pip">
         <code>pip install {t.pypi}</code>
         <button type="button" data-copy={`pip install ${t.pypi}`} hidden>
+          Copy
+        </button>
+      </div>
+    )
+  }
+  {
+    t.crate && (
+      <div class="tool__pip">
+        <code>cargo add {t.crate}</code>
+        <button type="button" data-copy={`cargo add ${t.crate}`} hidden>
           Copy
         </button>
       </div>

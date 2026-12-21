@@ -1294,3 +1294,10 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - Two deploys in one day failed on other sites (ashoka.edu.in 403, zenodo.org 500; runs 50059275417, 50061195344).
 - deploy.yml and ci.yml check internal links offline (blocking). External links moved to links.yml: monthly and by
   hand, never deploys; a failed run is the notice. Replaces the link check of D-82/D-83 in the deploy.
+
+## D-93 Software index: new releases and a crates.io field (user, 2026-12-21)
+
+- Added ptmcurve (Rust crate, v0.3.0 on crates.io; no DOI), ptmweave, phoskintime-ude and jumpax (all v0.1.0, concept
+  DOIs from their CITATION.cff); phoskintime-models gained its PyPI name and DOI.
+- New optional project field `crate` (crates.io name): link on the software page, `cargo add` line, project resources, CV page
+  and CV PDF. No dependency added.

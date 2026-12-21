@@ -146,7 +146,8 @@ def record_sections(cv: dict, outputs: dict, body: str) -> tuple[dict, list[str]
     for p in sorted((p for p in projects if p["id"] not in private), key=lambda p: p["order"]):
         pairs = [("GitHub", p.get("repo")), ("Docs", p.get("docs")),
                  ("DOI", f"https://doi.org/{p['doi']}" if p.get("doi") else None),
-                 ("PyPI", f"https://pypi.org/project/{p['pypi']}/" if p.get("pypi") else None)]
+                 ("PyPI", f"https://pypi.org/project/{p['pypi']}/" if p.get("pypi") else None),
+                 ("crates.io", f"https://crates.io/crates/{p['crate']}" if p.get("crate") else None)]
         # a normal entry each: RenderCV keeps a section of plain paragraphs on one page, which overflows
         rows.append({"name": p["title"], "summary": f"{p['status']}. {p['summary']}", "highlights": [links(pairs)]}
                     if links(pairs) else {"name": p["title"], "summary": f"{p['status']}. {p['summary']}"})

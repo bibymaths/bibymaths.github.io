@@ -412,8 +412,72 @@
   repo_visibility: public
   repo: https://github.com/bibymaths/phoskintime-models
   docs: https://bibymaths.github.io/phoskintime-models/
+  pypi: phoskintime-models
+  doi: 10.5281/zenodo.25401334
   order: 29
   id: phoskintime-models
   research_tags:
   - ODE/PDE
   - Proteomics
+- title: ptmcurve
+  slug: ptmcurve
+  theme: Proteomics & Multi-Omics Inference
+  status: Released
+  summary: Smooth curves with calibrated uncertainty for sparse PTM time series (2–3 time points per site); velocity from the same posterior.
+  methods: Rust crate · Gaussian process · empirical Bayes
+  repo_visibility: public
+  repo: https://github.com/bibymaths/ptmcurve
+  docs: https://bibymaths.github.io/ptmcurve/
+  crate: ptmcurve
+  order: 30
+  id: ptmcurve
+  research_tags:
+  - Bayesian
+  - Proteomics
+- title: ptmweave
+  slug: ptmweave
+  theme: Proteomics & Multi-Omics Inference
+  status: Released
+  summary: Builds PTM and regulatory networks from public databases, restricted to the entities in your data.
+  methods: network construction · public databases · provenance
+  repo_visibility: public
+  repo: https://github.com/bibymaths/ptmweave
+  docs: https://bibymaths.github.io/ptmweave/
+  pypi: ptmweave
+  doi: 10.5281/zenodo.25448467
+  order: 31
+  id: ptmweave
+  research_tags:
+  - Networks
+  - Proteomics
+- title: phoskintime-ude
+  slug: phoskintime-ude
+  theme: Dynamic Signalling & Regulatory Systems
+  status: Released
+  summary: Finds what a fitted PhosKinTime model misses, with a neural correction on its reaction rates and every fitted parameter frozen (universal differential equation).
+  methods: universal differential equations · JAX · Diffrax
+  repo_visibility: public
+  repo: https://github.com/bibymaths/phoskintime-ude
+  docs: https://bibymaths.github.io/phoskintime-ude/
+  pypi: phoskintime-ude
+  doi: 10.5281/zenodo.25448816
+  order: 32
+  id: phoskintime-ude
+  research_tags:
+  - ODE/PDE
+  - Proteomics
+- title: jumpax
+  slug: jumpax
+  theme: Scientific Computing & Research Infrastructure
+  status: Released
+  summary: Jump-diffusion generator matching for irregular time series in JAX, learning and sampling stochastic processes with drift, diffusion and jumps.
+  methods: JAX · Equinox · jump-diffusion generator matching
+  repo_visibility: public
+  repo: https://github.com/bibymaths/jumpax
+  docs: https://bibymaths.github.io/jumpax/
+  pypi: jumpax
+  doi: 10.5281/zenodo.25426383
+  order: 33
+  id: jumpax
+  research_tags:
+  - Workflow
