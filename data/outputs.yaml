@@ -424,3 +424,26 @@
   docs: https://bibymaths.github.io/jumpax/
   project: jumpax
   pypi: https://pypi.org/project/jumpax/
+- id: tfopt-software
+  type: Research software
+  schema_type: SoftwareSourceCode
+  title: 'TFOpt: optimization-based estimation of transcription-factor contributions to mRNA time-series expression'
+  authors:
+  - Philomina Lillie Normann
+  - Abhinav Mishra
+  year: 2026
+  doi: 10.5281/zenodo.24690568
+  citation: 'Normann, P. L. & Mishra, A. (2026). TFOpt: optimization-based estimation of transcription-factor contributions to mRNA time-series expression (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24690568'
+  bibtex: |-
+    @software{normann2026tfopt,
+      author = {Normann, Philomina Lillie and Mishra, Abhinav},
+      title = {TFOpt: optimization-based estimation of transcription-factor contributions to mRNA time-series expression},
+      year = {2026},
+      version = {0.2.0},
+      publisher = {Zenodo},
+      doi = {10.5281/zenodo.24690568}
+    }
+  code: https://github.com/bibymaths/TFOpt
+  docs: https://bibymaths.github.io/TFOpt/
+  project: tfopt
+  pypi: https://pypi.org/project/tfopt/

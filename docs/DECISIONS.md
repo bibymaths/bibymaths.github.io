@@ -1306,6 +1306,6 @@ The user's list before merging PR #4, with the answers to the follow-up question
 - /publications/ software list (user, 2026-12-21): every public project with a Zenodo DOI, at its latest Zenodo version
   (title, version, version DOI from the Zenodo record): CNA-ResistDynamics, CETSAx, nf-illumina2lineage,
   nf-codonanalyzer, pynetphorest, pynetworkin, Bio Sea Pearl, KinOpt, curvefit-stats, NeuralOpt, noisecov,
-  phoskintime-models, ptmweave, phoskintime-ude, jumpax. Left out: TFOpt (its Zenodo record names a co-author the site
-  has not confirmed), nf-grmap (the Zenodo title is an automatic "bibymaths/grmap: v0.2") and SequenceMSAligner
+  phoskintime-models, ptmweave, phoskintime-ude, jumpax. TFOpt was added next, with its co-author Philomina Lillie Normann (user confirmed the collaboration).
+  Left out: nf-grmap (the Zenodo title is an automatic "bibymaths/grmap: v0.2") and SequenceMSAligner
   (removed until its documentation is published).
