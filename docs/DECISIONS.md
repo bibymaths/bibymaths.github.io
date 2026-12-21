@@ -1301,3 +1301,5 @@ The user's list before merging PR #4, with the answers to the follow-up question
   DOIs from their CITATION.cff); phoskintime-models gained its PyPI name and DOI.
 - New optional project field `crate` (crates.io name): link on the software page, `cargo add` line, project resources, CV page
   and CV PDF. No dependency added.
+- /publications/ PhosKinTime entry moved to v0.7.1 (version DOI 10.5281/zenodo.25401056, from the Zenodo record and
+  CITATION.cff); the other entries are unchanged (acthermal-tumor is still v0.4.0).
