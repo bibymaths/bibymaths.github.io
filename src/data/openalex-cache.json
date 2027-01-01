@@ -1575,6 +1575,14 @@
     "score": 0.9980000257492065,
     "inst": "Humboldt-Universität zu Berlin"
   },
+  "10.1038/s44320-025-00116-2": {
+    "topic": "Chronic Kidney Disease and Diabetes",
+    "subfield": "Nephrology",
+    "field": "Medicine",
+    "domain": "Health Sciences",
+    "score": 0.8798999786376953,
+    "inst": "Heidelberg University"
+  },
   "10.1039/c4mb00358f": {
     "topic": "Gene Regulatory Network Analysis",
     "subfield": "Molecular Biology",
@@ -1854,6 +1862,14 @@
     "domain": "Life Sciences",
     "score": 0.9976000189781189,
     "inst": "Eurac Research"
+  },
+  "10.1093/bioinformatics/btag833": {
+    "topic": "RNA Research and Splicing",
+    "subfield": "Molecular Biology",
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "domain": "Life Sciences",
+    "score": 0.9829000234603882,
+    "inst": "University of Sannio"
   },
   "10.1093/bioinformatics/btw465": {
     "topic": "Microbial Metabolic Engineering and Bioproduction",

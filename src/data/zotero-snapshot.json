@@ -78,7 +78,7 @@
     },
     {
       "area": "Cardiac & physiological modelling",
-      "n": 1,
+      "n": 2,
       "quarter": "2026-Q4"
     },
     {
@@ -198,7 +198,7 @@
     },
     {
       "area": "Proteomics & multi-omics",
-      "n": 3,
+      "n": 4,
       "quarter": "2026-Q4"
     },
     {
@@ -227,7 +227,7 @@
       "quarter": "2026-Q4"
     }
   ],
-  "generated_at": "2026-12-21T09:31:38Z",
+  "generated_at": "2027-01-01T03:29:58Z",
   "items": [
     {
       "area": "Biophysics & imaging",
@@ -1348,6 +1348,16 @@
       "institution_source": "openalex",
       "quarter": "2026-Q4",
       "topic": "Hemodynamic Monitoring and Therapy"
+    },
+    {
+      "area": "Cardiac & physiological modelling",
+      "area_source": "openalex",
+      "author": "Tuechler et al.",
+      "doi": "10.1038/s44320-025-00116-2",
+      "institution": "Heidelberg University",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "Chronic Kidney Disease and Diabetes"
     },
     {
       "area": "Machine learning, inference & numerics",
@@ -3342,6 +3352,16 @@
     {
       "area": "Proteomics & multi-omics",
       "area_source": "openalex",
+      "author": "Faretra et al.",
+      "doi": "10.1093/bioinformatics/btag833",
+      "institution": "University of Sannio",
+      "institution_source": "openalex",
+      "quarter": "2026-Q4",
+      "topic": "RNA Research and Splicing"
+    },
+    {
+      "area": "Proteomics & multi-omics",
+      "area_source": "openalex",
       "author": "Lyu et al.",
       "doi": "10.1038/s42004-026-02207-z",
       "institution": "Karolinska Institutet",
@@ -4070,15 +4090,15 @@
       "topic": "Gene Regulatory Network Analysis"
     }
   ],
-  "library_version": "2862",
+  "library_version": "2878",
   "schema_version": 1,
   "source": "Zotero Web API v3 (personal library) + OpenAlex topics and first-author institutions",
   "totals": {
-    "assigned": 384,
-    "duplicates_merged": 18,
-    "items": 405,
+    "assigned": 386,
+    "duplicates_merged": 19,
+    "items": 407,
     "unassigned": 21,
-    "with_doi": 402,
-    "with_institution": 375
+    "with_doi": 404,
+    "with_institution": 377
   }
 }
