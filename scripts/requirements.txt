@@ -3,4 +3,4 @@
 PyYAML>=6
 # checks of the machine-readable outputs (scripts/check_machine_outputs.py, D-76); versions as resolved 2026-11-26
 icalendar>=7.3.2
-bibtexparser>=2.1.0
+bibtexparser>=2.1.1
